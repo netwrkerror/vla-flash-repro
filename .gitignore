@@ -1,0 +1,19 @@
+# Private working notes (kept local on purpose)
+NOTES.md
+DECISIONS.md
+
+# Secrets
+.env
+.env.*
+
+# Pinned upstream clone
+upstream/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS / editor
+.DS_Store
+.idea/
