@@ -13,6 +13,7 @@ while [ -e "$dir" ]; do dir="$base-$i"; i=$((i + 1)); done
 mkdir -p "$dir"
 redact() { sed -e "s#$HOME#~#g"; }
 printf '%q ' "$@" | redact > "$dir/command.txt"; echo >> "$dir/command.txt"
+export LOGRUN_DIR="$dir"
 "$@" > >(tee "$dir/stdout.raw") 2> >(tee "$dir/stderr.raw" >&2)
 code=$?
 wait
