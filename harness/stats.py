@@ -112,7 +112,8 @@ def wilson_ci(k: int, n: int, confidence: float = 0.95) -> dict[str, float | int
         "k": k,
         "n": n,
         "rate": p,
-        "lo": max(0.0, centre - half),
-        "hi": min(1.0, centre + half),
+        # Exact at the edges: centre - half cancels to ~1e-17, not 0, on some libm builds.
+        "lo": 0.0 if k == 0 else max(0.0, centre - half),
+        "hi": 1.0 if k == n else min(1.0, centre + half),
         "confidence": confidence,
     }
