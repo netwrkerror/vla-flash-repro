@@ -1,0 +1,30 @@
+test_collect_keys_and_redaction (harness.tests.test_harness.TestEnvInfo.test_collect_keys_and_redaction) ... ok
+test_redact_home_nested (harness.tests.test_harness.TestEnvInfo.test_redact_home_nested) ... ok
+test_example_record_validates (harness.tests.test_harness.TestSchema.test_example_record_validates) ... ok
+test_scope_is_required (harness.tests.test_harness.TestSchema.test_scope_is_required) ... ok
+test_untested_must_not_carry_numbers (harness.tests.test_harness.TestSchema.test_untested_must_not_carry_numbers) ... ok
+test_bootstrap_covers_known_ratio (harness.tests.test_harness.TestStats.test_bootstrap_covers_known_ratio) ... ok
+test_bootstrap_deterministic_with_seed (harness.tests.test_harness.TestStats.test_bootstrap_deterministic_with_seed) ... ok
+test_empty_raises (harness.tests.test_harness.TestStats.test_empty_raises) ... ok
+test_matches_numpy_linear (harness.tests.test_harness.TestStats.test_matches_numpy_linear) ... ok
+test_percentiles_1_to_100 (harness.tests.test_harness.TestStats.test_percentiles_1_to_100) ... ok
+test_single_sample (harness.tests.test_harness.TestStats.test_single_sample) ... ok
+test_unsorted_input (harness.tests.test_harness.TestStats.test_unsorted_input) ... ok
+test_wilson_edges (harness.tests.test_harness.TestStats.test_wilson_edges) ... FAIL
+test_wilson_textbook (harness.tests.test_harness.TestStats.test_wilson_textbook) ... ok
+test_bad_args (harness.tests.test_harness.TestTimer.test_bad_args) ... ok
+test_measure_counts_and_warmup (harness.tests.test_harness.TestTimer.test_measure_counts_and_warmup) ... ok
+test_stopwatch (harness.tests.test_harness.TestTimer.test_stopwatch) ... ok
+
+======================================================================
+FAIL: test_wilson_edges (harness.tests.test_harness.TestStats.test_wilson_edges)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/workspace/repos/github/physical-ai/vla-flash-repro/harness/tests/test_harness.py", line 83, in test_wilson_edges
+    self.assertEqual(stats.wilson_ci(0, 10)["lo"], 0.0)
+AssertionError: 2.7755575615628914e-17 != 0.0
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.781s
+
+FAILED (failures=1)

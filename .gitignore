@@ -17,3 +17,6 @@ __pycache__/
 # OS / editor
 .DS_Store
 .idea/
+
+# Agent skills (Modal skill, local only; noted in README)
+.agents/

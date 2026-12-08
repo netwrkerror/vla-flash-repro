@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Run a command and preserve everything under logs/<UTC YYYYMMDD-HHMM>-<slug>/:
+# command.txt, stdout.txt, stderr.txt, exit_code.txt, env.json. Home path is redacted.
+# Usage: tools/logrun.sh <slug> -- <command...>
+# Never overwrites: if the folder exists, a -2, -3, ... suffix is added.
+set -uo pipefail
+slug="$1"; shift
+[ "${1:-}" = "--" ] && shift
+root="$(cd "$(dirname "$0")/.." && pwd)"
+base="$root/logs/$(date -u +%Y%m%d-%H%M)-$slug"
+dir="$base"; i=2
+while [ -e "$dir" ]; do dir="$base-$i"; i=$((i + 1)); done
+mkdir -p "$dir"
+redact() { sed -e "s#$HOME#~#g"; }
+printf '%q ' "$@" | redact > "$dir/command.txt"; echo >> "$dir/command.txt"
+"$@" > >(tee "$dir/stdout.raw") 2> >(tee "$dir/stderr.raw" >&2)
+code=$?
+wait
+redact < "$dir/stdout.raw" > "$dir/stdout.txt"; redact < "$dir/stderr.raw" > "$dir/stderr.txt"
+rm -f "$dir/stdout.raw" "$dir/stderr.raw"
+echo "$code" > "$dir/exit_code.txt"
+(cd "$root" && python3 -m harness.env_info 2>/dev/null | redact > "$dir/env.json") || true
+echo "[logrun] $dir exit=$code" >&2
+exit "$code"
