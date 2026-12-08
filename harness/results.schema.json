@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "harness/results.schema.json",
+  "title": "Run record",
+  "description": "One record per run. Every number carries its n, scope, and environment. A run that was not executed has status 'untested' and no measured fields.",
+  "type": "object",
+  "required": ["schema_version", "run_id", "run_dir", "status", "method", "suite", "env", "command"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "run_id": {"type": "string", "pattern": "^[0-9]{8}-[0-9]{4}-[a-z0-9-]+$", "description": "YYYYMMDD-HHMM-slug, same as the runs/ folder name."},
+    "run_dir": {"type": "string"},
+    "status": {"enum": ["measured", "untested", "failed"]},
+    "method": {"enum": ["torch-pi0", "triton-pi0", "flash-pi0", "flash-triton-pi0", "microbench"]},
+    "suite": {"enum": ["libero_spatial", "libero_object", "libero_goal", "libero_10", "none"]},
+    "server_config": {
+      "type": "object",
+      "description": "Flags passed to the policy server. Record what was passed, not defaults.",
+      "properties": {
+        "backend": {"enum": ["triton", "compiled", "openpi", "other"]},
+        "tau_radius": {"type": "number"},
+        "verify_k": {"type": "integer", "minimum": 1},
+        "force_full_each_round": {"type": "boolean"},
+        "periodic_full_every_n_draft_rounds": {"type": ["integer", "null"]},
+        "full_fallback": {"type": "boolean"},
+        "gripper_verify": {"type": "boolean"},
+        "draft_checkpoint": {"type": ["string", "null"]},
+        "draft_checkpoint_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"}
+      },
+      "additionalProperties": true
+    },
+    "success": {
+      "type": "object",
+      "required": ["n_tasks", "n_trials_per_task", "n_episodes", "n_success", "rate", "ci"],
+      "additionalProperties": false,
+      "properties": {
+        "n_tasks": {"type": "integer", "minimum": 1},
+        "n_trials_per_task": {"type": "integer", "minimum": 1},
+        "n_episodes": {"type": "integer", "minimum": 1},
+        "n_success": {"type": "integer", "minimum": 0},
+        "rate": {"type": "number", "minimum": 0, "maximum": 1},
+        "seed": {"type": ["integer", "null"]},
+        "ci": {"$ref": "#/$defs/interval"}
+      }
+    },
+    "latency": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/latency_entry"}
+    },
+    "env": {"type": "object", "description": "Output of harness.env_info.collect()."},
+    "command": {"type": "string"},
+    "notes": {"type": "string"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "measured"}}},
+      "then": {"anyOf": [{"required": ["success"]}, {"required": ["latency"]}]}
+    },
+    {
+      "if": {"properties": {"status": {"const": "untested"}}},
+      "then": {"not": {"anyOf": [{"required": ["success"]}, {"required": ["latency"]}]}}
+    }
+  ],
+  "$defs": {
+    "interval": {
+      "type": "object",
+      "required": ["lo", "hi", "confidence", "method"],
+      "properties": {
+        "lo": {"type": "number"},
+        "hi": {"type": "number"},
+        "confidence": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
+        "method": {"enum": ["wilson", "bootstrap_percentile"]}
+      }
+    },
+    "stats": {
+      "type": "object",
+      "required": ["n", "mean", "std", "p50", "p90", "p99", "min", "max"],
+      "additionalProperties": false,
+      "properties": {
+        "n": {"type": "integer", "minimum": 1},
+        "mean": {"type": "number"},
+        "std": {"type": "number", "minimum": 0},
+        "p50": {"type": "number"},
+        "p90": {"type": "number"},
+        "p99": {"type": "number"},
+        "min": {"type": "number"},
+        "max": {"type": "number"}
+      }
+    },
+    "latency_entry": {
+      "type": "object",
+      "required": ["metric", "unit", "scope", "episodes", "warmup_episodes", "source", "stats"],
+      "additionalProperties": false,
+      "properties": {
+        "metric": {"type": "string", "description": "e.g. sample_actions_ms, client_roundtrip_ms, infer_latency_mean_ms"},
+        "unit": {"const": "ms"},
+        "scope": {"enum": ["per_request", "per_round"], "description": "per_round sums all requests for one frame (an L=0 flash request plus its fallback full round count as one round)."},
+        "episodes": {"enum": ["success", "all"]},
+        "warmup_episodes": {"type": "integer", "minimum": 0},
+        "source": {"enum": ["server", "client", "microbench"]},
+        "stats": {"$ref": "#/$defs/stats"}
+      }
+    }
+  }
+}
