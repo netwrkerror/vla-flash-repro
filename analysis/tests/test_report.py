@@ -55,6 +55,16 @@ class TestReport(unittest.TestCase):
         self.assertGreater(r["n_num"], 20)
         self.assertAlmostEqual(r["ratio"], 30 / 41, delta=0.03)
 
+    def test_per_action_uses_executed_counts(self):
+        # accepted draft (12 run), rejected draft (0) + full (12), final full cut to 6 by episode end
+        rounds = [[{"sample_actions_ms": 8.0, "_executed": 12}],
+                  [{"sample_actions_ms": 8.0, "_executed": 0}, {"sample_actions_ms": 32.0, "_executed": 12}],
+                  [{"sample_actions_ms": 32.0, "_executed": 6}]]
+        out = report.per_action(rounds)
+        self.assertEqual(out["actions"], 30)
+        self.assertAlmostEqual(out["ms_per_action"], 80.0 / 30, places=4)
+        self.assertIsNone(report.per_action([[{"sample_actions_ms": 1.0, "_executed": None}]]))
+
     def test_all_warm_when_no_outliers(self):
         rs = [req(i, "full", 31.5, 10 + 12 * i) for i in range(15)]
         self.assertEqual(report.warmup_cutoff(rs)[0], 0)

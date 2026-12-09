@@ -20,7 +20,11 @@ Definitions (also written into every report):
                      (L=0) and its full fallback land on the same env_step (frame_idx differs).
                      Round latency = sum. A round is warm only if all its requests are >= k.
   acceptance         over ALL draft requests (a policy property, not a latency): share with
-                     accepted_prefix_len > 0, share with L = 12, mean L.
+                     accepted_prefix_len > 0, share with L = 12, mean L, histogram of L.
+  executed actions   counted from the client's trace.jsonl (actions actually stepped, per
+                     infer_id): min(12, L) after a draft round, 0 after a rejection, and a
+                     final chunk cut short when the episode ends. `chunk_exec_len` is the plan.
+  per-action latency warm rounds only: sum of round latency / sum of actions executed in them.
 """
 
 from __future__ import annotations
@@ -52,8 +56,15 @@ def load_process(pdir: Path) -> dict:
     reqs: list[dict] = []
     for ep_order, ep in enumerate(episodes):
         infer_path = logs[0].parent / ep["infer_path"]
+        trace_path = logs[0].parent / ep["trace_path"]
+        executed: dict[int, int] = {}
+        if trace_path.exists():
+            for t in _load_jsonl(trace_path):
+                if t.get("executed_action") is not None:
+                    executed[t["infer_id"]] = executed.get(t["infer_id"], 0) + 1
         for r in sorted(_load_jsonl(infer_path), key=lambda r: r["infer_id"]):
             r["_ep_order"] = ep_order
+            r["_executed"] = executed.get(r["infer_id"], 0) if trace_path.exists() else None
             reqs.append(r)
     return {"dir": pdir, "summary": summary, "episodes": episodes, "requests": reqs}
 
@@ -103,6 +114,8 @@ def analyze_process(proc: dict) -> dict:
             "accept_any": round(sum(r["accepted_prefix_len"] > 0 for r in drafts) / len(drafts), 4),
             "accept_full_chunk": round(sum(r["accepted_prefix_len"] >= CHUNK for r in drafts) / len(drafts), 4),
             "mean_accepted_len": round(sum(r["accepted_prefix_len"] for r in drafts) / len(drafts), 3),
+            "L_hist": {str(L): sum(r["accepted_prefix_len"] == L for r in drafts)
+                       for L in sorted({r["accepted_prefix_len"] for r in drafts})},
         }
 
     eps = proc["episodes"]
@@ -123,6 +136,7 @@ def analyze_process(proc: dict) -> dict:
         "per_request_by_route": by_route,
         "per_round_ms": _summ([sum(x["sample_actions_ms"] for x in rs) for rs in warm_rounds]),
         "n_warm_rounds": len(warm_rounds),
+        "per_executed_action_ms": per_action(warm_rounds),
         "acceptance": acceptance,
         "episodes": {
             "n": len(eps),
@@ -135,6 +149,16 @@ def analyze_process(proc: dict) -> dict:
         "cache": s.get("cache"),
         "client_exit": (s.get("client") or {}).get("exit"),
     }
+
+
+def per_action(rounds: list[list[dict]]) -> dict | None:
+    """Sum of round latency / sum of actions executed in those rounds (trace-based)."""
+    if not rounds or any(r.get("_executed") is None for rs in rounds for r in rs):
+        return None
+    lat = sum(r["sample_actions_ms"] for rs in rounds for r in rs)
+    acts = sum(r["_executed"] for rs in rounds for r in rs)
+    return {"ms_per_action": round(lat / acts, 4) if acts else None, "actions": acts, "rounds": len(rounds),
+            "latency_ms_sum": round(lat, 2)}
 
 
 def ratio_of_means(num: list[float], den: list[float]) -> dict:

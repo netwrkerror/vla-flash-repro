@@ -149,6 +149,42 @@ def stage_breakdown(procs) -> dict:
     return out
 
 
+def _warm_rounds(p) -> list[list[dict]]:
+    g: dict = {}
+    for r in p["requests"]:
+        g.setdefault((r["task_id"], r["episode_idx"], r["env_step"]), []).append(r)
+    return [rs for rs in g.values() if all(x["_warm"] for x in rs)]
+
+
+def _pooled_per_action(procs, method) -> dict | None:
+    rounds = [rs for p in procs if not p.get("missing") and p["method"] == method for rs in _warm_rounds(p)]
+    return report.per_action(rounds)
+
+
+def explainer_export(rep: dict) -> dict:
+    """Compact numbers for the explainer: per-route costs, acceptance, per-action latency."""
+    out = {"source": "pilot report; warm requests only; server-side sample_actions_ms; L40S",
+           "methods": {}}
+    for m, v in rep["pooled_warm_by_method"].items():
+        out["methods"][m] = {
+            "per_round_ms_mean": (v["per_round_ms"] or {}).get("mean"),
+            "per_request_ms_mean": (v["per_request_ms"] or {}).get("mean"),
+            "per_executed_action_ms": (v.get("per_executed_action_ms") or {}).get("ms_per_action"),
+            "route_costs_ms": rep["stage_breakdown_warm_mean_ms"].get(m, {}),
+        }
+    for m, a in rep["acceptance"].items():
+        hist: dict = {}
+        for suite_acc in a["per_suite"].values():
+            for L, n in ((suite_acc or {}).get("L_hist") or {}).items():
+                hist[L] = hist.get(L, 0) + n
+        out["methods"].setdefault(m, {})["acceptance"] = {
+            "draft_backend": a["draft_backend"], "n_draft_requests": a["n_draft_requests"],
+            "P_L_gt_0": a["accept_any"], "P_L_eq_12": a["accept_full_chunk"], "mean_L": a["mean_accepted_len"],
+            "L_hist": dict(sorted(hist.items(), key=lambda kv: int(kv[0]))),
+        }
+    return out
+
+
 def _s(xs):
     return {k: (round(v, 3) if isinstance(v, float) else v) for k, v in stats.summarize(xs).items()} if xs else None
 
@@ -167,12 +203,14 @@ def build(logdir: Path) -> dict:
                                           "warmup_requests_ms_sum", "n_requests", "n_warm_requests",
                                           "slow_after_cutoff", "n_warm_rounds", "acceptance", "client_exit")})
             row["per_request_ms"], row["per_round_ms"] = a["per_request_ms"], a["per_round_ms"]
+            row["per_executed_action_ms"] = a["per_executed_action_ms"]
             row["per_request_by_route"] = a["per_request_by_route"]
             row["episodes"] = a["episodes"]
             row["cache_new_files"] = (p["summary"].get("cache") or {}).get("new_files")
         per_process.append(row)
 
-    pooled = {m: {"per_request_ms": _s(_pool(ok, m)), "per_round_ms": _s(_pool(ok, m, rounds=True))} for m in methods}
+    pooled = {m: {"per_request_ms": _s(_pool(ok, m)), "per_round_ms": _s(_pool(ok, m, rounds=True)),
+                  "per_executed_action_ms": _pooled_per_action(ok, m)} for m in methods}
 
     acceptance = {}
     for m in ("flash", "flash_triton"):
@@ -245,11 +283,11 @@ def to_md(rep: dict, logdir: Path) -> str:
          "Server-side `sample_actions_ms`, warm requests only (cut-off rule in report.json `definitions`).",
          "Pilot numbers carry no verdict.", "",
          "## Per server process", "",
-         "| suite | method | order | startup s | 1st req ms | cut-off (req) | warmup ms | warm req | req mean | req p50 | req p90 | req p99 | rounds | round mean | round p50 | round p90 | round p99 | slow after | eps ok |",
-         "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+         "| suite | method | order | startup s | 1st req ms | cut-off (req) | warmup ms | warm req | req mean | req p50 | req p90 | req p99 | rounds | round mean | round p50 | round p90 | round p99 | ms/action | slow after | eps ok |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rep["per_process"]:
         if r.get("missing"):
-            L.append(f"| {r['suite']} | {r['method']} | - | MISSING | | | | | | | | | | | | | | | |")
+            L.append(f"| {r['suite']} | {r['method']} | - | MISSING | | | | | | | | | | | | | | | | |")
             continue
         q, d = r["per_request_ms"] or {}, r["per_round_ms"] or {}
         e = r["episodes"]
@@ -257,18 +295,24 @@ def to_md(rep: dict, logdir: Path) -> str:
                  f"{r['warmup_cutoff_requests']} | {_fmt(r['warmup_requests_ms_sum'])} | {r['n_warm_requests']} | "
                  f"{_fmt(q.get('mean'), 2)} | {_fmt(q.get('p50'), 2)} | {_fmt(q.get('p90'), 2)} | {_fmt(q.get('p99'), 2)} | "
                  f"{r['n_warm_rounds']} | {_fmt(d.get('mean'), 2)} | {_fmt(d.get('p50'), 2)} | {_fmt(d.get('p90'), 2)} | "
-                 f"{_fmt(d.get('p99'), 2)} | {r['slow_after_cutoff']} | {e['success']}/{e['n']} |")
+                 f"{_fmt(d.get('p99'), 2)} | {_fmt((r['per_executed_action_ms'] or {}).get('ms_per_action'), 3)} | "
+                 f"{r['slow_after_cutoff']} | {e['success']}/{e['n']} |")
     L += ["", "## Pooled warm latency by method (all suites)", "",
-          "| method | req n | req mean | req p50 | req p90 | req p99 | round n | round mean | round p50 | round p90 | round p99 |",
-          "|---|---|---|---|---|---|---|---|---|---|---|"]
+          "| method | req n | req mean | req p50 | req p90 | req p99 | round n | round mean | round p50 | round p90 | round p99 | ms / executed action (actions) |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for m, v in rep["pooled_warm_by_method"].items():
         q, d = v["per_request_ms"] or {}, v["per_round_ms"] or {}
         L.append(f"| {m} | {q.get('n')} | {_fmt(q.get('mean'), 2)} | {_fmt(q.get('p50'), 2)} | {_fmt(q.get('p90'), 2)} | "
                  f"{_fmt(q.get('p99'), 2)} | {d.get('n')} | {_fmt(d.get('mean'), 2)} | {_fmt(d.get('p50'), 2)} | "
-                 f"{_fmt(d.get('p90'), 2)} | {_fmt(d.get('p99'), 2)} |")
-    L += ["", "## Acceptance (all draft requests)", "", "| method | draft | n | L>0 | L=12 | mean L |", "|---|---|---|---|---|---|"]
+                 f"{_fmt(d.get('p90'), 2)} | {_fmt(d.get('p99'), 2)} | "
+                 f"{_fmt((v.get('per_executed_action_ms') or {}).get('ms_per_action'), 3)} "
+                 f"({(v.get('per_executed_action_ms') or {}).get('actions')}) |")
+    L += ["", "## Acceptance (all draft requests)", "", "| method | draft | n | P(L>0) | P(L=12) | mean L | L histogram |",
+          "|---|---|---|---|---|---|---|"]
+    ex = rep.get("explainer", {}).get("methods", {})
     for m, a in rep["acceptance"].items():
-        L.append(f"| {m} | {a['draft_backend']} | {a['n_draft_requests']} | {a['accept_any']} | {a['accept_full_chunk']} | {a['mean_accepted_len']} |")
+        L.append(f"| {m} | {a['draft_backend']} | {a['n_draft_requests']} | {a['accept_any']} | {a['accept_full_chunk']} | "
+                 f"{a['mean_accepted_len']} | {(ex.get(m, {}).get('acceptance') or {}).get('L_hist')} |")
     L += ["", "## Draft / full latency ratio (warm, pooled)", "",
           "| method | n draft | n full | ratio (sample_actions_ms) | 95% CI (request-level) | ratio (total_ms) | n >= 20 both |",
           "|---|---|---|---|---|---|---|"]
@@ -309,9 +353,19 @@ def to_md(rep: dict, logdir: Path) -> str:
 def main(logdir: Path) -> None:
     logdir = Path(logdir)
     rep = build(logdir)
+    rep["explainer"] = explainer_export(rep)
     (logdir / "report.json").write_text(json.dumps(rep, indent=2, default=str))
     (logdir / "report.md").write_text(to_md(rep, logdir))
+    (logdir / "explainer.json").write_text(json.dumps(rep["explainer"], indent=2))
     print(f"[summarize_run] wrote {logdir / 'report.md'}")
+    cfg = logdir / "config.json"
+    if cfg.exists() and (logdir / "remote").exists():  # real run folder: publish to results/<mode>/<run>
+        mode = json.loads(cfg.read_text())["mode"]
+        dest = ROOT / "results" / mode / logdir.name
+        dest.mkdir(parents=True, exist_ok=True)
+        for f in ("report.json", "report.md", "explainer.json"):
+            (dest / f).write_text((logdir / f).read_text())
+        print(f"[summarize_run] copied to {dest.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
