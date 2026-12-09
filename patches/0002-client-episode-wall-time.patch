@@ -1,0 +1,40 @@
+diff --git a/scripts/spec/spec_client_libero.py b/scripts/spec/spec_client_libero.py
+index e8be902..80dc236 100644
+--- a/scripts/spec/spec_client_libero.py
++++ b/scripts/spec/spec_client_libero.py
+@@ -109,6 +109,7 @@ def eval_libero(args: Args) -> None:
+         task_episodes, task_successes = 0, 0
+         for episode_idx in tqdm.tqdm(range(args.num_trials_per_task)):
+             logging.info("\nTask: %s", task_description)
++            episode_t0 = time.perf_counter()  # patch 0002: episode wall time
+             env.reset()
+             action_plan = collections.deque()
+ 
+@@ -291,6 +292,8 @@ def eval_libero(args: Args) -> None:
+ 
+             task_episodes += 1
+             total_episodes += 1
++            episode_loop_s = time.perf_counter() - episode_t0  # patch 0002
++            io_t0 = time.perf_counter()  # patch 0002
+ 
+             suffix = "success" if done else "failure"
+             episode_dir = _episode_output_dir(
+@@ -310,6 +313,7 @@ def eval_libero(args: Args) -> None:
+             infer_path = episode_dir / "infer.jsonl"
+             _write_jsonl(trace_path, episode_trace)
+             _write_jsonl(infer_path, episode_infers)
++            episode_io_s = time.perf_counter() - io_t0  # patch 0002: video + trace writing
+             mean_infer_latency_ms = (infer_latency_sum_ms / float(infer_calls)) if infer_calls > 0 else None
+             mean_policy_time_ms = (
+                 policy_time_sum_ms / float(policy_time_count)
+@@ -376,6 +380,10 @@ def eval_libero(args: Args) -> None:
+                     "infer_record_count": int(len(episode_infers)),
+                     "task_spec": None if args.task is None else str(args.task),
+                     "seed": int(args.seed),
++                    # patch 0002: reset -> loop end, video/trace I/O, and their sum (seconds)
++                    "episode_loop_s": float(episode_loop_s),
++                    "episode_io_s": float(episode_io_s),
++                    "episode_wall_s": float(episode_loop_s + episode_io_s),
+                 }
+             )
+             _write_episode_log(episode_log_path, episode_records)
