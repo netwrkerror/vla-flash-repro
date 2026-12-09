@@ -56,13 +56,20 @@ MODES = {
 
 
 class Tee:
-    def __init__(self, *streams):
-        self.streams = streams
+    """Console + log file. The log copy has the home directory replaced by ~ (rule 6)."""
+
+    def __init__(self, console, logfile):
+        self.console, self.logfile, self.home = console, logfile, str(Path.home())
+
+    @property
+    def streams(self):
+        return (self.console, self.logfile)
 
     def write(self, s):
-        for st in self.streams:
-            st.write(s)
-            st.flush()
+        self.console.write(s)
+        self.console.flush()
+        self.logfile.write(s.replace(self.home, "~"))
+        self.logfile.flush()
 
     def flush(self):
         for st in self.streams:
