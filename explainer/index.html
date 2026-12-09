@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0b0b">
+<title>Guess, check, keep the prefix: how FLASH speeds up π0</title>
+<meta name="description" content="An interactive explainer of Realtime-VLA FLASH (arXiv 2605.13778): speculative inference for a flow-matching robot policy, where there are no token likelihoods to check.">
+<style>
+:root {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface: #191919; --chip: #232323; --ink: #efefef; --muted: #9c9c9c;
+  --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
+  --full: #338ced; --flash: #e76624; --good: #0aac23; --bad: #dc3c3d; --neutral: #5a5a5a;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--page); color: var(--ink); font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: var(--ink); text-decoration-color: var(--axis); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--ink); }
+code, .mono { font-family: var(--mono); font-size: .92em; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.scene { min-height: 100vh; max-width: 1280px; margin: 0 auto; padding: 16px 28px 14px; display: flex; flex-direction: column; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; }
+.brand { font: 500 13px var(--mono); color: var(--muted); }
+.brand a { color: inherit; }
+.pill { display: inline-flex; padding: 4px; gap: 2px; border-radius: 999px; background: var(--chip); flex-wrap: wrap; }
+.pill button { border: 0; background: none; color: var(--muted); font-weight: 600; font-size: 14.5px; padding: 7px 16px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s; }
+.pill button:hover { color: var(--ink); }
+.pill button[aria-checked="true"] { background: var(--ink); color: #111; }
+.pill .n { opacity: .55; margin-right: 6px; font-family: var(--mono); font-size: 12.5px; }
+
+.story { margin: 12px 0 4px; }
+h1 { font-size: clamp(24px, 2.9vw, 36px); line-height: 1.1; margin: 0 0 8px; letter-spacing: -0.015em; font-weight: 700; }
+.text { max-width: 900px; margin: 0; opacity: .9; font-size: 16px; }
+.text q { font-style: italic; }
+.k-full { color: var(--full); font-weight: 600; }
+.k-flash { color: var(--flash); font-weight: 600; }
+
+/* main diagram */
+.diagram { width: 100%; height: auto; display: block; max-height: 38vh; }
+.diagram text { fill: var(--ink); font-family: var(--sans); }
+.diagram .sub { fill: var(--muted); font-size: 12.5px; }
+.diagram .lbl { font-size: 15px; font-weight: 600; }
+.diagram .cap { fill: var(--muted); font: 600 11px var(--mono); letter-spacing: .08em; }
+.diagram .box { fill: var(--surface); stroke: var(--axis); stroke-width: 1.5; }
+.diagram .box.full { stroke: var(--full); }
+.diagram .box.flash { stroke: var(--flash); }
+.diagram .box.kv { stroke-dasharray: 5 4; }
+.diagram .wire { fill: none; stroke: var(--axis); stroke-width: 2; }
+.diagram .wire.full { stroke: var(--full); }
+.diagram .wire.flash { stroke: var(--flash); }
+.diagram .wire.bad { stroke: var(--bad); stroke-dasharray: 6 5; }
+.diagram .wire.dash { stroke-dasharray: 5 4; }
+.diagram .tick { fill: var(--full); }
+.diagram .cell { fill: var(--chip); stroke: var(--axis); stroke-width: 1; }
+.diagram .cell.ok { fill: var(--good); stroke: none; }
+.diagram .cell.cut { fill: var(--chip); stroke: var(--bad); stroke-width: 1.5; }
+.diagram g[data-on] { transition: opacity .25s; }
+.diagram g.off { opacity: .14; }
+
+/* detail panels */
+.detail { margin-top: 6px; background: var(--surface); border: 1px solid var(--ring); border-radius: 14px; padding: 14px 18px; min-height: 236px; }
+.panel[hidden] { display: none; }
+.panel-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); gap: 18px 28px; align-items: start; }
+.note { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+.badge { display: inline-block; font: 600 11px var(--mono); letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; background: var(--chip); color: var(--muted); border: 1px solid var(--ring); vertical-align: 1px; }
+.badge.model { color: #f2c48f; border-color: rgba(231,102,36,.45); }
+.route { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.route .name { width: 96px; font-weight: 600; font-size: 14px; }
+.step { padding: 5px 11px; border-radius: 8px; background: var(--chip); font-size: 14px; border-left: 3px solid var(--neutral); }
+.step.full { border-left-color: var(--full); }
+.step.flash { border-left-color: var(--flash); }
+.step.skip { opacity: .45; text-decoration: line-through; }
+.arrow { color: var(--muted); }
+ul.tight { margin: 4px 0; padding-left: 18px; }
+ul.tight li { margin: 2px 0; }
+
+.ctl { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; margin: 4px 0 8px; font-size: 14px; }
+.ctl label { color: var(--ink); }
+.ctl output { font: 600 13px var(--mono); color: var(--ink); text-align: right; min-width: 64px; }
+.ctl input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--ink); margin: 0; }
+.ctl .hint { grid-column: 1 / -1; color: var(--muted); font-size: 12px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 10px; }
+.chips button { border: 1px solid var(--ring); background: var(--chip); color: var(--muted); border-radius: 999px; padding: 4px 12px; font-size: 13.5px; cursor: pointer; }
+.chips button[aria-pressed="true"] { color: #111; background: var(--ink); }
+.chips button:disabled { cursor: not-allowed; opacity: .6; }
+.btn { border: 1px solid var(--axis); background: var(--chip); border-radius: 8px; padding: 5px 12px; cursor: pointer; font-size: 14px; }
+.btn:hover { border-color: var(--ink); }
+.readout { font-size: 14.5px; line-height: 1.7; }
+.readout b { font-family: var(--mono); }
+
+/* verify toy */
+.toy { width: 100%; height: auto; display: block; }
+.toy text { fill: var(--muted); font: 12px var(--sans); }
+.toy .rowlbl { fill: var(--ink); font: 600 13px var(--mono); }
+.toy .bar-ok { fill: var(--good); }
+.toy .bar-cut { fill: var(--bad); }
+.toy .bar-after { fill: var(--neutral); opacity: .55; }
+.toy .thr { stroke: var(--ink); stroke-dasharray: 4 4; stroke-width: 1.5; }
+.toy .base { stroke: var(--axis); }
+.toy .mark { font: 700 12px var(--sans); }
+.toy .mark.ok { fill: var(--good); }
+.toy .mark.cut { fill: var(--bad); }
+.toy .lspan { stroke: var(--ink); stroke-width: 2; fill: none; }
+.toy .ltext { fill: var(--ink); font: 700 13px var(--mono); }
+
+/* rounds strip */
+.strip { display: flex; gap: 6px; align-items: flex-end; overflow-x: auto; padding-bottom: 4px; }
+.round { display: flex; flex-direction: column; align-items: stretch; gap: 2px; min-width: 52px; }
+.req { height: 26px; border-radius: 4px; display: grid; place-items: center; font: 600 11.5px var(--mono); color: #fff; }
+.req.F { background: var(--full); }
+.req.D { background: var(--flash); }
+.round .why { font: 11px var(--mono); color: var(--muted); text-align: center; height: 15px; }
+.round .ran { font: 600 12px var(--mono); text-align: center; color: var(--ink); }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+.sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
+
+/* model bars */
+.bars { display: grid; grid-template-columns: 150px 1fr; gap: 3px 12px; align-items: center; font-size: 13.5px; }
+.bars .g { grid-column: 1 / -1; margin-top: 8px; font-weight: 600; font-size: 14px; display: flex; justify-content: space-between; gap: 10px; }
+.bars .g .sp { font: 700 14px var(--mono); }
+.bars .who { color: var(--muted); }
+.track { position: relative; height: 18px; }
+.fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; min-width: 2px; transition: width .2s; }
+.fill.full { background: var(--full); }
+.fill.flash { background: var(--flash); }
+.val { position: absolute; top: 0; font: 600 12px/18px var(--mono); color: var(--ink); white-space: nowrap; padding-left: 6px; }
+details { margin-top: 8px; font-size: 13.5px; color: var(--muted); }
+details summary { cursor: pointer; color: var(--ink); }
+details pre { white-space: pre-wrap; font: 12.5px/1.5 var(--mono); background: var(--chip); padding: 8px 10px; border-radius: 8px; color: var(--ink); }
+
+/* placeholders */
+.tbd { display: inline-block; font: 600 12px var(--mono); padding: 1px 7px; border-radius: 6px; background: #2a2212; color: #f2c48f; border: 1px dashed rgba(242,196,143,.5); }
+
+/* below the fold */
+.more { max-width: 1280px; margin: 0 auto; padding: 8px 28px 48px; }
+.more h2 { font-size: 21px; margin: 28px 0 8px; letter-spacing: -0.01em; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 20px; }
+.card { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 12px 14px; font-size: 14.5px; }
+.card h3 { margin: 0 0 4px; font-size: 15px; }
+.card p { margin: 0; color: #d4d4d4; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--muted); font-weight: 600; font-size: 12.5px; vertical-align: bottom; white-space: normal; }
+td.paper { color: var(--muted); }
+td { font-variant-numeric: tabular-nums; }
+.tablewrap { overflow-x: auto; }
+.ctx { color: var(--muted); font-size: 13px; margin: 8px 0 0; line-height: 1.9; }
+pre.cmd { background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 12px 14px; overflow-x: auto; font: 13.5px/1.6 var(--mono); }
+.foot { color: var(--muted); font-size: 13px; margin-top: 28px; }
+.foot li { margin: 3px 0; }
+
+@media (max-width: 860px) {
+  .scene { padding: 12px 14px; }
+  .panel-grid { grid-template-columns: 1fr; }
+  .diagram { max-height: none; }
+  .more { padding: 8px 14px 40px; }
+  .bars { grid-template-columns: 84px 1fr; padding-right: 44px; }
+}
+#toy { max-height: 214px; }
+@media (max-height: 820px) and (min-width: 861px) {
+  h1 { font-size: 27px; margin-bottom: 4px; }
+  .text { font-size: 14.5px; line-height: 1.5; }
+  .diagram { max-height: 31vh; }
+  .detail { padding: 10px 16px; min-height: 0; }
+  #toy { max-height: 172px; }
+  .ctl { margin: 2px 0 4px; }
+  .bars .g { margin-top: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+<section class="scene" id="scene" data-step="1">
+  <div class="top">
+    <div class="brand">FLASH · explaining <a href="https://arxiv.org/abs/2605.13778">arXiv 2605.13778</a> · <a href="#results">our reproduction ↓</a></div>
+    <div class="pill" role="radiogroup" aria-label="Explainer step">
+      <button role="radio" data-step="1"><span class="n">1</span>The wait</button>
+      <button role="radio" data-step="2"><span class="n">2</span>Draft</button>
+      <button role="radio" data-step="3"><span class="n">3</span>Verify</button>
+      <button role="radio" data-step="4"><span class="n">4</span>Fallback</button>
+      <button role="radio" data-step="5"><span class="n">5</span>The bill</button>
+    </div>
+  </div>
+
+  <div class="story" aria-live="polite">
+    <div data-cap="1">
+      <h1>A robot policy that stops to think</h1>
+      <p class="text">π0 plans a chunk of 50 actions, the robot runs the first 12, then it looks again and replans. Every replan is a <span class="k-full">full round</span>: a vision encoder, a VLM prefill over the image and instruction, then 10 flow-matching steps that turn noise into actions. LLMs speed up this kind of loop with speculative decoding: a small model guesses tokens and the big model checks their probabilities. π0 has nothing like that to check. Its actions are continuous and come out of an ODE, and as the paper puts it, <q>the absence of explicit likelihoods leaves no natural acceptance criterion</q> (§1).</p>
+    </div>
+    <div data-cap="2" hidden>
+      <h1>Guess the whole chunk in one pass</h1>
+      <p class="text">On a <span class="k-flash">flash round</span>, a small draft head reads the current frame's encoder output, the instruction, the robot state and the last executed actions, and writes all 50 actions at once through 50 learned action queries. It skips the VLM prefill and the 10 denoising steps. The full model's KV cache from the most recent full round is kept, because the check in the next step needs it.</p>
+    </div>
+    <div data-cap="3" hidden>
+      <h1>No likelihoods, so push the guess back into noise</h1>
+      <p class="text">Draw <b>one</b> noise sample ε and blend it with the draft at K = 2 nearly clean times, t = 0.1 and t = 0.05: x<sub>t</sub> = t·ε + (1−t)·draft. The full model takes one denoising step from each blend (batched, reusing the cached KV) and predicts the clean chunk x̂₀ = x<sub>t</sub> − t·v. If the full model agrees with the draft, x̂₀ lands back on it. Compare action by action (position and rotation): within δ = 0.15 counts as a match. The accepted prefix <b>L</b> is the shortest run of matches across both times, over the 12 actions that would run. Try it below.</p>
+    </div>
+    <div data-cap="4" hidden>
+      <h1>When the check fails, pay twice</h1>
+      <p class="text">If L = 0, nothing runs: the client asks again on the <b>same frame</b> and the server answers with a <span class="k-full">full round</span>. That is two requests for one replan. Full rounds also refresh the KV cache the check reuses, so the paper's settings force one every N flash rounds (goal N = 4, libero_10 N = 2, spatial and object off). A predicted gripper open/close also cuts the prefix and sends the next round to the full route (all suites except object). Otherwise the robot runs the L accepted actions, and fewer than 12 means the next replan comes sooner.</p>
+    </div>
+    <div data-cap="5" hidden>
+      <h1>So what does a faster round buy?</h1>
+      <p class="text">It depends on what you divide by. <b>Per request</b>, a rejected draft looks cheap. <b>Per replanning round</b>, it costs a draft plus a full round. <b>Per executed action</b>, short prefixes mean more rounds. The sliders drive a small model of the mechanics above. <b>It is a model, not a measurement.</b></p>
+    </div>
+  </div>
+
+  <svg class="diagram" viewBox="0 0 1200 310" role="img" aria-labelledby="dg-title dg-desc">
+    <title id="dg-title">One replanning round in FLASH</title>
+    <desc id="dg-desc">A camera frame goes through the vision encoder, then either the full route (VLM prefill, which writes the KV cache, then 10 denoising steps) or the flash route (a draft head, then one batched verification step that reads the cached KV). Either route produces an action chunk; the robot runs up to 12 actions and the next frame starts a new round. If verification accepts nothing, the same frame is sent again through the full route.</desc>
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#474747"/></marker>
+      <marker id="ah-full" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#338ced"/></marker>
+      <marker id="ah-flash" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e76624"/></marker>
+      <marker id="ah-bad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc3c3d"/></marker>
+    </defs>
+
+    <g data-on="1 5">
+      <path class="wire" d="M1124,115 L1124,12 L72,12 L72,108" marker-end="url(#ah)"/>
+      <text class="sub" x="1110" y="30" text-anchor="end">next frame → next round</text>
+    </g>
+
+    <g data-on="1 2 3 4 5">
+      <rect class="box" x="8" y="110" width="128" height="80" rx="10"/>
+      <rect x="50" y="124" width="44" height="28" rx="5" fill="none" stroke="#9c9c9c" stroke-width="1.5"/>
+      <circle cx="72" cy="138" r="8" fill="none" stroke="#9c9c9c" stroke-width="1.5"/>
+      <text class="lbl" x="72" y="171" text-anchor="middle">frame</text>
+      <text class="sub" x="72" y="184" text-anchor="middle" style="font-size:11.5px">image · text · state</text>
+      <path class="wire" d="M136,150 L158,150" marker-end="url(#ah)"/>
+      <rect class="box" x="160" y="115" width="124" height="70" rx="10"/>
+      <text class="lbl" x="222" y="146" text-anchor="middle">Vision encoder</text>
+      <text class="sub" x="222" y="166" text-anchor="middle">every request</text>
+    </g>
+
+    <g data-on="1 4 5">
+      <path class="wire full" d="M284,150 C304,150 302,75 320,75" marker-end="url(#ah-full)"/>
+      <text class="cap" x="322" y="36">FULL ROUTE</text>
+      <rect class="box full" x="322" y="45" width="170" height="60" rx="10"/>
+      <text class="lbl" x="407" y="71" text-anchor="middle">VLM prefill</text>
+      <text class="sub" x="407" y="91" text-anchor="middle">image + instruction</text>
+      <path class="wire full" d="M492,75 L518,75" marker-end="url(#ah-full)"/>
+      <rect class="box full" x="520" y="45" width="236" height="60" rx="10"/>
+      <text class="lbl" x="638" y="70" text-anchor="middle">10 denoising steps</text>
+      <g id="ticks"></g>
+      <path class="wire full" d="M756,75 C784,75 782,150 804,150" marker-end="url(#ah-full)"/>
+      <path class="wire full" d="M407,105 L407,128" marker-end="url(#ah-full)"/>
+    </g>
+
+    <g data-on="4 5">
+      <text class="sub" x="756" y="36" text-anchor="end" style="fill:#338ced">+ forced every N flash rounds (refresh)</text>
+    </g>
+
+    <g data-on="2 3 4 5">
+      <rect class="box kv" x="337" y="130" width="140" height="40" rx="8"/>
+      <text class="lbl" x="407" y="149" text-anchor="middle" style="font-size:13.5px">KV cache</text>
+      <text class="sub" x="407" y="164" text-anchor="middle" style="font-size:11.5px">from last full round</text>
+    </g>
+
+    <g data-on="2 3 4 5">
+      <path class="wire flash" d="M284,150 C304,150 302,225 320,225" marker-end="url(#ah-flash)"/>
+      <rect class="box flash" x="322" y="195" width="170" height="60" rx="10"/>
+      <text class="lbl" x="407" y="221" text-anchor="middle">Draft head</text>
+      <text class="sub" x="407" y="241" text-anchor="middle">1 block · 1 pass</text>
+      <path class="wire flash" d="M492,225 L518,225" marker-end="url(#ah-flash)"/>
+      <text class="cap" x="756" y="272" text-anchor="end">FLASH ROUTE</text>
+    </g>
+
+    <g data-on="3 4 5">
+      <path class="wire dash" d="M477,150 C540,150 560,170 586,193" marker-end="url(#ah)"/>
+      <text class="sub" x="540" y="141">reused</text>
+      <rect class="box flash" x="520" y="195" width="236" height="60" rx="10"/>
+      <text class="lbl" x="638" y="221" text-anchor="middle">Verify</text>
+      <text class="sub" x="638" y="241" text-anchor="middle">1 batched step at t = 0.1, 0.05</text>
+      <path class="wire flash" d="M756,225 C784,225 782,150 804,150" marker-end="url(#ah-flash)"/>
+    </g>
+
+    <g data-on="4 5">
+      <path class="wire bad" d="M638,255 L638,284 L222,284 L222,189" marker-end="url(#ah-bad)"/>
+      <text class="sub" x="430" y="302" text-anchor="middle" style="fill:#eb6263">L = 0 → ask again on the same frame → full route</text>
+    </g>
+
+    <g data-on="1 2 3 5">
+      <text class="sub" x="806" y="124">first 12 of 50 actions</text>
+      <g id="cells"></g>
+      <text id="lmark" class="sub" x="806" y="190"></text>
+      <path class="wire" d="M1034,150 L1062,150" marker-end="url(#ah)"/>
+    </g>
+
+    <g data-on="1 3 5">
+      <rect class="box" x="1064" y="115" width="120" height="70" rx="10"/>
+      <text class="lbl" x="1124" y="146" text-anchor="middle">Robot runs</text>
+      <text class="sub" x="1124" y="166" text-anchor="middle">min(L, 12) actions</text>
+    </g>
+  </svg>
+
+  <div class="detail">
+    <!-- 1: the wait -->
+    <div class="panel" data-panel="1">
+      <div class="legend" style="margin:0 0 4px"><span><i class="sw" style="background:#5a5a5a"></i>vision encoder</span><span><i class="sw" style="background:var(--full)"></i>VLM prefill</span><span><i class="sw" style="background:var(--full);opacity:.75"></i>10 denoising steps</span><span><i class="sw" style="background:var(--ink)"></i>robot moving</span></div>
+      <svg class="toy" viewBox="0 0 1000 104" role="img" aria-label="Schematic timeline: the robot waits while the policy runs a full round, then runs 12 actions, then waits again.">
+        <text x="0" y="34" class="rowlbl">policy</text>
+        <text x="0" y="84" class="rowlbl">robot</text>
+        <g id="wait-tl"></g>
+      </svg>
+      <p class="note">Schematic, not to scale. The client waits for each reply before acting, so every replan is time the robot stands still. In the LIBERO simulator the environment simply pauses; on a real robot it is a stall or stale actions. FLASH shortens the blue part on most rounds.</p>
+    </div>
+
+    <!-- 2: draft -->
+    <div class="panel" data-panel="2" hidden>
+      <div class="panel-grid">
+        <div>
+          <div class="route"><span class="name k-full">Full route</span>
+            <span class="step">Vision encoder</span><span class="arrow">→</span>
+            <span class="step full">VLM prefill</span><span class="arrow">→</span>
+            <span class="step full">10 denoising steps</span></div>
+          <div class="route"><span class="name k-flash">Flash route</span>
+            <span class="step">Vision encoder</span><span class="arrow">→</span>
+            <span class="step skip">VLM prefill</span>
+            <span class="step flash">Draft head, 1 pass</span><span class="arrow">→</span>
+            <span class="step flash">Verify, 1 batched step</span></div>
+          <p class="note">The encoder runs on every request (§3.3), so the draft sees the current frame. The KV cache the verifier reuses is the VLM's, from the most recent full round (§3.2).</p>
+        </div>
+        <div class="readout">
+          <b style="font-family:var(--sans)">The draft head</b>
+          <ul class="tight">
+            <li>Reads: current encoder output, instruction, robot state, last executed actions (<a href="https://github.com/dexmal/realtime-vla-flash/blob/da6ceccad603695a8a3d6fa14dd410c3aadb536f/src/openpi/models_pytorch/spec_pi0_pytorch.py#L571-L600">code</a>)</li>
+            <li>Writes: the whole 50-action chunk at once, via 50 learned action queries</li>
+            <li>Size: one Gemma-2B-sized transformer block, about 110M parameters (released spatial checkpoint)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3: verify -->
+    <div class="panel" data-panel="3" hidden>
+      <div class="panel-grid">
+        <div>
+          <svg class="toy" id="toy" viewBox="0 0 640 210" role="img" aria-label="Toy verification: two rows of 12 distance bars, one per verification time, with a threshold line. The accepted prefix is the shortest run of bars under the line."></svg>
+          <p class="note"><span class="badge model">TOY NUMBERS</span> Distances are drawn at random in your browser to show the rule. Real distances come from the model.</p>
+        </div>
+        <div>
+          <div class="readout" id="toy-read"></div>
+          <div class="ctl">
+            <label for="delta">Threshold δ</label><output id="delta-out" for="delta"></output>
+            <input id="delta" type="range" min="0.05" max="0.30" step="0.01" value="0.15">
+            <span class="hint">Paper and its configs: 0.15. Server default if you forget the flag: 0.3.</span>
+          </div>
+          <button class="btn" id="toy-new" type="button">New toy draft</button>
+          <details><summary>The rule, in code</summary>
+            <pre>ε ~ N(0, I)                     # one sample, shared by both t
+for t in (0.1, 0.05):
+    x_t   = t·ε + (1 − t)·draft
+    x̂₀    = x_t − t · v_full(x_t, t)   # one batched step
+    d[i]  = ‖x̂₀[i] − draft[i]‖ / √6   # 6 arm dims, action i
+    L_t   = leading run of d[i] ≤ δ, i &lt; 12
+L = min(L_t)</pre>
+            <a href="https://github.com/dexmal/realtime-vla-flash/blob/da6ceccad603695a8a3d6fa14dd410c3aadb536f/src/openpi/models_pytorch/spec_pi0_pytorch.py#L662-L718">verify stage</a> ·
+            <a href="https://github.com/dexmal/realtime-vla-flash/blob/da6ceccad603695a8a3d6fa14dd410c3aadb536f/src/openpi/models_pytorch/spec_pi0_pytorch.py#L126-L157">acceptance rule</a> (dexmal/realtime-vla-flash@da6cecc). Actions after L come from the mean x̂₀.
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4: fallback & refresh -->
+    <div class="panel" data-panel="4" hidden>
+      <div class="chips" role="group" aria-label="Refresh period by suite" id="n-chips-4"></div>
+      <div class="strip" id="strip" aria-live="polite"></div>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--full)"></i>full request</span>
+        <span><i class="sw" style="background:var(--flash)"></i>flash request</span>
+        <span id="strip-sum"></span>
+      </div>
+      <p class="note"><span class="badge model">ILLUSTRATIVE</span> A fixed made-up sequence of draft outcomes, replayed under each suite's refresh setting. Gripper rules are not simulated. Settings from <a href="https://github.com/dexmal/realtime-vla-flash/blob/da6ceccad603695a8a3d6fa14dd410c3aadb536f/scripts/spec/exp/config/main_exp.json">main_exp.json</a>; routing in <a href="https://github.com/dexmal/realtime-vla-flash/blob/da6ceccad603695a8a3d6fa14dd410c3aadb536f/src/openpi/models_pytorch/spec_pi0_pytorch.py#L181-L208">the server</a> and <a href="https://github.com/dexmal/realtime-vla-flash/blob/da6ceccad603695a8a3d6fa14dd410c3aadb536f/scripts/spec/spec_client_libero.py#L207-L249">the client</a>.</p>
+    </div>
+
+    <!-- 5: the bill -->
+    <div class="panel" data-panel="5" hidden>
+      <div class="panel-grid">
+        <div>
+          <div class="bars" id="bars"></div>
+          <p class="note" id="model-src"></p>
+        </div>
+        <div>
+          <div class="chips" role="group" aria-label="Load inputs" id="load-chips">
+            <span class="note" style="margin:0 4px 0 0;align-self:center">Inputs:</span><button type="button" data-load="illus" aria-pressed="true">illustrative</button>
+            <button type="button" data-load="TRITON">Triton run <span data-r="COST_FLASH_MS_TRITON" data-fmt="flag"></span></button>
+            <button type="button" data-load="COMPILED">compiled run <span data-r="COST_FLASH_MS_COMPILED" data-fmt="flag"></span></button>
+          </div>
+          <div class="ctl"><label for="p">Draft accepted (L &gt; 0)</label><output id="p-out" for="p"></output>
+            <input id="p" type="range" min="0" max="1" step="0.01" value="0.5"></div>
+          <div class="ctl"><label for="lbar">Mean actions run when accepted, min(L, 12)</label><output id="lbar-out" for="lbar"></output>
+            <input id="lbar" type="range" min="1" max="12" step="0.1" value="6"></div>
+          <div class="ctl"><label for="cf"><span class="k-full">Full</span> request cost</label><output id="cf-out" for="cf"></output>
+            <input id="cf" type="range" min="20" max="200" step="1" value="100"></div>
+          <div class="ctl"><label for="cd"><span class="k-flash">Flash</span> request cost (draft + verify)</label><output id="cd-out" for="cd"></output>
+            <input id="cd" type="range" min="5" max="200" step="1" value="50"></div>
+          <div class="chips" role="group" aria-label="Refresh period by suite" id="n-chips-5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="more" id="more">
+  <h2>Where 3.04× comes from</h2>
+  <p>Table 1 of the paper (p. 8, RTX 4090D) stacks two speedups. Torch-π0 at 58.0 ms → Triton-π0 at 39.7 ms is <b>1.46×</b> from hand-written kernels alone. Triton-π0 at 39.7 ms → FLASH+Triton-π0 at 19.1 ms is <b>2.08×</b> from speculation on the <i>same</i> backend. 1.46 × 2.08 ≈ <b>3.04×</b>. Only the second factor is FLASH. That's why our primary check compares FLASH+Triton with Triton (the only difference is speculation), and treats the 3.04× against Torch as secondary: the paper doesn't say how its Torch baseline was configured. The paper's “Lat.” is “average task-level latency”; it doesn't say whether that is per request or per round.</p>
+
+  <h2>Measuring it honestly</h2>
+  <p class="ctx" style="margin-top:0">How our analysis handles the traps, as specified in VERDICT_CRITERIA.md.</p>
+  <div class="cols">
+    <div class="card"><h3>Per request, per round, per action</h3><p>A rejected draft plus its fallback is two requests in one round. Our verdict uses <b>per round</b>; we also report per request (what upstream's <code>infer_latency_mean_ms</code> averages) and upstream's own <code>effective_infer_latency_mean_ms</code>.</p></div>
+    <div class="card"><h3>Warmup, per server process</h3><p>The first requests in each server include compilation and autotuning. Each method starts a fresh server, so warmup is cut per process: a request is slow if it takes over 2× its route's minimum, and warmup ends where the next 10 requests are all not slow. Startup cost is reported separately.</p></div>
+    <div class="card"><h3>Which episodes count</h3><p>Upstream's latency averages use successful episodes only. A failed episode can have a different mix of full and flash rounds, so we report both: successful only, and all episodes.</p></div>
+    <div class="card"><h3>Which draft runs</h3><p>On our runs the compiled path drafts in fp32 and the Triton path in bf16. Precision can change acceptance, so acceptance is reported per backend, and the FLASH-π0 row keeps upstream's fp32 draft.</p></div>
+    <div class="card"><h3>Ratios, not milliseconds</h3><p>We run on an NVIDIA L40S, not the paper's RTX 4090D, so absolute ms are not comparable. Ratios come from paired runs: all four methods, one after another, on the same GPU, same tasks, seeds and initial states.</p></div>
+  </div>
+
+  <h2 id="results">Our results</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr>
+      <th>Method</th>
+      <th>Success % paper</th><th>Success % ours [95% CI]</th>
+      <th>Lat. ms paper (4090D)</th><th>Per request ms ours</th><th>Per round ms ours</th>
+      <th>Speedup paper</th><th>Speedup ours, per round [95% CI]</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>Torch-π0</td><td class="paper">94.1</td><td><span data-r="SR_TORCH" data-fmt="pct"></span> <span data-r="SR_TORCH_CI" data-fmt="ci1"></span></td>
+        <td class="paper">58.0</td><td><span data-r="REQ_MS_TORCH" data-fmt="ms"></span></td><td><span data-r="ROUND_MS_TORCH" data-fmt="ms"></span></td>
+        <td class="paper">1.00×</td><td>1.00× (baseline)</td></tr>
+      <tr><td>Triton-π0</td><td class="paper">94.2</td><td><span data-r="SR_TRITON" data-fmt="pct"></span> <span data-r="SR_TRITON_CI" data-fmt="ci1"></span></td>
+        <td class="paper">39.7</td><td><span data-r="REQ_MS_TRITON" data-fmt="ms"></span></td><td><span data-r="ROUND_MS_TRITON" data-fmt="ms"></span></td>
+        <td class="paper">1.46×</td><td><span data-r="SPEEDUP_TRITON" data-fmt="x"></span> <span data-r="SPEEDUP_TRITON_CI" data-fmt="cix"></span></td></tr>
+      <tr><td>FLASH-π0</td><td class="paper">93.4</td><td><span data-r="SR_FLASH" data-fmt="pct"></span> <span data-r="SR_FLASH_CI" data-fmt="ci1"></span></td>
+        <td class="paper">34.9</td><td><span data-r="REQ_MS_FLASH" data-fmt="ms"></span></td><td><span data-r="ROUND_MS_FLASH" data-fmt="ms"></span></td>
+        <td class="paper">1.66×</td><td><span data-r="SPEEDUP_FLASH" data-fmt="x"></span> <span data-r="SPEEDUP_FLASH_CI" data-fmt="cix"></span></td></tr>
+      <tr><td>FLASH+Triton-π0</td><td class="paper">93.8</td><td><span data-r="SR_FLASH_TRITON" data-fmt="pct"></span> <span data-r="SR_FLASH_TRITON_CI" data-fmt="ci1"></span></td>
+        <td class="paper">19.1</td><td><span data-r="REQ_MS_FLASH_TRITON" data-fmt="ms"></span></td><td><span data-r="ROUND_MS_FLASH_TRITON" data-fmt="ms"></span></td>
+        <td class="paper">3.04×</td><td><span data-r="SPEEDUP_FLASH_TRITON" data-fmt="x"></span> <span data-r="SPEEDUP_FLASH_TRITON_CI" data-fmt="cix"></span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="ctx">Paper: Table 1, p. 8, RTX 4090D; success averaged over four LIBERO suites. Ours: run <span data-r="RUN_ID"></span> (<span data-r="RUN_MODE"></span>) · <span data-r="HARDWARE"></span> · <span data-r="SOFTWARE"></span> · suites <span data-r="SUITES_RUN"></span> · <span data-r="N_EPISODES_PER_METHOD"></span> episodes per method · latency over warm requests in successful episodes.</p>
+
+  <div class="cols" style="margin-top:14px">
+    <div class="card"><h3>FLASH+Triton vs Triton (speculation only)</h3><p>Paper 2.08× · ours <span data-r="RATIO_FLASH_TRITON" data-fmt="x"></span> <span data-r="RATIO_FLASH_TRITON_CI" data-fmt="cix"></span> per round, <span data-r="RATIO_FLASH_TRITON_REQ" data-fmt="x"></span> per request</p></div>
+    <div class="card"><h3>FLASH+Triton vs Torch</h3><p>Paper 3.04× · ours <span data-r="RATIO_FLASH_TRITON_VS_TORCH" data-fmt="x"></span> <span data-r="RATIO_FLASH_TRITON_VS_TORCH_CI" data-fmt="cix"></span> per round, against our Torch-π0 baseline (which may differ from the paper's)</p></div>
+    <div class="card"><h3>Success, FLASH+Triton minus Triton</h3><p>Ours <span data-r="SR_DELTA_PP" data-fmt="pp"></span> <span data-r="SR_DELTA_PP_CI" data-fmt="cipp"></span>. The paper's gaps are under one point; telling those apart needs thousands of episodes per method. The power of our trial count is stated in VERDICT.md.</p></div>
+  </div>
+
+  <h2>Verdict</h2>
+  <div class="cols">
+    <div class="card"><h3>Overall: <span data-r="VERDICT_OVERALL" data-fmt="text"></span></h3><p><span data-r="VERDICT_REASON" data-fmt="text"></span></p></div>
+    <div class="card"><h3>Components</h3><p>Speedup vs Triton: <span data-r="VERDICT_RATIO1" data-fmt="text"></span><br>Speedup vs Torch: <span data-r="VERDICT_RATIO2" data-fmt="text"></span><br>Success rate: <span data-r="VERDICT_SR" data-fmt="text"></span></p></div>
+  </div>
+  <p class="ctx">The verdict criteria (VERDICT_CRITERIA.md) are frozen before the first real run; any later change is dated and reported. Full reasoning in VERDICT.md in the <span data-r="REPRO_SPACE_URL" data-fmt="link" data-label="reproduction Space"></span>.</p>
+
+  <h2>Reproduce it</h2>
+  <pre class="cmd">uv run run.py --mode pilot     # smallest paired run, all four methods per suite
+uv run run.py --mode reduced
+uv run run.py --mode full
+uv run run.py --mode pilot --dry-run          # write the config only, no GPU
+uv run run.py --analyze-only logs/&lt;run&gt;       # re-run the analysis on pulled data</pre>
+  <p class="ctx">Runs on Modal (NVIDIA L40S) against upstream <a href="https://github.com/dexmal/realtime-vla-flash/tree/da6ceccad603695a8a3d6fa14dd410c3aadb536f">dexmal/realtime-vla-flash@da6cecc</a> with the released draft checkpoints. Code, environment, logs of every run (including failed ones) and agent traces: <span data-r="REPO_URL" data-fmt="link" data-label="repository"></span> · <a href="https://huggingface.co/datasets/causalerror/vla-flash-repro-traces">traces dataset</a>.</p>
+
+  <div class="foot">
+    <p>Sources</p>
+    <ul>
+      <li>Paper: <a href="https://arxiv.org/abs/2605.13778">Realtime-VLA FLASH: Speculative Inference Framework for Diffusion-based VLAs</a> (§1, §3.2–3.5, Algorithm 1, §4.2, Table 1).</li>
+      <li>Code read at <a href="https://github.com/dexmal/realtime-vla-flash/tree/da6ceccad603695a8a3d6fa14dd410c3aadb536f">dexmal/realtime-vla-flash@da6cecc</a>: <a href="https://github.com/dexmal/realtime-vla-flash/blob/da6ceccad603695a8a3d6fa14dd410c3aadb536f/src/openpi/models_pytorch/spec_pi0_pytorch.py#L662-L718">verification</a>, <a href="https://github.com/dexmal/realtime-vla-flash/blob/da6ceccad603695a8a3d6fa14dd410c3aadb536f/src/openpi/models_pytorch/spec_pi0_pytorch.py#L194-L208">routing</a>, <a href="https://github.com/dexmal/realtime-vla-flash/blob/da6ceccad603695a8a3d6fa14dd410c3aadb536f/scripts/spec/spec_client_libero.py#L207-L210">actions run per round</a>, <a href="https://github.com/dexmal/realtime-vla-flash/blob/da6ceccad603695a8a3d6fa14dd410c3aadb536f/scripts/spec/spec_serve_policy.py#L86">server default δ</a>.</li>
+      <li>Made for the <a href="https://huggingface.co/Neurips-2026-MLIntern-Repro">NeurIPS 2026 ML Intern Reproductions</a> hackathon, Explainer category. Our numbers fill in from <code>results.js</code>; a dashed <span class="tbd">TBD</span> means not measured yet.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<script src="results.js"></script>
+<script>
+(function () {
+  "use strict";
+  var R = window.RESULTS || {};
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+  var NS = "http://www.w3.org/2000/svg";
+  function svg(tag, attrs, parent, text) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function has(k) { return R[k] !== null && R[k] !== undefined; }
+
+  /* ---------- placeholders: every data-r span renders a value or a visible TBD ---------- */
+  function fmt(v, f) {
+    var n = function (x, d) { return Number(x).toFixed(d); };
+    switch (f) {
+      case "ms": return n(v, 1) + " ms";
+      case "pct": return n(v, 1);
+      case "x": return n(v, 2) + "×";
+      case "pp": return (v > 0 ? "+" : "") + n(v, 1) + " pp";
+      case "ci1": return "[" + n(v[0], 1) + ", " + n(v[1], 1) + "]";
+      case "cix": return "[" + n(v[0], 2) + "×, " + n(v[1], 2) + "×]";
+      case "cipp": return "[" + n(v[0], 1) + ", " + n(v[1], 1) + "] pp";
+      default: return String(v);
+    }
+  }
+  $$("[data-r]").forEach(function (el) {
+    var k = el.getAttribute("data-r"), f = el.getAttribute("data-fmt") || "text";
+    if (!has(k)) {
+      if (f === "flag") { el.textContent = "· TBD"; el.title = "{{" + k + "}}"; return; }
+      el.textContent = "TBD"; el.className = "tbd"; el.title = "{{" + k + "}} (not measured yet)"; return;
+    }
+    if (f === "flag") { el.textContent = ""; return; }
+    if (f === "link") { var a = document.createElement("a"); a.href = R[k]; a.textContent = el.getAttribute("data-label") || R[k]; el.replaceWith(a); return; }
+    el.textContent = fmt(R[k], f);
+  });
+
+  /* ---------- main diagram ---------- */
+  var ticks = $("#ticks");
+  for (var i = 0; i < 10; i++) svg("circle", { "class": "tick", cx: 557 + i * 18, cy: 90, r: 4.2 }, ticks);
+  var cellsG = $("#cells"), cells = [];
+  for (var c = 0; c < 12; c++) cells.push(svg("rect", { "class": "cell", x: 806 + c * 19, y: 134, width: 16, height: 32, rx: 3 }, cellsG));
+  function paintCells(L, step) {
+    cells.forEach(function (r, i) {
+      var cls = "cell";
+      if (step === 3) cls += i < L ? " ok" : (i === L && L < 12 ? " cut" : "");
+      r.setAttribute("class", cls);
+    });
+    var m = $("#lmark");
+    m.textContent = step === 3 ? (L > 0 ? "accepted prefix L = " + L + " → robot runs " + L : "L = 0 → nothing runs; fallback") : "";
+  }
+
+  /* ---------- step switching ---------- */
+  var scene = $("#scene"), step = 1;
+  function setStep(s, focus) {
+    step = s;
+    scene.setAttribute("data-step", s);
+    $$(".pill button").forEach(function (b) {
+      var on = +b.dataset.step === s;
+      b.setAttribute("aria-checked", on); b.tabIndex = on ? 0 : -1;
+      if (on && focus) b.focus();
+    });
+    $$("[data-cap]").forEach(function (d) { d.hidden = +d.dataset.cap !== s; });
+    $$("[data-panel]").forEach(function (d) { d.hidden = +d.dataset.panel !== s; });
+    $$(".diagram g[data-on]").forEach(function (g) {
+      g.classList.toggle("off", g.getAttribute("data-on").split(" ").indexOf(String(s)) < 0);
+    });
+    paintCells(toyL(), s);
+    if (history.replaceState) history.replaceState(null, "", "#" + s);
+  }
+  $$(".pill button").forEach(function (b) { b.addEventListener("click", function () { setStep(+b.dataset.step); }); });
+  $(".pill").addEventListener("keydown", function (e) {
+    var d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+    if (!d) return; e.preventDefault(); setStep(((step - 1 + d + 5) % 5) + 1, true);
+  });
+
+  /* ---------- 1: schematic wait timeline ---------- */
+  (function () {
+    var g = $("#wait-tl"), x = 70, unit = 46;
+    for (var r = 0; r < 3; r++) {
+      svg("rect", { x: x, y: 18, width: unit * 0.7, height: 24, rx: 4, fill: "#5a5a5a" }, g);
+      svg("rect", { x: x + unit * 0.7 + 2, y: 18, width: unit * 1.3, height: 24, rx: 4, fill: "#338ced" }, g);
+      svg("rect", { x: x + unit * 2 + 4, y: 18, width: unit * 2.4, height: 24, rx: 4, fill: "#338ced", opacity: 0.75 }, g);
+      var w = unit * 4.4 + 4;
+      svg("rect", { x: x, y: 70, width: w, height: 24, rx: 4, fill: "none", stroke: "#474747", "stroke-dasharray": "4 4" }, g);
+      svg("text", { x: x + w / 2, y: 87, "text-anchor": "middle" }, g, "waiting");
+      svg("rect", { x: x + w + 4, y: 70, width: 92, height: 24, rx: 4, fill: "#efefef", opacity: 0.85 }, g);
+      svg("text", { x: x + w + 50, y: 87, "text-anchor": "middle", style: "fill:#111;font-weight:600" }, g, "runs 12");
+      x += w + 104;
+    }
+  })();
+
+  /* ---------- 3: toy verification ---------- */
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var toySeed = 7, toyD = null;
+  function newToy() {
+    var r = rng(toySeed++), a = [], b = [];
+    var drift = 0.006 + 0.012 * r();
+    for (var i = 0; i < 12; i++) {
+      var d = 0.03 + drift * i + 0.10 * Math.pow(r(), 3);
+      a.push(d); b.push(d * (0.8 + 0.4 * r()));
+    }
+    toyD = [a, b];
+  }
+  function prefix(ds, delta) { var n = 0; while (n < ds.length && ds[n] <= delta) n++; return n; }
+  function toyL() { if (!toyD) return 0; var dl = +$("#delta").value; return Math.min(prefix(toyD[0], dl), prefix(toyD[1], dl)); }
+  function drawToy() {
+    var el = $("#toy"); while (el.firstChild) el.removeChild(el.firstChild);
+    var dl = +$("#delta").value, x0 = 92, cw = 44, maxD = 0.32, H = 62, rows = ["t = 0.1", "t = 0.05"];
+    var Ls = [prefix(toyD[0], dl), prefix(toyD[1], dl)], L = Math.min(Ls[0], Ls[1]);
+    rows.forEach(function (name, k) {
+      var base = 82 + k * 88;
+      svg("text", { "class": "rowlbl", x: 0, y: base - 26 }, el, name);
+      svg("text", { x: 0, y: base - 8 }, el, "prefix " + Ls[k]);
+      svg("line", { "class": "base", x1: x0, x2: x0 + 12 * cw, y1: base, y2: base }, el);
+      for (var i = 0; i < 12; i++) {
+        var d = toyD[k][i], h = Math.max(2, Math.min(d, maxD) / maxD * H);
+        var cls = i < Ls[k] ? "bar-ok" : i === Ls[k] ? "bar-cut" : "bar-after";
+        var bar = svg("rect", { "class": cls, x: x0 + i * cw + 8, y: base - h, width: cw - 16, height: h, rx: 3 }, el);
+        svg("title", {}, bar, "action " + (i + 1) + " at " + name + ": distance " + d.toFixed(3) + (d <= dl ? " ≤ δ" : " > δ"));
+        if (i < Ls[k]) svg("text", { "class": "mark ok", x: x0 + i * cw + cw / 2, y: base + 14, "text-anchor": "middle" }, el, "✓");
+        if (i === Ls[k]) svg("text", { "class": "mark cut", x: x0 + i * cw + cw / 2, y: base + 14, "text-anchor": "middle" }, el, "✗");
+      }
+      var ty = base - Math.min(dl, maxD) / maxD * H;
+      svg("line", { "class": "thr", x1: x0, x2: x0 + 12 * cw, y1: ty, y2: ty }, el);
+      if (k === 0) svg("text", { x: x0 + 12 * cw + 6, y: ty + 4 }, el, "δ");
+    });
+    svg("text", { x: x0, y: 14 }, el, "distance between x̂₀ and the draft, per action (1–12)");
+    if (L > 0) {
+      svg("path", { "class": "lspan", d: "M" + (x0 + 4) + ",196 L" + (x0 + 4) + ",202 L" + (x0 + L * cw - 4) + ",202 L" + (x0 + L * cw - 4) + ",196" }, el);
+    }
+    svg("text", { "class": "ltext", x: x0 + Math.max(L, 1) * cw + 6, y: 206 }, el, "L = " + L);
+    $("#delta-out").textContent = dl.toFixed(2);
+    $("#toy-read").innerHTML =
+      "Prefix at t = 0.1: <b>" + Ls[0] + "</b><br>Prefix at t = 0.05: <b>" + Ls[1] + "</b><br>" +
+      "L = min(" + Ls[0] + ", " + Ls[1] + ") = <b>" + L + "</b><br>" +
+      (L > 0 ? "The robot runs " + L + " drafted action" + (L > 1 ? "s" : "") + ", then replans." : "<span style='color:#eb6263'>Rejected: fallback to a full round (step 4).</span>");
+    paintCells(L, step);
+  }
+  newToy();
+  $("#delta").addEventListener("input", drawToy);
+  $("#toy-new").addEventListener("click", function () { newToy(); drawToy(); });
+
+  /* ---------- refresh period chips (shared by steps 4 and 5) ---------- */
+  var SUITE_N = [["spatial, object", 0], ["goal", 4], ["libero_10", 2]];
+  var N = 0;
+  function renderChips() {
+    ["#n-chips-4", "#n-chips-5"].forEach(function (id) {
+      var box = $(id); box.innerHTML = "";
+      var lab = document.createElement("span"); lab.className = "note"; lab.style.margin = "0 4px 0 0"; lab.style.alignSelf = "center";
+      lab.textContent = "Refresh every N flash rounds:"; box.appendChild(lab);
+      SUITE_N.forEach(function (s) {
+        var b = document.createElement("button"); b.type = "button";
+        b.textContent = s[0] + ": " + (s[1] ? s[1] : "off");
+        b.setAttribute("aria-pressed", s[1] === N);
+        b.addEventListener("click", function () { N = s[1]; renderChips(); drawStrip(); drawModel(); });
+        box.appendChild(b);
+      });
+    });
+  }
+
+  /* ---------- 4: illustrative round strip ---------- */
+  var OUTCOMES = [9, 12, 12, 0, 6, 12, 12, 12, 3, 12, 0, 12, 12, 12, 12, 7, 12, 12, 12, 12];
+  function drawStrip() {
+    var rounds = [{ reqs: ["F"], ran: 12, why: "start" }], i = 0, since = 0;
+    while (rounds.length < 14) {
+      if (N > 0 && since >= N) { rounds.push({ reqs: ["F"], ran: 12, why: "refresh" }); since = 0; continue; }
+      var L = OUTCOMES[i++];
+      if (L === 0) { rounds.push({ reqs: ["D", "F"], ran: 12, why: "L = 0" }); since = 0; }
+      else { rounds.push({ reqs: ["D"], ran: Math.min(L, 12), why: "" }); since++; }
+    }
+    var box = $("#strip"); box.innerHTML = "";
+    var nreq = 0, nact = 0;
+    rounds.forEach(function (r) {
+      var col = document.createElement("div"); col.className = "round";
+      col.innerHTML = '<div class="why">' + r.why + "</div>" +
+        r.reqs.slice().reverse().map(function (q) { return '<div class="req ' + q + '">' + (q === "F" ? "full" : "flash") + "</div>"; }).join("") +
+        '<div class="ran">runs ' + r.ran + "</div>";
+      col.title = r.reqs.length + " request" + (r.reqs.length > 1 ? "s" : "") + ", " + r.ran + " actions run";
+      box.appendChild(col); nreq += r.reqs.length; nact += r.ran;
+    });
+    $("#strip-sum").textContent = "this sequence: " + rounds.length + " rounds, " + nreq + " requests, " + nact + " actions run";
+  }
+
+  /* ---------- 5: the model ---------- */
+  // One "cycle" starts right after a full round. Up to N flash rounds follow (N = 0: no limit).
+  // Each flash request is accepted with probability p (runs Lbar actions) or rejected (L = 0):
+  // a rejected round is a flash request plus a full request on the same frame and runs 12.
+  // A cycle ends with a full round: fallback after a rejection, or the forced refresh after N accepted flash rounds.
+  function model(p, Lb, CF, CD, n) {
+    var A, pN;
+    if (n > 0) { pN = Math.pow(p, n); A = p >= 1 ? n : p * (1 - pN) / (1 - p); }
+    else {
+      if (p >= 1) return { req: CD, round: CD, act: CD * 12 / Lb, rpr: 1, apr: Lb };
+      pN = 0; A = p / (1 - p);
+    }
+    var R = A + 1, Q = A + 2 * (1 - pN) + pN, T = A * CD + (1 - pN) * (CD + CF) + pN * CF, X = A * Lb + 12;
+    return { req: T / Q, round: T / R, act: 12 * T / X, rpr: Q / R, apr: X / R };
+  }
+  var unit = "units", src = "illus";
+  function drawModel() {
+    var p = +$("#p").value, Lb = +$("#lbar").value, CF = +$("#cf").value, CD = +$("#cd").value;
+    var u = unit === "ms" ? " ms" : "";
+    $("#p-out").textContent = Math.round(p * 100) + "%";
+    $("#lbar-out").textContent = Lb.toFixed(1);
+    $("#cf-out").textContent = CF + u + (u ? "" : " units");
+    $("#cd-out").textContent = CD + u + (u ? "" : " units");
+    var m = model(p, Lb, CF, CD, N);
+    var rows = [
+      ["Per request", m.req, "what averaging over requests gives"],
+      ["Per replanning round", m.round, "a rejected draft and its fallback summed; our verdict metric"],
+      ["Per 12 actions run", m.act, "charges short prefixes for the extra rounds"]
+    ];
+    var max = Math.max(CF, m.req, m.round, m.act) * 1.18;
+    var html = "";
+    rows.forEach(function (r) {
+      var sp = CF / r[1], same = Math.abs(sp - 1) < 0.005;
+      var word = same ? "1.00× (same)" : sp.toFixed(2) + "× " + (sp > 1 ? "faster" : "slower");
+      html += '<div class="g"><span title="' + r[2] + '">' + r[0] + '</span><span class="sp" style="color:' + (same ? "#9c9c9c" : sp > 1 ? "#53c556" : "#eb6263") + '">' + word + "</span></div>";
+      html += bar("always full", CF, "full", max, u) + bar("FLASH", r[1], "flash", max, u);
+    });
+    $("#bars").innerHTML = html;
+    $("#model-src").innerHTML = (src === "illus"
+      ? '<span class="badge model">MODEL · ILLUSTRATIVE INPUTS</span> Slider positions are arbitrary, not measured. Costs are in relative units. '
+      : '<span class="badge model">MODEL · MEASURED INPUTS</span> Inputs from our ' + (src === "TRITON" ? "Triton" : "compiled") + " backend run (" + R.RUN_ID + ", " + R.HARDWARE + ", " + R["N_REQ_" + src] + " requests); outputs are still the model's. ") +
+      "On average: " + m.rpr.toFixed(2) + " requests and " + m.apr.toFixed(1) + " actions per round.";
+  }
+  function bar(who, v, cls, max, u) {
+    var w = Math.max(0.5, v / max * 100);
+    return '<span class="who">' + who + '</span><div class="track" title="' + who + ": " + v.toFixed(1) + (u || " units") + '"><div class="fill ' + cls + '" style="width:' + w + '%"></div><span class="val" style="left:' + w + '%">' + v.toFixed(1) + u + "</span></div>";
+  }
+  ["#p", "#lbar", "#cf", "#cd"].forEach(function (s) { $(s).addEventListener("input", drawModel); });
+  $$("#load-chips button").forEach(function (b) {
+    var k = b.dataset.load;
+    if (k !== "illus" && !(has("COST_FULL_MS_" + k) && has("COST_FLASH_MS_" + k) && has("ACCEPT_RATE_" + k) && has("MEAN_L_" + k))) { b.disabled = true; b.title = "Not measured yet"; }
+    b.addEventListener("click", function () {
+      src = k;
+      $$("#load-chips button").forEach(function (o) { o.setAttribute("aria-pressed", o === b); });
+      if (k === "illus") {
+        unit = "units"; setRange("#cf", 20, 200, 100); setRange("#cd", 5, 200, 50); $("#p").value = 0.5; $("#lbar").value = 6;
+      } else {
+        unit = "ms";
+        var cf = R["COST_FULL_MS_" + k], cd = R["COST_FLASH_MS_" + k], hi = Math.ceil(Math.max(cf, cd) * 2);
+        setRange("#cf", 1, hi, Math.round(cf)); setRange("#cd", 1, hi, Math.round(cd));
+        $("#p").value = R["ACCEPT_RATE_" + k]; $("#lbar").value = R["MEAN_L_" + k];
+      }
+      drawModel();
+    });
+  });
+  function setRange(s, lo, hi, v) { var e = $(s); e.min = lo; e.max = hi; e.value = v; }
+
+  renderChips(); drawStrip(); drawModel();
+  var h = parseInt((location.hash || "").slice(1), 10);
+  setStep(h >= 1 && h <= 5 ? h : 1);
+  drawToy();
+})();
+</script>
+</body>
+</html>
