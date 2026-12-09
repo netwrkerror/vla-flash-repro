@@ -307,7 +307,16 @@ def _summarize_episode(client_dir: Path) -> dict:
     }
 
 
-@app.function(gpu="L40S", cpu=4, memory=32768, timeout=2 * 3600, volumes=VOLUMES)
+# VLA_SKIP_GPU=1 (local only) leaves the L40S function out of the app, so the CPU stages can
+# run on a workspace where GPU functions are not enabled yet.
+GPU_ENABLED = not (modal.is_local() and os.environ.get("VLA_SKIP_GPU") == "1")
+
+
+def _gpu_function(fn):
+    return app.function(gpu="L40S", cpu=4, memory=32768, timeout=2 * 3600, volumes=VOLUMES)(fn) if GPU_ENABLED else fn
+
+
+@_gpu_function
 def smoke_gpu(run_id: str, backends: list[str] = ("triton", "compiled")) -> dict:
     logdir = Path(RUNS) / run_id / "smoke"
     logdir.mkdir(parents=True, exist_ok=True)
@@ -410,6 +419,8 @@ def smoke(skip_prepare: bool = False, skip_gpu: bool = False) -> None:
         print(json.dumps(results["tokenizer"], indent=2))
         if not prep_ok:
             print("prepare had failing steps; GPU smoke not started")
+        elif not GPU_ENABLED:
+            print("VLA_SKIP_GPU=1: GPU smoke not part of this app run")
         elif not skip_gpu:
             results["smoke"] = smoke_gpu.remote(run_id)
             print(json.dumps(results["smoke"], indent=2))
