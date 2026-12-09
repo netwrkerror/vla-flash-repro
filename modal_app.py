@@ -49,7 +49,10 @@ assets: {FLASH}/third_party/libero/libero/libero/assets
 EGL_VENDOR = '{"file_format_version" : "1.0.0", "ICD" : { "library_path" : "libEGL_nvidia.so.0" }}'
 
 image = (
-    modal.Image.debian_slim(python_version="3.11")
+    # Ubuntu 22.04 like upstream examples/libero/Dockerfile. Debian trixie (glibc 2.41) refuses
+    # to load the client's torch 1.11 libtorch_cpu.so (executable stack); smoke 20261209-0107.
+    modal.Image.from_registry("ubuntu:22.04", add_python="3.11")
+    .env({"DEBIAN_FRONTEND": "noninteractive"})
     # System deps follow upstream examples/libero/Dockerfile.
     .apt_install(
         "git", "git-lfs", "ffmpeg", "make", "g++", "clang", "curl",

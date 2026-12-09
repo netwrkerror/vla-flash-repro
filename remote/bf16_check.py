@@ -5,9 +5,7 @@
    - triton:   Pi0SpecInference draft dict (`pi0_spec_infer.py:1271`, compute_dtype on CUDA).
    - compiled: _build_compiled_spec_runtime(...)._spec_model._draft_head (torch.compile is lazy,
                nothing is compiled here).
-3. Sensitivity proxy: compiled-path draft head in its runtime dtype vs a bf16 copy, on synthetic
-   inputs (not real prefixes), action diff compared with tau_radius = 0.15. This is not the
-   Triton kernel itself and says nothing about acceptance rates.
+3. Compiled model parameter dtypes (elements per dtype, by module prefix).
 Prints one JSON object on stdout.
 """
 
@@ -15,7 +13,6 @@ from __future__ import annotations
 
 import argparse
 import collections
-import copy
 import json
 import pickle
 from pathlib import Path
@@ -42,7 +39,7 @@ def main() -> None:
     ap.add_argument("--runtime-suite", default="libero_spatial")
     args = ap.parse_args()
     root = Path(args.ckpt_root)
-    out: dict = {"raw": {}, "runtime": {}, "proxy": None}
+    out: dict = {"raw": {}, "runtime": {}}
 
     for suite in args.suites:
         ckpt = torch.load(root / "drafts" / f"draft_{suite}.pt", map_location="cpu")
@@ -108,34 +105,18 @@ def main() -> None:
         "device": str(next(head.parameters()).device),
     }
 
-    # Proxy: same head, runtime dtype vs all-bf16 copy, synthetic inputs.
-    g = torch.Generator(device="cpu").manual_seed(0)
-    dev = next(head.parameters()).device
-    seq = 2 * 256 + 48
-    rows = []
-    head_bf16 = copy.deepcopy(head).to(torch.bfloat16)
-    with torch.no_grad():
-        for trial in range(5):
-            prefix = torch.randn(1, seq, 2048, generator=g).to(dev)
-            state = (0.5 * torch.randn(1, 32, generator=g)).to(dev)
-            kw = dict(
-                prefix_pad_masks=torch.ones(1, seq, dtype=torch.bool, device=dev),
-                prefix_att_masks=torch.zeros(1, seq, dtype=torch.bool, device=dev),
-                last_actions=None,
-            )
-            a_ref = head(prefix_embs=prefix, robot_state=state, **kw).float()
-            a_bf = head_bf16(prefix_embs=prefix.bfloat16(), robot_state=state.bfloat16(), **kw).float()
-            d = (a_ref - a_bf)[..., :7]
-            rows.append({
-                "trial": trial,
-                "max_abs_diff": float(d.abs().max()),
-                "max_l2_per_step": float(d.norm(dim=-1).max()),
-                "ref_action_abs_mean": float(a_ref.abs().mean()),
-            })
-    out["proxy"] = {
-        "note": "synthetic N(0,1) prefix, runtime-dtype head vs bf16 copy; tau_radius=0.15 for scale",
-        "rows": rows,
-    }
+    # Whole compiled model: elements per dtype, grouped by module prefix. Tells whether
+    # Torch-pi0 / FLASH-pi0 run pi0 in bf16 or fp32. (A synthetic-input precision proxy was
+    # dropped after smoke 20261209-0107: random prefixes are far out of distribution.)
+    groups: dict = collections.defaultdict(lambda: collections.Counter())
+    for name, prm in model.named_parameters():
+        prefix = ".".join(name.split(".")[:3])
+        groups[prefix][str(prm.dtype)] += prm.numel()
+    totals = collections.Counter()
+    for c in groups.values():
+        totals.update(c)
+    out["runtime"]["compiled"]["model_numel_by_dtype"] = dict(totals)
+    out["runtime"]["compiled"]["model_numel_by_prefix"] = {k: dict(v) for k, v in sorted(groups.items())}
     print(json.dumps(out, indent=2))
 
 
