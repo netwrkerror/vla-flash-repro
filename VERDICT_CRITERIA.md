@@ -99,7 +99,8 @@ A verdict on ratio 2 also requires:
 ## Secondary rows
 
 FLASH-π0 (paper 1.66x vs Torch-π0) and Torch-π0 itself are run (the compiled backend
-works on the L40S). They are reported with CIs but carry no verdict of their own.
+works on the L40S). They are reported with CIs and carry no verdict under our own criteria;
+FLASH-π0 vs Torch-π0 is judged as pair B under the hackathon criterion (below).
 Acceptance rates are reported per backend, since the two FLASH rows draft at different
 precision (rule 7).
 
@@ -131,6 +132,9 @@ Per-suite success rates are still reported, each with a Wilson CI.
 
 ## What the overall verdict says
 
+This is our own label, reported alongside. The label in `VERDICT.md` follows the hackathon
+criterion (section below, precedence accepted 2026-12-09).
+
 - **Reproduced:** ratio 1 verified **and** success rate verified or inconclusive only for
   power reasons.
 - **Not reproduced:** ratio 1 falsified, **or** success rate falsified.
@@ -146,11 +150,55 @@ The scope is always stated: hardware, suites, trials, and the released draft che
 
 ## Hackathon falsification criteria (verbatim)
 
-> **[PENDING: text to be pasted by Aakash; not yet received.]**
+Source: `Neurips-2026-MLIntern-Repro/papers` (revision `8187c351`), row `arxiv_id = 2605.13778`,
+fetched 2026-12-09 from the datasets-server filter endpoint; raw JSON in
+`logs/20261209-1445-claim-row/stdout.txt`. Quoted without edits.
 
-Proposed precedence (needs Aakash's acceptance): where the hackathon's criteria and the
-rules above differ, both verdicts are reported side by side, and the hackathon's criteria
-decide the verified / falsified / inconclusive label in `VERDICT.md`.
+**metric**
+
+> Two metrics: average task-level inference latency per replanning round in ms (lower is better), and average success rate over the four LIBERO suites in % (higher is better). Single run, 500 episodes per suite. No error bars or seeds reported.
+
+**comparison**
+
+> FLASH+Triton-pi0 vs. Triton-pi0, and FLASH-pi0 vs. Torch-pi0 (same policy, same hardware, same LIBERO protocol). Torch-pi0 is the 1.00x reference.
+
+**falsification_criterion**
+
+> Refuted if either holds, using the same pi0 checkpoint and GPU class: (1) adding FLASH cuts average replanning latency by clearly less than ~1.5x relative to the same backend without FLASH, e.g. FLASH-pi0 not clearly below ~40 ms when Torch-pi0 takes ~58 ms; or (2) reaching that latency costs more than ~2 points of average LIBERO success rate relative to the baseline.
+
+### Precedence (accepted by Aakash, 2026-12-09)
+
+The hackathon criterion decides the verified / falsified / inconclusive label in
+`VERDICT.md`. Our criteria above are reported alongside it.
+
+### How we apply it
+
+- **Per pair, reported separately before any overall label** (Aakash, 2026-12-09):
+  - **Pair A:** FLASH+Triton-π0 vs Triton-π0 (same backend: triton).
+  - **Pair B:** FLASH-π0 vs Torch-π0 (same backend: compiled).
+- **Latency** is the per-replanning-round metric (rule 4); the hackathon's `metric` field
+  names it ("per replanning round"). Ratios use paired same-GPU shards (rule 1) with the
+  rule-2 bootstrap.
+- **Same pi0 checkpoint:** openpi `pi0_libero` for every method. **Same GPU class:** our
+  reading is that the L40S (Ada, sm_89) and the paper's RTX 4090D (Ada, sm_89) are the
+  same class; stated in the README.
+
+Our reading of the approximate terms (proposed in this revision; changing it later needs a
+new dated decision):
+
+| Criterion, per pair | Refuted | Not refuted | Inconclusive |
+|---|---|---|---|
+| (1) latency: baseline ÷ FLASH, per round | 95% CI upper bound < 1.5x ("clearly less than ~1.5x") | 95% CI lower bound ≥ 1.5x | otherwise |
+| (2) success: baseline SR − FLASH SR, pooled 4 suites, main shards | drop > 2 pp **and** 95% CI on the drop excludes 0 | 95% CI upper bound on the drop ≤ 2 pp | otherwise (incl. underpowered) |
+
+For pair B, criterion (1)'s example ("FLASH-π0 not clearly below ~40 ms when Torch-π0 takes
+~58 ms") is the same ~1.45–1.5x threshold expressed in the paper's milliseconds; we apply
+it as the ratio, since absolute ms differ on our GPU (rule 1).
+
+**Hackathon label in `VERDICT.md`:** *falsified* if criterion (1) or (2) is refuted for
+either pair; *verified* if both criteria are "not refuted" for both pairs; *inconclusive*
+otherwise, naming the pair and criterion. A pair that could not be run makes the label
+inconclusive, never verified.
 
 ## Freeze
 
