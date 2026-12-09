@@ -72,6 +72,59 @@ def _pool(procs, method, key="sample_actions_ms", rounds=False):
     return xs
 
 
+PAIRS = {  # name: (baseline, treatment); VERDICT_CRITERIA.md (frozen, D-012)
+    "pair_A_triton_over_flash_triton": ("triton", "flash_triton"),
+    "pair_B_torch_over_flash": ("torch", "flash"),
+    "ratio2_torch_over_flash_triton": ("torch", "flash_triton"),
+}
+
+
+def _episode_rounds(procs, method) -> dict[str, list[list[float]]]:
+    """suite -> list of episodes -> warm per-round latencies (sample_actions_ms)."""
+    out: dict[str, list[list[float]]] = {}
+    for p in procs:
+        if p.get("missing") or p["method"] != method:
+            continue
+        g: dict = {}
+        for r in p["requests"]:
+            g.setdefault((r["task_id"], r["episode_idx"]), {}).setdefault(r["env_step"], []).append(r)
+        eps = []
+        for rounds in g.values():
+            xs = [sum(x["sample_actions_ms"] for x in rs) for rs in rounds.values() if all(x["_warm"] for x in rs)]
+            if xs:
+                eps.append(xs)
+        out.setdefault(p["suite"], []).extend(eps)
+    return out
+
+
+def pair_ratio(procs, base: str, treat: str, n_boot: int = 5000, seed: int = 0) -> dict | None:
+    """Pooled per-round mean ratio base/treat; CI by resampling episodes within each suite."""
+    import random
+
+    b, t = _episode_rounds(procs, base), _episode_rounds(procs, treat)
+    suites = sorted(set(b) & set(t))
+    if not suites:
+        return None
+
+    def ratio(bs, ts):
+        bx = [x for s in suites for ep in bs[s] for x in ep]
+        tx = [x for s in suites for ep in ts[s] for x in ep]
+        return (sum(bx) / len(bx)) / (sum(tx) / len(tx))
+
+    rng = random.Random(seed)
+    boots = []
+    for _ in range(n_boot):
+        bs = {s: [rng.choice(b[s]) for _ in b[s]] for s in suites}
+        ts = {s: [rng.choice(t[s]) for _ in t[s]] for s in suites}
+        boots.append(ratio(bs, ts))
+    boots.sort()
+    return {"ratio": round(ratio(b, t), 4), "ci95": [round(stats.percentile(boots, 2.5), 4), round(stats.percentile(boots, 97.5), 4)],
+            "suites": suites, "episodes_base": sum(len(b[s]) for s in suites),
+            "episodes_treat": sum(len(t[s]) for s in suites),
+            "rounds_base": sum(len(ep) for s in suites for ep in b[s]),
+            "rounds_treat": sum(len(ep) for s in suites for ep in t[s])}
+
+
 def _s(xs):
     return {k: (round(v, 3) if isinstance(v, float) else v) for k, v in stats.summarize(xs).items()} if xs else None
 
@@ -152,6 +205,7 @@ def build(logdir: Path) -> dict:
         "draft_full_ratio": ratios,
         "cache_reuse": {"smoke_cold_reference": SMOKE_COLD, "processes": cache},
         "paired_round_ratio_indicative": paired,
+        "pairs_pooled_indicative": {k: pair_ratio(ok, *v) for k, v in PAIRS.items()},
         "shards": shards,
         "est_usd_total_from_container_s": round(sum(v["est_usd"] or 0 for v in shards.values()), 3),
     }
@@ -202,6 +256,13 @@ def to_md(rep: dict, logdir: Path) -> str:
     for c in rep["cache_reuse"]["processes"]:
         L.append(f"| {c['suite']} | {c['method']} | {c['order_in_container']} | {_fmt(c['startup_s'])} | {_fmt(c['first_request_ms'])} | "
                  f"{_fmt(c['warmup_ms'])} | {c['warmup_vs_smoke_cold']} | {c['new_cache_files']} |")
+    L += ["", "## Frozen-criteria pairs, pooled per-round (pilot: indicative, no verdict)", "",
+          "| pair | ratio | 95% CI (episode bootstrap, stratified by suite) | episodes base/treat | rounds base/treat |",
+          "|---|---|---|---|---|"]
+    for k, v in rep["pairs_pooled_indicative"].items():
+        if v:
+            L.append(f"| {k} | {v['ratio']} | {v['ci95']} | {v['episodes_base']}/{v['episodes_treat']} | "
+                     f"{v['rounds_base']}/{v['rounds_treat']} |")
     L += ["", "## Paired per-round mean ratios (same container; indicative only)", ""]
     for s, v in rep["paired_round_ratio_indicative"].items():
         L.append(f"- {s}: " + ", ".join(f"{k} = {x}" for k, x in v.items()))
