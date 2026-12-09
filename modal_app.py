@@ -78,7 +78,9 @@ image = (
     )
     .run_commands(
         "mkdir -p /opt/libero-config /usr/share/glvnd/egl_vendor.d",
-        f"printf %s {shlex.quote(LIBERO_CONFIG)} > /opt/libero-config/config.yaml",
+        # One line: a literal newline inside RUN breaks Modal's Dockerfile parser.
+        f"printf {shlex.quote(LIBERO_CONFIG.replace(chr(10), chr(92) + 'n'))} > /opt/libero-config/config.yaml",
+        "cat /opt/libero-config/config.yaml",
         f"printf %s {shlex.quote(EGL_VENDOR)} > /usr/share/glvnd/egl_vendor.d/10_nvidia.json",
     )
     .env({
