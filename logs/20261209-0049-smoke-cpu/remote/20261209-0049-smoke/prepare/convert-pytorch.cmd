@@ -1,0 +1,1 @@
+/opt/venv-server/bin/python examples/convert_jax_model_to_pytorch.py --checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --config-name pi0_libero --output-path /ckpts/pi0_libero_pytorch --precision bfloat16

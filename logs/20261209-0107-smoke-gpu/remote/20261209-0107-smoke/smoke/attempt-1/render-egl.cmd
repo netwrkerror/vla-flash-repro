@@ -1,0 +1,1 @@
+/opt/venv-client/bin/python /opt/remote/render_check.py 60

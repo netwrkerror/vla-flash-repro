@@ -1,0 +1,1 @@
+cd /ckpts && find drafts converted pi0_libero_pytorch -type f ! -name '*.lock' | sort | xargs sha256sum > /ckpts/MANIFEST.sha256 && cp /ckpts/MANIFEST.sha256 /runs/20261209-0049-smoke/prepare/

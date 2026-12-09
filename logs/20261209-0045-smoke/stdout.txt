@@ -1,0 +1,68 @@
+✓ Initialized. View run at 
+https://modal.com/apps/causalerror/main/ap-Y3H3q5qYi97HIS7d8v6pCR
+Building image im-7ypi1KQNApePaENIUb34rk
+
+=> Step 0: FROM base
+
+=> Step 1: RUN mkdir -p /opt/libero-config /usr/share/glvnd/egl_vendor.d
+
+=> Step 2: RUN printf 'benchmark_root: /opt/flash/third_party/libero/libero/libero\nbddl_files: /opt/flash/third_party/libero/libero/libero/bddl_files\ninit_states: /opt/flash/third_party/libero/libero/libero/init_files\ndatasets: /opt/flash/third_party/libero/libero/datasets\nassets: /opt/flash/third_party/libero/libero/libero/assets\n' > /opt/libero-config/config.yaml
+
+=> Step 3: RUN cat /opt/libero-config/config.yaml
+benchmark_root: /opt/flash/third_party/libero/libero/libero
+bddl_files: /opt/flash/third_party/libero/libero/libero/bddl_files
+init_states: /opt/flash/third_party/libero/libero/libero/init_files
+datasets: /opt/flash/third_party/libero/libero/datasets
+assets: /opt/flash/third_party/libero/libero/libero/assets
+
+=> Step 4: RUN printf %s '{"file_format_version" : "1.0.0", "ICD" : { "library_path" : "libEGL_nvidia.so.0" }}' > /usr/share/glvnd/egl_vendor.d/10_nvidia.json
+Saving image...
+Image saved, took 3.58s
+
+Built image im-7ypi1KQNApePaENIUb34rk in 14.16s
+
+
+Building image im-OVKekza04kVqRsChk2S06s
+
+=> Step 0: FROM base
+
+=> Step 1: ENV LIBERO_CONFIG_PATH=/opt/libero-config
+
+=> Step 2: ENV OPENPI_DATA_HOME=/ckpts/openpi-cache
+
+=> Step 3: ENV HF_HOME=/ckpts/hf
+
+=> Step 4: ENV PYTHONUNBUFFERED=1
+
+=> Step 5: ENV TOKENIZERS_PARALLELISM=false
+Saving image...
+Image saved, took 2.33s
+
+Built image im-OVKekza04kVqRsChk2S06s in 7.79s
+
+
+Building image im-DdJID5LI23VtG3ZVWn6ut0
+
+=> Step 0: FROM base
+
+=> Step 1: COPY . /
+Saving image...
+Image saved, took 3.82s
+
+Built image im-DdJID5LI23VtG3ZVWn6ut0 in 13.09s
+
+
+Building image im-Cn2yaBRCe3IaoRc96OhhMg
+
+=> Step 0: FROM base
+
+=> Step 1: RUN cd /opt/flash && for p in /opt/patches/*.patch; do git apply "$p" || exit 1; done
+
+=> Step 2: RUN cd /opt/flash && git status --short > /opt/patches/applied_status.txt
+Saving image...
+Image saved, took 1.89s
+
+Built image im-Cn2yaBRCe3IaoRc96OhhMg in 13.33s
+
+
+Stopping app - uncaught exception raised locally: InvalidError('Please add a payment method to use L40S GPU functions.').

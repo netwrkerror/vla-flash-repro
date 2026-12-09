@@ -1,0 +1,1 @@
+/opt/venv-server/bin/python scripts/spec/triton/convert_for_triton.py --mode base --jax-path /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --output /ckpts/converted/base

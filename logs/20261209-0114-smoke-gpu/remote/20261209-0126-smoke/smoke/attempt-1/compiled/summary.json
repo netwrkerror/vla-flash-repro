@@ -1,0 +1,53 @@
+{
+  "server_cmd": "/opt/venv-server/bin/python scripts/spec/spec_serve_policy.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/compiled/draft_libero_spatial --draft-checkpoint /ckpts/drafts/draft_libero_spatial.pt --task-suite-name libero_spatial --backend compiled --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 0 --enable-gripper-verify --enable-gripper-post-verify --no-force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+  "server_startup_s": 94.05,
+  "server_healthy": true,
+  "gpu_after_startup": "7620 MiB, 2520 MHz, 9001 MHz, 29.30, 81.58 W",
+  "client": {
+    "name": "client",
+    "start": "2026-12-09T01:31:17+00:00",
+    "exit": 0,
+    "seconds": 792.71,
+    "end": "2026-12-09T01:44:29+00:00"
+  },
+  "gpu_after_episode": "8640 MiB, 2520 MHz, 9001 MHz, 35.52, 84.00 W",
+  "episode": {
+    "n_requests": 9,
+    "first_request": {
+      "infer_id": 0,
+      "frame_idx": 0,
+      "env_step": 10,
+      "route_type": "full",
+      "accepted_prefix_len": 12,
+      "chunk_exec_len": 12,
+      "sample_actions_ms": 662094.015595,
+      "client_roundtrip_ms": 662856.433145,
+      "encoder_ms": 118371.34177400003,
+      "vlm_prefill_ms": 76413.49312,
+      "draft_ms": 0.0,
+      "action_verify_ms": 0.0,
+      "full_fallback_ms": 467296.82948500005,
+      "total_ms": 662081.6643790001,
+      "policy_time_ms": 662836.892544
+    },
+    "warm_by_route_ms": {
+      "draft": {
+        "n": 6,
+        "mean": 18868.001,
+        "min": 29.239,
+        "max": 105010.132
+      },
+      "full": {
+        "n": 2,
+        "mean": 4428.423,
+        "min": 40.898,
+        "max": 8815.948
+      }
+    },
+    "episode": {
+      "parse_error": "JSONDecodeError: Extra data: line 46 column 1 (char 1746)"
+    }
+  },
+  "server_returncode_before_stop": null,
+  "server_total_s": 887.15
+}

@@ -1,0 +1,148 @@
+{
+  "raw": {
+    "libero_spatial": {
+      "pt_dtypes": {
+        "torch.float32": 12,
+        "torch.bfloat16": 2
+      },
+      "pt_norm_dtypes": {
+        "_gemma_block.input_layernorm.weight": "torch.bfloat16",
+        "_gemma_block.post_attention_layernorm.weight": "torch.bfloat16"
+      },
+      "pkl_dtypes": {
+        "torch.float32": 10,
+        "torch.bfloat16": 2
+      },
+      "pkl_norm_dtypes": {
+        "draft_input_layernorm_w": "torch.bfloat16",
+        "draft_post_attention_layernorm_w": "torch.bfloat16"
+      },
+      "norm_abs_mean": {
+        "_gemma_block.input_layernorm.weight": 1.3498749732971191,
+        "_gemma_block.post_attention_layernorm.weight": 0.7331863641738892
+      }
+    },
+    "libero_object": {
+      "pt_dtypes": {
+        "torch.float32": 12,
+        "torch.bfloat16": 2
+      },
+      "pt_norm_dtypes": {
+        "_gemma_block.input_layernorm.weight": "torch.bfloat16",
+        "_gemma_block.post_attention_layernorm.weight": "torch.bfloat16"
+      },
+      "pkl_dtypes": {
+        "torch.float32": 10,
+        "torch.bfloat16": 2
+      },
+      "pkl_norm_dtypes": {
+        "draft_input_layernorm_w": "torch.bfloat16",
+        "draft_post_attention_layernorm_w": "torch.bfloat16"
+      },
+      "norm_abs_mean": {
+        "_gemma_block.input_layernorm.weight": 1.3498749732971191,
+        "_gemma_block.post_attention_layernorm.weight": 0.7331863045692444
+      }
+    },
+    "libero_goal": {
+      "pt_dtypes": {
+        "torch.float32": 12,
+        "torch.bfloat16": 2
+      },
+      "pt_norm_dtypes": {
+        "_gemma_block.input_layernorm.weight": "torch.bfloat16",
+        "_gemma_block.post_attention_layernorm.weight": "torch.bfloat16"
+      },
+      "pkl_dtypes": {
+        "torch.float32": 10,
+        "torch.bfloat16": 2
+      },
+      "pkl_norm_dtypes": {
+        "draft_input_layernorm_w": "torch.bfloat16",
+        "draft_post_attention_layernorm_w": "torch.bfloat16"
+      },
+      "norm_abs_mean": {
+        "_gemma_block.input_layernorm.weight": 1.3498752117156982,
+        "_gemma_block.post_attention_layernorm.weight": 0.7331861257553101
+      }
+    },
+    "libero_10": {
+      "pt_dtypes": {
+        "torch.float32": 12,
+        "torch.bfloat16": 2
+      },
+      "pt_norm_dtypes": {
+        "_gemma_block.input_layernorm.weight": "torch.bfloat16",
+        "_gemma_block.post_attention_layernorm.weight": "torch.bfloat16"
+      },
+      "pkl_dtypes": {
+        "torch.float32": 10,
+        "torch.bfloat16": 2
+      },
+      "pkl_norm_dtypes": {
+        "draft_input_layernorm_w": "torch.bfloat16",
+        "draft_post_attention_layernorm_w": "torch.bfloat16"
+      },
+      "norm_abs_mean": {
+        "_gemma_block.input_layernorm.weight": 1.3498748540878296,
+        "_gemma_block.post_attention_layernorm.weight": 0.7331855893135071
+      }
+    }
+  },
+  "runtime": {
+    "triton": {
+      "compute_dtype": "torch.bfloat16",
+      "norm_dtypes": {
+        "draft_input_layernorm_w": "torch.bfloat16",
+        "draft_post_attention_layernorm_w": "torch.bfloat16"
+      },
+      "qkv_scaled_dtype": "torch.bfloat16"
+    },
+    "compiled": {
+      "base_first_param_dtype": "torch.float32",
+      "draft_param_dtypes": {
+        "torch.float32": 14
+      },
+      "norm_dtypes": {
+        "_gemma_block.input_layernorm.weight": "torch.float32",
+        "_gemma_block.post_attention_layernorm.weight": "torch.float32"
+      },
+      "device": "cuda:0"
+    }
+  },
+  "proxy": {
+    "note": "synthetic N(0,1) prefix, runtime-dtype head vs bf16 copy; tau_radius=0.15 for scale",
+    "rows": [
+      {
+        "trial": 0,
+        "max_abs_diff": 98.26614379882812,
+        "max_l2_per_step": 119.67223358154297,
+        "ref_action_abs_mean": 26.15315055847168
+      },
+      {
+        "trial": 1,
+        "max_abs_diff": 55.33842468261719,
+        "max_l2_per_step": 63.4754638671875,
+        "ref_action_abs_mean": 18.88904571533203
+      },
+      {
+        "trial": 2,
+        "max_abs_diff": 91.64987182617188,
+        "max_l2_per_step": 116.84941101074219,
+        "ref_action_abs_mean": 26.162857055664062
+      },
+      {
+        "trial": 3,
+        "max_abs_diff": 129.59109497070312,
+        "max_l2_per_step": 144.45484924316406,
+        "ref_action_abs_mean": 23.451961517333984
+      },
+      {
+        "trial": 4,
+        "max_abs_diff": 76.35491943359375,
+        "max_l2_per_step": 96.22024536132812,
+        "ref_action_abs_mean": 26.010822296142578
+      }
+    ]
+  }
+}
