@@ -27,3 +27,6 @@ __pycache__/
 # Per-episode traces live in the Hub dataset (EPISODE_TRACES.* manifests stay in git)
 logs/**/episodes/**/*.jsonl
 logs/**/_publish/
+
+# Docs-session plan (kept local)
+PLAN-docs.md
