@@ -247,8 +247,16 @@ def tokenizer_check(run_id: str) -> dict:
 # GPU smoke
 # ---------------------------------------------------------------------------------------
 
-def _server_cmd(backend: str, suite: str, draft_dir: str, port: int) -> list[str]:
+SMOKE_SETTINGS = {  # libero_spatial row of main_exp.json
+    "tau_radius": 0.15, "t_list": [0.1, 0.05], "periodic_full_every_n_draft_rounds": 0,
+    "enable_gripper_verify": True, "enable_gripper_post_verify": True,
+}
+
+
+def _server_cmd(backend: str, suite: str, draft_dir: str, port: int, *, force_full: bool = False,
+                settings: dict | None = None) -> list[str]:
     # Every flag explicit (server defaults differ from the paper: tau 0.3, hf-mirror tokenizer).
+    st = settings or SMOKE_SETTINGS
     return [
         f"{VS}/bin/python", "scripts/spec/spec_serve_policy.py",
         "--config", "pi0_libero", "--host", "127.0.0.1", "--port", str(port),
@@ -256,10 +264,12 @@ def _server_cmd(backend: str, suite: str, draft_dir: str, port: int) -> list[str
         "--base-triton-path", f"{CK}/converted/base", "--draft-triton-path", draft_dir,
         "--draft-checkpoint", f"{CK}/drafts/draft_{suite}.pt",
         "--task-suite-name", suite, "--backend", backend,
-        "--tau-radius", "0.15", "--t-list", "0.1", "0.05", "--max-exec-steps", "12",
-        "--periodic-full-every-n-draft-rounds", "0",
-        "--enable-gripper-verify", "--enable-gripper-post-verify",
-        "--no-force-full-each-round",
+        "--tau-radius", str(st["tau_radius"]), "--t-list", *[str(t) for t in st["t_list"]],
+        "--max-exec-steps", "12",
+        "--periodic-full-every-n-draft-rounds", str(st["periodic_full_every_n_draft_rounds"]),
+        "--enable-gripper-verify" if st["enable_gripper_verify"] else "--no-enable-gripper-verify",
+        "--enable-gripper-post-verify" if st["enable_gripper_post_verify"] else "--no-enable-gripper-post-verify",
+        "--force-full-each-round" if force_full else "--no-force-full-each-round",
         "--tokenizer-source", "local", "--hf-endpoint", "https://huggingface.co",
     ]
 
@@ -325,8 +335,10 @@ def _summarize_episode(client_dir: Path) -> dict:
 GPU_ENABLED = not (modal.is_local() and os.environ.get("VLA_SKIP_GPU") == "1")
 
 
-def _gpu_function(fn):
-    return app.function(gpu="L40S", cpu=4, memory=32768, timeout=2 * 3600, volumes=VOLUMES)(fn) if GPU_ENABLED else fn
+def _gpu_function(fn=None, *, timeout: int = 2 * 3600):
+    def wrap(f):
+        return app.function(gpu="L40S", cpu=4, memory=32768, timeout=timeout, volumes=VOLUMES)(f) if GPU_ENABLED else f
+    return wrap(fn) if fn is not None else wrap
 
 
 @_gpu_function
@@ -403,6 +415,93 @@ def smoke_gpu(run_id: str, backends: list[str] = ("triton", "compiled")) -> dict
     out["container_s"] = round(time.perf_counter() - t_container, 2)
     out["finished"] = _now()
     (logdir / "summary.json").write_text(json.dumps(out, indent=2))
+    runs_vol.commit()
+    return out
+
+
+# ---------------------------------------------------------------------------------------
+# experiment shards (run.py)
+# ---------------------------------------------------------------------------------------
+
+CACHE_ARCHIVES = {  # restored into one shared local dir per kind, from the smoke run
+    "/tmp/cache/inductor": ["torchinductor_cache_dir-compiled.tgz", "torchinductor_cache_dir-triton.tgz"],
+    "/tmp/cache/triton": ["triton_cache_dir-compiled.tgz", "triton_cache_dir-triton.tgz"],
+}
+
+
+def _count_files(d: str) -> int:
+    return sum(len(fs) for _, _, fs in os.walk(d)) if Path(d).exists() else 0
+
+
+@_gpu_function(timeout=int(os.environ.get("VLA_SHARD_TIMEOUT_S", "3480")))  # set by run.py per mode
+def run_shard(spec: dict) -> dict:
+    """One container, one suite: run spec["methods"] in order, a fresh server per method.
+
+    spec: run_id, shard_id, suite, settings (main_exp.json row), methods [{name, backend,
+    force_full}], tasks, trials, seed, server_timeout_s, client_timeout_s {backend: s},
+    restore_cache (bool).
+    """
+    base = Path(RUNS) / spec["run_id"] / "shards" / spec["shard_id"]
+    logdir = _attempt_dir(base)
+    (logdir / "spec.json").write_text(json.dumps(spec, indent=2))
+    t_container = time.perf_counter()
+    out: dict = {"spec": spec, "attempt_dir": logdir.name, "started": _now(), "methods": {}}
+    _env_capture(logdir)
+    _run("main_exp_sha256", "sha256sum scripts/spec/exp/config/main_exp.json", logdir)
+    runs_vol.commit()
+
+    cache = {"restored": {}, "files_after_restore": {}}
+    for d, names in CACHE_ARCHIVES.items():
+        Path(d).mkdir(parents=True, exist_ok=True)
+        for name in names:
+            src = Path(CK) / name
+            ok = False
+            if spec.get("restore_cache", True) and src.exists():
+                ok = subprocess.run(["tar", "-xzf", str(src), "-C", d]).returncode == 0
+            cache["restored"][name] = ok
+        cache["files_after_restore"][d] = _count_files(d)
+    out["cache"] = cache
+    cache_env = {"TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor", "TRITON_CACHE_DIR": "/tmp/cache/triton"}
+    client_env = {"PYTHONPATH": f"{FLASH}/third_party/libero:{FLASH}/packages/openpi-client/src",
+                  "MUJOCO_GL": "egl", "PYOPENGL_PLATFORM": "egl"}
+    suite, port = spec["suite"], 8000
+
+    for m in spec["methods"]:
+        mdir = logdir / m["name"]
+        mdir.mkdir(parents=True, exist_ok=True)
+        draft_dir = f"/tmp/art/{m['name']}/draft_{suite}"  # server writes its prompt cache here
+        shutil.copytree(f"{CK}/converted/draft_{suite}", draft_dir, dirs_exist_ok=True)
+        cmd = _server_cmd(m["backend"], suite, draft_dir, port, force_full=m["force_full"], settings=spec["settings"])
+        (mdir / "server.cmd").write_text(shlex.join(cmd))
+        res: dict = {"method": m, "server_cmd": shlex.join(cmd), "start": _now(), "gpu_before": _gpu_mem_mib(),
+                     "cache": {"files_before": {d: _count_files(d) for d in CACHE_ARCHIVES}}}
+        t0 = time.perf_counter()
+        with open(mdir / "server.out", "w") as so, open(mdir / "server.err", "w") as se:
+            proc = subprocess.Popen(cmd, cwd=FLASH, env={**os.environ, **cache_env}, stdout=so, stderr=se)
+            healthy, t_ready = _wait_healthy(proc, port, timeout_s=spec["server_timeout_s"])
+            res["server_startup_s"], res["server_healthy"] = round(t_ready, 2), healthy
+            if healthy:
+                res["client"] = _run("client", [
+                    f"{VC}/bin/python", "scripts/spec/spec_client_libero.py", "--host", "127.0.0.1",
+                    "--port", str(port), "--task-suite-name", suite, "--task", spec["tasks"],
+                    "--num-trials-per-task", str(spec["trials"]), "--seed", str(spec["seed"]),
+                    "--video-out-path", str(mdir / "client"), "--run-name", m["name"],
+                ], mdir, env=client_env, timeout=spec["client_timeout_s"][m["backend"]])
+                res["gpu_after"] = _gpu_mem_mib()
+            res["server_returncode_before_stop"] = proc.poll()
+            _stop(proc)
+        res["method_total_s"] = round(time.perf_counter() - t0, 2)
+        res["cache"]["files_after"] = {d: _count_files(d) for d in CACHE_ARCHIVES}
+        res["cache"]["new_files"] = {d: res["cache"]["files_after"][d] - res["cache"]["files_before"][d]
+                                     for d in CACHE_ARCHIVES}
+        res["end"] = _now()
+        (mdir / "summary.json").write_text(json.dumps(res, indent=2))
+        out["methods"][m["name"]] = res
+        runs_vol.commit()
+
+    out["container_s"] = round(time.perf_counter() - t_container, 2)
+    out["finished"] = _now()
+    (logdir / "shard_summary.json").write_text(json.dumps(out, indent=2))
     runs_vol.commit()
     return out
 

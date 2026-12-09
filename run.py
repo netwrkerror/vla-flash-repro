@@ -1,0 +1,223 @@
+#!/usr/bin/env python3
+"""Realtime-VLA FLASH reproduction, end to end on Modal L40S.
+
+    uv run run.py --mode pilot --budget-usd 9.70            # launch, pull, analyze
+    uv run run.py --mode pilot --budget-usd 9.70 --dry-run  # write config only, no Modal
+    uv run run.py --analyze-only logs/<run>                 # re-run analysis on pulled data
+
+Methods (D-004): torch = compiled + force-full, triton = triton + force-full,
+flash = compiled, flash_triton = triton. Paper settings per suite come from upstream's
+own scripts/spec/exp/config/main_exp.json (byte copy at config/main_exp.da6cecc.json).
+
+Every run gets logs/<UTC YYYYMMDD-HHMM>-<mode>/ with command.txt, config.json, env.json,
+stdout.txt/stderr.txt, billing snapshots, manifest.json and remote/ (raw shard outputs).
+Analysis goes to <logdir>/report.{json,md} and is copied to results/<mode>/.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+from pathlib import Path
+import shlex
+import shutil
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+
+GPU_USD_PER_H = 1.99 + 4 * 0.0473 + 32 * 0.008  # L40S + 4 cores + 32 GiB (modal billing rates, 2026-12-08)
+SUITES = ("libero_spatial", "libero_object", "libero_goal", "libero_10")
+METHODS = {
+    "torch": {"name": "torch", "backend": "compiled", "force_full": True},
+    "triton": {"name": "triton", "backend": "triton", "force_full": True},
+    "flash": {"name": "flash", "backend": "compiled", "force_full": False},
+    "flash_triton": {"name": "flash_triton", "backend": "triton", "force_full": False},
+}
+METHOD_ORDER = ["torch", "triton", "flash", "flash_triton"]
+
+MODES = {
+    # Paired only: one container per suite runs all 4 methods on the same GPU (D-006).
+    "pilot": {"paired": {"tasks": "0", "trials": 3}, "main": None,
+              "container_timeout_s": 3480, "server_timeout_s": 1800,
+              "client_timeout_s": {"compiled": 2400, "triton": 1200}},
+    # Sizes below are the Session 1 plan; re-estimated after the pilot before any approval.
+    "reduced": {"paired": {"tasks": "0-1", "trials": 5}, "main": {"tasks": "0-9", "trials": 10},
+                "container_timeout_s": 3 * 3600, "server_timeout_s": 1800,
+                "client_timeout_s": {"compiled": 3 * 3600, "triton": 3 * 3600}},
+    "full": {"paired": {"tasks": "0-1", "trials": 5}, "main": {"tasks": "0-9", "trials": 50},
+             "container_timeout_s": 8 * 3600, "server_timeout_s": 1800,
+             "client_timeout_s": {"compiled": 8 * 3600, "triton": 8 * 3600}},
+}
+
+
+class Tee:
+    def __init__(self, *streams):
+        self.streams = streams
+
+    def write(self, s):
+        for st in self.streams:
+            st.write(s)
+            st.flush()
+
+    def flush(self):
+        for st in self.streams:
+            st.flush()
+
+    def isatty(self):
+        return False
+
+
+def paper_settings() -> tuple[dict, dict]:
+    spec = json.loads((ROOT / "config" / "main_exp.da6cecc.json").read_text())
+    per_suite = {}
+    for run in spec["runs"]:
+        sa = dict(run["server_args"])
+        sa.pop("backend")  # set per method
+        per_suite[run["suites"][0]] = sa
+    return per_suite, spec["client_base_args"]
+
+
+def build_shards(mode: str, run_id: str) -> list[dict]:
+    cfg = MODES[mode]
+    settings, client = paper_settings()
+    common = {"run_id": run_id, "seed": client["seed"], "server_timeout_s": cfg["server_timeout_s"],
+              "client_timeout_s": cfg["client_timeout_s"], "restore_cache": True}
+    shards = []
+    if cfg["paired"]:
+        for i, suite in enumerate(SUITES):
+            order = METHOD_ORDER[i:] + METHOD_ORDER[:i]  # rotate so no method always runs first
+            shards.append({**common, "shard_id": f"paired__{suite}", "kind": "paired", "suite": suite,
+                           "settings": settings[suite], "methods": [METHODS[m] for m in order],
+                           **cfg["paired"]})
+    if cfg["main"]:
+        for m in METHOD_ORDER:
+            for suite in SUITES:
+                shards.append({**common, "shard_id": f"main__{m}__{suite}", "kind": "main", "suite": suite,
+                               "settings": settings[suite], "methods": [METHODS[m]], **cfg["main"]})
+    return shards
+
+
+def _sh(cmd: list[str]) -> str:
+    p = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
+    return (p.stdout + p.stderr).replace(str(Path.home()), "~")
+
+
+def make_logdir(mode: str) -> Path:
+    base = ROOT / "logs" / f"{dt.datetime.now(dt.timezone.utc):%Y%m%d-%H%M}-{mode}"
+    d, i = base, 2
+    while d.exists():
+        d, i = Path(f"{base}-{i}"), i + 1
+    d.mkdir(parents=True)
+    return d
+
+
+def launch(shards: list[dict], timeout_s: int, budget_usd: float, logdir: Path) -> list[dict]:
+    os.environ["VLA_SHARD_TIMEOUT_S"] = str(timeout_s)
+    import modal
+
+    import modal_app
+
+    results: list[dict] = []
+    with modal.enable_output(), modal_app.app.run():
+        calls = []
+        for spec in shards:
+            calls.append({"spec": spec, "call": modal_app.run_shard.spawn(spec), "t0": time.time(), "t1": None})
+            print(f"[run.py] spawned {spec['shard_id']}", flush=True)
+        cancelled = False
+        while any(c["t1"] is None for c in calls):
+            for c in calls:
+                if c["t1"] is not None:
+                    continue
+                try:
+                    c["result"] = c["call"].get(timeout=0)
+                    c["t1"] = time.time()
+                    print(f"[run.py] done {c['spec']['shard_id']} in {c['t1'] - c['t0']:.0f}s", flush=True)
+                except (TimeoutError, modal.exception.TimeoutError):  # not done yet
+                    pass
+                except Exception as exc:  # keep failures as data
+                    c["error"] = f"{type(exc).__name__}: {exc}"
+                    c["t1"] = time.time()
+                    print(f"[run.py] FAILED {c['spec']['shard_id']}: {c['error']}", flush=True)
+            now = time.time()
+            # Conservative: every container billed from spawn until it returns.
+            est = sum(((c["t1"] or now) - c["t0"]) for c in calls) / 3600 * GPU_USD_PER_H
+            if not cancelled and est > budget_usd:
+                print(f"[run.py] BUDGET GUARD: projected ${est:.2f} > ${budget_usd:.2f}; cancelling", flush=True)
+                for c in calls:
+                    if c["t1"] is None:
+                        c["call"].cancel()
+                        c["error"], c["t1"] = "cancelled by budget guard", time.time()
+                cancelled = True
+            time.sleep(15)
+        for c in calls:
+            results.append({"shard_id": c["spec"]["shard_id"], "wall_s": round(c["t1"] - c["t0"], 1),
+                            "error": c.get("error"), "result": c.get("result")})
+    (logdir / "manifest.json").write_text(json.dumps(results, indent=2, default=str))
+    return results
+
+
+def pull(run_id: str, logdir: Path) -> None:
+    dest = logdir / "remote"
+    dest.mkdir(exist_ok=True)
+    subprocess.run(["modal", "volume", "get", "--force", "vla-flash-runs", f"/{run_id}", str(dest)], cwd=ROOT)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--mode", choices=sorted(MODES))
+    ap.add_argument("--budget-usd", type=float, help="hard cap; shards are cancelled past it")
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--analyze-only", type=Path, help="existing logs/<run> folder")
+    args = ap.parse_args()
+
+    from analysis import summarize_run
+
+    if args.analyze_only:
+        summarize_run.main(args.analyze_only)
+        return 0
+    if not args.mode or args.budget_usd is None:
+        ap.error("--mode and --budget-usd are required")
+
+    logdir = make_logdir(args.mode)
+    out_f, err_f = open(logdir / "stdout.txt", "w"), open(logdir / "stderr.txt", "w")
+    sys.stdout, sys.stderr = Tee(sys.__stdout__, out_f), Tee(sys.__stderr__, err_f)
+    run_id = logdir.name
+    shards = build_shards(args.mode, run_id)
+    cfg = MODES[args.mode]
+    (logdir / "command.txt").write_text(shlex.join([sys.executable.replace(str(Path.home()), "~"), *sys.argv]) + "\n")
+    config = {"mode": args.mode, "run_id": run_id, "budget_usd": args.budget_usd, "gpu_usd_per_h": GPU_USD_PER_H,
+              "mode_config": cfg, "methods": METHODS, "git_sha": _sh(["git", "rev-parse", "HEAD"]).strip(),
+              "git_dirty": bool(_sh(["git", "status", "--porcelain", "--untracked-files=no"]).strip()),
+              "shards": shards}
+    (logdir / "config.json").write_text(json.dumps(config, indent=2))
+    (logdir / "env.json").write_text(_sh([sys.executable, "-m", "harness.env_info"]))
+    worst = len(shards) * cfg["container_timeout_s"] / 3600 * GPU_USD_PER_H
+    print(f"[run.py] {run_id}: {len(shards)} shards; timeout-bound worst case ${worst:.2f}; budget ${args.budget_usd:.2f}")
+    if config["git_dirty"]:
+        print("[run.py] WARNING: tracked files have uncommitted changes")
+    if args.dry_run:
+        print("[run.py] dry run: nothing launched")
+        return 0
+
+    (logdir / "billing_before.txt").write_text(_sh(["modal", "billing", "summary"]))
+    try:
+        launch(shards, cfg["container_timeout_s"], args.budget_usd, logdir)
+    finally:
+        pull(run_id, logdir)
+        (logdir / "billing_after.txt").write_text(_sh(["modal", "billing", "summary"]))
+    summarize_run.main(logdir)
+    dest = ROOT / "results" / args.mode / run_id
+    dest.mkdir(parents=True, exist_ok=True)
+    for f in ("report.json", "report.md"):
+        if (logdir / f).exists():
+            shutil.copy2(logdir / f, dest / f)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
