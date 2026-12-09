@@ -125,6 +125,30 @@ def pair_ratio(procs, base: str, treat: str, n_boot: int = 5000, seed: int = 0) 
             "rounds_treat": sum(len(ep) for s in suites for ep in t[s])}
 
 
+STAGES = ("encoder_ms", "vlm_prefill_ms", "draft_ms", "action_verify_ms", "full_fallback_ms", "total_ms",
+          "sample_actions_ms")
+
+
+def stage_breakdown(procs) -> dict:
+    """Warm mean per upstream stage timer, by method and route (where the time goes)."""
+    out: dict = {}
+    for p in procs:
+        if p.get("missing"):
+            continue
+        for r in p["requests"]:
+            if not r["_warm"]:
+                continue
+            d = out.setdefault(p["method"], {}).setdefault(r["route_type"], {"n": 0, **{k: 0.0 for k in STAGES}})
+            d["n"] += 1
+            for k in STAGES:
+                d[k] += float(r.get(k) or 0.0)
+    for routes in out.values():
+        for d in routes.values():
+            for k in STAGES:
+                d[k] = round(d[k] / d["n"], 3)
+    return out
+
+
 def _s(xs):
     return {k: (round(v, 3) if isinstance(v, float) else v) for k, v in stats.summarize(xs).items()} if xs else None
 
@@ -206,6 +230,7 @@ def build(logdir: Path) -> dict:
         "cache_reuse": {"smoke_cold_reference": SMOKE_COLD, "processes": cache},
         "paired_round_ratio_indicative": paired,
         "pairs_pooled_indicative": {k: pair_ratio(ok, *v) for k, v in PAIRS.items()},
+        "stage_breakdown_warm_mean_ms": stage_breakdown(ok),
         "shards": shards,
         "est_usd_total_from_container_s": round(sum(v["est_usd"] or 0 for v in shards.values()), 3),
     }
@@ -250,6 +275,13 @@ def to_md(rep: dict, logdir: Path) -> str:
     for m, r in rep["draft_full_ratio"].items():
         L.append(f"| {m} | {r['n_num']} | {r['n_den']} | {r['ratio']} | {r.get('ci95_request_level')} | "
                  f"{r['total_ms']['ratio']} | {r['meets_min_n']} |")
+    L += ["", "## Where the time goes: warm mean per upstream stage timer (ms)", "",
+          "| method | route | n | encoder | prefill | draft | verify | full | total_ms | sample_actions_ms |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
+    for m, routes in rep["stage_breakdown_warm_mean_ms"].items():
+        for route, d in sorted(routes.items()):
+            L.append(f"| {m} | {route} | {d['n']} | {d['encoder_ms']} | {d['vlm_prefill_ms']} | {d['draft_ms']} | "
+                     f"{d['action_verify_ms']} | {d['full_fallback_ms']} | {d['total_ms']} | {d['sample_actions_ms']} |")
     L += ["", "## Compile cache reuse (vs smoke cold, libero_spatial, no cache)", "",
           "| suite | method | order | startup s | 1st req ms | warmup ms | warmup / smoke cold | new cache files |",
           "|---|---|---|---|---|---|---|---|"]
