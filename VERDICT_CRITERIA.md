@@ -1,8 +1,8 @@
-# Verdict criteria (DRAFT rev. 2026-12-09, not yet accepted)
+# Verdict criteria (FROZEN 2026-12-09, D-012)
 
-**Status:** draft, proposed 2026-11-25, revised 2026-12-09 for Modal L40S, decisions
-D-004/D-006/D-010 and the smoke findings. Nothing here is binding until it is accepted and
-logged as a dated decision. Once accepted, these criteria are frozen **before the first
+**Status:** frozen 2026-12-09 (decision D-012), before the pilot. Drafted 2026-11-25,
+revised 2026-12-09 for Modal L40S, decisions D-004/D-006/D-010, the smoke findings, and
+the hackathon criterion. Once accepted, these criteria are frozen **before the first
 real run**. Any later change needs a new dated decision that says why, and the write-up
 reports both the original and the changed criteria.
 
@@ -202,5 +202,6 @@ inconclusive, never verified.
 
 ## Freeze
 
-Not frozen. On acceptance: logged as a dated decision, frozen before the pilot, and any
-later change gets a new dated decision reported in the write-up.
+Frozen 2026-12-09 by the commit that introduced this paragraph (D-012), before the
+pilot. Any later change needs a new dated decision and is reported in the write-up,
+with the original and the changed text.
