@@ -73,7 +73,18 @@ def main() -> None:
             row["local_eq_hf_path"] = row["local"] == row["hf_path"]
         rows.append(row)
 
+    import hashlib  # noqa: PLC0415
+
+    from openpi.shared import download  # noqa: PLC0415
+
+    def sha(p) -> str | None:
+        p = Path(p)
+        return hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None
+
+    bv_path = download.maybe_download("gs://big_vision/paligemma_tokenizer.model", gs={"token": "anon"})
     out = {
+        "sha256_big_vision_sp_model": sha(bv_path),
+        "sha256_hf_tokenizer_model": sha(Path(args.hf_dir) / "tokenizer.model") if args.hf_dir else None,
         "hf_official": hf_status,
         "big_vision_sp_vocab": int(sp.get_piece_size()),
         "rows": rows,

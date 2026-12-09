@@ -113,6 +113,16 @@ def _now() -> str:
     return dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
 
 
+def _attempt_dir(base: Path) -> Path:
+    """New attempt-N folder per function attempt, so a preemption restart never overwrites logs."""
+    n = 1
+    while (base / f"attempt-{n}").exists():
+        n += 1
+    d = base / f"attempt-{n}"
+    d.mkdir(parents=True)
+    return d
+
+
 def _run(name: str, cmd: list[str] | str, logdir: Path, *, cwd: str = FLASH, env: dict | None = None,
          timeout: float | None = None) -> dict:
     """Run a command; keep stdout/stderr/command/exit code under logdir/name.*. Never raises."""
@@ -158,7 +168,7 @@ def _env_capture(logdir: Path) -> None:
 
 @app.function(cpu=8, memory=65536, timeout=3 * 3600, volumes=VOLUMES)
 def prepare_checkpoints(run_id: str) -> dict:
-    logdir = Path(RUNS) / run_id / "prepare"
+    logdir = _attempt_dir(Path(RUNS) / run_id / "prepare")
     env = {"JAX_PLATFORMS": "cpu"}
     py = f"{VS}/bin/python"
     steps = []
@@ -220,7 +230,7 @@ def prepare_checkpoints(run_id: str) -> dict:
 
 @app.function(cpu=2, memory=8192, timeout=1800, volumes=VOLUMES)
 def tokenizer_check(run_id: str) -> dict:
-    logdir = Path(RUNS) / run_id / "tokenizer"
+    logdir = _attempt_dir(Path(RUNS) / run_id / "tokenizer")
     rec = _run("tokenizer_check", [f"{VS}/bin/python", "/opt/remote/tokenizer_check.py", "--hf-dir", HF_TOK_DIR],
                logdir, env={"JAX_PLATFORMS": "cpu"})
     result = {"run": rec, "result": _json_from(logdir / "tokenizer_check.out")}
@@ -318,7 +328,7 @@ def _gpu_function(fn):
 
 @_gpu_function
 def smoke_gpu(run_id: str, backends: list[str] = ("triton", "compiled")) -> dict:
-    logdir = Path(RUNS) / run_id / "smoke"
+    logdir = _attempt_dir(Path(RUNS) / run_id / "smoke")
     logdir.mkdir(parents=True, exist_ok=True)
     t_container = time.perf_counter()
     out: dict = {"run_id": run_id, "started": _now()}
