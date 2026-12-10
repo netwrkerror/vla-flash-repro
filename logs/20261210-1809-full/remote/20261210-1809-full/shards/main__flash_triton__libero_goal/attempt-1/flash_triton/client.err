@@ -1,0 +1,3589 @@
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /opt/venv-client/lib/python3.8/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+INFO:root:Task suite: libero_goal
+INFO:root:Client will run task id(s): [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] (LIBERO '[info] using task orders [...]' is suite reordering, not this list)
+INFO:root:Waiting for server at ws://127.0.0.1:8000...
+  0%|          | 0/10 [00:00<?, ?it/s]/opt/venv-client/lib/python3.8/site-packages/numba/np/arraymath.py:3845: DeprecationWarning: `np.MachAr` is deprecated (NumPy 1.22).
+  @overload(np.MachAr)
+
+  0%|          | 0/50 [00:00<?, ?it/s][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 1
+INFO:root:# successes: 1 (100.0%)
+
+  2%|▏         | 1/50 [00:24<19:37, 24.03s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 2
+INFO:root:# successes: 2 (100.0%)
+
+  4%|▍         | 2/50 [00:26<09:16, 11.59s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 3
+INFO:root:# successes: 3 (100.0%)
+
+  6%|▌         | 3/50 [00:29<05:54,  7.54s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 4...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 4
+INFO:root:# successes: 4 (100.0%)
+
+  8%|▊         | 4/50 [00:33<04:31,  5.91s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 5...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 5
+INFO:root:# successes: 5 (100.0%)
+
+ 10%|█         | 5/50 [00:35<03:37,  4.84s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 6...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 6
+INFO:root:# successes: 6 (100.0%)
+
+ 12%|█▏        | 6/50 [00:38<03:01,  4.13s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 7...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 7
+INFO:root:# successes: 7 (100.0%)
+
+ 14%|█▍        | 7/50 [00:41<02:39,  3.72s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 8...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 8
+INFO:root:# successes: 8 (100.0%)
+
+ 16%|█▌        | 8/50 [00:44<02:22,  3.40s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 9...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 9
+INFO:root:# successes: 9 (100.0%)
+
+ 18%|█▊        | 9/50 [00:47<02:11,  3.20s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 10...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 10
+INFO:root:# successes: 10 (100.0%)
+
+ 20%|██        | 10/50 [00:49<02:03,  3.08s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 11...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 11
+INFO:root:# successes: 11 (100.0%)
+
+ 22%|██▏       | 11/50 [00:53<02:01,  3.12s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 12...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 12
+INFO:root:# successes: 12 (100.0%)
+
+ 24%|██▍       | 12/50 [00:56<01:59,  3.14s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 13...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 13
+INFO:root:# successes: 13 (100.0%)
+
+ 26%|██▌       | 13/50 [00:59<01:55,  3.11s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 14...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 14
+INFO:root:# successes: 13 (92.9%)
+
+ 28%|██▊       | 14/50 [01:05<02:29,  4.16s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 15...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 15
+INFO:root:# successes: 14 (93.3%)
+
+ 30%|███       | 15/50 [01:08<02:12,  3.79s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 16...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 16
+INFO:root:# successes: 15 (93.8%)
+
+ 32%|███▏      | 16/50 [01:11<02:00,  3.55s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 17...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 17
+INFO:root:# successes: 16 (94.1%)
+
+ 34%|███▍      | 17/50 [01:14<01:49,  3.33s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 18...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 18
+INFO:root:# successes: 16 (88.9%)
+
+ 36%|███▌      | 18/50 [01:22<02:27,  4.59s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 19...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 19
+INFO:root:# successes: 17 (89.5%)
+
+ 38%|███▊      | 19/50 [01:25<02:07,  4.11s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 20...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 20
+INFO:root:# successes: 18 (90.0%)
+
+ 40%|████      | 20/50 [01:28<01:53,  3.78s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 21...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 21
+INFO:root:# successes: 19 (90.5%)
+
+ 42%|████▏     | 21/50 [01:31<01:44,  3.61s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 22...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 22
+INFO:root:# successes: 20 (90.9%)
+
+ 44%|████▍     | 22/50 [01:34<01:34,  3.36s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 23...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 23
+INFO:root:# successes: 21 (91.3%)
+
+ 46%|████▌     | 23/50 [01:36<01:26,  3.19s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 24...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 24
+INFO:root:# successes: 22 (91.7%)
+
+ 48%|████▊     | 24/50 [01:39<01:19,  3.07s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 25...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 25
+INFO:root:# successes: 23 (92.0%)
+
+ 50%|█████     | 25/50 [01:42<01:15,  3.01s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 26...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 26
+INFO:root:# successes: 24 (92.3%)
+
+ 52%|█████▏    | 26/50 [01:45<01:11,  2.99s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 27...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 27
+INFO:root:# successes: 25 (92.6%)
+
+ 54%|█████▍    | 27/50 [01:48<01:09,  3.01s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 28...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 28
+INFO:root:# successes: 26 (92.9%)
+
+ 56%|█████▌    | 28/50 [01:51<01:07,  3.06s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 29...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 29
+INFO:root:# successes: 27 (93.1%)
+
+ 58%|█████▊    | 29/50 [01:54<01:03,  3.04s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 30...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 30
+INFO:root:# successes: 28 (93.3%)
+
+ 60%|██████    | 30/50 [01:58<01:03,  3.15s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 31...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 31
+INFO:root:# successes: 29 (93.5%)
+
+ 62%|██████▏   | 31/50 [02:01<00:58,  3.06s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 32...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 32
+INFO:root:# successes: 30 (93.8%)
+
+ 64%|██████▍   | 32/50 [02:03<00:53,  2.99s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 33...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 33
+INFO:root:# successes: 31 (93.9%)
+
+ 66%|██████▌   | 33/50 [02:07<00:52,  3.07s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 34...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 34
+INFO:root:# successes: 32 (94.1%)
+
+ 68%|██████▊   | 34/50 [02:10<00:48,  3.05s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 35...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 35
+INFO:root:# successes: 33 (94.3%)
+
+ 70%|███████   | 35/50 [02:13<00:45,  3.05s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 36...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 36
+INFO:root:# successes: 34 (94.4%)
+
+ 72%|███████▏  | 36/50 [02:16<00:41,  2.99s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 37...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 37
+INFO:root:# successes: 35 (94.6%)
+
+ 74%|███████▍  | 37/50 [02:18<00:38,  2.94s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 38...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 38
+INFO:root:# successes: 36 (94.7%)
+
+ 76%|███████▌  | 38/50 [02:21<00:35,  2.93s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 39...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 39
+INFO:root:# successes: 37 (94.9%)
+
+ 78%|███████▊  | 39/50 [02:24<00:32,  2.97s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 40...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 40
+INFO:root:# successes: 38 (95.0%)
+
+ 80%|████████  | 40/50 [02:28<00:30,  3.08s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 41...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 41
+INFO:root:# successes: 39 (95.1%)
+
+ 82%|████████▏ | 41/50 [02:30<00:26,  2.97s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 42...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 42
+INFO:root:# successes: 40 (95.2%)
+
+ 84%|████████▍ | 42/50 [02:33<00:23,  2.98s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 43...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 43
+INFO:root:# successes: 41 (95.3%)
+
+ 86%|████████▌ | 43/50 [02:36<00:20,  3.00s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 44...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 44
+INFO:root:# successes: 42 (95.5%)
+
+ 88%|████████▊ | 44/50 [02:39<00:17,  2.96s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 45...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 45
+INFO:root:# successes: 43 (95.6%)
+
+ 90%|█████████ | 45/50 [02:43<00:15,  3.05s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 46...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 46
+INFO:root:# successes: 44 (95.7%)
+
+ 92%|█████████▏| 46/50 [02:46<00:12,  3.02s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 47...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 47
+INFO:root:# successes: 45 (95.7%)
+
+ 94%|█████████▍| 47/50 [02:48<00:08,  2.94s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 48...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 48
+INFO:root:# successes: 46 (95.8%)
+
+ 96%|█████████▌| 48/50 [02:51<00:05,  2.88s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 49...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 49
+INFO:root:# successes: 47 (95.9%)
+
+ 98%|█████████▊| 49/50 [02:54<00:02,  2.86s/it][AINFO:root:
+Task: open the middle drawer of the cabinet
+INFO:root:Starting episode 50...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 50
+INFO:root:# successes: 48 (96.0%)
+
+100%|██████████| 50/50 [02:57<00:00,  2.98s/it][A100%|██████████| 50/50 [02:57<00:00,  3.55s/it]
+INFO:root:Current task success rate: 0.960
+INFO:root:Current total success rate: 0.960
+ 10%|█         | 1/10 [02:59<26:55, 179.46s/it]
+  0%|          | 0/50 [00:00<?, ?it/s][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 1...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 51
+INFO:root:# successes: 48 (94.1%)
+
+  2%|▏         | 1/50 [00:18<14:50, 18.18s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 52
+INFO:root:# successes: 49 (94.2%)
+
+  4%|▍         | 2/50 [00:20<07:13,  9.04s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 53
+INFO:root:# successes: 50 (94.3%)
+
+  6%|▌         | 3/50 [00:23<04:44,  6.04s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 4...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 54
+INFO:root:# successes: 51 (94.4%)
+
+  8%|▊         | 4/50 [00:25<03:29,  4.56s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 5...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 55
+INFO:root:# successes: 52 (94.5%)
+
+ 10%|█         | 5/50 [00:28<02:51,  3.82s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 6...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 56
+INFO:root:# successes: 53 (94.6%)
+
+ 12%|█▏        | 6/50 [00:30<02:27,  3.34s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 7...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 57
+INFO:root:# successes: 54 (94.7%)
+
+ 14%|█▍        | 7/50 [00:32<02:11,  3.06s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 8...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 58
+INFO:root:# successes: 55 (94.8%)
+
+ 16%|█▌        | 8/50 [00:35<01:57,  2.81s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 9...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 59
+INFO:root:# successes: 56 (94.9%)
+
+ 18%|█▊        | 9/50 [00:37<01:48,  2.64s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 10...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 60
+INFO:root:# successes: 57 (95.0%)
+
+ 20%|██        | 10/50 [00:40<01:44,  2.61s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 11...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 61
+INFO:root:# successes: 58 (95.1%)
+
+ 22%|██▏       | 11/50 [00:42<01:37,  2.50s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 12...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 62
+INFO:root:# successes: 59 (95.2%)
+
+ 24%|██▍       | 12/50 [00:44<01:33,  2.47s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 13...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 63
+INFO:root:# successes: 60 (95.2%)
+
+ 26%|██▌       | 13/50 [00:47<01:30,  2.43s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 14...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 64
+INFO:root:# successes: 61 (95.3%)
+
+ 28%|██▊       | 14/50 [00:49<01:25,  2.37s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 15...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 65
+INFO:root:# successes: 62 (95.4%)
+
+ 30%|███       | 15/50 [00:51<01:22,  2.36s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 16...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 66
+INFO:root:# successes: 63 (95.5%)
+
+ 32%|███▏      | 16/50 [00:54<01:20,  2.37s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 17...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 67
+INFO:root:# successes: 63 (94.0%)
+
+ 34%|███▍      | 17/50 [01:00<01:59,  3.63s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 18...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 68
+INFO:root:# successes: 64 (94.1%)
+
+ 36%|███▌      | 18/50 [01:02<01:43,  3.24s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 19...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 69
+INFO:root:# successes: 65 (94.2%)
+
+ 38%|███▊      | 19/50 [01:05<01:33,  3.02s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 20...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 70
+INFO:root:# successes: 66 (94.3%)
+
+ 40%|████      | 20/50 [01:07<01:25,  2.83s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 21...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 71
+INFO:root:# successes: 67 (94.4%)
+
+ 42%|████▏     | 21/50 [01:10<01:19,  2.75s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 22...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 72
+INFO:root:# successes: 68 (94.4%)
+
+ 44%|████▍     | 22/50 [01:12<01:14,  2.67s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 23...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 73
+INFO:root:# successes: 69 (94.5%)
+
+ 46%|████▌     | 23/50 [01:15<01:08,  2.54s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 24...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 74
+INFO:root:# successes: 70 (94.6%)
+
+ 48%|████▊     | 24/50 [01:17<01:06,  2.55s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 25...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 75
+INFO:root:# successes: 71 (94.7%)
+
+ 50%|█████     | 25/50 [01:20<01:02,  2.49s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 26...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 76
+INFO:root:# successes: 72 (94.7%)
+
+ 52%|█████▏    | 26/50 [01:22<00:59,  2.49s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 27...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 77
+INFO:root:# successes: 73 (94.8%)
+
+ 54%|█████▍    | 27/50 [01:24<00:56,  2.46s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 28...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 78
+INFO:root:# successes: 74 (94.9%)
+
+ 56%|█████▌    | 28/50 [01:27<00:55,  2.52s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 29...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 79
+INFO:root:# successes: 75 (94.9%)
+
+ 58%|█████▊    | 29/50 [01:29<00:51,  2.46s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 30...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 80
+INFO:root:# successes: 76 (95.0%)
+
+ 60%|██████    | 30/50 [01:32<00:48,  2.44s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 31...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 81
+INFO:root:# successes: 77 (95.1%)
+
+ 62%|██████▏   | 31/50 [01:34<00:45,  2.41s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 32...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 82
+INFO:root:# successes: 78 (95.1%)
+
+ 64%|██████▍   | 32/50 [01:37<00:43,  2.44s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 33...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 83
+INFO:root:# successes: 78 (94.0%)
+
+ 66%|██████▌   | 33/50 [01:43<01:01,  3.59s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 34...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 84
+INFO:root:# successes: 79 (94.0%)
+
+ 68%|██████▊   | 34/50 [01:45<00:51,  3.21s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 35...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 85
+INFO:root:# successes: 80 (94.1%)
+
+ 70%|███████   | 35/50 [01:48<00:44,  2.97s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 36...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 86
+INFO:root:# successes: 81 (94.2%)
+
+ 72%|███████▏  | 36/50 [01:50<00:39,  2.79s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 37...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 87
+INFO:root:# successes: 82 (94.3%)
+
+ 74%|███████▍  | 37/50 [01:53<00:35,  2.72s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 38...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 88
+INFO:root:# successes: 83 (94.3%)
+
+ 76%|███████▌  | 38/50 [01:55<00:31,  2.65s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 39...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 89
+INFO:root:# successes: 84 (94.4%)
+
+ 78%|███████▊  | 39/50 [01:58<00:28,  2.59s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 40...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 90
+INFO:root:# successes: 85 (94.4%)
+
+ 80%|████████  | 40/50 [02:00<00:26,  2.61s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 41...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 91
+INFO:root:# successes: 86 (94.5%)
+
+ 82%|████████▏ | 41/50 [02:03<00:23,  2.60s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 42...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 92
+INFO:root:# successes: 87 (94.6%)
+
+ 84%|████████▍ | 42/50 [02:05<00:20,  2.51s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 43...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 93
+INFO:root:# successes: 88 (94.6%)
+
+ 86%|████████▌ | 43/50 [02:07<00:17,  2.49s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 44...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 94
+INFO:root:# successes: 89 (94.7%)
+
+ 88%|████████▊ | 44/50 [02:10<00:15,  2.52s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 45...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 95
+INFO:root:# successes: 90 (94.7%)
+
+ 90%|█████████ | 45/50 [02:13<00:12,  2.54s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 46...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 96
+INFO:root:# successes: 91 (94.8%)
+
+ 92%|█████████▏| 46/50 [02:15<00:10,  2.52s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 47...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 97
+INFO:root:# successes: 92 (94.8%)
+
+ 94%|█████████▍| 47/50 [02:18<00:07,  2.53s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 48...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 98
+INFO:root:# successes: 93 (94.9%)
+
+ 96%|█████████▌| 48/50 [02:20<00:05,  2.51s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 49...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 99
+INFO:root:# successes: 94 (94.9%)
+
+ 98%|█████████▊| 49/50 [02:23<00:02,  2.52s/it][AINFO:root:
+Task: put the bowl on the stove
+INFO:root:Starting episode 50...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 100
+INFO:root:# successes: 95 (95.0%)
+
+100%|██████████| 50/50 [02:25<00:00,  2.46s/it][A100%|██████████| 50/50 [02:25<00:00,  2.91s/it]
+INFO:root:Current task success rate: 0.940
+INFO:root:Current total success rate: 0.950
+ 20%|██        | 2/10 [05:25<21:18, 159.81s/it]
+  0%|          | 0/50 [00:00<?, ?it/s][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 101
+INFO:root:# successes: 96 (95.0%)
+
+  2%|▏         | 1/50 [00:14<11:27, 14.02s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 102
+INFO:root:# successes: 97 (95.1%)
+
+  4%|▍         | 2/50 [00:16<05:47,  7.24s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 103
+INFO:root:# successes: 98 (95.1%)
+
+  6%|▌         | 3/50 [00:19<04:01,  5.13s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 4...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 104
+INFO:root:# successes: 98 (94.2%)
+
+  8%|▊         | 4/50 [00:25<04:21,  5.69s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 5...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 105
+INFO:root:# successes: 99 (94.3%)
+
+ 10%|█         | 5/50 [00:28<03:25,  4.58s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 6...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 106
+INFO:root:# successes: 100 (94.3%)
+
+ 12%|█▏        | 6/50 [00:30<02:51,  3.91s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 7...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 107
+INFO:root:# successes: 101 (94.4%)
+
+ 14%|█▍        | 7/50 [00:33<02:31,  3.53s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 8...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 108
+INFO:root:# successes: 102 (94.4%)
+
+ 16%|█▌        | 8/50 [00:36<02:17,  3.27s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 9...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 109
+INFO:root:# successes: 103 (94.5%)
+
+ 18%|█▊        | 9/50 [00:38<02:04,  3.05s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 10...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 110
+INFO:root:# successes: 104 (94.5%)
+
+ 20%|██        | 10/50 [00:41<01:54,  2.86s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 11...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 111
+INFO:root:# successes: 105 (94.6%)
+
+ 22%|██▏       | 11/50 [00:44<01:49,  2.82s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 12...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 112
+INFO:root:# successes: 106 (94.6%)
+
+ 24%|██▍       | 12/50 [00:46<01:44,  2.76s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 13...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 113
+INFO:root:# successes: 107 (94.7%)
+
+ 26%|██▌       | 13/50 [00:49<01:41,  2.75s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 14...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 114
+INFO:root:# successes: 108 (94.7%)
+
+ 28%|██▊       | 14/50 [00:52<01:41,  2.83s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 15...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 115
+INFO:root:# successes: 109 (94.8%)
+
+ 30%|███       | 15/50 [00:55<01:36,  2.76s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 16...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 116
+INFO:root:# successes: 110 (94.8%)
+
+ 32%|███▏      | 16/50 [00:57<01:31,  2.70s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 17...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 117
+INFO:root:# successes: 111 (94.9%)
+
+ 34%|███▍      | 17/50 [01:00<01:28,  2.68s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 18...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 118
+INFO:root:# successes: 112 (94.9%)
+
+ 36%|███▌      | 18/50 [01:02<01:23,  2.60s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 19...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 119
+INFO:root:# successes: 113 (95.0%)
+
+ 38%|███▊      | 19/50 [01:05<01:18,  2.54s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 20...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 120
+INFO:root:# successes: 114 (95.0%)
+
+ 40%|████      | 20/50 [01:07<01:17,  2.57s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 21...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 121
+INFO:root:# successes: 115 (95.0%)
+
+ 42%|████▏     | 21/50 [01:10<01:13,  2.55s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 22...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 122
+INFO:root:# successes: 116 (95.1%)
+
+ 44%|████▍     | 22/50 [01:12<01:11,  2.56s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 23...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 123
+INFO:root:# successes: 117 (95.1%)
+
+ 46%|████▌     | 23/50 [01:15<01:08,  2.55s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 24...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 124
+INFO:root:# successes: 118 (95.2%)
+
+ 48%|████▊     | 24/50 [01:17<01:06,  2.54s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 25...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 125
+INFO:root:# successes: 119 (95.2%)
+
+ 50%|█████     | 25/50 [01:20<01:04,  2.60s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 26...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 126
+INFO:root:# successes: 120 (95.2%)
+
+ 52%|█████▏    | 26/50 [01:23<01:02,  2.58s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 27...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 127
+INFO:root:# successes: 121 (95.3%)
+
+ 54%|█████▍    | 27/50 [01:26<01:01,  2.69s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 28...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 128
+INFO:root:# successes: 122 (95.3%)
+
+ 56%|█████▌    | 28/50 [01:28<00:57,  2.62s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 29...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 129
+INFO:root:# successes: 123 (95.3%)
+
+ 58%|█████▊    | 29/50 [01:31<00:57,  2.75s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 30...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 130
+INFO:root:# successes: 124 (95.4%)
+
+ 60%|██████    | 30/50 [01:33<00:53,  2.65s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 31...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 131
+INFO:root:# successes: 125 (95.4%)
+
+ 62%|██████▏   | 31/50 [01:36<00:49,  2.61s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 32...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 132
+INFO:root:# successes: 126 (95.5%)
+
+ 64%|██████▍   | 32/50 [01:39<00:47,  2.63s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 33...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 133
+INFO:root:# successes: 127 (95.5%)
+
+ 66%|██████▌   | 33/50 [01:41<00:45,  2.68s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 34...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 134
+INFO:root:# successes: 128 (95.5%)
+
+ 68%|██████▊   | 34/50 [01:44<00:43,  2.71s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 35...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 135
+INFO:root:# successes: 129 (95.6%)
+
+ 70%|███████   | 35/50 [01:47<00:40,  2.70s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 36...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 136
+INFO:root:# successes: 130 (95.6%)
+
+ 72%|███████▏  | 36/50 [01:49<00:37,  2.65s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 37...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 137
+INFO:root:# successes: 131 (95.6%)
+
+ 74%|███████▍  | 37/50 [01:52<00:35,  2.74s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 38...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 138
+INFO:root:# successes: 132 (95.7%)
+
+ 76%|███████▌  | 38/50 [01:55<00:33,  2.76s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 39...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 139
+INFO:root:# successes: 133 (95.7%)
+
+ 78%|███████▊  | 39/50 [01:58<00:30,  2.73s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 40...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 140
+INFO:root:# successes: 134 (95.7%)
+
+ 80%|████████  | 40/50 [02:01<00:27,  2.72s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 41...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 141
+INFO:root:# successes: 135 (95.7%)
+
+ 82%|████████▏ | 41/50 [02:03<00:24,  2.68s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 42...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 142
+INFO:root:# successes: 136 (95.8%)
+
+ 84%|████████▍ | 42/50 [02:06<00:21,  2.65s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 43...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 143
+INFO:root:# successes: 137 (95.8%)
+
+ 86%|████████▌ | 43/50 [02:08<00:18,  2.62s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 44...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 144
+INFO:root:# successes: 138 (95.8%)
+
+ 88%|████████▊ | 44/50 [02:11<00:15,  2.62s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 45...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 145
+INFO:root:# successes: 139 (95.9%)
+
+ 90%|█████████ | 45/50 [02:13<00:12,  2.59s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 46...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 146
+INFO:root:# successes: 140 (95.9%)
+
+ 92%|█████████▏| 46/50 [02:16<00:10,  2.60s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 47...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 147
+INFO:root:# successes: 141 (95.9%)
+
+ 94%|█████████▍| 47/50 [02:19<00:07,  2.63s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 48...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 148
+INFO:root:# successes: 142 (95.9%)
+
+ 96%|█████████▌| 48/50 [02:22<00:05,  2.69s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 49...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 149
+INFO:root:# successes: 143 (96.0%)
+
+ 98%|█████████▊| 49/50 [02:25<00:02,  2.76s/it][AINFO:root:
+Task: put the wine bottle on top of the cabinet
+INFO:root:Starting episode 50...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 150
+INFO:root:# successes: 144 (96.0%)
+
+100%|██████████| 50/50 [02:27<00:00,  2.82s/it][A100%|██████████| 50/50 [02:27<00:00,  2.96s/it]
+INFO:root:Current task success rate: 0.980
+INFO:root:Current total success rate: 0.960
+ 30%|███       | 3/10 [07:54<18:02, 154.67s/it]
+  0%|          | 0/50 [00:00<?, ?it/s][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 151
+INFO:root:# successes: 145 (96.0%)
+
+  2%|▏         | 1/50 [00:08<06:58,  8.54s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 152
+INFO:root:# successes: 146 (96.1%)
+
+  4%|▍         | 2/50 [00:12<04:46,  5.97s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 153
+INFO:root:# successes: 147 (96.1%)
+
+  6%|▌         | 3/50 [00:17<04:04,  5.21s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 4...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 154
+INFO:root:# successes: 148 (96.1%)
+
+  8%|▊         | 4/50 [00:21<03:42,  4.85s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 5...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 155
+INFO:root:# successes: 149 (96.1%)
+
+ 10%|█         | 5/50 [00:25<03:20,  4.45s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 6...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 156
+INFO:root:# successes: 149 (95.5%)
+
+ 12%|█▏        | 6/50 [00:31<03:43,  5.08s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 7...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 157
+INFO:root:# successes: 150 (95.5%)
+
+ 14%|█▍        | 7/50 [00:35<03:27,  4.81s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 8...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 158
+INFO:root:# successes: 150 (94.9%)
+
+ 16%|█▌        | 8/50 [00:42<03:44,  5.36s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 9...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 159
+INFO:root:# successes: 151 (95.0%)
+
+ 18%|█▊        | 9/50 [00:46<03:23,  4.97s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 10...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 160
+INFO:root:# successes: 152 (95.0%)
+
+ 20%|██        | 10/50 [00:50<03:10,  4.77s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 11...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 161
+INFO:root:# successes: 153 (95.0%)
+
+ 22%|██▏       | 11/50 [00:54<02:58,  4.58s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 12...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 162
+INFO:root:# successes: 154 (95.1%)
+
+ 24%|██▍       | 12/50 [00:59<02:51,  4.50s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 13...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 163
+INFO:root:# successes: 155 (95.1%)
+
+ 26%|██▌       | 13/50 [01:03<02:42,  4.40s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 14...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 164
+INFO:root:# successes: 156 (95.1%)
+
+ 28%|██▊       | 14/50 [01:07<02:35,  4.31s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 15...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 165
+INFO:root:# successes: 157 (95.2%)
+
+ 30%|███       | 15/50 [01:11<02:28,  4.25s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 16...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 166
+INFO:root:# successes: 158 (95.2%)
+
+ 32%|███▏      | 16/50 [01:15<02:22,  4.20s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 17...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 167
+INFO:root:# successes: 159 (95.2%)
+
+ 34%|███▍      | 17/50 [01:19<02:18,  4.21s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 18...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 168
+INFO:root:# successes: 160 (95.2%)
+
+ 36%|███▌      | 18/50 [01:24<02:15,  4.23s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 19...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 169
+INFO:root:# successes: 161 (95.3%)
+
+ 38%|███▊      | 19/50 [01:28<02:11,  4.25s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 20...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 170
+INFO:root:# successes: 162 (95.3%)
+
+ 40%|████      | 20/50 [01:32<02:05,  4.20s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 21...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 171
+INFO:root:# successes: 163 (95.3%)
+
+ 42%|████▏     | 21/50 [01:36<01:59,  4.13s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 22...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 172
+INFO:root:# successes: 164 (95.3%)
+
+ 44%|████▍     | 22/50 [01:40<01:56,  4.15s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 23...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 173
+INFO:root:# successes: 165 (95.4%)
+
+ 46%|████▌     | 23/50 [01:44<01:52,  4.16s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 24...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 174
+INFO:root:# successes: 166 (95.4%)
+
+ 48%|████▊     | 24/50 [01:48<01:46,  4.10s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 25...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 175
+INFO:root:# successes: 167 (95.4%)
+
+ 50%|█████     | 25/50 [01:52<01:42,  4.12s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 26...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 176
+INFO:root:# successes: 168 (95.5%)
+
+ 52%|█████▏    | 26/50 [01:56<01:38,  4.09s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 27...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 177
+INFO:root:# successes: 169 (95.5%)
+
+ 54%|█████▍    | 27/50 [02:00<01:33,  4.08s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 28...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 178
+INFO:root:# successes: 169 (94.9%)
+
+ 56%|█████▌    | 28/50 [02:07<01:46,  4.83s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 29...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 179
+INFO:root:# successes: 169 (94.4%)
+
+ 58%|█████▊    | 29/50 [02:14<01:55,  5.48s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 30...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 180
+INFO:root:# successes: 170 (94.4%)
+
+ 60%|██████    | 30/50 [02:19<01:43,  5.19s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 31...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 181
+INFO:root:# successes: 171 (94.5%)
+
+ 62%|██████▏   | 31/50 [02:23<01:33,  4.91s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 32...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 182
+INFO:root:# successes: 172 (94.5%)
+
+ 64%|██████▍   | 32/50 [02:27<01:26,  4.80s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 33...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 183
+INFO:root:# successes: 173 (94.5%)
+
+ 66%|██████▌   | 33/50 [02:32<01:19,  4.65s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 34...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 184
+INFO:root:# successes: 174 (94.6%)
+
+ 68%|██████▊   | 34/50 [02:36<01:13,  4.58s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 35...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 185
+INFO:root:# successes: 175 (94.6%)
+
+ 70%|███████   | 35/50 [02:40<01:07,  4.52s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 36...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 186
+INFO:root:# successes: 176 (94.6%)
+
+ 72%|███████▏  | 36/50 [02:44<01:01,  4.38s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 37...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 187
+INFO:root:# successes: 177 (94.7%)
+
+ 74%|███████▍  | 37/50 [02:49<00:57,  4.42s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 38...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 188
+INFO:root:# successes: 178 (94.7%)
+
+ 76%|███████▌  | 38/50 [02:53<00:52,  4.37s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 39...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 189
+INFO:root:# successes: 179 (94.7%)
+
+ 78%|███████▊  | 39/50 [02:57<00:47,  4.31s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 40...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 190
+INFO:root:# successes: 180 (94.7%)
+
+ 80%|████████  | 40/50 [03:01<00:42,  4.21s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 41...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 191
+INFO:root:# successes: 181 (94.8%)
+
+ 82%|████████▏ | 41/50 [03:06<00:37,  4.21s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 42...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 192
+INFO:root:# successes: 182 (94.8%)
+
+ 84%|████████▍ | 42/50 [03:10<00:34,  4.27s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 43...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 193
+INFO:root:# successes: 183 (94.8%)
+
+ 86%|████████▌ | 43/50 [03:14<00:29,  4.18s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 44...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 194
+INFO:root:# successes: 184 (94.8%)
+
+ 88%|████████▊ | 44/50 [03:18<00:25,  4.24s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 45...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 195
+INFO:root:# successes: 185 (94.9%)
+
+ 90%|█████████ | 45/50 [03:23<00:21,  4.25s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 46...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 196
+INFO:root:# successes: 186 (94.9%)
+
+ 92%|█████████▏| 46/50 [03:27<00:17,  4.39s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 47...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 197
+INFO:root:# successes: 187 (94.9%)
+
+ 94%|█████████▍| 47/50 [03:31<00:12,  4.31s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 48...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 198
+INFO:root:# successes: 188 (94.9%)
+
+ 96%|█████████▌| 48/50 [03:36<00:08,  4.23s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 49...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 199
+INFO:root:# successes: 189 (95.0%)
+
+ 98%|█████████▊| 49/50 [03:40<00:04,  4.20s/it][AINFO:root:
+Task: open the top drawer and put the bowl inside
+INFO:root:Starting episode 50...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 200
+INFO:root:# successes: 190 (95.0%)
+
+100%|██████████| 50/50 [03:44<00:00,  4.18s/it][A100%|██████████| 50/50 [03:44<00:00,  4.49s/it]
+INFO:root:Current task success rate: 0.920
+INFO:root:Current total success rate: 0.950
+ 40%|████      | 4/10 [11:38<18:14, 182.38s/it]
+  0%|          | 0/50 [00:00<?, ?it/s][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 201
+INFO:root:# successes: 191 (95.0%)
+
+  2%|▏         | 1/50 [00:17<14:18, 17.52s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 202
+INFO:root:# successes: 192 (95.0%)
+
+  4%|▍         | 2/50 [00:20<06:57,  8.70s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 203
+INFO:root:# successes: 193 (95.1%)
+
+  6%|▌         | 3/50 [00:22<04:36,  5.88s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 4...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 204
+INFO:root:# successes: 194 (95.1%)
+
+  8%|▊         | 4/50 [00:25<03:28,  4.54s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 5...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 205
+INFO:root:# successes: 194 (94.6%)
+
+ 10%|█         | 5/50 [00:31<03:56,  5.26s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 6...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 206
+INFO:root:# successes: 195 (94.7%)
+
+ 12%|█▏        | 6/50 [00:34<03:09,  4.30s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 7...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 207
+INFO:root:# successes: 196 (94.7%)
+
+ 14%|█▍        | 7/50 [00:36<02:39,  3.72s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 8...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 208
+INFO:root:# successes: 197 (94.7%)
+
+ 16%|█▌        | 8/50 [00:39<02:24,  3.43s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 9...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 209
+INFO:root:# successes: 198 (94.7%)
+
+ 18%|█▊        | 9/50 [00:41<02:09,  3.15s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 10...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 210
+INFO:root:# successes: 198 (94.3%)
+
+ 20%|██        | 10/50 [00:48<02:51,  4.29s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 11...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 211
+INFO:root:# successes: 199 (94.3%)
+
+ 22%|██▏       | 11/50 [00:51<02:25,  3.74s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 12...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 212
+INFO:root:# successes: 199 (93.9%)
+
+ 24%|██▍       | 12/50 [00:58<02:58,  4.71s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 13...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 213
+INFO:root:# successes: 200 (93.9%)
+
+ 26%|██▌       | 13/50 [01:00<02:28,  4.01s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 14...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 214
+INFO:root:# successes: 201 (93.9%)
+
+ 28%|██▊       | 14/50 [01:02<02:05,  3.48s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 15...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 215
+INFO:root:# successes: 202 (94.0%)
+
+ 30%|███       | 15/50 [01:05<01:53,  3.25s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 16...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 216
+INFO:root:# successes: 203 (94.0%)
+
+ 32%|███▏      | 16/50 [01:07<01:41,  2.98s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 17...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 217
+INFO:root:# successes: 204 (94.0%)
+
+ 34%|███▍      | 17/50 [01:10<01:32,  2.80s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 18...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 218
+INFO:root:# successes: 205 (94.0%)
+
+ 36%|███▌      | 18/50 [01:12<01:27,  2.74s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 19...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 219
+INFO:root:# successes: 206 (94.1%)
+
+ 38%|███▊      | 19/50 [01:15<01:21,  2.62s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 20...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 220
+INFO:root:# successes: 207 (94.1%)
+
+ 40%|████      | 20/50 [01:17<01:16,  2.56s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 21...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 221
+INFO:root:# successes: 208 (94.1%)
+
+ 42%|████▏     | 21/50 [01:20<01:14,  2.55s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 22...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 222
+INFO:root:# successes: 209 (94.1%)
+
+ 44%|████▍     | 22/50 [01:22<01:10,  2.51s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 23...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 223
+INFO:root:# successes: 210 (94.2%)
+
+ 46%|████▌     | 23/50 [01:25<01:07,  2.51s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 24...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 224
+INFO:root:# successes: 210 (93.8%)
+
+ 48%|████▊     | 24/50 [01:31<01:36,  3.70s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 25...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 225
+INFO:root:# successes: 211 (93.8%)
+
+ 50%|█████     | 25/50 [01:35<01:30,  3.64s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 26...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 226
+INFO:root:# successes: 212 (93.8%)
+
+ 52%|█████▏    | 26/50 [01:37<01:18,  3.25s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 27...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 227
+INFO:root:# successes: 213 (93.8%)
+
+ 54%|█████▍    | 27/50 [01:39<01:08,  3.00s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 28...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 228
+INFO:root:# successes: 213 (93.4%)
+
+ 56%|█████▌    | 28/50 [01:46<01:30,  4.13s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 29...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 229
+INFO:root:# successes: 213 (93.0%)
+
+ 58%|█████▊    | 29/50 [01:52<01:40,  4.79s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 30...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 230
+INFO:root:# successes: 214 (93.0%)
+
+ 60%|██████    | 30/50 [01:55<01:21,  4.06s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 31...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 231
+INFO:root:# successes: 215 (93.1%)
+
+ 62%|██████▏   | 31/50 [01:57<01:07,  3.58s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 32...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 232
+INFO:root:# successes: 216 (93.1%)
+
+ 64%|██████▍   | 32/50 [01:59<00:57,  3.17s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 33...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 233
+INFO:root:# successes: 217 (93.1%)
+
+ 66%|██████▌   | 33/50 [02:02<00:51,  3.02s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 34...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 234
+INFO:root:# successes: 218 (93.2%)
+
+ 68%|██████▊   | 34/50 [02:04<00:44,  2.81s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 35...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 235
+INFO:root:# successes: 219 (93.2%)
+
+ 70%|███████   | 35/50 [02:07<00:40,  2.67s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 36...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 236
+INFO:root:# successes: 220 (93.2%)
+
+ 72%|███████▏  | 36/50 [02:09<00:35,  2.56s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 37...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 237
+INFO:root:# successes: 221 (93.2%)
+
+ 74%|███████▍  | 37/50 [02:12<00:35,  2.75s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 38...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 238
+INFO:root:# successes: 222 (93.3%)
+
+ 76%|███████▌  | 38/50 [02:15<00:31,  2.66s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 39...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 239
+INFO:root:# successes: 223 (93.3%)
+
+ 78%|███████▊  | 39/50 [02:17<00:28,  2.62s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 40...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 240
+INFO:root:# successes: 224 (93.3%)
+
+ 80%|████████  | 40/50 [02:20<00:25,  2.58s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 41...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 241
+INFO:root:# successes: 225 (93.4%)
+
+ 82%|████████▏ | 41/50 [02:23<00:24,  2.69s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 42...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 242
+INFO:root:# successes: 226 (93.4%)
+
+ 84%|████████▍ | 42/50 [02:25<00:20,  2.60s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 43...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 243
+INFO:root:# successes: 227 (93.4%)
+
+ 86%|████████▌ | 43/50 [02:30<00:22,  3.15s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 44...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 244
+INFO:root:# successes: 227 (93.0%)
+
+ 88%|████████▊ | 44/50 [02:36<00:25,  4.20s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 45...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 245
+INFO:root:# successes: 228 (93.1%)
+
+ 90%|█████████ | 45/50 [02:39<00:18,  3.66s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 46...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 246
+INFO:root:# successes: 229 (93.1%)
+
+ 92%|█████████▏| 46/50 [02:41<00:13,  3.27s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 47...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 247
+INFO:root:# successes: 230 (93.1%)
+
+ 94%|█████████▍| 47/50 [02:46<00:11,  3.70s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 48...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 248
+INFO:root:# successes: 231 (93.1%)
+
+ 96%|█████████▌| 48/50 [02:51<00:08,  4.14s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 49...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 249
+INFO:root:# successes: 232 (93.2%)
+
+ 98%|█████████▊| 49/50 [02:53<00:03,  3.63s/it][AINFO:root:
+Task: put the bowl on top of the cabinet
+INFO:root:Starting episode 50...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 250
+INFO:root:# successes: 233 (93.2%)
+
+100%|██████████| 50/50 [02:56<00:00,  3.35s/it][A100%|██████████| 50/50 [02:56<00:00,  3.53s/it]
+INFO:root:Current task success rate: 0.860
+INFO:root:Current total success rate: 0.932
+ 50%|█████     | 5/10 [14:35<15:02, 180.44s/it]
+  0%|          | 0/50 [00:00<?, ?it/s][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 251
+INFO:root:# successes: 234 (93.2%)
+
+  2%|▏         | 1/50 [00:12<09:56, 12.16s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 252
+INFO:root:# successes: 235 (93.3%)
+
+  4%|▍         | 2/50 [00:16<06:02,  7.56s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 3...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 253
+INFO:root:# successes: 235 (92.9%)
+
+  6%|▌         | 3/50 [00:23<05:36,  7.15s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 4...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 254
+INFO:root:# successes: 236 (92.9%)
+
+  8%|▊         | 4/50 [00:26<04:28,  5.83s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 5...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 255
+INFO:root:# successes: 236 (92.5%)
+
+ 10%|█         | 5/50 [00:33<04:38,  6.19s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 6...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 256
+INFO:root:# successes: 237 (92.6%)
+
+ 12%|█▏        | 6/50 [00:37<03:59,  5.45s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 7...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 257
+INFO:root:# successes: 238 (92.6%)
+
+ 14%|█▍        | 7/50 [00:42<03:47,  5.28s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 8...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 258
+INFO:root:# successes: 239 (92.6%)
+
+ 16%|█▌        | 8/50 [00:46<03:19,  4.76s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 9...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 259
+INFO:root:# successes: 240 (92.7%)
+
+ 18%|█▊        | 9/50 [00:50<03:09,  4.62s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 10...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 260
+INFO:root:# successes: 241 (92.7%)
+
+ 20%|██        | 10/50 [00:54<02:59,  4.49s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 11...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 261
+INFO:root:# successes: 242 (92.7%)
+
+ 22%|██▏       | 11/50 [01:00<03:07,  4.80s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 12...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 262
+INFO:root:# successes: 242 (92.4%)
+
+ 24%|██▍       | 12/50 [01:07<03:24,  5.39s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 13...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 263
+INFO:root:# successes: 243 (92.4%)
+
+ 26%|██▌       | 13/50 [01:10<03:01,  4.91s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 14...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 264
+INFO:root:# successes: 244 (92.4%)
+
+ 28%|██▊       | 14/50 [01:14<02:47,  4.64s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 15...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 265
+INFO:root:# successes: 244 (92.1%)
+
+ 30%|███       | 15/50 [01:21<03:07,  5.36s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 16...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 266
+INFO:root:# successes: 244 (91.7%)
+
+ 32%|███▏      | 16/50 [01:28<03:16,  5.78s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 17...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 267
+INFO:root:# successes: 245 (91.8%)
+
+ 34%|███▍      | 17/50 [01:32<02:52,  5.21s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 18...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 268
+INFO:root:# successes: 246 (91.8%)
+
+ 36%|███▌      | 18/50 [01:38<02:50,  5.33s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 19...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 269
+INFO:root:# successes: 247 (91.8%)
+
+ 38%|███▊      | 19/50 [01:42<02:31,  4.88s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 20...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 270
+INFO:root:# successes: 248 (91.9%)
+
+ 40%|████      | 20/50 [01:45<02:13,  4.44s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 21...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 271
+INFO:root:# successes: 249 (91.9%)
+
+ 42%|████▏     | 21/50 [01:50<02:15,  4.68s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 22...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 272
+INFO:root:# successes: 250 (91.9%)
+
+ 44%|████▍     | 22/50 [01:54<02:04,  4.44s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 23...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 273
+INFO:root:# successes: 251 (91.9%)
+
+ 46%|████▌     | 23/50 [02:00<02:08,  4.75s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 24...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 274
+INFO:root:# successes: 252 (92.0%)
+
+ 48%|████▊     | 24/50 [02:05<02:12,  5.10s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 25...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 275
+INFO:root:# successes: 252 (91.6%)
+
+ 50%|█████     | 25/50 [02:12<02:18,  5.54s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 26...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 276
+INFO:root:# successes: 253 (91.7%)
+
+ 52%|█████▏    | 26/50 [02:18<02:14,  5.61s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 27...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 277
+INFO:root:# successes: 254 (91.7%)
+
+ 54%|█████▍    | 27/50 [02:23<02:06,  5.51s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 28...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 278
+INFO:root:# successes: 255 (91.7%)
+
+ 56%|█████▌    | 28/50 [02:29<02:00,  5.49s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 29...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 279
+INFO:root:# successes: 256 (91.8%)
+
+ 58%|█████▊    | 29/50 [02:32<01:43,  4.91s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 30...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 280
+INFO:root:# successes: 257 (91.8%)
+
+ 60%|██████    | 30/50 [02:37<01:39,  4.96s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 31...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 281
+INFO:root:# successes: 258 (91.8%)
+
+ 62%|██████▏   | 31/50 [02:41<01:28,  4.66s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 32...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 282
+INFO:root:# successes: 259 (91.8%)
+
+ 64%|██████▍   | 32/50 [02:45<01:18,  4.36s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 33...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 283
+INFO:root:# successes: 260 (91.9%)
+
+ 66%|██████▌   | 33/50 [02:50<01:17,  4.56s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 34...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 284
+INFO:root:# successes: 261 (91.9%)
+
+ 68%|██████▊   | 34/50 [02:55<01:13,  4.60s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 35...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 285
+INFO:root:# successes: 261 (91.6%)
+
+ 70%|███████   | 35/50 [03:01<01:18,  5.22s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 36...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 286
+INFO:root:# successes: 262 (91.6%)
+
+ 72%|███████▏  | 36/50 [03:06<01:12,  5.20s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 37...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 287
+INFO:root:# successes: 262 (91.3%)
+
+ 74%|███████▍  | 37/50 [03:13<01:13,  5.66s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 38...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 288
+INFO:root:# successes: 263 (91.3%)
+
+ 76%|███████▌  | 38/50 [03:17<01:01,  5.10s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 39...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 289
+INFO:root:# successes: 263 (91.0%)
+
+ 78%|███████▊  | 39/50 [03:24<01:02,  5.69s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 40...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 290
+INFO:root:# successes: 264 (91.0%)
+
+ 80%|████████  | 40/50 [03:28<00:51,  5.17s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 41...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 291
+INFO:root:# successes: 265 (91.1%)
+
+ 82%|████████▏ | 41/50 [03:34<00:49,  5.52s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 42...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 292
+INFO:root:# successes: 265 (90.8%)
+
+ 84%|████████▍ | 42/50 [03:41<00:46,  5.84s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 43...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 293
+INFO:root:# successes: 266 (90.8%)
+
+ 86%|████████▌ | 43/50 [03:46<00:40,  5.76s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 44...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 294
+INFO:root:# successes: 266 (90.5%)
+
+ 88%|████████▊ | 44/50 [03:53<00:36,  6.01s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 45...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 295
+INFO:root:# successes: 267 (90.5%)
+
+ 90%|█████████ | 45/50 [03:57<00:27,  5.55s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 46...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 296
+INFO:root:# successes: 268 (90.5%)
+
+ 92%|█████████▏| 46/50 [04:01<00:20,  5.08s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 47...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 297
+INFO:root:# successes: 269 (90.6%)
+
+ 94%|█████████▍| 47/50 [04:06<00:14,  4.79s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 48...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 298
+INFO:root:# successes: 269 (90.3%)
+
+ 96%|█████████▌| 48/50 [04:12<00:10,  5.35s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 49...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 299
+INFO:root:# successes: 270 (90.3%)
+
+ 98%|█████████▊| 49/50 [04:17<00:05,  5.08s/it][AINFO:root:
+Task: push the plate to the front of the stove
+INFO:root:Starting episode 50...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 300
+INFO:root:# successes: 271 (90.3%)
+
+100%|██████████| 50/50 [04:21<00:00,  4.77s/it][A100%|██████████| 50/50 [04:21<00:00,  5.22s/it]
+INFO:root:Current task success rate: 0.760
+INFO:root:Current total success rate: 0.903
+ 60%|██████    | 6/10 [18:57<13:52, 208.11s/it]
+  0%|          | 0/50 [00:00<?, ?it/s][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 301
+INFO:root:# successes: 272 (90.4%)
+
+  2%|▏         | 1/50 [00:10<08:50, 10.83s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 302
+INFO:root:# successes: 273 (90.4%)
+
+  4%|▍         | 2/50 [00:13<04:49,  6.02s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 303
+INFO:root:# successes: 274 (90.4%)
+
+  6%|▌         | 3/50 [00:17<03:58,  5.08s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 4...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 304
+INFO:root:# successes: 275 (90.5%)
+
+  8%|▊         | 4/50 [00:19<03:04,  4.02s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 5...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 305
+INFO:root:# successes: 276 (90.5%)
+
+ 10%|█         | 5/50 [00:22<02:36,  3.49s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 6...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 306
+INFO:root:# successes: 277 (90.5%)
+
+ 12%|█▏        | 6/50 [00:24<02:17,  3.12s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 7...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 307
+INFO:root:# successes: 278 (90.6%)
+
+ 14%|█▍        | 7/50 [00:27<02:06,  2.94s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 8...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 308
+INFO:root:# successes: 279 (90.6%)
+
+ 16%|█▌        | 8/50 [00:29<01:57,  2.81s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 9...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 309
+INFO:root:# successes: 280 (90.6%)
+
+ 18%|█▊        | 9/50 [00:33<02:06,  3.08s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 10...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 310
+INFO:root:# successes: 281 (90.6%)
+
+ 20%|██        | 10/50 [00:36<01:56,  2.92s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 11...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 311
+INFO:root:# successes: 281 (90.4%)
+
+ 22%|██▏       | 11/50 [00:43<02:41,  4.15s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 12...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 312
+INFO:root:# successes: 282 (90.4%)
+
+ 24%|██▍       | 12/50 [00:45<02:18,  3.64s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 13...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 313
+INFO:root:# successes: 283 (90.4%)
+
+ 26%|██▌       | 13/50 [00:48<02:01,  3.29s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 14...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 314
+INFO:root:# successes: 284 (90.4%)
+
+ 28%|██▊       | 14/50 [00:50<01:48,  3.03s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 15...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 315
+INFO:root:# successes: 285 (90.5%)
+
+ 30%|███       | 15/50 [00:52<01:39,  2.85s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 16...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 316
+INFO:root:# successes: 286 (90.5%)
+
+ 32%|███▏      | 16/50 [00:55<01:32,  2.73s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 17...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 317
+INFO:root:# successes: 287 (90.5%)
+
+ 34%|███▍      | 17/50 [00:57<01:26,  2.63s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 18...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 318
+INFO:root:# successes: 288 (90.6%)
+
+ 36%|███▌      | 18/50 [01:00<01:27,  2.75s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 19...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 319
+INFO:root:# successes: 289 (90.6%)
+
+ 38%|███▊      | 19/50 [01:03<01:21,  2.63s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 20...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 320
+INFO:root:# successes: 290 (90.6%)
+
+ 40%|████      | 20/50 [01:05<01:17,  2.59s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 21...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 321
+INFO:root:# successes: 291 (90.7%)
+
+ 42%|████▏     | 21/50 [01:08<01:14,  2.57s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 22...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 322
+INFO:root:# successes: 292 (90.7%)
+
+ 44%|████▍     | 22/50 [01:10<01:13,  2.61s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 23...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 323
+INFO:root:# successes: 292 (90.4%)
+
+ 46%|████▌     | 23/50 [01:18<01:50,  4.08s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 24...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 324
+INFO:root:# successes: 293 (90.4%)
+
+ 48%|████▊     | 24/50 [01:20<01:33,  3.58s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 25...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 325
+INFO:root:# successes: 294 (90.5%)
+
+ 50%|█████     | 25/50 [01:23<01:20,  3.22s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 26...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 326
+INFO:root:# successes: 295 (90.5%)
+
+ 52%|█████▏    | 26/50 [01:25<01:11,  2.98s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 27...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 327
+INFO:root:# successes: 296 (90.5%)
+
+ 54%|█████▍    | 27/50 [01:28<01:05,  2.85s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 28...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 328
+INFO:root:# successes: 297 (90.5%)
+
+ 56%|█████▌    | 28/50 [01:30<00:59,  2.72s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 29...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 329
+INFO:root:# successes: 298 (90.6%)
+
+ 58%|█████▊    | 29/50 [01:33<00:56,  2.67s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 30...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 330
+INFO:root:# successes: 299 (90.6%)
+
+ 60%|██████    | 30/50 [01:35<00:51,  2.58s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 31...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 331
+INFO:root:# successes: 300 (90.6%)
+
+ 62%|██████▏   | 31/50 [01:37<00:48,  2.55s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 32...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 332
+INFO:root:# successes: 301 (90.7%)
+
+ 64%|██████▍   | 32/50 [01:40<00:46,  2.59s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 33...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 333
+INFO:root:# successes: 302 (90.7%)
+
+ 66%|██████▌   | 33/50 [01:43<00:44,  2.62s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 34...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 334
+INFO:root:# successes: 303 (90.7%)
+
+ 68%|██████▊   | 34/50 [01:45<00:40,  2.56s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 35...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 335
+INFO:root:# successes: 304 (90.7%)
+
+ 70%|███████   | 35/50 [01:48<00:37,  2.53s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 36...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 336
+INFO:root:# successes: 305 (90.8%)
+
+ 72%|███████▏  | 36/50 [01:50<00:35,  2.55s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 37...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 337
+INFO:root:# successes: 306 (90.8%)
+
+ 74%|███████▍  | 37/50 [01:53<00:33,  2.56s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 38...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 338
+INFO:root:# successes: 307 (90.8%)
+
+ 76%|███████▌  | 38/50 [01:55<00:30,  2.51s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 39...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 339
+INFO:root:# successes: 308 (90.9%)
+
+ 78%|███████▊  | 39/50 [01:58<00:27,  2.54s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 40...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 340
+INFO:root:# successes: 309 (90.9%)
+
+ 80%|████████  | 40/50 [02:01<00:25,  2.59s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 41...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 341
+INFO:root:# successes: 310 (90.9%)
+
+ 82%|████████▏ | 41/50 [02:03<00:23,  2.57s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 42...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 342
+INFO:root:# successes: 311 (90.9%)
+
+ 84%|████████▍ | 42/50 [02:07<00:22,  2.86s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 43...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 343
+INFO:root:# successes: 312 (91.0%)
+
+ 86%|████████▌ | 43/50 [02:09<00:19,  2.74s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 44...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 344
+INFO:root:# successes: 313 (91.0%)
+
+ 88%|████████▊ | 44/50 [02:11<00:15,  2.64s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 45...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 345
+INFO:root:# successes: 314 (91.0%)
+
+ 90%|█████████ | 45/50 [02:14<00:13,  2.66s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 46...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 346
+INFO:root:# successes: 315 (91.0%)
+
+ 92%|█████████▏| 46/50 [02:17<00:10,  2.60s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 47...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 347
+INFO:root:# successes: 316 (91.1%)
+
+ 94%|█████████▍| 47/50 [02:19<00:07,  2.61s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 48...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 348
+INFO:root:# successes: 316 (90.8%)
+
+ 96%|█████████▌| 48/50 [02:26<00:07,  3.87s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 49...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 349
+INFO:root:# successes: 317 (90.8%)
+
+ 98%|█████████▊| 49/50 [02:29<00:03,  3.46s/it][AINFO:root:
+Task: put the cream cheese in the bowl
+INFO:root:Starting episode 50...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 350
+INFO:root:# successes: 318 (90.9%)
+
+100%|██████████| 50/50 [02:31<00:00,  3.20s/it][A100%|██████████| 50/50 [02:31<00:00,  3.03s/it]
+INFO:root:Current task success rate: 0.940
+INFO:root:Current total success rate: 0.909
+ 70%|███████   | 7/10 [21:29<09:29, 189.84s/it]
+  0%|          | 0/50 [00:00<?, ?it/s][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 351
+INFO:root:# successes: 319 (90.9%)
+
+  2%|▏         | 1/50 [00:13<10:44, 13.16s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 352
+INFO:root:# successes: 320 (90.9%)
+
+  4%|▍         | 2/50 [00:15<05:25,  6.78s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 353
+INFO:root:# successes: 321 (90.9%)
+
+  6%|▌         | 3/50 [00:17<03:40,  4.68s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 4...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 354
+INFO:root:# successes: 322 (91.0%)
+
+  8%|▊         | 4/50 [00:19<02:47,  3.64s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 5...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 355
+INFO:root:# successes: 323 (91.0%)
+
+ 10%|█         | 5/50 [00:21<02:19,  3.11s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 6...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 356
+INFO:root:# successes: 324 (91.0%)
+
+ 12%|█▏        | 6/50 [00:24<02:04,  2.83s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 7...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 357
+INFO:root:# successes: 325 (91.0%)
+
+ 14%|█▍        | 7/50 [00:26<01:51,  2.60s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 8...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 358
+INFO:root:# successes: 326 (91.1%)
+
+ 16%|█▌        | 8/50 [00:28<01:42,  2.43s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 9...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 359
+INFO:root:# successes: 327 (91.1%)
+
+ 18%|█▊        | 9/50 [00:30<01:36,  2.36s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 10...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 360
+INFO:root:# successes: 328 (91.1%)
+
+ 20%|██        | 10/50 [00:32<01:30,  2.27s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 11...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 361
+INFO:root:# successes: 329 (91.1%)
+
+ 22%|██▏       | 11/50 [00:34<01:29,  2.30s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 12...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 362
+INFO:root:# successes: 330 (91.2%)
+
+ 24%|██▍       | 12/50 [00:37<01:24,  2.22s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 13...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 363
+INFO:root:# successes: 331 (91.2%)
+
+ 26%|██▌       | 13/50 [00:39<01:21,  2.21s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 14...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 364
+INFO:root:# successes: 332 (91.2%)
+
+ 28%|██▊       | 14/50 [00:41<01:18,  2.18s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 15...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 365
+INFO:root:# successes: 333 (91.2%)
+
+ 30%|███       | 15/50 [00:43<01:16,  2.20s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 16...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 366
+INFO:root:# successes: 334 (91.3%)
+
+ 32%|███▏      | 16/50 [00:45<01:14,  2.18s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 17...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 367
+INFO:root:# successes: 335 (91.3%)
+
+ 34%|███▍      | 17/50 [00:47<01:12,  2.20s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 18...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 368
+INFO:root:# successes: 336 (91.3%)
+
+ 36%|███▌      | 18/50 [00:50<01:10,  2.21s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 19...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 369
+INFO:root:# successes: 337 (91.3%)
+
+ 38%|███▊      | 19/50 [00:52<01:10,  2.29s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 20...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 370
+INFO:root:# successes: 338 (91.4%)
+
+ 40%|████      | 20/50 [00:54<01:07,  2.24s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 21...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 371
+INFO:root:# successes: 339 (91.4%)
+
+ 42%|████▏     | 21/50 [00:56<01:03,  2.17s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 22...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 372
+INFO:root:# successes: 340 (91.4%)
+
+ 44%|████▍     | 22/50 [00:58<01:00,  2.15s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 23...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 373
+INFO:root:# successes: 341 (91.4%)
+
+ 46%|████▌     | 23/50 [01:01<00:58,  2.15s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 24...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 374
+INFO:root:# successes: 342 (91.4%)
+
+ 48%|████▊     | 24/50 [01:03<00:56,  2.16s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 25...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 375
+INFO:root:# successes: 343 (91.5%)
+
+ 50%|█████     | 25/50 [01:05<00:54,  2.19s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 26...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 376
+INFO:root:# successes: 344 (91.5%)
+
+ 52%|█████▏    | 26/50 [01:07<00:53,  2.21s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 27...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 377
+INFO:root:# successes: 345 (91.5%)
+
+ 54%|█████▍    | 27/50 [01:09<00:50,  2.21s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 28...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 378
+INFO:root:# successes: 346 (91.5%)
+
+ 56%|█████▌    | 28/50 [01:12<00:48,  2.19s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 29...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 379
+INFO:root:# successes: 347 (91.6%)
+
+ 58%|█████▊    | 29/50 [01:14<00:45,  2.15s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 30...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 380
+INFO:root:# successes: 348 (91.6%)
+
+ 60%|██████    | 30/50 [01:16<00:42,  2.14s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 31...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 381
+INFO:root:# successes: 349 (91.6%)
+
+ 62%|██████▏   | 31/50 [01:18<00:41,  2.16s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 32...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 382
+INFO:root:# successes: 350 (91.6%)
+
+ 64%|██████▍   | 32/50 [01:20<00:39,  2.20s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 33...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 383
+INFO:root:# successes: 351 (91.6%)
+
+ 66%|██████▌   | 33/50 [01:23<00:37,  2.23s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 34...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 384
+INFO:root:# successes: 352 (91.7%)
+
+ 68%|██████▊   | 34/50 [01:25<00:35,  2.21s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 35...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 385
+INFO:root:# successes: 353 (91.7%)
+
+ 70%|███████   | 35/50 [01:27<00:33,  2.24s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 36...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 386
+INFO:root:# successes: 354 (91.7%)
+
+ 72%|███████▏  | 36/50 [01:29<00:30,  2.21s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 37...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 387
+INFO:root:# successes: 355 (91.7%)
+
+ 74%|███████▍  | 37/50 [01:31<00:28,  2.15s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 38...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 388
+INFO:root:# successes: 356 (91.8%)
+
+ 76%|███████▌  | 38/50 [01:33<00:25,  2.12s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 39...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 389
+INFO:root:# successes: 357 (91.8%)
+
+ 78%|███████▊  | 39/50 [01:35<00:22,  2.09s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 40...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 390
+INFO:root:# successes: 358 (91.8%)
+
+ 80%|████████  | 40/50 [01:37<00:21,  2.10s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 41...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 391
+INFO:root:# successes: 359 (91.8%)
+
+ 82%|████████▏ | 41/50 [01:40<00:18,  2.10s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 42...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 392
+INFO:root:# successes: 360 (91.8%)
+
+ 84%|████████▍ | 42/50 [01:42<00:17,  2.19s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 43...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 393
+INFO:root:# successes: 361 (91.9%)
+
+ 86%|████████▌ | 43/50 [01:44<00:14,  2.14s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 44...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 394
+INFO:root:# successes: 362 (91.9%)
+
+ 88%|████████▊ | 44/50 [01:46<00:12,  2.16s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 45...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 395
+INFO:root:# successes: 363 (91.9%)
+
+ 90%|█████████ | 45/50 [01:48<00:10,  2.12s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 46...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 396
+INFO:root:# successes: 364 (91.9%)
+
+ 92%|█████████▏| 46/50 [01:50<00:08,  2.11s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 47...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 397
+INFO:root:# successes: 365 (91.9%)
+
+ 94%|█████████▍| 47/50 [01:52<00:06,  2.15s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 48...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 398
+INFO:root:# successes: 366 (92.0%)
+
+ 96%|█████████▌| 48/50 [01:55<00:04,  2.17s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 49...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 399
+INFO:root:# successes: 366 (91.7%)
+
+ 98%|█████████▊| 49/50 [02:02<00:03,  3.66s/it][AINFO:root:
+Task: turn on the stove
+INFO:root:Starting episode 50...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 400
+INFO:root:# successes: 367 (91.8%)
+
+100%|██████████| 50/50 [02:04<00:00,  3.24s/it][A100%|██████████| 50/50 [02:04<00:00,  2.49s/it]
+INFO:root:Current task success rate: 0.980
+INFO:root:Current total success rate: 0.917
+ 80%|████████  | 8/10 [23:35<05:38, 169.25s/it]
+  0%|          | 0/50 [00:00<?, ?it/s][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 401
+INFO:root:# successes: 368 (91.8%)
+
+  2%|▏         | 1/50 [00:08<07:20,  8.99s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 402
+INFO:root:# successes: 369 (91.8%)
+
+  4%|▍         | 2/50 [00:11<04:14,  5.30s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 403
+INFO:root:# successes: 370 (91.8%)
+
+  6%|▌         | 3/50 [00:14<03:04,  3.93s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 4...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 404
+INFO:root:# successes: 371 (91.8%)
+
+  8%|▊         | 4/50 [00:16<02:30,  3.27s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 5...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 405
+INFO:root:# successes: 372 (91.9%)
+
+ 10%|█         | 5/50 [00:18<02:09,  2.88s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 6...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 406
+INFO:root:# successes: 373 (91.9%)
+
+ 12%|█▏        | 6/50 [00:20<02:01,  2.75s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 7...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 407
+INFO:root:# successes: 374 (91.9%)
+
+ 14%|█▍        | 7/50 [00:23<01:51,  2.59s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 8...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 408
+INFO:root:# successes: 375 (91.9%)
+
+ 16%|█▌        | 8/50 [00:25<01:45,  2.51s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 9...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 409
+INFO:root:# successes: 376 (91.9%)
+
+ 18%|█▊        | 9/50 [00:27<01:40,  2.46s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 10...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 410
+INFO:root:# successes: 377 (92.0%)
+
+ 20%|██        | 10/50 [00:30<01:35,  2.38s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 11...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 411
+INFO:root:# successes: 378 (92.0%)
+
+ 22%|██▏       | 11/50 [00:32<01:32,  2.37s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 12...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 412
+INFO:root:# successes: 379 (92.0%)
+
+ 24%|██▍       | 12/50 [00:34<01:28,  2.34s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 13...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 413
+INFO:root:# successes: 380 (92.0%)
+
+ 26%|██▌       | 13/50 [00:37<01:27,  2.37s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 14...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 414
+INFO:root:# successes: 381 (92.0%)
+
+ 28%|██▊       | 14/50 [00:39<01:27,  2.42s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 15...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 415
+INFO:root:# successes: 382 (92.0%)
+
+ 30%|███       | 15/50 [00:42<01:31,  2.61s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 16...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 416
+INFO:root:# successes: 383 (92.1%)
+
+ 32%|███▏      | 16/50 [00:45<01:26,  2.54s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 17...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 417
+INFO:root:# successes: 384 (92.1%)
+
+ 34%|███▍      | 17/50 [00:47<01:22,  2.49s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 18...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 418
+INFO:root:# successes: 385 (92.1%)
+
+ 36%|███▌      | 18/50 [00:49<01:17,  2.44s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 19...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 419
+INFO:root:# successes: 386 (92.1%)
+
+ 38%|███▊      | 19/50 [00:52<01:15,  2.44s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 20...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 420
+INFO:root:# successes: 387 (92.1%)
+
+ 40%|████      | 20/50 [00:54<01:12,  2.41s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 21...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 421
+INFO:root:# successes: 388 (92.2%)
+
+ 42%|████▏     | 21/50 [00:56<01:09,  2.38s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 22...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 422
+INFO:root:# successes: 389 (92.2%)
+
+ 44%|████▍     | 22/50 [00:59<01:06,  2.36s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 23...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 423
+INFO:root:# successes: 390 (92.2%)
+
+ 46%|████▌     | 23/50 [01:01<01:03,  2.34s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 24...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 424
+INFO:root:# successes: 391 (92.2%)
+
+ 48%|████▊     | 24/50 [01:03<01:01,  2.35s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 25...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 425
+INFO:root:# successes: 392 (92.2%)
+
+ 50%|█████     | 25/50 [01:06<00:59,  2.37s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 26...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 426
+INFO:root:# successes: 393 (92.3%)
+
+ 52%|█████▏    | 26/50 [01:09<01:03,  2.63s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 27...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 427
+INFO:root:# successes: 394 (92.3%)
+
+ 54%|█████▍    | 27/50 [01:11<00:58,  2.54s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 28...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 428
+INFO:root:# successes: 395 (92.3%)
+
+ 56%|█████▌    | 28/50 [01:14<00:54,  2.50s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 29...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 429
+INFO:root:# successes: 396 (92.3%)
+
+ 58%|█████▊    | 29/50 [01:16<00:51,  2.45s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 30...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 430
+INFO:root:# successes: 397 (92.3%)
+
+ 60%|██████    | 30/50 [01:19<00:48,  2.43s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 31...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 431
+INFO:root:# successes: 398 (92.3%)
+
+ 62%|██████▏   | 31/50 [01:21<00:45,  2.40s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 32...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 432
+INFO:root:# successes: 399 (92.4%)
+
+ 64%|██████▍   | 32/50 [01:23<00:43,  2.44s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 33...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 433
+INFO:root:# successes: 400 (92.4%)
+
+ 66%|██████▌   | 33/50 [01:26<00:41,  2.43s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 34...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 434
+INFO:root:# successes: 401 (92.4%)
+
+ 68%|██████▊   | 34/50 [01:28<00:38,  2.41s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 35...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 435
+INFO:root:# successes: 402 (92.4%)
+
+ 70%|███████   | 35/50 [01:31<00:36,  2.42s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 36...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 436
+INFO:root:# successes: 403 (92.4%)
+
+ 72%|███████▏  | 36/50 [01:33<00:34,  2.43s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 37...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 437
+INFO:root:# successes: 404 (92.4%)
+
+ 74%|███████▍  | 37/50 [01:35<00:31,  2.40s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 38...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 438
+INFO:root:# successes: 405 (92.5%)
+
+ 76%|███████▌  | 38/50 [01:38<00:29,  2.46s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 39...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 439
+INFO:root:# successes: 406 (92.5%)
+
+ 78%|███████▊  | 39/50 [01:40<00:26,  2.45s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 40...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 440
+INFO:root:# successes: 407 (92.5%)
+
+ 80%|████████  | 40/50 [01:43<00:23,  2.39s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 41...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 441
+INFO:root:# successes: 408 (92.5%)
+
+ 82%|████████▏ | 41/50 [01:45<00:21,  2.34s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 42...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 442
+INFO:root:# successes: 409 (92.5%)
+
+ 84%|████████▍ | 42/50 [01:47<00:18,  2.33s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 43...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 443
+INFO:root:# successes: 410 (92.6%)
+
+ 86%|████████▌ | 43/50 [01:49<00:15,  2.28s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 44...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 444
+INFO:root:# successes: 411 (92.6%)
+
+ 88%|████████▊ | 44/50 [01:52<00:13,  2.30s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 45...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 445
+INFO:root:# successes: 412 (92.6%)
+
+ 90%|█████████ | 45/50 [01:54<00:11,  2.31s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 46...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 446
+INFO:root:# successes: 413 (92.6%)
+
+ 92%|█████████▏| 46/50 [01:56<00:09,  2.31s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 47...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 447
+INFO:root:# successes: 414 (92.6%)
+
+ 94%|█████████▍| 47/50 [01:59<00:07,  2.36s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 48...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 448
+INFO:root:# successes: 415 (92.6%)
+
+ 96%|█████████▌| 48/50 [02:01<00:04,  2.36s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 49...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 449
+INFO:root:# successes: 416 (92.7%)
+
+ 98%|█████████▊| 49/50 [02:03<00:02,  2.32s/it][AINFO:root:
+Task: put the bowl on the plate
+INFO:root:Starting episode 50...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 450
+INFO:root:# successes: 417 (92.7%)
+
+100%|██████████| 50/50 [02:06<00:00,  2.40s/it][A100%|██████████| 50/50 [02:06<00:00,  2.53s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 0.927
+ 90%|█████████ | 9/10 [25:42<02:36, 156.06s/it]
+  0%|          | 0/50 [00:00<?, ?it/s][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 1...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 451
+INFO:root:# successes: 417 (92.5%)
+
+  2%|▏         | 1/50 [00:13<10:57, 13.42s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 452
+INFO:root:# successes: 418 (92.5%)
+
+  4%|▍         | 2/50 [00:17<06:21,  7.94s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 453
+INFO:root:# successes: 419 (92.5%)
+
+  6%|▌         | 3/50 [00:21<04:44,  6.05s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 4...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 454
+INFO:root:# successes: 420 (92.5%)
+
+  8%|▊         | 4/50 [00:24<03:50,  5.02s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 5...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 455
+INFO:root:# successes: 420 (92.3%)
+
+ 10%|█         | 5/50 [00:31<04:18,  5.75s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 6...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 456
+INFO:root:# successes: 420 (92.1%)
+
+ 12%|█▏        | 6/50 [00:39<04:38,  6.33s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 7...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 457
+INFO:root:# successes: 421 (92.1%)
+
+ 14%|█▍        | 7/50 [00:42<03:55,  5.48s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 8...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 458
+INFO:root:# successes: 422 (92.1%)
+
+ 16%|█▌        | 8/50 [00:46<03:21,  4.81s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 9...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 459
+INFO:root:# successes: 423 (92.2%)
+
+ 18%|█▊        | 9/50 [00:49<02:56,  4.32s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 10...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 460
+INFO:root:# successes: 424 (92.2%)
+
+ 20%|██        | 10/50 [00:52<02:37,  3.93s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 11...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 461
+INFO:root:# successes: 425 (92.2%)
+
+ 22%|██▏       | 11/50 [00:55<02:26,  3.75s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 12...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 462
+INFO:root:# successes: 425 (92.0%)
+
+ 24%|██▍       | 12/50 [01:03<03:03,  4.83s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 13...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 463
+INFO:root:# successes: 426 (92.0%)
+
+ 26%|██▌       | 13/50 [01:06<02:45,  4.47s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 14...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 464
+INFO:root:# successes: 427 (92.0%)
+
+ 28%|██▊       | 14/50 [01:10<02:31,  4.21s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 15...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 465
+INFO:root:# successes: 428 (92.0%)
+
+ 30%|███       | 15/50 [01:13<02:15,  3.86s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 16...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 466
+INFO:root:# successes: 429 (92.1%)
+
+ 32%|███▏      | 16/50 [01:16<02:02,  3.60s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 17...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 467
+INFO:root:# successes: 430 (92.1%)
+
+ 34%|███▍      | 17/50 [01:19<01:56,  3.52s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 18...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 468
+INFO:root:# successes: 431 (92.1%)
+
+ 36%|███▌      | 18/50 [01:23<01:50,  3.47s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 19...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 469
+INFO:root:# successes: 432 (92.1%)
+
+ 38%|███▊      | 19/50 [01:26<01:48,  3.49s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 20...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 470
+INFO:root:# successes: 433 (92.1%)
+
+ 40%|████      | 20/50 [01:30<01:48,  3.61s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 21...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 471
+INFO:root:# successes: 434 (92.1%)
+
+ 42%|████▏     | 21/50 [01:33<01:41,  3.50s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 22...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 472
+INFO:root:# successes: 435 (92.2%)
+
+ 44%|████▍     | 22/50 [01:37<01:40,  3.58s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 23...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 473
+INFO:root:# successes: 436 (92.2%)
+
+ 46%|████▌     | 23/50 [01:41<01:34,  3.51s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 24...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 474
+INFO:root:# successes: 437 (92.2%)
+
+ 48%|████▊     | 24/50 [01:44<01:28,  3.41s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 25...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 475
+INFO:root:# successes: 438 (92.2%)
+
+ 50%|█████     | 25/50 [01:47<01:23,  3.36s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 26...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 476
+INFO:root:# successes: 438 (92.0%)
+
+ 52%|█████▏    | 26/50 [01:54<01:48,  4.52s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 27...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 477
+INFO:root:# successes: 439 (92.0%)
+
+ 54%|█████▍    | 27/50 [01:58<01:36,  4.20s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 28...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 478
+INFO:root:# successes: 440 (92.1%)
+
+ 56%|█████▌    | 28/50 [02:01<01:28,  4.02s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 29...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 479
+INFO:root:# successes: 441 (92.1%)
+
+ 58%|█████▊    | 29/50 [02:05<01:23,  3.96s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 30...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 480
+INFO:root:# successes: 442 (92.1%)
+
+ 60%|██████    | 30/50 [02:09<01:18,  3.94s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 31...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 481
+INFO:root:# successes: 443 (92.1%)
+
+ 62%|██████▏   | 31/50 [02:12<01:10,  3.69s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 32...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 482
+INFO:root:# successes: 444 (92.1%)
+
+ 64%|██████▍   | 32/50 [02:15<01:04,  3.60s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 33...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 483
+INFO:root:# successes: 445 (92.1%)
+
+ 66%|██████▌   | 33/50 [02:18<00:57,  3.40s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 34...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 484
+INFO:root:# successes: 445 (91.9%)
+
+ 68%|██████▊   | 34/50 [02:26<01:13,  4.60s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 35...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 485
+INFO:root:# successes: 446 (92.0%)
+
+ 70%|███████   | 35/50 [02:33<01:18,  5.26s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 36...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 486
+INFO:root:# successes: 447 (92.0%)
+
+ 72%|███████▏  | 36/50 [02:36<01:05,  4.66s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 37...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 487
+INFO:root:# successes: 448 (92.0%)
+
+ 74%|███████▍  | 37/50 [02:40<00:57,  4.40s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 38...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 488
+INFO:root:# successes: 449 (92.0%)
+
+ 76%|███████▌  | 38/50 [02:44<00:51,  4.28s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 39...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 489
+INFO:root:# successes: 450 (92.0%)
+
+ 78%|███████▊  | 39/50 [02:47<00:43,  3.95s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 40...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 490
+INFO:root:# successes: 451 (92.0%)
+
+ 80%|████████  | 40/50 [02:50<00:37,  3.77s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 41...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 491
+INFO:root:# successes: 452 (92.1%)
+
+ 82%|████████▏ | 41/50 [02:54<00:32,  3.66s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 42...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 492
+INFO:root:# successes: 453 (92.1%)
+
+ 84%|████████▍ | 42/50 [02:57<00:29,  3.68s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 43...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 493
+INFO:root:# successes: 454 (92.1%)
+
+ 86%|████████▌ | 43/50 [03:02<00:27,  3.88s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 44...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 494
+INFO:root:# successes: 455 (92.1%)
+
+ 88%|████████▊ | 44/50 [03:05<00:22,  3.79s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 45...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 495
+INFO:root:# successes: 456 (92.1%)
+
+ 90%|█████████ | 45/50 [03:09<00:18,  3.79s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 46...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 496
+INFO:root:# successes: 457 (92.1%)
+
+ 92%|█████████▏| 46/50 [03:12<00:14,  3.68s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 47...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 497
+INFO:root:# successes: 458 (92.2%)
+
+ 94%|█████████▍| 47/50 [03:16<00:11,  3.69s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 48...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 498
+INFO:root:# successes: 459 (92.2%)
+
+ 96%|█████████▌| 48/50 [03:20<00:07,  3.77s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 49...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 499
+INFO:root:# successes: 460 (92.2%)
+
+ 98%|█████████▊| 49/50 [03:24<00:03,  3.72s/it][AINFO:root:
+Task: put the wine bottle on the rack
+INFO:root:Starting episode 50...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 500
+INFO:root:# successes: 461 (92.2%)
+
+100%|██████████| 50/50 [03:27<00:00,  3.65s/it][A100%|██████████| 50/50 [03:27<00:00,  4.15s/it]
+INFO:root:Current task success rate: 0.880
+INFO:root:Current total success rate: 0.922
+100%|██████████| 10/10 [29:10<00:00, 172.18s/it]100%|██████████| 10/10 [29:10<00:00, 175.05s/it]
+INFO:root:Total success rate: 0.922
+INFO:root:Total episodes: 500
+Exception ignored in: <function MjRenderContext.__del__ at 0x2b1295c76e50>
+Traceback (most recent call last):
+  File "/opt/venv-client/lib/python3.8/site-packages/robosuite/utils/binding_utils.py", line 199, in __del__
+    self.gl_ctx.free()
+  File "/opt/venv-client/lib/python3.8/site-packages/robosuite/renderers/context/egl_context.py", line 149, in free
+    EGL.eglMakeCurrent(EGL_DISPLAY, EGL.EGL_NO_SURFACE, EGL.EGL_NO_SURFACE, EGL.EGL_NO_CONTEXT)
+  File "/opt/venv-client/lib/python3.8/site-packages/OpenGL/error.py", line 230, in glCheckError
+    raise self._errorClass(
+OpenGL.raw.EGL._errors.EGLError: EGLError(
+	err = EGL_NOT_INITIALIZED,
+	baseOperation = eglMakeCurrent,
+	cArguments = (
+		<OpenGL._opaque.EGLDisplay_pointer object at 0x2b12a633d4c0>,
+		<OpenGL._opaque.EGLSurface_pointer object at 0x2b1295bcbbc0>,
+		<OpenGL._opaque.EGLSurface_pointer object at 0x2b1295bcbbc0>,
+		<OpenGL._opaque.EGLContext_pointer object at 0x2b1295bcbc40>,
+	),
+	result = 0
+)
+Exception ignored in: <function EGLGLContext.__del__ at 0x2b1295c76ca0>
+Traceback (most recent call last):
+  File "/opt/venv-client/lib/python3.8/site-packages/robosuite/renderers/context/egl_context.py", line 155, in __del__
+    self.free()
+  File "/opt/venv-client/lib/python3.8/site-packages/robosuite/renderers/context/egl_context.py", line 149, in free
+    EGL.eglMakeCurrent(EGL_DISPLAY, EGL.EGL_NO_SURFACE, EGL.EGL_NO_SURFACE, EGL.EGL_NO_CONTEXT)
+  File "/opt/venv-client/lib/python3.8/site-packages/OpenGL/error.py", line 230, in glCheckError
+    raise self._errorClass(
+OpenGL.raw.EGL._errors.EGLError: EGLError(
+	err = EGL_NOT_INITIALIZED,
+	baseOperation = eglMakeCurrent,
+	cArguments = (
+		<OpenGL._opaque.EGLDisplay_pointer object at 0x2b12a633d4c0>,
+		<OpenGL._opaque.EGLSurface_pointer object at 0x2b1295bcbbc0>,
+		<OpenGL._opaque.EGLSurface_pointer object at 0x2b1295bcbbc0>,
+		<OpenGL._opaque.EGLContext_pointer object at 0x2b1295bcbc40>,
+	),
+	result = 0
+)

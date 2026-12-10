@@ -1,0 +1,1 @@
+uv run python tools/publish_episodes.py logs/20261210-1809-full --upload 

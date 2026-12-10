@@ -1,0 +1,2982 @@
+[
+  {
+    "shard_id": "paired__libero_spatial",
+    "call_id": "fc-01M9GJB0QZ3CDFWAQ7FECGFAN5",
+    "wall_s": 1996.8,
+    "error": null,
+    "result": {
+      "spec": {
+        "run_id": "20261210-1809-full",
+        "seed": 7,
+        "server_timeout_s": 1800,
+        "client_timeout_s": {
+          "compiled": 6000,
+          "triton": 6000
+        },
+        "restore_cache": true,
+        "restore_set": "smoke",
+        "save_cache": false,
+        "shard_id": "paired__libero_spatial",
+        "kind": "paired",
+        "suite": "libero_spatial",
+        "settings": {
+          "tau_radius": 0.15,
+          "t_list": [
+            0.1,
+            0.05
+          ],
+          "periodic_full_every_n_draft_rounds": 0,
+          "enable_gripper_verify": true,
+          "enable_gripper_post_verify": true
+        },
+        "methods": [
+          {
+            "name": "torch",
+            "backend": "compiled",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          {
+            "name": "triton",
+            "backend": "triton",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          {
+            "name": "flash",
+            "backend": "compiled",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          {
+            "name": "flash_triton",
+            "backend": "triton",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          }
+        ],
+        "diagnostics": [],
+        "tasks": "0,5",
+        "trials": 50
+      },
+      "attempt_dir": "attempt-1",
+      "started": "2026-12-10T18:10:32+00:00",
+      "methods": {
+        "torch": {
+          "method": {
+            "name": "torch",
+            "backend": "compiled",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/torch/draft_libero_spatial --draft-checkpoint /ckpts/drafts/draft_libero_spatial.pt --task-suite-name libero_spatial --backend compiled --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 0 --enable-gripper-verify --enable-gripper-post-verify --force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T18:10:38+00:00",
+          "gpu_before": "7 MiB, 210 MHz, 405 MHz, 34.62, 46.44 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 1924,
+              "/tmp/cache/triton": 11806
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 1924,
+              "/tmp/cache/triton": 11806
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 0,
+              "/tmp/cache/triton": 0
+            }
+          },
+          "server_startup_s": 84.06,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T18:12:02+00:00",
+            "exit": 0,
+            "seconds": 382.28,
+            "end": "2026-12-10T18:18:24+00:00"
+          },
+          "gpu_after": "8448 MiB, 2520 MHz, 9001 MHz, 37.57, 99.70 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 466.59,
+          "end": "2026-12-10T18:18:24+00:00"
+        },
+        "triton": {
+          "method": {
+            "name": "triton",
+            "backend": "triton",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/triton/draft_libero_spatial --draft-checkpoint /ckpts/drafts/draft_libero_spatial.pt --task-suite-name libero_spatial --backend triton --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 0 --enable-gripper-verify --enable-gripper-post-verify --force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T18:18:28+00:00",
+          "gpu_before": "7 MiB, 255 MHz, 9001 MHz, 36.07, 60.81 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 1924,
+              "/tmp/cache/triton": 11806
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 1928,
+              "/tmp/cache/triton": 11870
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 4,
+              "/tmp/cache/triton": 64
+            }
+          },
+          "server_startup_s": 16.01,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T18:18:45+00:00",
+            "exit": 0,
+            "seconds": 352.34,
+            "end": "2026-12-10T18:24:37+00:00"
+          },
+          "gpu_after": "6802 MiB, 2520 MHz, 9001 MHz, 37.34, 86.35 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 368.49,
+          "end": "2026-12-10T18:24:37+00:00"
+        },
+        "flash": {
+          "method": {
+            "name": "flash",
+            "backend": "compiled",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/flash/draft_libero_spatial --draft-checkpoint /ckpts/drafts/draft_libero_spatial.pt --task-suite-name libero_spatial --backend compiled --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 0 --enable-gripper-verify --enable-gripper-post-verify --no-force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T18:24:41+00:00",
+          "gpu_before": "7 MiB, 330 MHz, 9001 MHz, 36.09, 60.89 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 1928,
+              "/tmp/cache/triton": 11870
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 1928,
+              "/tmp/cache/triton": 11870
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 0,
+              "/tmp/cache/triton": 0
+            }
+          },
+          "server_startup_s": 126.07,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T18:26:47+00:00",
+            "exit": 0,
+            "seconds": 402.65,
+            "end": "2026-12-10T18:33:30+00:00"
+          },
+          "gpu_after": "8534 MiB, 2520 MHz, 9001 MHz, 36.61, 81.38 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 528.98,
+          "end": "2026-12-10T18:33:30+00:00"
+        },
+        "flash_triton": {
+          "method": {
+            "name": "flash_triton",
+            "backend": "triton",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/flash_triton/draft_libero_spatial --draft-checkpoint /ckpts/drafts/draft_libero_spatial.pt --task-suite-name libero_spatial --backend triton --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 0 --enable-gripper-verify --enable-gripper-post-verify --no-force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T18:33:35+00:00",
+          "gpu_before": "7 MiB, 210 MHz, 405 MHz, 35.14, 46.94 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 1928,
+              "/tmp/cache/triton": 11870
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 1928,
+              "/tmp/cache/triton": 11947
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 0,
+              "/tmp/cache/triton": 77
+            }
+          },
+          "server_startup_s": 164.09,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T18:36:19+00:00",
+            "exit": 0,
+            "seconds": 375.93,
+            "end": "2026-12-10T18:42:35+00:00"
+          },
+          "gpu_after": "6430 MiB, 2520 MHz, 9001 MHz, 36.59, 93.76 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 540.23,
+          "end": "2026-12-10T18:42:35+00:00"
+        }
+      },
+      "cache": {
+        "restored": {
+          "torchinductor_cache_dir-compiled.tgz": true,
+          "torchinductor_cache_dir-triton.tgz": true,
+          "triton_cache_dir-compiled.tgz": true,
+          "triton_cache_dir-triton.tgz": true
+        },
+        "files_after_restore": {
+          "/tmp/cache/inductor": 1924,
+          "/tmp/cache/triton": 11806
+        }
+      },
+      "cache_saved": {},
+      "container_s": 1927.22,
+      "finished": "2026-12-10T18:42:39+00:00"
+    }
+  },
+  {
+    "shard_id": "paired__libero_object",
+    "call_id": "fc-01M9GJB0TZC0GXB2DC1TK1P3G3",
+    "wall_s": 1885.5,
+    "error": null,
+    "result": {
+      "spec": {
+        "run_id": "20261210-1809-full",
+        "seed": 7,
+        "server_timeout_s": 1800,
+        "client_timeout_s": {
+          "compiled": 6000,
+          "triton": 6000
+        },
+        "restore_cache": true,
+        "restore_set": "smoke",
+        "save_cache": false,
+        "shard_id": "paired__libero_object",
+        "kind": "paired",
+        "suite": "libero_object",
+        "settings": {
+          "tau_radius": 0.15,
+          "t_list": [
+            0.1,
+            0.05
+          ],
+          "periodic_full_every_n_draft_rounds": 0,
+          "enable_gripper_verify": false,
+          "enable_gripper_post_verify": false
+        },
+        "methods": [
+          {
+            "name": "triton",
+            "backend": "triton",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          {
+            "name": "flash",
+            "backend": "compiled",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          {
+            "name": "flash_triton",
+            "backend": "triton",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          {
+            "name": "torch",
+            "backend": "compiled",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          }
+        ],
+        "diagnostics": [],
+        "tasks": "0,5",
+        "trials": 50
+      },
+      "attempt_dir": "attempt-1",
+      "started": "2026-12-10T18:10:32+00:00",
+      "methods": {
+        "triton": {
+          "method": {
+            "name": "triton",
+            "backend": "triton",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/triton/draft_libero_object --draft-checkpoint /ckpts/drafts/draft_libero_object.pt --task-suite-name libero_object --backend triton --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 0 --no-enable-gripper-verify --no-enable-gripper-post-verify --force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T18:10:38+00:00",
+          "gpu_before": "3 MiB, 210 MHz, 405 MHz, 32.33, 33.23 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 1924,
+              "/tmp/cache/triton": 11806
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 1932,
+              "/tmp/cache/triton": 11897
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 8,
+              "/tmp/cache/triton": 91
+            }
+          },
+          "server_startup_s": 16.01,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T18:10:54+00:00",
+            "exit": 0,
+            "seconds": 396.13,
+            "end": "2026-12-10T18:17:30+00:00"
+          },
+          "gpu_after": "6729 MiB, 2520 MHz, 9001 MHz, 37.77, 91.34 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 412.3,
+          "end": "2026-12-10T18:17:30+00:00"
+        },
+        "flash": {
+          "method": {
+            "name": "flash",
+            "backend": "compiled",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/flash/draft_libero_object --draft-checkpoint /ckpts/drafts/draft_libero_object.pt --task-suite-name libero_object --backend compiled --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 0 --no-enable-gripper-verify --no-enable-gripper-post-verify --no-force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T18:17:33+00:00",
+          "gpu_before": "3 MiB, 420 MHz, 9001 MHz, 36.67, 63.55 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 1932,
+              "/tmp/cache/triton": 11897
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 2024,
+              "/tmp/cache/triton": 13097
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 92,
+              "/tmp/cache/triton": 1200
+            }
+          },
+          "server_startup_s": 82.05,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T18:18:56+00:00",
+            "exit": 0,
+            "seconds": 446.39,
+            "end": "2026-12-10T18:26:22+00:00"
+          },
+          "gpu_after": "8631 MiB, 2520 MHz, 9001 MHz, 36.64, 95.32 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 528.7,
+          "end": "2026-12-10T18:26:22+00:00"
+        },
+        "flash_triton": {
+          "method": {
+            "name": "flash_triton",
+            "backend": "triton",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/flash_triton/draft_libero_object --draft-checkpoint /ckpts/drafts/draft_libero_object.pt --task-suite-name libero_object --backend triton --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 0 --no-enable-gripper-verify --no-enable-gripper-post-verify --no-force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T18:26:27+00:00",
+          "gpu_before": "3 MiB, 210 MHz, 405 MHz, 35.08, 47.09 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 2024,
+              "/tmp/cache/triton": 13097
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 2024,
+              "/tmp/cache/triton": 13181
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 0,
+              "/tmp/cache/triton": 84
+            }
+          },
+          "server_startup_s": 14.01,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T18:26:41+00:00",
+            "exit": 0,
+            "seconds": 340.57,
+            "end": "2026-12-10T18:32:21+00:00"
+          },
+          "gpu_after": "6375 MiB, 2520 MHz, 9001 MHz, 36.18, 90.82 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 354.77,
+          "end": "2026-12-10T18:32:22+00:00"
+        },
+        "torch": {
+          "method": {
+            "name": "torch",
+            "backend": "compiled",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/torch/draft_libero_object --draft-checkpoint /ckpts/drafts/draft_libero_object.pt --task-suite-name libero_object --backend compiled --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 0 --no-enable-gripper-verify --no-enable-gripper-post-verify --force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T18:32:26+00:00",
+          "gpu_before": "3 MiB, 255 MHz, 9001 MHz, 35.00, 60.72 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 2024,
+              "/tmp/cache/triton": 13181
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 2024,
+              "/tmp/cache/triton": 13181
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 0,
+              "/tmp/cache/triton": 0
+            }
+          },
+          "server_startup_s": 82.05,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T18:33:48+00:00",
+            "exit": 0,
+            "seconds": 426.16,
+            "end": "2026-12-10T18:40:54+00:00"
+          },
+          "gpu_after": "8445 MiB, 2520 MHz, 9001 MHz, 37.95, 81.28 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 508.47,
+          "end": "2026-12-10T18:40:54+00:00"
+        }
+      },
+      "cache": {
+        "restored": {
+          "torchinductor_cache_dir-compiled.tgz": true,
+          "torchinductor_cache_dir-triton.tgz": true,
+          "triton_cache_dir-compiled.tgz": true,
+          "triton_cache_dir-triton.tgz": true
+        },
+        "files_after_restore": {
+          "/tmp/cache/inductor": 1924,
+          "/tmp/cache/triton": 11806
+        }
+      },
+      "cache_saved": {},
+      "container_s": 1826.38,
+      "finished": "2026-12-10T18:40:59+00:00"
+    }
+  },
+  {
+    "shard_id": "paired__libero_goal",
+    "call_id": "fc-01M9GJB0YE8F8SZ4PSJVJKF19W",
+    "wall_s": 2028.4,
+    "error": null,
+    "result": {
+      "spec": {
+        "run_id": "20261210-1809-full",
+        "seed": 7,
+        "server_timeout_s": 1800,
+        "client_timeout_s": {
+          "compiled": 6000,
+          "triton": 6000
+        },
+        "restore_cache": true,
+        "restore_set": "smoke",
+        "save_cache": false,
+        "shard_id": "paired__libero_goal",
+        "kind": "paired",
+        "suite": "libero_goal",
+        "settings": {
+          "tau_radius": 0.15,
+          "t_list": [
+            0.1,
+            0.05
+          ],
+          "periodic_full_every_n_draft_rounds": 4,
+          "enable_gripper_verify": true,
+          "enable_gripper_post_verify": true
+        },
+        "methods": [
+          {
+            "name": "flash",
+            "backend": "compiled",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          {
+            "name": "flash_triton",
+            "backend": "triton",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          {
+            "name": "torch",
+            "backend": "compiled",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          {
+            "name": "triton",
+            "backend": "triton",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          }
+        ],
+        "diagnostics": [],
+        "tasks": "0,5",
+        "trials": 50
+      },
+      "attempt_dir": "attempt-1",
+      "started": "2026-12-10T18:10:34+00:00",
+      "methods": {
+        "flash": {
+          "method": {
+            "name": "flash",
+            "backend": "compiled",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/flash/draft_libero_goal --draft-checkpoint /ckpts/drafts/draft_libero_goal.pt --task-suite-name libero_goal --backend compiled --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 4 --enable-gripper-verify --enable-gripper-post-verify --no-force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T18:10:40+00:00",
+          "gpu_before": "3 MiB, 375 MHz, 405 MHz, 32.04, 62.95 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 1924,
+              "/tmp/cache/triton": 11806
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 1924,
+              "/tmp/cache/triton": 11806
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 0,
+              "/tmp/cache/triton": 0
+            }
+          },
+          "server_startup_s": 86.05,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T18:12:06+00:00",
+            "exit": 0,
+            "seconds": 486.36,
+            "end": "2026-12-10T18:20:12+00:00"
+          },
+          "gpu_after": "8531 MiB, 2520 MHz, 9001 MHz, 36.93, 85.29 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 572.66,
+          "end": "2026-12-10T18:20:13+00:00"
+        },
+        "flash_triton": {
+          "method": {
+            "name": "flash_triton",
+            "backend": "triton",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/flash_triton/draft_libero_goal --draft-checkpoint /ckpts/drafts/draft_libero_goal.pt --task-suite-name libero_goal --backend triton --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 4 --enable-gripper-verify --enable-gripper-post-verify --no-force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T18:20:17+00:00",
+          "gpu_before": "3 MiB, 330 MHz, 9001 MHz, 35.57, 60.13 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 1924,
+              "/tmp/cache/triton": 11806
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 1936,
+              "/tmp/cache/triton": 12115
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 12,
+              "/tmp/cache/triton": 309
+            }
+          },
+          "server_startup_s": 18.01,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T18:20:35+00:00",
+            "exit": 0,
+            "seconds": 438.32,
+            "end": "2026-12-10T18:27:53+00:00"
+          },
+          "gpu_after": "6429 MiB, 2520 MHz, 9001 MHz, 36.32, 85.18 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 456.53,
+          "end": "2026-12-10T18:27:53+00:00"
+        },
+        "torch": {
+          "method": {
+            "name": "torch",
+            "backend": "compiled",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/torch/draft_libero_goal --draft-checkpoint /ckpts/drafts/draft_libero_goal.pt --task-suite-name libero_goal --backend compiled --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 4 --enable-gripper-verify --enable-gripper-post-verify --force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T18:27:58+00:00",
+          "gpu_before": "3 MiB, 360 MHz, 405 MHz, 34.36, 46.62 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 1936,
+              "/tmp/cache/triton": 12115
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 1936,
+              "/tmp/cache/triton": 12115
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 0,
+              "/tmp/cache/triton": 0
+            }
+          },
+          "server_startup_s": 82.05,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T18:29:20+00:00",
+            "exit": 0,
+            "seconds": 434.24,
+            "end": "2026-12-10T18:36:34+00:00"
+          },
+          "gpu_after": "8445 MiB, 2520 MHz, 9001 MHz, 37.22, 111.19 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 516.53,
+          "end": "2026-12-10T18:36:35+00:00"
+        },
+        "triton": {
+          "method": {
+            "name": "triton",
+            "backend": "triton",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/triton/draft_libero_goal --draft-checkpoint /ckpts/drafts/draft_libero_goal.pt --task-suite-name libero_goal --backend triton --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 4 --enable-gripper-verify --enable-gripper-post-verify --force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T18:36:40+00:00",
+          "gpu_before": "3 MiB, 210 MHz, 9001 MHz, 35.14, 59.09 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 1936,
+              "/tmp/cache/triton": 12115
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 1936,
+              "/tmp/cache/triton": 12115
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 0,
+              "/tmp/cache/triton": 0
+            }
+          },
+          "server_startup_s": 16.01,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T18:36:56+00:00",
+            "exit": 0,
+            "seconds": 381.6,
+            "end": "2026-12-10T18:43:18+00:00"
+          },
+          "gpu_after": "6801 MiB, 2520 MHz, 9001 MHz, 36.90, 105.37 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 397.81,
+          "end": "2026-12-10T18:43:18+00:00"
+        }
+      },
+      "cache": {
+        "restored": {
+          "torchinductor_cache_dir-compiled.tgz": true,
+          "torchinductor_cache_dir-triton.tgz": true,
+          "triton_cache_dir-compiled.tgz": true,
+          "triton_cache_dir-triton.tgz": true
+        },
+        "files_after_restore": {
+          "/tmp/cache/inductor": 1924,
+          "/tmp/cache/triton": 11806
+        }
+      },
+      "cache_saved": {},
+      "container_s": 1967.5,
+      "finished": "2026-12-10T18:43:21+00:00"
+    }
+  },
+  {
+    "shard_id": "paired__libero_10",
+    "call_id": "fc-01M9GJB11ZYS06G0J1HP5J0FPW",
+    "wall_s": 3311.8,
+    "error": null,
+    "result": {
+      "spec": {
+        "run_id": "20261210-1809-full",
+        "seed": 7,
+        "server_timeout_s": 1800,
+        "client_timeout_s": {
+          "compiled": 6000,
+          "triton": 6000
+        },
+        "restore_cache": true,
+        "restore_set": "smoke",
+        "save_cache": false,
+        "shard_id": "paired__libero_10",
+        "kind": "paired",
+        "suite": "libero_10",
+        "settings": {
+          "tau_radius": 0.15,
+          "t_list": [
+            0.1,
+            0.05
+          ],
+          "periodic_full_every_n_draft_rounds": 2,
+          "enable_gripper_verify": true,
+          "enable_gripper_post_verify": true
+        },
+        "methods": [
+          {
+            "name": "flash_triton",
+            "backend": "triton",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          {
+            "name": "torch",
+            "backend": "compiled",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          {
+            "name": "triton",
+            "backend": "triton",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          {
+            "name": "flash",
+            "backend": "compiled",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          }
+        ],
+        "diagnostics": [],
+        "tasks": "0,5",
+        "trials": 50
+      },
+      "attempt_dir": "attempt-1",
+      "started": "2026-12-10T18:10:35+00:00",
+      "methods": {
+        "flash_triton": {
+          "method": {
+            "name": "flash_triton",
+            "backend": "triton",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/flash_triton/draft_libero_10 --draft-checkpoint /ckpts/drafts/draft_libero_10.pt --task-suite-name libero_10 --backend triton --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 2 --enable-gripper-verify --enable-gripper-post-verify --no-force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T18:10:44+00:00",
+          "gpu_before": "9 MiB, 210 MHz, 405 MHz, 41.88, 36.50 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 1924,
+              "/tmp/cache/triton": 11806
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 1936,
+              "/tmp/cache/triton": 12115
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 12,
+              "/tmp/cache/triton": 309
+            }
+          },
+          "server_startup_s": 20.02,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T18:11:04+00:00",
+            "exit": 0,
+            "seconds": 759.48,
+            "end": "2026-12-10T18:23:43+00:00"
+          },
+          "gpu_after": "6435 MiB, 2520 MHz, 9001 MHz, 38.15, 111.62 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 779.7,
+          "end": "2026-12-10T18:23:44+00:00"
+        },
+        "torch": {
+          "method": {
+            "name": "torch",
+            "backend": "compiled",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/torch/draft_libero_10 --draft-checkpoint /ckpts/drafts/draft_libero_10.pt --task-suite-name libero_10 --backend compiled --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 2 --enable-gripper-verify --enable-gripper-post-verify --force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T18:23:48+00:00",
+          "gpu_before": "9 MiB, 435 MHz, 9001 MHz, 36.76, 63.13 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 1936,
+              "/tmp/cache/triton": 12115
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 1936,
+              "/tmp/cache/triton": 12115
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 0,
+              "/tmp/cache/triton": 0
+            }
+          },
+          "server_startup_s": 102.07,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T18:25:30+00:00",
+            "exit": 0,
+            "seconds": 777.72,
+            "end": "2026-12-10T18:38:28+00:00"
+          },
+          "gpu_after": "8451 MiB, 2520 MHz, 9001 MHz, 39.51, 82.47 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 880.03,
+          "end": "2026-12-10T18:38:28+00:00"
+        },
+        "triton": {
+          "method": {
+            "name": "triton",
+            "backend": "triton",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/triton/draft_libero_10 --draft-checkpoint /ckpts/drafts/draft_libero_10.pt --task-suite-name libero_10 --backend triton --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 2 --enable-gripper-verify --enable-gripper-post-verify --force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T18:38:31+00:00",
+          "gpu_before": "9 MiB, 330 MHz, 9001 MHz, 38.18, 63.13 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 1936,
+              "/tmp/cache/triton": 12115
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 1936,
+              "/tmp/cache/triton": 12115
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 0,
+              "/tmp/cache/triton": 0
+            }
+          },
+          "server_startup_s": 20.01,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T18:38:52+00:00",
+            "exit": 0,
+            "seconds": 671.71,
+            "end": "2026-12-10T18:50:03+00:00"
+          },
+          "gpu_after": "6807 MiB, 2520 MHz, 9001 MHz, 38.73, 102.17 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 691.87,
+          "end": "2026-12-10T18:50:03+00:00"
+        },
+        "flash": {
+          "method": {
+            "name": "flash",
+            "backend": "compiled",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/flash/draft_libero_10 --draft-checkpoint /ckpts/drafts/draft_libero_10.pt --task-suite-name libero_10 --backend compiled --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 2 --enable-gripper-verify --enable-gripper-post-verify --no-force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T18:50:07+00:00",
+          "gpu_before": "9 MiB, 330 MHz, 9001 MHz, 37.34, 62.92 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 1936,
+              "/tmp/cache/triton": 12115
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 1936,
+              "/tmp/cache/triton": 12115
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 0,
+              "/tmp/cache/triton": 0
+            }
+          },
+          "server_startup_s": 98.06,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T18:51:45+00:00",
+            "exit": 0,
+            "seconds": 770.32,
+            "end": "2026-12-10T19:04:35+00:00"
+          },
+          "gpu_after": "8537 MiB, 2520 MHz, 9001 MHz, 38.93, 83.35 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 868.62,
+          "end": "2026-12-10T19:04:35+00:00"
+        }
+      },
+      "cache": {
+        "restored": {
+          "torchinductor_cache_dir-compiled.tgz": true,
+          "torchinductor_cache_dir-triton.tgz": true,
+          "triton_cache_dir-compiled.tgz": true,
+          "triton_cache_dir-triton.tgz": true
+        },
+        "files_after_restore": {
+          "/tmp/cache/inductor": 1924,
+          "/tmp/cache/triton": 11806
+        }
+      },
+      "cache_saved": {},
+      "container_s": 3245.18,
+      "finished": "2026-12-10T19:04:40+00:00"
+    }
+  },
+  {
+    "shard_id": "main__torch__libero_10",
+    "call_id": "fc-01M9GJB154P0SXZ408MEJG0T5F",
+    "wall_s": 4118.1,
+    "error": null,
+    "result": {
+      "spec": {
+        "run_id": "20261210-1809-full",
+        "seed": 7,
+        "server_timeout_s": 1800,
+        "client_timeout_s": {
+          "compiled": 6000,
+          "triton": 6000
+        },
+        "restore_cache": true,
+        "restore_set": "smoke",
+        "save_cache": false,
+        "shard_id": "main__torch__libero_10",
+        "kind": "main",
+        "suite": "libero_10",
+        "settings": {
+          "tau_radius": 0.15,
+          "t_list": [
+            0.1,
+            0.05
+          ],
+          "periodic_full_every_n_draft_rounds": 2,
+          "enable_gripper_verify": true,
+          "enable_gripper_post_verify": true
+        },
+        "methods": [
+          {
+            "name": "torch",
+            "backend": "compiled",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          }
+        ],
+        "tasks": "0-9",
+        "trials": 50
+      },
+      "attempt_dir": "attempt-1",
+      "started": "2026-12-10T18:10:36+00:00",
+      "methods": {
+        "torch": {
+          "method": {
+            "name": "torch",
+            "backend": "compiled",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/torch/draft_libero_10 --draft-checkpoint /ckpts/drafts/draft_libero_10.pt --task-suite-name libero_10 --backend compiled --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 2 --enable-gripper-verify --enable-gripper-post-verify --force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T18:10:47+00:00",
+          "gpu_before": "3 MiB, 210 MHz, 405 MHz, 31.96, 24.74 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 1924,
+              "/tmp/cache/triton": 11806
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 1924,
+              "/tmp/cache/triton": 11806
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 0,
+              "/tmp/cache/triton": 0
+            }
+          },
+          "server_startup_s": 96.06,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T18:12:23+00:00",
+            "exit": 0,
+            "seconds": 3939.71,
+            "end": "2026-12-10T19:18:03+00:00"
+          },
+          "gpu_after": "8445 MiB, 2520 MHz, 9001 MHz, 38.41, 81.75 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 4036.08,
+          "end": "2026-12-10T19:18:04+00:00"
+        }
+      },
+      "cache": {
+        "restored": {
+          "torchinductor_cache_dir-compiled.tgz": true,
+          "torchinductor_cache_dir-triton.tgz": true,
+          "triton_cache_dir-compiled.tgz": true,
+          "triton_cache_dir-triton.tgz": true
+        },
+        "files_after_restore": {
+          "/tmp/cache/inductor": 1924,
+          "/tmp/cache/triton": 11806
+        }
+      },
+      "cache_saved": {},
+      "container_s": 4048.38,
+      "finished": "2026-12-10T19:18:05+00:00"
+    }
+  },
+  {
+    "shard_id": "main__triton__libero_10",
+    "call_id": "fc-01M9GJB18N95984K29MT2BX4MM",
+    "wall_s": 3818.9,
+    "error": null,
+    "result": {
+      "spec": {
+        "run_id": "20261210-1809-full",
+        "seed": 7,
+        "server_timeout_s": 1800,
+        "client_timeout_s": {
+          "compiled": 6000,
+          "triton": 6000
+        },
+        "restore_cache": true,
+        "restore_set": "smoke",
+        "save_cache": false,
+        "shard_id": "main__triton__libero_10",
+        "kind": "main",
+        "suite": "libero_10",
+        "settings": {
+          "tau_radius": 0.15,
+          "t_list": [
+            0.1,
+            0.05
+          ],
+          "periodic_full_every_n_draft_rounds": 2,
+          "enable_gripper_verify": true,
+          "enable_gripper_post_verify": true
+        },
+        "methods": [
+          {
+            "name": "triton",
+            "backend": "triton",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          }
+        ],
+        "tasks": "0-9",
+        "trials": 50
+      },
+      "attempt_dir": "attempt-1",
+      "started": "2026-12-10T18:10:36+00:00",
+      "methods": {
+        "triton": {
+          "method": {
+            "name": "triton",
+            "backend": "triton",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/triton/draft_libero_10 --draft-checkpoint /ckpts/drafts/draft_libero_10.pt --task-suite-name libero_10 --backend triton --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 2 --enable-gripper-verify --enable-gripper-post-verify --force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T18:10:48+00:00",
+          "gpu_before": "6 MiB, 210 MHz, 405 MHz, 32.04, 24.63 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 1924,
+              "/tmp/cache/triton": 11806
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 1932,
+              "/tmp/cache/triton": 12101
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 8,
+              "/tmp/cache/triton": 295
+            }
+          },
+          "server_startup_s": 18.04,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T18:11:06+00:00",
+            "exit": 0,
+            "seconds": 3712.22,
+            "end": "2026-12-10T19:12:59+00:00"
+          },
+          "gpu_after": "6983 MiB, 2520 MHz, 9001 MHz, 50.21, 88.23 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 3730.48,
+          "end": "2026-12-10T19:12:59+00:00"
+        }
+      },
+      "cache": {
+        "restored": {
+          "torchinductor_cache_dir-compiled.tgz": true,
+          "torchinductor_cache_dir-triton.tgz": true,
+          "triton_cache_dir-compiled.tgz": true,
+          "triton_cache_dir-triton.tgz": true
+        },
+        "files_after_restore": {
+          "/tmp/cache/inductor": 1924,
+          "/tmp/cache/triton": 11806
+        }
+      },
+      "cache_saved": {},
+      "container_s": 3744.44,
+      "finished": "2026-12-10T19:13:01+00:00"
+    }
+  },
+  {
+    "shard_id": "main__flash__libero_10",
+    "call_id": "fc-01M9GJB1CX8DS4DDKZB9NQJZJ9",
+    "wall_s": 4071.1,
+    "error": null,
+    "result": {
+      "spec": {
+        "run_id": "20261210-1809-full",
+        "seed": 7,
+        "server_timeout_s": 1800,
+        "client_timeout_s": {
+          "compiled": 6000,
+          "triton": 6000
+        },
+        "restore_cache": true,
+        "restore_set": "smoke",
+        "save_cache": false,
+        "shard_id": "main__flash__libero_10",
+        "kind": "main",
+        "suite": "libero_10",
+        "settings": {
+          "tau_radius": 0.15,
+          "t_list": [
+            0.1,
+            0.05
+          ],
+          "periodic_full_every_n_draft_rounds": 2,
+          "enable_gripper_verify": true,
+          "enable_gripper_post_verify": true
+        },
+        "methods": [
+          {
+            "name": "flash",
+            "backend": "compiled",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          }
+        ],
+        "tasks": "0-9",
+        "trials": 50
+      },
+      "attempt_dir": "attempt-1",
+      "started": "2026-12-10T18:10:37+00:00",
+      "methods": {
+        "flash": {
+          "method": {
+            "name": "flash",
+            "backend": "compiled",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/flash/draft_libero_10 --draft-checkpoint /ckpts/drafts/draft_libero_10.pt --task-suite-name libero_10 --backend compiled --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 2 --enable-gripper-verify --enable-gripper-post-verify --no-force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T18:10:46+00:00",
+          "gpu_before": "3 MiB, 210 MHz, 405 MHz, 27.45, 32.49 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 1924,
+              "/tmp/cache/triton": 11806
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 1924,
+              "/tmp/cache/triton": 11806
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 0,
+              "/tmp/cache/triton": 0
+            }
+          },
+          "server_startup_s": 96.06,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T18:12:22+00:00",
+            "exit": 0,
+            "seconds": 3895.71,
+            "end": "2026-12-10T19:17:18+00:00"
+          },
+          "gpu_after": "8531 MiB, 2520 MHz, 9001 MHz, 34.04, 83.72 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 3992.15,
+          "end": "2026-12-10T19:17:18+00:00"
+        }
+      },
+      "cache": {
+        "restored": {
+          "torchinductor_cache_dir-compiled.tgz": true,
+          "torchinductor_cache_dir-triton.tgz": true,
+          "triton_cache_dir-compiled.tgz": true,
+          "triton_cache_dir-triton.tgz": true
+        },
+        "files_after_restore": {
+          "/tmp/cache/inductor": 1924,
+          "/tmp/cache/triton": 11806
+        }
+      },
+      "cache_saved": {},
+      "container_s": 4002.79,
+      "finished": "2026-12-10T19:17:20+00:00"
+    }
+  },
+  {
+    "shard_id": "main__flash_triton__libero_10",
+    "call_id": "fc-01M9GJB1FZ8R76CH235FHVD99G",
+    "wall_s": 3818.8,
+    "error": null,
+    "result": {
+      "spec": {
+        "run_id": "20261210-1809-full",
+        "seed": 7,
+        "server_timeout_s": 1800,
+        "client_timeout_s": {
+          "compiled": 6000,
+          "triton": 6000
+        },
+        "restore_cache": true,
+        "restore_set": "smoke",
+        "save_cache": false,
+        "shard_id": "main__flash_triton__libero_10",
+        "kind": "main",
+        "suite": "libero_10",
+        "settings": {
+          "tau_radius": 0.15,
+          "t_list": [
+            0.1,
+            0.05
+          ],
+          "periodic_full_every_n_draft_rounds": 2,
+          "enable_gripper_verify": true,
+          "enable_gripper_post_verify": true
+        },
+        "methods": [
+          {
+            "name": "flash_triton",
+            "backend": "triton",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          }
+        ],
+        "tasks": "0-9",
+        "trials": 50
+      },
+      "attempt_dir": "attempt-1",
+      "started": "2026-12-10T18:10:37+00:00",
+      "methods": {
+        "flash_triton": {
+          "method": {
+            "name": "flash_triton",
+            "backend": "triton",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/flash_triton/draft_libero_10 --draft-checkpoint /ckpts/drafts/draft_libero_10.pt --task-suite-name libero_10 --backend triton --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 2 --enable-gripper-verify --enable-gripper-post-verify --no-force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T18:10:46+00:00",
+          "gpu_before": "3 MiB, 210 MHz, 405 MHz, 30.31, 26.21 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 1924,
+              "/tmp/cache/triton": 11806
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 1932,
+              "/tmp/cache/triton": 12486
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 8,
+              "/tmp/cache/triton": 680
+            }
+          },
+          "server_startup_s": 18.02,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T18:11:05+00:00",
+            "exit": 0,
+            "seconds": 3728.74,
+            "end": "2026-12-10T19:13:13+00:00"
+          },
+          "gpu_after": "6611 MiB, 2520 MHz, 9001 MHz, 37.63, 80.78 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 3746.97,
+          "end": "2026-12-10T19:13:14+00:00"
+        }
+      },
+      "cache": {
+        "restored": {
+          "torchinductor_cache_dir-compiled.tgz": true,
+          "torchinductor_cache_dir-triton.tgz": true,
+          "triton_cache_dir-compiled.tgz": true,
+          "triton_cache_dir-triton.tgz": true
+        },
+        "files_after_restore": {
+          "/tmp/cache/inductor": 1924,
+          "/tmp/cache/triton": 11806
+        }
+      },
+      "cache_saved": {},
+      "container_s": 3757.47,
+      "finished": "2026-12-10T19:13:15+00:00"
+    }
+  },
+  {
+    "shard_id": "main__torch__libero_goal",
+    "call_id": "fc-01M9GJB1K87C8HC5P6EH59JX6A",
+    "wall_s": 2265.9,
+    "error": null,
+    "result": {
+      "spec": {
+        "run_id": "20261210-1809-full",
+        "seed": 7,
+        "server_timeout_s": 1800,
+        "client_timeout_s": {
+          "compiled": 6000,
+          "triton": 6000
+        },
+        "restore_cache": true,
+        "restore_set": "smoke",
+        "save_cache": false,
+        "shard_id": "main__torch__libero_goal",
+        "kind": "main",
+        "suite": "libero_goal",
+        "settings": {
+          "tau_radius": 0.15,
+          "t_list": [
+            0.1,
+            0.05
+          ],
+          "periodic_full_every_n_draft_rounds": 4,
+          "enable_gripper_verify": true,
+          "enable_gripper_post_verify": true
+        },
+        "methods": [
+          {
+            "name": "torch",
+            "backend": "compiled",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          }
+        ],
+        "tasks": "0-9",
+        "trials": 50
+      },
+      "attempt_dir": "attempt-1",
+      "started": "2026-12-10T18:10:38+00:00",
+      "methods": {
+        "torch": {
+          "method": {
+            "name": "torch",
+            "backend": "compiled",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/torch/draft_libero_goal --draft-checkpoint /ckpts/drafts/draft_libero_goal.pt --task-suite-name libero_goal --backend compiled --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 4 --enable-gripper-verify --enable-gripper-post-verify --force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T18:10:46+00:00",
+          "gpu_before": "4 MiB, 210 MHz, 405 MHz, 35.80, 33.38 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 1924,
+              "/tmp/cache/triton": 11806
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 1924,
+              "/tmp/cache/triton": 11806
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 0,
+              "/tmp/cache/triton": 0
+            }
+          },
+          "server_startup_s": 96.07,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T18:12:23+00:00",
+            "exit": 0,
+            "seconds": 2087.47,
+            "end": "2026-12-10T18:47:10+00:00"
+          },
+          "gpu_after": "8445 MiB, 2520 MHz, 9001 MHz, 34.01, 80.72 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 2183.85,
+          "end": "2026-12-10T18:47:11+00:00"
+        }
+      },
+      "cache": {
+        "restored": {
+          "torchinductor_cache_dir-compiled.tgz": true,
+          "torchinductor_cache_dir-triton.tgz": true,
+          "triton_cache_dir-compiled.tgz": true,
+          "triton_cache_dir-triton.tgz": true
+        },
+        "files_after_restore": {
+          "/tmp/cache/inductor": 1924,
+          "/tmp/cache/triton": 11806
+        }
+      },
+      "cache_saved": {},
+      "container_s": 2193.33,
+      "finished": "2026-12-10T18:47:12+00:00"
+    }
+  },
+  {
+    "shard_id": "main__triton__libero_goal",
+    "call_id": "fc-01M9GJB1PC7STBTJXFAX1QS9ME",
+    "wall_s": 1774.1,
+    "error": null,
+    "result": {
+      "spec": {
+        "run_id": "20261210-1809-full",
+        "seed": 7,
+        "server_timeout_s": 1800,
+        "client_timeout_s": {
+          "compiled": 6000,
+          "triton": 6000
+        },
+        "restore_cache": true,
+        "restore_set": "smoke",
+        "save_cache": false,
+        "shard_id": "main__triton__libero_goal",
+        "kind": "main",
+        "suite": "libero_goal",
+        "settings": {
+          "tau_radius": 0.15,
+          "t_list": [
+            0.1,
+            0.05
+          ],
+          "periodic_full_every_n_draft_rounds": 4,
+          "enable_gripper_verify": true,
+          "enable_gripper_post_verify": true
+        },
+        "methods": [
+          {
+            "name": "triton",
+            "backend": "triton",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          }
+        ],
+        "tasks": "0-9",
+        "trials": 50
+      },
+      "attempt_dir": "attempt-1",
+      "started": "2026-12-10T18:10:40+00:00",
+      "methods": {
+        "triton": {
+          "method": {
+            "name": "triton",
+            "backend": "triton",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/triton/draft_libero_goal --draft-checkpoint /ckpts/drafts/draft_libero_goal.pt --task-suite-name libero_goal --backend triton --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 4 --enable-gripper-verify --enable-gripper-post-verify --force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T18:10:48+00:00",
+          "gpu_before": "10 MiB, 210 MHz, 405 MHz, 33.38, 34.35 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 1924,
+              "/tmp/cache/triton": 11806
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 1936,
+              "/tmp/cache/triton": 12129
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 12,
+              "/tmp/cache/triton": 323
+            }
+          },
+          "server_startup_s": 18.02,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T18:11:06+00:00",
+            "exit": 0,
+            "seconds": 1674.41,
+            "end": "2026-12-10T18:39:01+00:00"
+          },
+          "gpu_after": "7010 MiB, 2520 MHz, 9001 MHz, 35.63, 80.66 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 1692.63,
+          "end": "2026-12-10T18:39:01+00:00"
+        }
+      },
+      "cache": {
+        "restored": {
+          "torchinductor_cache_dir-compiled.tgz": true,
+          "torchinductor_cache_dir-triton.tgz": true,
+          "triton_cache_dir-compiled.tgz": true,
+          "triton_cache_dir-triton.tgz": true
+        },
+        "files_after_restore": {
+          "/tmp/cache/inductor": 1924,
+          "/tmp/cache/triton": 11806
+        }
+      },
+      "cache_saved": {},
+      "container_s": 1705.24,
+      "finished": "2026-12-10T18:39:05+00:00"
+    }
+  },
+  {
+    "shard_id": "main__flash__libero_goal",
+    "call_id": "fc-01M9GM1N0QMTHJD71MG63R7T7M",
+    "wall_s": 1886.3,
+    "error": null,
+    "result": {
+      "spec": {
+        "run_id": "20261210-1809-full",
+        "seed": 7,
+        "server_timeout_s": 1800,
+        "client_timeout_s": {
+          "compiled": 6000,
+          "triton": 6000
+        },
+        "restore_cache": true,
+        "restore_set": "smoke",
+        "save_cache": false,
+        "shard_id": "main__flash__libero_goal",
+        "kind": "main",
+        "suite": "libero_goal",
+        "settings": {
+          "tau_radius": 0.15,
+          "t_list": [
+            0.1,
+            0.05
+          ],
+          "periodic_full_every_n_draft_rounds": 4,
+          "enable_gripper_verify": true,
+          "enable_gripper_post_verify": true
+        },
+        "methods": [
+          {
+            "name": "flash",
+            "backend": "compiled",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          }
+        ],
+        "tasks": "0-9",
+        "trials": 50
+      },
+      "attempt_dir": "attempt-1",
+      "started": "2026-12-10T18:39:28+00:00",
+      "methods": {
+        "flash": {
+          "method": {
+            "name": "flash",
+            "backend": "compiled",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/flash/draft_libero_goal --draft-checkpoint /ckpts/drafts/draft_libero_goal.pt --task-suite-name libero_goal --backend compiled --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 4 --enable-gripper-verify --enable-gripper-post-verify --no-force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T18:39:35+00:00",
+          "gpu_before": "10 MiB, 210 MHz, 405 MHz, 30.71, 33.61 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 1936,
+              "/tmp/cache/triton": 12129
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 1936,
+              "/tmp/cache/triton": 12129
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 0,
+              "/tmp/cache/triton": 0
+            }
+          },
+          "server_startup_s": 124.07,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T18:41:40+00:00",
+            "exit": 0,
+            "seconds": 1734.68,
+            "end": "2026-12-10T19:10:34+00:00"
+          },
+          "gpu_after": "8538 MiB, 2520 MHz, 9001 MHz, 35.89, 82.69 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 1859.01,
+          "end": "2026-12-10T19:10:35+00:00"
+        }
+      },
+      "cache": {
+        "restored": {
+          "torchinductor_cache_dir-compiled.tgz": true,
+          "torchinductor_cache_dir-triton.tgz": true,
+          "triton_cache_dir-compiled.tgz": true,
+          "triton_cache_dir-triton.tgz": true
+        },
+        "files_after_restore": {
+          "/tmp/cache/inductor": 1936,
+          "/tmp/cache/triton": 12129
+        }
+      },
+      "cache_saved": {},
+      "container_s": 1870.41,
+      "finished": "2026-12-10T19:10:38+00:00"
+    }
+  },
+  {
+    "shard_id": "main__flash_triton__libero_goal",
+    "call_id": "fc-01M9GM51GPJKD7B90HM1AKGPCR",
+    "wall_s": 1791.1,
+    "error": null,
+    "result": {
+      "spec": {
+        "run_id": "20261210-1809-full",
+        "seed": 7,
+        "server_timeout_s": 1800,
+        "client_timeout_s": {
+          "compiled": 6000,
+          "triton": 6000
+        },
+        "restore_cache": true,
+        "restore_set": "smoke",
+        "save_cache": false,
+        "shard_id": "main__flash_triton__libero_goal",
+        "kind": "main",
+        "suite": "libero_goal",
+        "settings": {
+          "tau_radius": 0.15,
+          "t_list": [
+            0.1,
+            0.05
+          ],
+          "periodic_full_every_n_draft_rounds": 4,
+          "enable_gripper_verify": true,
+          "enable_gripper_post_verify": true
+        },
+        "methods": [
+          {
+            "name": "flash_triton",
+            "backend": "triton",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          }
+        ],
+        "tasks": "0-9",
+        "trials": 50
+      },
+      "attempt_dir": "attempt-1",
+      "started": "2026-12-10T18:41:19+00:00",
+      "methods": {
+        "flash_triton": {
+          "method": {
+            "name": "flash_triton",
+            "backend": "triton",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/flash_triton/draft_libero_goal --draft-checkpoint /ckpts/drafts/draft_libero_goal.pt --task-suite-name libero_goal --backend triton --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 4 --enable-gripper-verify --enable-gripper-post-verify --no-force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T18:41:27+00:00",
+          "gpu_before": "3 MiB, 210 MHz, 405 MHz, 32.71, 33.23 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 2024,
+              "/tmp/cache/triton": 13181
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 2036,
+              "/tmp/cache/triton": 13889
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 12,
+              "/tmp/cache/triton": 708
+            }
+          },
+          "server_startup_s": 20.01,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T18:41:47+00:00",
+            "exit": 0,
+            "seconds": 1754.11,
+            "end": "2026-12-10T19:11:01+00:00"
+          },
+          "gpu_after": "6633 MiB, 2520 MHz, 9001 MHz, 36.41, 81.27 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 1774.29,
+          "end": "2026-12-10T19:11:01+00:00"
+        }
+      },
+      "cache": {
+        "restored": {
+          "torchinductor_cache_dir-compiled.tgz": true,
+          "torchinductor_cache_dir-triton.tgz": true,
+          "triton_cache_dir-compiled.tgz": true,
+          "triton_cache_dir-triton.tgz": true
+        },
+        "files_after_restore": {
+          "/tmp/cache/inductor": 2024,
+          "/tmp/cache/triton": 13181
+        }
+      },
+      "cache_saved": {},
+      "container_s": 1783.87,
+      "finished": "2026-12-10T19:11:03+00:00"
+    }
+  },
+  {
+    "shard_id": "main__torch__libero_object",
+    "call_id": "fc-01M9GM8E79A5PRJJPEA4RXGRXH",
+    "wall_s": 1996.5,
+    "error": null,
+    "result": {
+      "spec": {
+        "run_id": "20261210-1809-full",
+        "seed": 7,
+        "server_timeout_s": 1800,
+        "client_timeout_s": {
+          "compiled": 6000,
+          "triton": 6000
+        },
+        "restore_cache": true,
+        "restore_set": "smoke",
+        "save_cache": false,
+        "shard_id": "main__torch__libero_object",
+        "kind": "main",
+        "suite": "libero_object",
+        "settings": {
+          "tau_radius": 0.15,
+          "t_list": [
+            0.1,
+            0.05
+          ],
+          "periodic_full_every_n_draft_rounds": 0,
+          "enable_gripper_verify": false,
+          "enable_gripper_post_verify": false
+        },
+        "methods": [
+          {
+            "name": "torch",
+            "backend": "compiled",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          }
+        ],
+        "tasks": "0-9",
+        "trials": 50
+      },
+      "attempt_dir": "attempt-1",
+      "started": "2026-12-10T18:43:10+00:00",
+      "methods": {
+        "torch": {
+          "method": {
+            "name": "torch",
+            "backend": "compiled",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/torch/draft_libero_object --draft-checkpoint /ckpts/drafts/draft_libero_object.pt --task-suite-name libero_object --backend compiled --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 0 --no-enable-gripper-verify --no-enable-gripper-post-verify --force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T18:43:18+00:00",
+          "gpu_before": "7 MiB, 210 MHz, 405 MHz, 31.46, 32.00 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 1928,
+              "/tmp/cache/triton": 11947
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 1928,
+              "/tmp/cache/triton": 11947
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 0,
+              "/tmp/cache/triton": 0
+            }
+          },
+          "server_startup_s": 128.07,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T18:45:27+00:00",
+            "exit": 0,
+            "seconds": 1847.08,
+            "end": "2026-12-10T19:16:14+00:00"
+          },
+          "gpu_after": "8448 MiB, 2520 MHz, 9001 MHz, 38.03, 82.91 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 1975.42,
+          "end": "2026-12-10T19:16:14+00:00"
+        }
+      },
+      "cache": {
+        "restored": {
+          "torchinductor_cache_dir-compiled.tgz": true,
+          "torchinductor_cache_dir-triton.tgz": true,
+          "triton_cache_dir-compiled.tgz": true,
+          "triton_cache_dir-triton.tgz": true
+        },
+        "files_after_restore": {
+          "/tmp/cache/inductor": 1928,
+          "/tmp/cache/triton": 11947
+        }
+      },
+      "cache_saved": {},
+      "container_s": 1985.09,
+      "finished": "2026-12-10T19:16:15+00:00"
+    }
+  },
+  {
+    "shard_id": "main__triton__libero_object",
+    "call_id": "fc-01M9GM9D96SHBDZHPGZ5MX6FAC",
+    "wall_s": 1822.8,
+    "error": null,
+    "result": {
+      "spec": {
+        "run_id": "20261210-1809-full",
+        "seed": 7,
+        "server_timeout_s": 1800,
+        "client_timeout_s": {
+          "compiled": 6000,
+          "triton": 6000
+        },
+        "restore_cache": true,
+        "restore_set": "smoke",
+        "save_cache": false,
+        "shard_id": "main__triton__libero_object",
+        "kind": "main",
+        "suite": "libero_object",
+        "settings": {
+          "tau_radius": 0.15,
+          "t_list": [
+            0.1,
+            0.05
+          ],
+          "periodic_full_every_n_draft_rounds": 0,
+          "enable_gripper_verify": false,
+          "enable_gripper_post_verify": false
+        },
+        "methods": [
+          {
+            "name": "triton",
+            "backend": "triton",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          }
+        ],
+        "tasks": "0-9",
+        "trials": 50
+      },
+      "attempt_dir": "attempt-1",
+      "started": "2026-12-10T18:43:42+00:00",
+      "methods": {
+        "triton": {
+          "method": {
+            "name": "triton",
+            "backend": "triton",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/triton/draft_libero_object --draft-checkpoint /ckpts/drafts/draft_libero_object.pt --task-suite-name libero_object --backend triton --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 0 --no-enable-gripper-verify --no-enable-gripper-post-verify --force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T18:43:49+00:00",
+          "gpu_before": "3 MiB, 210 MHz, 405 MHz, 31.32, 31.74 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 1936,
+              "/tmp/cache/triton": 12115
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 1944,
+              "/tmp/cache/triton": 12262
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 8,
+              "/tmp/cache/triton": 147
+            }
+          },
+          "server_startup_s": 14.01,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T18:44:03+00:00",
+            "exit": 0,
+            "seconds": 1784.2,
+            "end": "2026-12-10T19:13:47+00:00"
+          },
+          "gpu_after": "6903 MiB, 2520 MHz, 9001 MHz, 37.02, 84.63 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 1798.4,
+          "end": "2026-12-10T19:13:47+00:00"
+        }
+      },
+      "cache": {
+        "restored": {
+          "torchinductor_cache_dir-compiled.tgz": true,
+          "torchinductor_cache_dir-triton.tgz": true,
+          "triton_cache_dir-compiled.tgz": true,
+          "triton_cache_dir-triton.tgz": true
+        },
+        "files_after_restore": {
+          "/tmp/cache/inductor": 1936,
+          "/tmp/cache/triton": 12115
+        }
+      },
+      "cache_saved": {},
+      "container_s": 1806.37,
+      "finished": "2026-12-10T19:13:48+00:00"
+    }
+  },
+  {
+    "shard_id": "main__flash__libero_object",
+    "call_id": "fc-01M9GMGNEQ356S6DWVJ2CHJENA",
+    "wall_s": 2208.5,
+    "error": null,
+    "result": {
+      "spec": {
+        "run_id": "20261210-1809-full",
+        "seed": 7,
+        "server_timeout_s": 1800,
+        "client_timeout_s": {
+          "compiled": 6000,
+          "triton": 6000
+        },
+        "restore_cache": true,
+        "restore_set": "smoke",
+        "save_cache": false,
+        "shard_id": "main__flash__libero_object",
+        "kind": "main",
+        "suite": "libero_object",
+        "settings": {
+          "tau_radius": 0.15,
+          "t_list": [
+            0.1,
+            0.05
+          ],
+          "periodic_full_every_n_draft_rounds": 0,
+          "enable_gripper_verify": false,
+          "enable_gripper_post_verify": false
+        },
+        "methods": [
+          {
+            "name": "flash",
+            "backend": "compiled",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          }
+        ],
+        "tasks": "0-9",
+        "trials": 50
+      },
+      "attempt_dir": "attempt-1",
+      "started": "2026-12-10T18:47:40+00:00",
+      "methods": {
+        "flash": {
+          "method": {
+            "name": "flash",
+            "backend": "compiled",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/flash/draft_libero_object --draft-checkpoint /ckpts/drafts/draft_libero_object.pt --task-suite-name libero_object --backend compiled --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 0 --no-enable-gripper-verify --no-enable-gripper-post-verify --no-force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T18:47:46+00:00",
+          "gpu_before": "4 MiB, 210 MHz, 405 MHz, 27.15, 23.82 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 1924,
+              "/tmp/cache/triton": 11806
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 2032,
+              "/tmp/cache/triton": 12873
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 108,
+              "/tmp/cache/triton": 1067
+            }
+          },
+          "server_startup_s": 98.06,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T18:49:24+00:00",
+            "exit": 0,
+            "seconds": 2096.23,
+            "end": "2026-12-10T19:24:20+00:00"
+          },
+          "gpu_after": "8631 MiB, 2520 MHz, 9001 MHz, 35.02, 80.98 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 2194.63,
+          "end": "2026-12-10T19:24:21+00:00"
+        }
+      },
+      "cache": {
+        "restored": {
+          "torchinductor_cache_dir-compiled.tgz": true,
+          "torchinductor_cache_dir-triton.tgz": true,
+          "triton_cache_dir-compiled.tgz": true,
+          "triton_cache_dir-triton.tgz": true
+        },
+        "files_after_restore": {
+          "/tmp/cache/inductor": 1924,
+          "/tmp/cache/triton": 11806
+        }
+      },
+      "cache_saved": {},
+      "container_s": 2202.44,
+      "finished": "2026-12-10T19:24:22+00:00"
+    }
+  },
+  {
+    "shard_id": "main__flash_triton__libero_object",
+    "call_id": "fc-01M9GNGJP72DDJK87HFKK2ZESF",
+    "wall_s": 2088.2,
+    "error": null,
+    "result": {
+      "spec": {
+        "run_id": "20261210-1809-full",
+        "seed": 7,
+        "server_timeout_s": 1800,
+        "client_timeout_s": {
+          "compiled": 6000,
+          "triton": 6000
+        },
+        "restore_cache": true,
+        "restore_set": "smoke",
+        "save_cache": false,
+        "shard_id": "main__flash_triton__libero_object",
+        "kind": "main",
+        "suite": "libero_object",
+        "settings": {
+          "tau_radius": 0.15,
+          "t_list": [
+            0.1,
+            0.05
+          ],
+          "periodic_full_every_n_draft_rounds": 0,
+          "enable_gripper_verify": false,
+          "enable_gripper_post_verify": false
+        },
+        "methods": [
+          {
+            "name": "flash_triton",
+            "backend": "triton",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          }
+        ],
+        "tasks": "0-9",
+        "trials": 50
+      },
+      "attempt_dir": "attempt-1",
+      "started": "2026-12-10T19:05:06+00:00",
+      "methods": {
+        "flash_triton": {
+          "method": {
+            "name": "flash_triton",
+            "backend": "triton",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/flash_triton/draft_libero_object --draft-checkpoint /ckpts/drafts/draft_libero_object.pt --task-suite-name libero_object --backend triton --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 0 --no-enable-gripper-verify --no-enable-gripper-post-verify --no-force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T19:05:15+00:00",
+          "gpu_before": "9 MiB, 210 MHz, 405 MHz, 33.03, 34.24 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 1936,
+              "/tmp/cache/triton": 12115
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 1944,
+              "/tmp/cache/triton": 12423
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 8,
+              "/tmp/cache/triton": 308
+            }
+          },
+          "server_startup_s": 20.01,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T19:05:35+00:00",
+            "exit": 0,
+            "seconds": 2044.18,
+            "end": "2026-12-10T19:39:40+00:00"
+          },
+          "gpu_after": "6537 MiB, 2520 MHz, 9001 MHz, 36.21, 81.99 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 2064.34,
+          "end": "2026-12-10T19:39:40+00:00"
+        }
+      },
+      "cache": {
+        "restored": {
+          "torchinductor_cache_dir-compiled.tgz": true,
+          "torchinductor_cache_dir-triton.tgz": true,
+          "triton_cache_dir-compiled.tgz": true,
+          "triton_cache_dir-triton.tgz": true
+        },
+        "files_after_restore": {
+          "/tmp/cache/inductor": 1936,
+          "/tmp/cache/triton": 12115
+        }
+      },
+      "cache_saved": {},
+      "container_s": 2078.98,
+      "finished": "2026-12-10T19:39:45+00:00"
+    }
+  },
+  {
+    "shard_id": "main__torch__libero_spatial",
+    "call_id": "fc-01M9GNVP959970CSX4V6Q594Z9",
+    "wall_s": 2016.2,
+    "error": null,
+    "result": {
+      "spec": {
+        "run_id": "20261210-1809-full",
+        "seed": 7,
+        "server_timeout_s": 1800,
+        "client_timeout_s": {
+          "compiled": 6000,
+          "triton": 6000
+        },
+        "restore_cache": true,
+        "restore_set": "smoke",
+        "save_cache": false,
+        "shard_id": "main__torch__libero_spatial",
+        "kind": "main",
+        "suite": "libero_spatial",
+        "settings": {
+          "tau_radius": 0.15,
+          "t_list": [
+            0.1,
+            0.05
+          ],
+          "periodic_full_every_n_draft_rounds": 0,
+          "enable_gripper_verify": true,
+          "enable_gripper_post_verify": true
+        },
+        "methods": [
+          {
+            "name": "torch",
+            "backend": "compiled",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          }
+        ],
+        "tasks": "0-9",
+        "trials": 50
+      },
+      "attempt_dir": "attempt-1",
+      "started": "2026-12-10T19:11:10+00:00",
+      "methods": {
+        "torch": {
+          "method": {
+            "name": "torch",
+            "backend": "compiled",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/torch/draft_libero_spatial --draft-checkpoint /ckpts/drafts/draft_libero_spatial.pt --task-suite-name libero_spatial --backend compiled --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 0 --enable-gripper-verify --enable-gripper-post-verify --force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T19:11:15+00:00",
+          "gpu_before": "10 MiB, 210 MHz, 405 MHz, 30.57, 33.50 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 1936,
+              "/tmp/cache/triton": 12129
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 1936,
+              "/tmp/cache/triton": 12129
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 0,
+              "/tmp/cache/triton": 0
+            }
+          },
+          "server_startup_s": 94.05,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T19:12:49+00:00",
+            "exit": 0,
+            "seconds": 1911.94,
+            "end": "2026-12-10T19:44:41+00:00"
+          },
+          "gpu_after": "8452 MiB, 2520 MHz, 9001 MHz, 35.54, 92.40 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 2006.26,
+          "end": "2026-12-10T19:44:42+00:00"
+        }
+      },
+      "cache": {
+        "restored": {
+          "torchinductor_cache_dir-compiled.tgz": true,
+          "torchinductor_cache_dir-triton.tgz": true,
+          "triton_cache_dir-compiled.tgz": true,
+          "triton_cache_dir-triton.tgz": true
+        },
+        "files_after_restore": {
+          "/tmp/cache/inductor": 1936,
+          "/tmp/cache/triton": 12129
+        }
+      },
+      "cache_saved": {},
+      "container_s": 2014.59,
+      "finished": "2026-12-10T19:44:44+00:00"
+    }
+  },
+  {
+    "shard_id": "main__triton__libero_spatial",
+    "call_id": "fc-01M9GNW5SW3CBV4YBTH2TXDHR7",
+    "wall_s": 1984.7,
+    "error": null,
+    "result": {
+      "spec": {
+        "run_id": "20261210-1809-full",
+        "seed": 7,
+        "server_timeout_s": 1800,
+        "client_timeout_s": {
+          "compiled": 6000,
+          "triton": 6000
+        },
+        "restore_cache": true,
+        "restore_set": "smoke",
+        "save_cache": false,
+        "shard_id": "main__triton__libero_spatial",
+        "kind": "main",
+        "suite": "libero_spatial",
+        "settings": {
+          "tau_radius": 0.15,
+          "t_list": [
+            0.1,
+            0.05
+          ],
+          "periodic_full_every_n_draft_rounds": 0,
+          "enable_gripper_verify": true,
+          "enable_gripper_post_verify": true
+        },
+        "methods": [
+          {
+            "name": "triton",
+            "backend": "triton",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          }
+        ],
+        "tasks": "0-9",
+        "trials": 50
+      },
+      "attempt_dir": "attempt-1",
+      "started": "2026-12-10T19:11:26+00:00",
+      "methods": {
+        "triton": {
+          "method": {
+            "name": "triton",
+            "backend": "triton",
+            "force_full": true,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/triton/draft_libero_spatial --draft-checkpoint /ckpts/drafts/draft_libero_spatial.pt --task-suite-name libero_spatial --backend triton --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 0 --enable-gripper-verify --enable-gripper-post-verify --force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T19:11:32+00:00",
+          "gpu_before": "3 MiB, 210 MHz, 405 MHz, 32.10, 33.09 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 2036,
+              "/tmp/cache/triton": 13889
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 2036,
+              "/tmp/cache/triton": 14113
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 0,
+              "/tmp/cache/triton": 224
+            }
+          },
+          "server_startup_s": 18.01,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T19:11:50+00:00",
+            "exit": 0,
+            "seconds": 1952.57,
+            "end": "2026-12-10T19:44:22+00:00"
+          },
+          "gpu_after": "7001 MiB, 2520 MHz, 9001 MHz, 36.93, 81.79 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 1970.73,
+          "end": "2026-12-10T19:44:23+00:00"
+        }
+      },
+      "cache": {
+        "restored": {
+          "torchinductor_cache_dir-compiled.tgz": true,
+          "torchinductor_cache_dir-triton.tgz": true,
+          "triton_cache_dir-compiled.tgz": true,
+          "triton_cache_dir-triton.tgz": true
+        },
+        "files_after_restore": {
+          "/tmp/cache/inductor": 2036,
+          "/tmp/cache/triton": 13889
+        }
+      },
+      "cache_saved": {},
+      "container_s": 1978.24,
+      "finished": "2026-12-10T19:44:24+00:00"
+    }
+  },
+  {
+    "shard_id": "main__flash__libero_spatial",
+    "call_id": "fc-01M9GP020WHBHNQJZ8J7ZMT8SS",
+    "wall_s": 2282.8,
+    "error": null,
+    "result": {
+      "spec": {
+        "run_id": "20261210-1809-full",
+        "seed": 7,
+        "server_timeout_s": 1800,
+        "client_timeout_s": {
+          "compiled": 6000,
+          "triton": 6000
+        },
+        "restore_cache": true,
+        "restore_set": "smoke",
+        "save_cache": false,
+        "shard_id": "main__flash__libero_spatial",
+        "kind": "main",
+        "suite": "libero_spatial",
+        "settings": {
+          "tau_radius": 0.15,
+          "t_list": [
+            0.1,
+            0.05
+          ],
+          "periodic_full_every_n_draft_rounds": 0,
+          "enable_gripper_verify": true,
+          "enable_gripper_post_verify": true
+        },
+        "methods": [
+          {
+            "name": "flash",
+            "backend": "compiled",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          }
+        ],
+        "tasks": "0-9",
+        "trials": 50
+      },
+      "attempt_dir": "attempt-1",
+      "started": "2026-12-10T19:13:33+00:00",
+      "methods": {
+        "flash": {
+          "method": {
+            "name": "flash",
+            "backend": "compiled",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/flash/draft_libero_spatial --draft-checkpoint /ckpts/drafts/draft_libero_spatial.pt --task-suite-name libero_spatial --backend compiled --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 0 --enable-gripper-verify --enable-gripper-post-verify --no-force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T19:13:39+00:00",
+          "gpu_before": "6 MiB, 210 MHz, 405 MHz, 40.70, 26.98 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 1932,
+              "/tmp/cache/triton": 12101
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 1932,
+              "/tmp/cache/triton": 12101
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 0,
+              "/tmp/cache/triton": 0
+            }
+          },
+          "server_startup_s": 100.06,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T19:15:19+00:00",
+            "exit": 0,
+            "seconds": 2168.92,
+            "end": "2026-12-10T19:51:28+00:00"
+          },
+          "gpu_after": "8533 MiB, 2520 MHz, 9001 MHz, 33.52, 79.41 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 2269.32,
+          "end": "2026-12-10T19:51:29+00:00"
+        }
+      },
+      "cache": {
+        "restored": {
+          "torchinductor_cache_dir-compiled.tgz": true,
+          "torchinductor_cache_dir-triton.tgz": true,
+          "triton_cache_dir-compiled.tgz": true,
+          "triton_cache_dir-triton.tgz": true
+        },
+        "files_after_restore": {
+          "/tmp/cache/inductor": 1932,
+          "/tmp/cache/triton": 12101
+        }
+      },
+      "cache_saved": {},
+      "container_s": 2277.42,
+      "finished": "2026-12-10T19:51:30+00:00"
+    }
+  },
+  {
+    "shard_id": "main__flash_triton__libero_spatial",
+    "call_id": "fc-01M9GP0244R74748W8AC57KGTQ",
+    "wall_s": 2146.7,
+    "error": null,
+    "result": {
+      "spec": {
+        "run_id": "20261210-1809-full",
+        "seed": 7,
+        "server_timeout_s": 1800,
+        "client_timeout_s": {
+          "compiled": 6000,
+          "triton": 6000
+        },
+        "restore_cache": true,
+        "restore_set": "smoke",
+        "save_cache": false,
+        "shard_id": "main__flash_triton__libero_spatial",
+        "kind": "main",
+        "suite": "libero_spatial",
+        "settings": {
+          "tau_radius": 0.15,
+          "t_list": [
+            0.1,
+            0.05
+          ],
+          "periodic_full_every_n_draft_rounds": 0,
+          "enable_gripper_verify": true,
+          "enable_gripper_post_verify": true
+        },
+        "methods": [
+          {
+            "name": "flash_triton",
+            "backend": "triton",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          }
+        ],
+        "tasks": "0-9",
+        "trials": 50
+      },
+      "attempt_dir": "attempt-1",
+      "started": "2026-12-10T19:13:33+00:00",
+      "methods": {
+        "flash_triton": {
+          "method": {
+            "name": "flash_triton",
+            "backend": "triton",
+            "force_full": false,
+            "launcher": "/opt/remote/diag_verify_server.py",
+            "env": {
+              "DIAG_WRAP": "0",
+              "DIAG_LOGS": "0",
+              "DIAG_DUMP": "0"
+            }
+          },
+          "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/flash_triton/draft_libero_spatial --draft-checkpoint /ckpts/drafts/draft_libero_spatial.pt --task-suite-name libero_spatial --backend triton --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 0 --enable-gripper-verify --enable-gripper-post-verify --no-force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+          "start": "2026-12-10T19:13:39+00:00",
+          "gpu_before": "3 MiB, 210 MHz, 405 MHz, 31.64, 27.02 W",
+          "cache_env": {
+            "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor",
+            "TRITON_CACHE_DIR": "/tmp/cache/triton"
+          },
+          "cache": {
+            "files_before": {
+              "/tmp/cache/inductor": 1932,
+              "/tmp/cache/triton": 12486
+            },
+            "files_after": {
+              "/tmp/cache/inductor": 1932,
+              "/tmp/cache/triton": 12752
+            },
+            "new_files": {
+              "/tmp/cache/inductor": 0,
+              "/tmp/cache/triton": 266
+            }
+          },
+          "server_startup_s": 20.01,
+          "server_healthy": true,
+          "client": {
+            "name": "client",
+            "start": "2026-12-10T19:13:59+00:00",
+            "exit": 0,
+            "seconds": 2117.04,
+            "end": "2026-12-10T19:49:16+00:00"
+          },
+          "gpu_after": "6631 MiB, 2520 MHz, 9001 MHz, 36.15, 79.99 W",
+          "server_returncode_before_stop": null,
+          "method_total_s": 2137.31,
+          "end": "2026-12-10T19:49:16+00:00"
+        }
+      },
+      "cache": {
+        "restored": {
+          "torchinductor_cache_dir-compiled.tgz": true,
+          "torchinductor_cache_dir-triton.tgz": true,
+          "triton_cache_dir-compiled.tgz": true,
+          "triton_cache_dir-triton.tgz": true
+        },
+        "files_after_restore": {
+          "/tmp/cache/inductor": 1932,
+          "/tmp/cache/triton": 12486
+        }
+      },
+      "cache_saved": {},
+      "container_s": 2144.63,
+      "finished": "2026-12-10T19:49:17+00:00"
+    }
+  }
+]

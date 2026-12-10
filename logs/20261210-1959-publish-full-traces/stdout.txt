@@ -1,0 +1,14 @@
+url=https://huggingface.co/datasets/causalerror/vla-flash-repro-runs/commit/5c2cfe4720c40ef65459bda8652e42345ffba154
+url=https://huggingface.co/datasets/causalerror/vla-flash-repro-runs/commit/976c2c1a890bf84af7102f4926fc3e0e7995e4ae
+url=https://huggingface.co/datasets/causalerror/vla-flash-repro-runs/commit/6ed96a186aa22ddc338b6950a15165c81a89e99e
+{
+  "dataset": "causalerror/vla-flash-repro-runs",
+  "repo_type": "dataset",
+  "path_in_repo": "runs/20261210-1809-full/episode_traces.tar.gz",
+  "archive_sha256": "12a3b2846d269142282b3ff8e322ab106d9685597c3a595d841f23318b7aed43",
+  "archive_bytes": 664376444,
+  "n_files": 19200,
+  "uncompressed_bytes": 2695633262,
+  "pattern": "remote/*/shards/*/attempt-*/*/client/*/episodes/*/*.jsonl",
+  "verify": "tar -xzf episode_traces.tar.gz && sha256sum -c EPISODE_TRACES.sha256"
+}

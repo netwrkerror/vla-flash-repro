@@ -1,0 +1,1 @@
+git rev-parse HEAD && git submodule status && cat /opt/patches/applied_status.txt

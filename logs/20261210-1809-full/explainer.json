@@ -1,0 +1,157 @@
+{
+  "source": "paired shards; warm requests only; server-side sample_actions_ms; L40S",
+  "methods": {
+    "torch": {
+      "per_round_ms_mean": 40.167,
+      "per_request_ms_mean": 40.167,
+      "per_executed_action_ms": 3.4613,
+      "route_costs_ms": {
+        "full": {
+          "n": 5547,
+          "encoder_ms": 7.183,
+          "vlm_prefill_ms": 13.723,
+          "draft_ms": 0.0,
+          "action_verify_ms": 0.0,
+          "full_fallback_ms": 18.358,
+          "total_ms": 39.264,
+          "sample_actions_ms": 40.167
+        }
+      }
+    },
+    "triton": {
+      "per_round_ms_mean": 35.786,
+      "per_request_ms_mean": 35.786,
+      "per_executed_action_ms": 3.0894,
+      "route_costs_ms": {
+        "full": {
+          "n": 5493,
+          "encoder_ms": 4.08,
+          "vlm_prefill_ms": 14.751,
+          "draft_ms": 0.0,
+          "action_verify_ms": 0.0,
+          "full_fallback_ms": 12.69,
+          "total_ms": 31.521,
+          "sample_actions_ms": 35.786
+        }
+      }
+    },
+    "flash": {
+      "per_round_ms_mean": 25.697,
+      "per_request_ms_mean": 22.293,
+      "per_executed_action_ms": 2.7022,
+      "route_costs_ms": {
+        "draft": {
+          "n": 5601,
+          "encoder_ms": 7.218,
+          "vlm_prefill_ms": 0.0,
+          "draft_ms": 2.037,
+          "action_verify_ms": 4.548,
+          "full_fallback_ms": 0.0,
+          "total_ms": 13.803,
+          "sample_actions_ms": 14.597
+        },
+        "full": {
+          "n": 2296,
+          "encoder_ms": 7.06,
+          "vlm_prefill_ms": 14.212,
+          "draft_ms": 0.0,
+          "action_verify_ms": 0.0,
+          "full_fallback_ms": 18.941,
+          "total_ms": 40.213,
+          "sample_actions_ms": 41.068
+        }
+      },
+      "flash_path_pooled": {
+        "FR_round_pct": 70.9,
+        "FR_action_pct": 59.3,
+        "Acc_all_draft_pct": 59.0,
+        "Acc_accepted_only_pct": 72.5,
+        "n_requests": 7915,
+        "n_draft_requests": 5612,
+        "n_executed_actions": 65354,
+        "n_episodes": 400
+      },
+      "acceptance": {
+        "draft_backend": "compiled (fp32 draft)",
+        "n_draft_requests": 5612,
+        "P_L_gt_0": 0.8134,
+        "P_L_eq_12": 0.4494,
+        "mean_L": 7.076,
+        "L_hist": {
+          "0": 1047,
+          "1": 321,
+          "2": 395,
+          "3": 185,
+          "4": 144,
+          "5": 190,
+          "6": 278,
+          "7": 131,
+          "8": 143,
+          "9": 109,
+          "10": 72,
+          "11": 75,
+          "12": 2522
+        }
+      }
+    },
+    "flash_triton": {
+      "per_round_ms_mean": 21.211,
+      "per_request_ms_mean": 18.661,
+      "per_executed_action_ms": 2.2651,
+      "route_costs_ms": {
+        "draft": {
+          "n": 5747,
+          "encoder_ms": 4.136,
+          "vlm_prefill_ms": 0.0,
+          "draft_ms": 1.727,
+          "action_verify_ms": 2.587,
+          "full_fallback_ms": 0.0,
+          "total_ms": 8.45,
+          "sample_actions_ms": 8.921
+        },
+        "full": {
+          "n": 2288,
+          "encoder_ms": 4.077,
+          "vlm_prefill_ms": 14.551,
+          "draft_ms": 0.0,
+          "action_verify_ms": 0.0,
+          "full_fallback_ms": 12.773,
+          "total_ms": 31.4,
+          "sample_actions_ms": 43.126
+        }
+      },
+      "flash_path_pooled": {
+        "FR_round_pct": 71.5,
+        "FR_action_pct": 60.1,
+        "Acc_all_draft_pct": 59.2,
+        "Acc_accepted_only_pct": 71.1,
+        "n_requests": 8043,
+        "n_draft_requests": 5751,
+        "n_executed_actions": 66282,
+        "n_episodes": 400
+      },
+      "acceptance": {
+        "draft_backend": "triton (bf16 draft)",
+        "n_draft_requests": 5751,
+        "P_L_gt_0": 0.832,
+        "P_L_eq_12": 0.4427,
+        "mean_L": 7.098,
+        "L_hist": {
+          "0": 966,
+          "1": 358,
+          "2": 419,
+          "3": 264,
+          "4": 136,
+          "5": 223,
+          "6": 254,
+          "7": 136,
+          "8": 155,
+          "9": 124,
+          "10": 79,
+          "11": 91,
+          "12": 2546
+        }
+      }
+    }
+  }
+}
