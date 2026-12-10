@@ -65,6 +65,9 @@ MODES = {
     # 8 processes. Most discriminating first; torch__row_empty left out to stay within $2 total.
     "diag3b": {"paired": None, "main": None, "container_timeout_s": 1980, "server_timeout_s": 1800,
                "client_timeout_s": {"compiled": 1800, "triton": 1200}, "memory_mb": 49152},
+    # Diagnostic 3c (approved 2026-12-10, <= $0.70, one attempt): bisect the launcher; Triton check.
+    "diag3c": {"paired": None, "main": None, "container_timeout_s": 960, "server_timeout_s": 600,
+               "client_timeout_s": {"compiled": 600, "triton": 400}, "memory_mb": 49152},
     # Not approved yet; sizes to be proposed after the reduced run.
     "full": {"paired": {"tasks": "0-9", "trials": 3}, "main": {"tasks": "0-9", "trials": 50},
              "container_timeout_s": 8 * 3600, "server_timeout_s": 1800,
@@ -112,11 +115,17 @@ DIAG3_CONDITIONS = {  # launch path x cache; "row" = upstream script exactly as 
     "launcher_wrapped": {"cache_mode": "restored", "launcher": "/opt/remote/diag_verify_server.py",
                          "env": {"DIAG_WRAP": "1", "DIAG_SKIP": "8", "DIAG_N": "20"}},
     "row_empty": {"cache_mode": "empty"},
+    # diagnostic 3c: bisect the launcher
+    "launcher_nologs": {"cache_mode": "restored", "launcher": "/opt/remote/diag_verify_server.py",
+                        "env": {"DIAG_WRAP": "0", "DIAG_LOGS": "0", "DIAG_DUMP": "0"}},
+    "row_torchlogs": {"cache_mode": "restored", "env": {"TORCH_LOGS": "cudagraph_static_inputs"}},
 }
 DIAG3_ORDER = {
     "diag3": ["flash__row_restored", "torch__launcher_logs", "flash__launcher_wrapped", "torch__row_restored",
               "flash__launcher_logs", "torch__launcher_wrapped", "flash__row_empty", "torch__row_empty"],
     "diag3b": ["flash__launcher_logs", "torch__row_restored", "torch__launcher_wrapped", "flash__row_empty"],
+    "diag3c": ["flash__launcher_nologs", "flash__row_torchlogs", "flash_triton__row_restored",
+               "flash_triton__launcher_logs", "flash_triton__launcher_nologs"],
 }
 
 
@@ -128,7 +137,7 @@ def build_shards(mode: str, run_id: str) -> list[dict]:
     if mode in DIAG3_ORDER:
         procs = []
         for name in DIAG3_ORDER[mode]:
-            meth, cond = name.split("__")
+            meth, cond = name.split("__", 1)
             procs.append({**METHODS[meth], **DIAG3_CONDITIONS[cond], "name": name, "condition": cond,
                           "row_method": meth, "tasks": "0-3", "trials": 1})
         return [{**common, "shard_id": f"{mode}__libero_spatial", "kind": "diag3", "suite": "libero_spatial",

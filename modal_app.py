@@ -492,10 +492,10 @@ def run_shard(spec: dict) -> dict:
                 else:
                     shutil.copytree(f"/tmp/cache/{kind}", pc / kind)
             proc_cache_env = {"TORCHINDUCTOR_CACHE_DIR": str(pc / "inductor"), "TRITON_CACHE_DIR": str(pc / "triton")}
-        server_env = {**os.environ, **proc_cache_env}
-        if m.get("launcher"):  # diagnostic: our launcher wraps upstream's unmodified server
+        server_env = {**os.environ, **proc_cache_env, **m.get("env", {})}
+        if m.get("launcher"):  # our launcher runs upstream's unmodified server script
             cmd[1] = m["launcher"]
-            server_env.update({**m.get("env", {}), "DIAG_OUT": str(mdir / "diag")})
+            server_env["DIAG_OUT"] = str(mdir / "diag")
         (mdir / "server.cmd").write_text(shlex.join(cmd))
         cache_dirs = list(proc_cache_env.values())
         res: dict = {"method": m, "server_cmd": shlex.join(cmd), "start": _now(), "gpu_before": _gpu_mem_mib(),
