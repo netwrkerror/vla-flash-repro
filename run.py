@@ -39,17 +39,26 @@ METHODS = {
     "flash_triton": {"name": "flash_triton", "backend": "triton", "force_full": False},
 }
 METHOD_ORDER = ["torch", "triton", "flash", "flash_triton"]
+DIAGNOSTICS = {  # never Table 1 rows (VERDICT_CRITERIA rule 7)
+    "diag_verify_profile": {"name": "diag_verify_profile", "backend": "compiled", "force_full": False,
+                            "launcher": "/opt/remote/diag_verify_server.py", "tasks": "0-9", "trials": 2,
+                            "env": {"DIAG_SKIP": "8", "DIAG_N": "20"}},
+}
+MAX_CONCURRENT = 10  # Modal GPU concurrency we plan for
 
 MODES = {
     # Paired only: one container per suite runs all 4 methods on the same GPU (D-006).
     "pilot": {"paired": {"tasks": "0", "trials": 3}, "main": None,
               "container_timeout_s": 3480, "server_timeout_s": 1800,
               "client_timeout_s": {"compiled": 2400, "triton": 1200}},
-    # Sizes below are the Session 1 plan; re-estimated after the pilot before any approval.
-    "reduced": {"paired": {"tasks": "0-1", "trials": 5}, "main": {"tasks": "0-9", "trials": 10},
-                "container_timeout_s": 3 * 3600, "server_timeout_s": 1800,
-                "client_timeout_s": {"compiled": 3 * 3600, "triton": 3 * 3600}},
-    "full": {"paired": {"tasks": "0-1", "trials": 5}, "main": {"tasks": "0-9", "trials": 50},
+    # Approved 2026-12-10: paired 10 tasks x 3 trials; reduced main 10 x 10; diagnostic 2
+    # (compiled verify profiling) in the paired libero_spatial container. Budget <= $15.
+    "reduced": {"paired": {"tasks": "0-9", "trials": 3}, "main": {"tasks": "0-9", "trials": 10},
+                "diagnostics": {"libero_spatial": ["diag_verify_profile"]},
+                "container_timeout_s": 5400, "server_timeout_s": 1800,
+                "client_timeout_s": {"compiled": 5400, "triton": 5400}},
+    # Not approved yet; sizes to be proposed after the reduced run.
+    "full": {"paired": {"tasks": "0-9", "trials": 3}, "main": {"tasks": "0-9", "trials": 50},
              "container_timeout_s": 8 * 3600, "server_timeout_s": 1800,
              "client_timeout_s": {"compiled": 8 * 3600, "triton": 8 * 3600}},
 }
@@ -98,12 +107,13 @@ def build_shards(mode: str, run_id: str) -> list[dict]:
     if cfg["paired"]:
         for i, suite in enumerate(SUITES):
             order = METHOD_ORDER[i:] + METHOD_ORDER[:i]  # rotate so no method always runs first
+            diags = [DIAGNOSTICS[d] for d in cfg.get("diagnostics", {}).get(suite, [])]
             shards.append({**common, "shard_id": f"paired__{suite}", "kind": "paired", "suite": suite,
                            "settings": settings[suite], "methods": [METHODS[m] for m in order],
-                           **cfg["paired"]})
+                           "diagnostics": diags, **cfg["paired"]})
     if cfg["main"]:
-        for m in METHOD_ORDER:
-            for suite in SUITES:
+        for suite in reversed(SUITES):  # longest suite (libero_10) first
+            for m in METHOD_ORDER:
                 shards.append({**common, "shard_id": f"main__{m}__{suite}", "kind": "main", "suite": suite,
                                "settings": settings[suite], "methods": [METHODS[m]], **cfg["main"]})
     return shards
@@ -131,12 +141,14 @@ def launch(shards: list[dict], timeout_s: int, budget_usd: float, logdir: Path) 
 
     results: list[dict] = []
     with modal.enable_output(), modal_app.app.run():
-        calls = []
-        for spec in shards:
-            calls.append({"spec": spec, "call": modal_app.run_shard.spawn(spec), "t0": time.time(), "t1": None})
-            print(f"[run.py] spawned {spec['shard_id']}", flush=True)
+        calls: list[dict] = []
+        pending = list(shards)  # paired shards first: they carry the verdict ratios
         cancelled = False
-        while any(c["t1"] is None for c in calls):
+        while pending or any(c["t1"] is None for c in calls):
+            while pending and not cancelled and sum(c["t1"] is None for c in calls) < MAX_CONCURRENT:
+                spec = pending.pop(0)
+                calls.append({"spec": spec, "call": modal_app.run_shard.spawn(spec), "t0": time.time(), "t1": None})
+                print(f"[run.py] spawned {spec['shard_id']}", flush=True)
             for c in calls:
                 if c["t1"] is not None:
                     continue
@@ -159,6 +171,9 @@ def launch(shards: list[dict], timeout_s: int, budget_usd: float, logdir: Path) 
                     if c["t1"] is None:
                         c["call"].cancel()
                         c["error"], c["t1"] = "cancelled by budget guard", time.time()
+                for spec in pending:
+                    calls.append({"spec": spec, "call": None, "t0": now, "t1": now, "error": "not started (budget guard)"})
+                pending = []
                 cancelled = True
             time.sleep(15)
         for c in calls:

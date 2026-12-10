@@ -429,6 +429,14 @@ CACHE_ARCHIVES = {  # restored into one shared local dir per kind, from the smok
 }
 
 
+def _cache_archives() -> dict[str, list[Path]]:
+    """Smoke archives + every per-shard archive saved by earlier runs (cache/<run_id>/...)."""
+    out = {d: [Path(CK) / n for n in names] for d, names in CACHE_ARCHIVES.items()}
+    for kind, d in (("inductor", "/tmp/cache/inductor"), ("triton", "/tmp/cache/triton")):
+        out[d] += sorted(Path(CK, "cache").glob(f"*/*-{kind}.tgz"))
+    return out
+
+
 def _count_files(d: str) -> int:
     return sum(len(fs) for _, _, fs in os.walk(d)) if Path(d).exists() else 0
 
@@ -451,14 +459,13 @@ def run_shard(spec: dict) -> dict:
     runs_vol.commit()
 
     cache = {"restored": {}, "files_after_restore": {}}
-    for d, names in CACHE_ARCHIVES.items():
+    for d, srcs in _cache_archives().items():
         Path(d).mkdir(parents=True, exist_ok=True)
-        for name in names:
-            src = Path(CK) / name
+        for src in srcs:
             ok = False
             if spec.get("restore_cache", True) and src.exists():
                 ok = subprocess.run(["tar", "-xzf", str(src), "-C", d]).returncode == 0
-            cache["restored"][name] = ok
+            cache["restored"][str(src.relative_to(CK))] = ok
         cache["files_after_restore"][d] = _count_files(d)
     out["cache"] = cache
     cache_env = {"TORCHINDUCTOR_CACHE_DIR": "/tmp/cache/inductor", "TRITON_CACHE_DIR": "/tmp/cache/triton"}
@@ -466,25 +473,29 @@ def run_shard(spec: dict) -> dict:
                   "MUJOCO_GL": "egl", "PYOPENGL_PLATFORM": "egl"}
     suite, port = spec["suite"], 8000
 
-    for m in spec["methods"]:
+    for m in [*spec["methods"], *spec.get("diagnostics", [])]:
         mdir = logdir / m["name"]
         mdir.mkdir(parents=True, exist_ok=True)
         draft_dir = f"/tmp/art/{m['name']}/draft_{suite}"  # server writes its prompt cache here
         shutil.copytree(f"{CK}/converted/draft_{suite}", draft_dir, dirs_exist_ok=True)
         cmd = _server_cmd(m["backend"], suite, draft_dir, port, force_full=m["force_full"], settings=spec["settings"])
+        server_env = {**os.environ, **cache_env}
+        if m.get("launcher"):  # diagnostic: our launcher wraps upstream's unmodified server
+            cmd[1] = m["launcher"]
+            server_env.update({**m.get("env", {}), "DIAG_OUT": str(mdir / "diag")})
         (mdir / "server.cmd").write_text(shlex.join(cmd))
         res: dict = {"method": m, "server_cmd": shlex.join(cmd), "start": _now(), "gpu_before": _gpu_mem_mib(),
                      "cache": {"files_before": {d: _count_files(d) for d in CACHE_ARCHIVES}}}
         t0 = time.perf_counter()
         with open(mdir / "server.out", "w") as so, open(mdir / "server.err", "w") as se:
-            proc = subprocess.Popen(cmd, cwd=FLASH, env={**os.environ, **cache_env}, stdout=so, stderr=se)
+            proc = subprocess.Popen(cmd, cwd=FLASH, env=server_env, stdout=so, stderr=se)
             healthy, t_ready = _wait_healthy(proc, port, timeout_s=spec["server_timeout_s"])
             res["server_startup_s"], res["server_healthy"] = round(t_ready, 2), healthy
             if healthy:
                 res["client"] = _run("client", [
                     f"{VC}/bin/python", "scripts/spec/spec_client_libero.py", "--host", "127.0.0.1",
-                    "--port", str(port), "--task-suite-name", suite, "--task", spec["tasks"],
-                    "--num-trials-per-task", str(spec["trials"]), "--seed", str(spec["seed"]),
+                    "--port", str(port), "--task-suite-name", suite, "--task", m.get("tasks", spec["tasks"]),
+                    "--num-trials-per-task", str(m.get("trials", spec["trials"])), "--seed", str(spec["seed"]),
                     "--video-out-path", str(mdir / "client"), "--run-name", m["name"],
                 ], mdir, env=client_env, timeout=spec["client_timeout_s"][m["backend"]])
                 res["gpu_after"] = _gpu_mem_mib()
@@ -498,6 +509,16 @@ def run_shard(spec: dict) -> dict:
         (mdir / "summary.json").write_text(json.dumps(res, indent=2))
         out["methods"][m["name"]] = res
         runs_vol.commit()
+
+    # Save this container's compile caches for later runs (the pilot's were not kept).
+    save_dir = Path(CK) / "cache" / spec["run_id"]
+    save_dir.mkdir(parents=True, exist_ok=True)
+    out["cache_saved"] = {}
+    for kind, d in (("inductor", "/tmp/cache/inductor"), ("triton", "/tmp/cache/triton")):
+        dst = save_dir / f"{spec['shard_id']}-{kind}.tgz"
+        rc = subprocess.run(["tar", "-C", d, "-czf", str(dst), "."]).returncode
+        out["cache_saved"][dst.name] = rc == 0
+    ck_vol.commit()
 
     out["container_s"] = round(time.perf_counter() - t_container, 2)
     out["finished"] = _now()
