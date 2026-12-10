@@ -205,3 +205,19 @@ inconclusive, never verified.
 Frozen 2026-12-09 by the commit that introduced this paragraph (D-012), before the
 pilot. Any later change needs a new dated decision and is reported in the write-up,
 with the original and the changed text.
+
+## Changes after freeze
+
+### 2026-12-10 · D-014 · Pair A label when the frozen and per-task views disagree
+
+Decided by Aakash after the reduced run (so this change is post hoc, and is reported as such).
+Reason: on the Triton backend the first request of each new task costs seconds (README
+"Triton per-task setup cost"). Rule 5 keeps those requests in; how much they weigh depends on
+trials per task.
+
+- The frozen rule 5 view stays the **headline**. A **sensitivity view** that applies the same
+  warmup cut-off per (server process, task) is reported next to it.
+- If the two views give **different labels for pair A** under the hackathon criterion (1),
+  the `VERDICT.md` label for pair A is **inconclusive**, and both views are shown.
+- Nothing else changes: pair B, criterion (2) and the overall-label rule are as frozen.
+

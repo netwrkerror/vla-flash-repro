@@ -370,8 +370,17 @@ def _wilson(k: int, n: int) -> dict:
     return {"rate": round(k / n, 4), "wilson95": [round(w["lo"], 4), round(w["hi"], 4)]}
 
 
-def hackathon_view(lat_pairs: dict, sr: dict) -> dict:
-    """Frozen criteria (D-012) applied per pair, mechanically; wording per 2026-12-10 rule."""
+def _c1(lat: dict | None) -> str:
+    if not lat:
+        return "untested"
+    lo, hi = lat["ci95"]
+    return "not met" if hi < 1.5 else ("met" if lo >= 1.5 else "inconclusive")
+
+
+def hackathon_view(lat_pairs: dict, sr: dict, sens_pairs: dict | None = None) -> dict:
+    """Frozen criteria (D-012) applied per pair, mechanically; wording per 2026-12-10 rule.
+    D-014: for pair A, if the frozen and per-task sensitivity views give different criterion (1)
+    labels, pair A is "inconclusive" (both shown)."""
     out = {}
     for name, label in (("pair_A_triton_over_flash_triton", "A: FLASH+Triton vs Triton"),
                         ("pair_B_torch_over_flash", "B: FLASH-pi0 vs Torch-pi0")):
@@ -385,8 +394,11 @@ def hackathon_view(lat_pairs: dict, sr: dict) -> dict:
             c2 = "not met" if (s["drop_pp"] > 2 and lo > 0) else ("met" if hi <= 2 else "inconclusive (underpowered)")
         status = ("not reproduced on the released code (L40S)" if "not met" in (c1, c2)
                   else "consistent with the claim" if (c1 == "met" and c2 == "met") else "inconclusive")
-        out[name] = {"pair": label, "criterion_1_latency": c1, "criterion_2_success": c2, "status": status,
-                     "latency": lat, "success": s}
+        c1_sens = _c1((sens_pairs or {}).get(name)) if sens_pairs else None
+        if name.startswith("pair_A") and c1_sens is not None and c1_sens != c1:
+            status = f"inconclusive (D-014: frozen (1) {c1}, per-task sensitivity (1) {c1_sens})"
+        out[name] = {"pair": label, "criterion_1_latency": c1, "criterion_1_latency_sensitivity": c1_sens,
+                     "criterion_2_success": c2, "status": status, "latency": lat, "success": s}
     return out
 
 
@@ -493,8 +505,8 @@ def build(logdir: Path) -> dict:
         "blocks": blocks,
         "success_rates": {"source": sr_source, **sr},
         "success_rates_paired_separate": sr_paired,
-        "hackathon_per_pair": hackathon_view(blocks[primary]["pairs_pooled_indicative"], sr),
-        "sensitivity_per_task_warmup": {k: sensitivity_per_task([p for p in procs if p["kind"] == k]) for k in kinds},
+        "sensitivity_per_task_warmup": (sens := {k: sensitivity_per_task([p for p in procs if p["kind"] == k]) for k in kinds}),
+        "hackathon_per_pair": hackathon_view(blocks[primary]["pairs_pooled_indicative"], sr, sens[primary]["pairs"]),
         "diagnostics": [summarize_diag(d) for d in diags],
         "shards": shards,
         "est_usd_total_from_container_s": round(sum(v["est_usd"] or 0 for v in shards.values()), 3),
@@ -576,11 +588,12 @@ def to_md(rep: dict, logdir: Path) -> str:
          "Not a verdict: VERDICT.md is written after the full run. Wording rule (2026-12-10): a pair",
          "with criterion (1) not met is \"not reproduced on the released code (L40S)\", not \"falsified\".", "",
          "## Frozen criteria (D-012) applied per pair", "",
-         f"| pair | latency ratio ({rep['primary_block']}) | 95% CI | (1) latency | SR drop pp ({rep['success_rates']['source']}) | 95% CI pp | MDE80 pp | (2) success | status |",
-         "|---|---|---|---|---|---|---|---|---|"]
+         f"| pair | latency ratio ({rep['primary_block']}) | 95% CI | (1) latency | (1) per-task sensitivity | SR drop pp ({rep['success_rates']['source']}) | 95% CI pp | MDE80 pp | (2) success | status |",
+         "|---|---|---|---|---|---|---|---|---|---|"]
     for v in rep["hackathon_per_pair"].values():
         lat, s = v["latency"] or {}, v["success"] or {}
         L.append(f"| {v['pair']} | {lat.get('ratio')} | {lat.get('ci95')} | {v['criterion_1_latency']} | "
+                 f"{v.get('criterion_1_latency_sensitivity')} | "
                  f"{s.get('drop_pp')} | {s.get('ci95_pp')} | {s.get('mde80_pp')} | {v['criterion_2_success']} | {v['status']} |")
     sr = rep["success_rates"]
     L += ["", f"## Success rates (source: {sr['source']} shards; Wilson 95% CI)", "",
