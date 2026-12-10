@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from analysis import report  # noqa: E402
+from analysis import upstream_metrics  # noqa: E402
 from harness import stats  # noqa: E402
 
 # Cold reference: smoke run 20261209-0126 (logs/20261209-0114-smoke-gpu), no compile cache,
@@ -208,6 +209,31 @@ def _s(xs):
     return {k: (round(v, 3) if isinstance(v, float) else v) for k, v in stats.summarize(xs).items()} if xs else None
 
 
+UPSTREAM_KEYS = ("success_rate_mean", "infer_latency_mean_ms", "effective_infer_latency_mean_ms",
+                 "avg_latency_per_action_ms", "draft_ratio_action", "draft_infer_ratio")
+
+
+def upstream_block(ok: list[dict]) -> dict:
+    """Upstream analyzer metrics (reimplemented, analysis/upstream_metrics.py) at warmup 0 and 3
+    episodes per task: per method per suite, mean over suites, and point-estimate pair ratios."""
+    out: dict = {"by_method": {}, "pairs": {}}
+    for p in ok:
+        out["by_method"].setdefault(p["method"], {})[p["suite"]] = upstream_metrics.for_process(p)
+    for m, suites in out["by_method"].items():
+        suites["mean_over_suites"] = {
+            w: {k: (sum(v[w][k] for v in suites.values() if v.get(w) and v[w].get(k) is not None) /
+                    max(1, sum(1 for v in suites.values() if v.get(w) and v[w].get(k) is not None)))
+                for k in UPSTREAM_KEYS}
+            for w in ("warmup_0", "warmup_3")}
+    for name, (b, t) in PAIRS.items():
+        mb, mt = out["by_method"].get(b, {}).get("mean_over_suites"), out["by_method"].get(t, {}).get("mean_over_suites")
+        if mb and mt:
+            out["pairs"][name] = {w: {k: (round(mb[w][k] / mt[w][k], 4) if mt[w][k] else None)
+                                      for k in ("infer_latency_mean_ms", "effective_infer_latency_mean_ms")}
+                                  for w in ("warmup_0", "warmup_3")}
+    return out
+
+
 def build_block(procs: list[dict]) -> dict:
     ok = [p for p in procs if not p.get("missing")]
     methods = sorted({p["method"] for p in ok}, key=["torch", "triton", "flash", "flash_triton"].index)
@@ -279,6 +305,7 @@ def build_block(procs: list[dict]) -> dict:
         "pairs_pooled_indicative": {k: pair_ratio(ok, *v) for k, v in PAIRS.items()},
         "stage_breakdown_warm_mean_ms": stage_breakdown(ok),
         "flash_path_stats": flash_path_stats(ok),
+        "upstream_analyzer": upstream_block(ok),
     }
 
 
@@ -574,6 +601,21 @@ def block_md(rep: dict, title: str, ex: dict) -> list[str]:
         if v:
             L.append(f"| {k} | {v['ratio']} | {v['ci95']} | {v['episodes_base']}/{v['episodes_treat']} | "
                      f"{v['rounds_base']}/{v['rounds_treat']} |")
+    ua = rep.get("upstream_analyzer") or {}
+    if ua.get("by_method"):
+        L += ["", "### Upstream analyzer metrics (analyze_sweep.py @ da6cecc, reimplemented; successful episodes; warmup per task)", "",
+              "| method | warmup eps/task | SR mean | infer_latency_mean_ms | effective_infer_latency_mean_ms | ms/action | FR action | FR round |",
+              "|---|---|---|---|---|---|---|---|"]
+        for m, suites in ua["by_method"].items():
+            for w in ("warmup_0", "warmup_3"):
+                v = suites["mean_over_suites"][w]
+                L.append(f"| {m} | {w[-1]} | {_fmt(v['success_rate_mean'], 4)} | {_fmt(v['infer_latency_mean_ms'], 2)} | "
+                         f"{_fmt(v['effective_infer_latency_mean_ms'], 2)} | {_fmt(v['avg_latency_per_action_ms'], 3)} | "
+                         f"{_fmt(v['draft_ratio_action'], 3)} | {_fmt(v['draft_infer_ratio'], 3)} |")
+        L += ["", "| pair | warmup eps/task | ratio of infer_latency_mean_ms | ratio of effective_infer_latency_mean_ms |", "|---|---|---|---|"]
+        for k, v in ua["pairs"].items():
+            for w in ("warmup_0", "warmup_3"):
+                L.append(f"| {k} | {w[-1]} | {v[w]['infer_latency_mean_ms']} | {v[w]['effective_infer_latency_mean_ms']} |")
     L += ["", "### Per-suite per-round mean ratios", ""]
     for s, v in rep["paired_round_ratio_indicative"].items():
         L.append(f"- {s}: " + ", ".join(f"{k} = {x}" for k, x in v.items()))
