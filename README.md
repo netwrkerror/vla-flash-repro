@@ -25,6 +25,20 @@ points of success rate. Verdict rules: [VERDICT_CRITERIA.md](VERDICT_CRITERIA.md
 - **Image base:** Ubuntu 22.04, like upstream's LIBERO Dockerfile. Debian trixie could not
   load the LIBERO client's torch 1.11.
 
+## Upstream issues and sources consulted
+
+- **dexmal/realtime-vla-flash#4** ("Question about Flash Rate (FR) calculation in LIBERO
+  evaluation", opened 2026-10-01, open, no replies when we read it on 2026-12-10). It
+  reports FR computed round-level (draft rounds / inference calls) and action-level
+  (actions executed from draft rounds / all executed actions), and finds that the
+  action-level values match the paper's Table 2. We read it and report our FR both ways,
+  per suite, next to Table 2 and the issue's numbers (`analysis/summarize_run.py`,
+  snapshot in `logs/*-upstream-issue4/`).
+- Paper values (Tables 1 and 2) were read from the arXiv PDF of 2605.13778 (sha256
+  `7f69c62457d39d7e4308d0446db179a578c751248e31d886266f6c792a486b50`, fetched 2026-12-10).
+  Table 1's "/Act" column is per-action latency; we report per-executed-action latency
+  for it.
+
 ## Disclosure
 
 Before the hackathon (Nov 19–25) I read the upstream code, inspected one released draft

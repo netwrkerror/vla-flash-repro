@@ -1,0 +1,1 @@
+gh issue view 4 -R dexmal/realtime-vla-flash --json number,title,author,createdAt,state,body,comments,url

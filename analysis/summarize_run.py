@@ -30,6 +30,15 @@ SMOKE_COLD = {
 }
 DRAFT_BACKEND = {"flash": "compiled (fp32 draft)", "flash_triton": "triton (bf16 draft)"}
 MIN_RATIO_N = 20
+SUITES = ("libero_spatial", "libero_object", "libero_goal", "libero_10")
+# Paper Table 2 (arXiv 2605.13778, p. 8; PDF sha256 7f69c624...), percent. FLASH = FLASH-pi0.
+PAPER_TABLE2 = {
+    "flash": {"FR": dict(zip(SUITES, (71.6, 72.4, 63.7, 57.5))), "Acc": dict(zip(SUITES, (75.8, 78.1, 81.4, 82.4)))},
+    "flash_triton": {"FR": dict(zip(SUITES, (68.9, 86.4, 62.4, 49.6))), "Acc": dict(zip(SUITES, (60.2, 89.3, 66.9, 62.5)))},
+}
+# Upstream issue #4 (dexmal/realtime-vla-flash, opened 2026-10-01, open, 0 comments), FLASH+Triton, percent.
+ISSUE4_FLASH_TRITON = {"round": dict(zip(SUITES, (75.6, 88.1, 70.7, 61.8))),
+                       "action": dict(zip(SUITES, (69.1, 86.2, 63.2, 48.8)))}
 
 
 def _attempt_num(p: Path) -> int:
@@ -180,6 +189,8 @@ def explainer_export(rep: dict, source: str = "") -> dict:
             "per_executed_action_ms": (v.get("per_executed_action_ms") or {}).get("ms_per_action"),
             "route_costs_ms": rep["stage_breakdown_warm_mean_ms"].get(m, {}),
         }
+    for m, fs in (rep.get("flash_path_stats") or {}).items():
+        out["methods"].setdefault(m, {})["flash_path_pooled"] = fs.get("pooled")
     for m, a in rep["acceptance"].items():
         hist: dict = {}
         for suite_acc in a["per_suite"].values():
@@ -267,7 +278,52 @@ def build_block(procs: list[dict]) -> dict:
         "paired_round_ratio_indicative": paired,
         "pairs_pooled_indicative": {k: pair_ratio(ok, *v) for k, v in PAIRS.items()},
         "stage_breakdown_warm_mean_ms": stage_breakdown(ok),
+        "flash_path_stats": flash_path_stats(ok),
     }
+
+
+def flash_path_stats(procs: list[dict]) -> dict:
+    """FR two ways (issue #4) and Acc (Table 2) per suite + pooled, all requests and episodes.
+
+    FR round-level  = draft requests / all requests   (= draft_rounds / infer_calls)
+    FR action-level = actions executed from draft requests / all executed actions (trace)
+    Acc             = mean accepted prefix L / 12 over draft requests; also over L > 0 only.
+    """
+    out: dict = {}
+    for m in ("flash", "flash_triton"):
+        agg: dict = {}
+        for p in procs:
+            if p.get("missing") or p["method"] != m:
+                continue
+            for key in (p["suite"], "pooled"):
+                a = agg.setdefault(key, {"req": 0, "draft_req": 0, "act": 0, "draft_act": 0, "L_sum": 0,
+                                         "L_pos_sum": 0, "L_pos_n": 0, "eps": 0})
+                a["eps"] += p["analysis"]["episodes"]["n"]
+                for r in p["requests"]:
+                    a["req"] += 1
+                    ex = r.get("_executed") or 0
+                    a["act"] += ex
+                    if r["route_type"] == "draft":
+                        a["draft_req"] += 1
+                        a["draft_act"] += ex
+                        a["L_sum"] += r["accepted_prefix_len"]
+                        if r["accepted_prefix_len"] > 0:
+                            a["L_pos_sum"] += r["accepted_prefix_len"]
+                            a["L_pos_n"] += 1
+        if not agg:
+            continue
+        out[m] = {}
+        for key, a in agg.items():
+            def pct(x, y):
+                return round(100 * x / y, 1) if y else None
+            out[m][key] = {
+                "FR_round_pct": pct(a["draft_req"], a["req"]), "FR_action_pct": pct(a["draft_act"], a["act"]),
+                "Acc_all_draft_pct": pct(a["L_sum"], 12 * a["draft_req"]),
+                "Acc_accepted_only_pct": pct(a["L_pos_sum"], 12 * a["L_pos_n"]),
+                "n_requests": a["req"], "n_draft_requests": a["draft_req"], "n_executed_actions": a["act"],
+                "n_episodes": a["eps"],
+            }
+    return out
 
 
 def success_rates(procs: list[dict]) -> dict:
@@ -503,6 +559,24 @@ def to_md(rep: dict, logdir: Path) -> str:
           "|---|---|---|---|---|---|---|"]
     for k, v in sr["pairs"].items():
         L.append(f"| {k} | {v['baseline_sr']} | {v['flash_sr']} | {v['drop_pp']} | {v['ci95_pp']} | {v['mde80_pp']} | {v['mde80_pp_at_p094']} |")
+    L += ["", "## Flash-path rate (FR) two ways and acceptance (Acc), vs paper Table 2 and upstream issue #4", "",
+          "FR round = draft requests / all requests; FR action = actions executed from draft requests / all executed",
+          "actions (issue #4: action-level matches Table 2). Acc = mean accepted L / 12 over draft requests (Table 2",
+          "definition); Acc>0 = same over accepted (L > 0) drafts only. All requests and episodes. Percent.", "",
+          "| method | suite | paper FR | issue #4 round | issue #4 action | block | ours FR round | ours FR action | paper Acc | ours Acc | ours Acc (L>0) | episodes | draft req |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for m in ("flash_triton", "flash"):
+        for suite in (*SUITES, "pooled"):
+            for kind, blk in rep["blocks"].items():
+                v = (blk.get("flash_path_stats", {}).get(m) or {}).get(suite)
+                if not v:
+                    continue
+                paper = PAPER_TABLE2[m]
+                i4 = ISSUE4_FLASH_TRITON if m == "flash_triton" else {"round": {}, "action": {}}
+                L.append(f"| {m} | {suite} | {paper['FR'].get(suite, '-')} | {i4['round'].get(suite, '-')} | "
+                         f"{i4['action'].get(suite, '-')} | {kind} | {v['FR_round_pct']} | {v['FR_action_pct']} | "
+                         f"{paper['Acc'].get(suite, '-')} | {v['Acc_all_draft_pct']} | {v['Acc_accepted_only_pct']} | "
+                         f"{v['n_episodes']} | {v['n_draft_requests']} |")
     L.append("")
     names = {"paired": "Same-GPU (paired) shards: primary", "main": "Per-method containers (main): secondary"}
     for kind, blk in rep["blocks"].items():
