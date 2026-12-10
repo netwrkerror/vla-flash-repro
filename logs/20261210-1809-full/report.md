@@ -25,6 +25,7 @@ with criterion (1) not met is "not reproduced on the released code (L40S)", not 
 | pair_A_triton_over_flash_triton | 0.936 | 0.931 | 0.5 | [-1.04, 2.04] | 2.21 | 2.1 |
 | pair_B_torch_over_flash | 0.941 | 0.937 | 0.4 | [-1.08, 1.88] | 2.12 | 2.1 |
 | ratio2_torch_over_flash_triton | 0.941 | 0.931 | 1.0 | [-0.52, 2.52] | 2.17 | 2.1 |
+| secondary_torch_over_triton | 0.941 | 0.936 | 0.5 | [-0.99, 1.99] | 2.13 | 2.1 |
 
 ## Flash-path rate (FR) two ways and acceptance (Acc), vs paper Table 2 and upstream issue #4
 
@@ -62,9 +63,11 @@ definition); Acc>0 = same over accepted (L > 0) drafts only. All requests and ep
 | paired | pair_A_triton_over_flash_triton | 1.9341 | [1.8855, 1.9841] | 5489/7062 |
 | paired | pair_B_torch_over_flash | 1.5631 | [1.5056, 1.611] | 5547/6851 |
 | paired | ratio2_torch_over_flash_triton | 2.4381 | [2.3767, 2.501] | 5547/7062 |
+| paired | secondary_torch_over_triton | 1.2606 | [1.2591, 1.2621] | 5547/5489 |
 | main | pair_A_triton_over_flash_triton | 1.8334 | [1.8122, 1.855] | 28343/33899 |
 | main | pair_B_torch_over_flash | 1.538 | [1.5233, 1.5527] | 28517/33193 |
 | main | ratio2_torch_over_flash_triton | 2.3768 | [2.3492, 2.4048] | 28517/33899 |
+| main | secondary_torch_over_triton | 1.2964 | [1.2955, 1.2975] | 28517/28343 |
 
 | block | method | round mean | round p99 | req mean | req p99 | ms / executed action |
 |---|---|---|---|---|---|---|
@@ -162,19 +165,20 @@ definition); Acc>0 = same over accepted (L > 0) drafts only. All requests and ep
 | pair_A_triton_over_flash_triton | 1.6872 | [1.3056, 2.1767] | 400/400 | 5493/7069 |
 | pair_B_torch_over_flash | 1.5631 | [1.5056, 1.611] | 400/400 | 5547/6851 |
 | ratio2_torch_over_flash_triton | 1.8937 | [1.5032, 2.3696] | 400/400 | 5547/7069 |
+| secondary_torch_over_triton | 1.1224 | [0.9808, 1.2419] | 400/400 | 5547/5493 |
 
 ### Upstream analyzer metrics (analyze_sweep.py @ da6cecc, reimplemented; successful episodes; warmup per task)
 
-| method | warmup eps/task | SR mean | infer_latency_mean_ms | effective_infer_latency_mean_ms | ms/action | FR action | FR round |
-|---|---|---|---|---|---|---|---|
-| flash_triton | 0 | 0.9225 | 33.16 | 35.87 | 3.734 | 0.666 | 0.748 |
-| flash_triton | 3 | 0.9225 | 13.74 | 15.46 | 1.600 | 0.666 | 0.748 |
-| torch | 0 | 0.9325 | 84.97 | 86.55 | 7.533 | 0.000 | 0.000 |
-| torch | 3 | 0.9325 | 40.37 | 40.37 | 3.509 | 0.000 | 0.000 |
-| triton | 0 | 0.9500 | 44.48 | 45.23 | 3.940 | 0.000 | 0.000 |
-| triton | 3 | 0.9500 | 31.99 | 32.00 | 2.779 | 0.000 | 0.000 |
-| flash | 0 | 0.9325 | 72.02 | 78.27 | 8.001 | 0.660 | 0.745 |
-| flash | 3 | 0.9325 | 21.32 | 24.09 | 2.493 | 0.660 | 0.745 |
+| method | warmup eps/task | SR mean | infer_latency_mean_ms | effective_infer_latency_mean_ms | ms/action | FR action | FR round | Acc % |
+|---|---|---|---|---|---|---|---|---|
+| flash_triton | 0 | 0.9225 | 33.16 | 35.87 | 3.734 | 0.666 | 0.748 | 68.8 |
+| flash_triton | 3 | 0.9225 | 13.74 | 15.46 | 1.600 | 0.666 | 0.748 | 68.8 |
+| torch | 0 | 0.9325 | 84.97 | 86.55 | 7.533 | 0.000 | 0.000 | 0.0 |
+| torch | 3 | 0.9325 | 40.37 | 40.37 | 3.509 | 0.000 | 0.000 | 0.0 |
+| triton | 0 | 0.9500 | 44.48 | 45.23 | 3.940 | 0.000 | 0.000 | 0.0 |
+| triton | 3 | 0.9500 | 31.99 | 32.00 | 2.779 | 0.000 | 0.000 | 0.0 |
+| flash | 0 | 0.9325 | 72.02 | 78.27 | 8.001 | 0.660 | 0.745 | 67.8 |
+| flash | 3 | 0.9325 | 21.32 | 24.09 | 2.493 | 0.660 | 0.745 | 67.8 |
 
 | pair | warmup eps/task | ratio of infer_latency_mean_ms | ratio of effective_infer_latency_mean_ms |
 |---|---|---|---|
@@ -184,6 +188,8 @@ definition); Acc>0 = same over accepted (L > 0) drafts only. All requests and ep
 | pair_B_torch_over_flash | 3 | 1.8934 | 1.6756 |
 | ratio2_torch_over_flash_triton | 0 | 2.5627 | 2.413 |
 | ratio2_torch_over_flash_triton | 3 | 2.9382 | 2.6114 |
+| secondary_torch_over_triton | 0 | 1.9101 | 1.9133 |
+| secondary_torch_over_triton | 3 | 1.2618 | 1.2618 |
 
 ### Per-suite per-round mean ratios
 
@@ -277,19 +283,20 @@ definition); Acc>0 = same over accepted (L > 0) drafts only. All requests and ep
 | pair_A_triton_over_flash_triton | 1.5591 | [1.3813, 1.7665] | 2000/2000 | 28377/33961 |
 | pair_B_torch_over_flash | 1.538 | [1.5233, 1.5527] | 2000/2000 | 28517/33193 |
 | ratio2_torch_over_flash_triton | 1.6479 | [1.4833, 1.8342] | 2000/2000 | 28517/33961 |
+| secondary_torch_over_triton | 1.057 | [0.9918, 1.1263] | 2000/2000 | 28517/28377 |
 
 ### Upstream analyzer metrics (analyze_sweep.py @ da6cecc, reimplemented; successful episodes; warmup per task)
 
-| method | warmup eps/task | SR mean | infer_latency_mean_ms | effective_infer_latency_mean_ms | ms/action | FR action | FR round |
-|---|---|---|---|---|---|---|---|
-| flash | 0 | 0.9370 | 35.55 | 40.07 | 3.955 | 0.668 | 0.738 |
-| flash | 3 | 0.9370 | 22.09 | 25.27 | 2.504 | 0.668 | 0.738 |
-| flash_triton | 0 | 0.9310 | 24.06 | 27.61 | 2.763 | 0.666 | 0.739 |
-| flash_triton | 3 | 0.9310 | 13.94 | 15.97 | 1.593 | 0.666 | 0.739 |
-| torch | 0 | 0.9410 | 50.09 | 52.12 | 4.523 | 0.000 | 0.000 |
-| torch | 3 | 0.9410 | 41.25 | 41.25 | 3.578 | 0.000 | 0.000 |
-| triton | 0 | 0.9360 | 44.67 | 44.13 | 3.830 | 0.000 | 0.000 |
-| triton | 3 | 0.9360 | 32.05 | 32.06 | 2.779 | 0.000 | 0.000 |
+| method | warmup eps/task | SR mean | infer_latency_mean_ms | effective_infer_latency_mean_ms | ms/action | FR action | FR round | Acc % |
+|---|---|---|---|---|---|---|---|---|
+| flash | 0 | 0.9370 | 35.55 | 40.07 | 3.955 | 0.668 | 0.738 | 70.1 |
+| flash | 3 | 0.9370 | 22.09 | 25.27 | 2.504 | 0.668 | 0.738 | 70.1 |
+| flash_triton | 0 | 0.9310 | 24.06 | 27.61 | 2.763 | 0.666 | 0.739 | 69.6 |
+| flash_triton | 3 | 0.9310 | 13.94 | 15.97 | 1.593 | 0.666 | 0.739 | 69.6 |
+| torch | 0 | 0.9410 | 50.09 | 52.12 | 4.523 | 0.000 | 0.000 | 0.0 |
+| torch | 3 | 0.9410 | 41.25 | 41.25 | 3.578 | 0.000 | 0.000 | 0.0 |
+| triton | 0 | 0.9360 | 44.67 | 44.13 | 3.830 | 0.000 | 0.000 | 0.0 |
+| triton | 3 | 0.9360 | 32.05 | 32.06 | 2.779 | 0.000 | 0.000 | 0.0 |
 
 | pair | warmup eps/task | ratio of infer_latency_mean_ms | ratio of effective_infer_latency_mean_ms |
 |---|---|---|---|
@@ -299,6 +306,8 @@ definition); Acc>0 = same over accepted (L > 0) drafts only. All requests and ep
 | pair_B_torch_over_flash | 3 | 1.8676 | 1.6325 |
 | ratio2_torch_over_flash_triton | 0 | 2.0822 | 1.888 |
 | ratio2_torch_over_flash_triton | 3 | 2.9588 | 2.5829 |
+| secondary_torch_over_triton | 0 | 1.1215 | 1.1811 |
+| secondary_torch_over_triton | 3 | 1.2871 | 1.2867 |
 
 ### Per-suite per-round mean ratios
 
