@@ -77,8 +77,8 @@ MODES = {
     # D-013: every method through the bare launcher (upstream server script unmodified).
     "full": {"paired": {"tasks": "0,5", "trials": 50}, "main": {"tasks": "0-9", "trials": 50},
              "launcher": True, "memory_mb": 49152, "restore_set": "smoke", "save_cache": False,
-             "container_timeout_s": 9000, "server_timeout_s": 1800,
-             "client_timeout_s": {"compiled": 9000, "triton": 9000}},
+             "container_timeout_s": 6000, "server_timeout_s": 1800,  # longest shard ~75 min expected
+             "client_timeout_s": {"compiled": 6000, "triton": 6000}},
 }
 
 
@@ -195,36 +195,63 @@ def make_logdir(mode: str) -> Path:
     return d
 
 
-def launch(shards: list[dict], timeout_s: int, budget_usd: float, logdir: Path, memory_mb: int = 32768) -> list[dict]:
+FATAL_ERRORS = ("RemoteError", "FunctionTimeoutError", "InputCancellation", "ExecutionError", "InvalidError")
+MAX_TRANSIENT = 40  # consecutive polling errors (x 15 s = 10 min) before a shard counts as failed
+
+
+def _save_calls(logdir: Path, calls: list[dict]) -> None:
+    rows = [{k: c.get(k) for k in ("shard_id", "call_id", "t0", "t1", "error")} for c in calls]
+    (logdir / "calls.json").write_text(json.dumps(rows, indent=2))
+
+
+def launch(shards: list[dict], timeout_s: int, budget_usd: float, logdir: Path, memory_mb: int = 32768,
+           prior: list[dict] | None = None) -> list[dict]:
+    """Detached app: containers keep running if this process loses its connection (the full run
+    of 20261210-1648 and diag 3 were killed by "local client disconnected"). Every call id is
+    written to calls.json, so `run.py --resume <logdir>` can re-attach and keep the budget clock."""
     os.environ["VLA_SHARD_TIMEOUT_S"] = str(timeout_s)
     os.environ["VLA_SHARD_MEMORY_MB"] = str(memory_mb)
     import modal
 
     import modal_app
 
-    results: list[dict] = []
-    with modal.enable_output(), modal_app.app.run():
-        calls: list[dict] = []
-        pending = list(shards)  # paired shards first: they carry the verdict ratios
-        cancelled = False
+    by_id = {spec["shard_id"]: spec for spec in shards}
+    calls: list[dict] = []
+    for row in prior or []:  # resume: re-attach to calls launched by an earlier process
+        c = {**row, "spec": by_id[row["shard_id"]], "transient": 0}
+        if c.get("call_id") and c.get("t1") is None:
+            c["call"] = modal.FunctionCall.from_id(c["call_id"])
+        calls.append(c)
+    started = {c["shard_id"] for c in calls}
+    pending = [spec for spec in shards if spec["shard_id"] not in started]  # paired first
+    cancelled = any(c.get("error") == "cancelled by budget guard" for c in calls)
+    with modal.enable_output(), modal_app.app.run(detach=True):
         while pending or any(c["t1"] is None for c in calls):
             while pending and not cancelled and sum(c["t1"] is None for c in calls) < MAX_CONCURRENT:
                 spec = pending.pop(0)
-                calls.append({"spec": spec, "call": modal_app.run_shard.spawn(spec), "t0": time.time(), "t1": None})
-                print(f"[run.py] spawned {spec['shard_id']}", flush=True)
+                call = modal_app.run_shard.spawn(spec)
+                calls.append({"shard_id": spec["shard_id"], "spec": spec, "call": call, "call_id": call.object_id,
+                              "t0": time.time(), "t1": None, "transient": 0})
+                print(f"[run.py] spawned {spec['shard_id']} ({call.object_id})", flush=True)
+                _save_calls(logdir, calls)
             for c in calls:
                 if c["t1"] is not None:
                     continue
                 try:
                     c["result"] = c["call"].get(timeout=0)
                     c["t1"] = time.time()
-                    print(f"[run.py] done {c['spec']['shard_id']} in {c['t1'] - c['t0']:.0f}s", flush=True)
+                    print(f"[run.py] done {c['shard_id']} in {c['t1'] - c['t0']:.0f}s", flush=True)
                 except (TimeoutError, modal.exception.TimeoutError):  # not done yet
-                    pass
-                except Exception as exc:  # keep failures as data
-                    c["error"] = f"{type(exc).__name__}: {exc}"
-                    c["t1"] = time.time()
-                    print(f"[run.py] FAILED {c['spec']['shard_id']}: {c['error']}", flush=True)
+                    c["transient"] = 0
+                except Exception as exc:
+                    name = type(exc).__name__
+                    if name in FATAL_ERRORS or c["transient"] >= MAX_TRANSIENT:
+                        c["error"], c["t1"] = f"{name}: {exc}", time.time()  # keep failures as data
+                        print(f"[run.py] FAILED {c['shard_id']}: {c['error']}", flush=True)
+                    else:  # connection trouble on our side: the detached container keeps running
+                        c["transient"] += 1
+                        print(f"[run.py] transient {name} polling {c['shard_id']} ({c['transient']})", flush=True)
+                _save_calls(logdir, calls)
             now = time.time()
             # Conservative: every container billed from spawn until it returns.
             est = sum(((c["t1"] or now) - c["t0"]) for c in calls) / 3600 * usd_per_h(memory_mb)
@@ -232,16 +259,20 @@ def launch(shards: list[dict], timeout_s: int, budget_usd: float, logdir: Path, 
                 print(f"[run.py] BUDGET GUARD: projected ${est:.2f} > ${budget_usd:.2f}; cancelling", flush=True)
                 for c in calls:
                     if c["t1"] is None:
-                        c["call"].cancel()
+                        try:
+                            c["call"].cancel()
+                        except Exception as exc:
+                            print(f"[run.py] cancel failed for {c['shard_id']}: {exc}", flush=True)
                         c["error"], c["t1"] = "cancelled by budget guard", time.time()
                 for spec in pending:
-                    calls.append({"spec": spec, "call": None, "t0": now, "t1": now, "error": "not started (budget guard)"})
+                    calls.append({"shard_id": spec["shard_id"], "spec": spec, "call_id": None, "t0": now, "t1": now,
+                                  "error": "not started (budget guard)"})
                 pending = []
                 cancelled = True
+                _save_calls(logdir, calls)
             time.sleep(15)
-        for c in calls:
-            results.append({"shard_id": c["spec"]["shard_id"], "wall_s": round(c["t1"] - c["t0"], 1),
-                            "error": c.get("error"), "result": c.get("result")})
+    results = [{"shard_id": c["shard_id"], "call_id": c.get("call_id"), "wall_s": round(c["t1"] - c["t0"], 1),
+                "error": c.get("error"), "result": c.get("result")} for c in calls]
     (logdir / "manifest.json").write_text(json.dumps(results, indent=2, default=str))
     return results
 
@@ -258,6 +289,7 @@ def main() -> int:
     ap.add_argument("--budget-usd", type=float, help="hard cap; shards are cancelled past it")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--analyze-only", type=Path, help="existing logs/<run> folder")
+    ap.add_argument("--resume", type=Path, help="re-attach to a run's detached calls (logs/<run>)")
     args = ap.parse_args()
 
     from analysis import summarize_run
@@ -265,6 +297,8 @@ def main() -> int:
     if args.analyze_only:
         summarize_run.main(args.analyze_only)
         return 0
+    if args.resume:
+        return resume(args.resume)
     if not args.mode or args.budget_usd is None:
         ap.error("--mode and --budget-usd are required")
 
@@ -301,6 +335,25 @@ def main() -> int:
     for f in ("report.json", "report.md"):
         if (logdir / f).exists():
             shutil.copy2(logdir / f, dest / f)
+    return 0
+
+
+def resume(logdir: Path) -> int:
+    from analysis import summarize_run
+
+    out_f, err_f = open(logdir / "stdout.txt", "a"), open(logdir / "stderr.txt", "a")
+    sys.stdout, sys.stderr = Tee(sys.__stdout__, out_f), Tee(sys.__stderr__, err_f)
+    config = json.loads((logdir / "config.json").read_text())
+    cfg = MODES[config["mode"]]
+    prior = json.loads((logdir / "calls.json").read_text()) if (logdir / "calls.json").exists() else []
+    print(f"[run.py] resume {logdir.name}: {len(prior)} calls on record")
+    try:
+        launch(config["shards"], cfg["container_timeout_s"], config["budget_usd"], logdir,
+               cfg.get("memory_mb", 32768), prior=prior)
+    finally:
+        pull(config["run_id"], logdir)
+        (logdir / "billing_after.txt").write_text(_sh(["modal", "billing", "summary"]))
+    summarize_run.main(logdir)
     return 0
 
 

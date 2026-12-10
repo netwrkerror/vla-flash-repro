@@ -1,0 +1,42 @@
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /opt/venv-client/lib/python3.8/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+INFO:root:Task suite: libero_10
+INFO:root:Client will run task id(s): [0, 5] (LIBERO '[info] using task orders [...]' is suite reordering, not this list)
+INFO:root:Waiting for server at ws://127.0.0.1:8000...
+  0%|          | 0/2 [00:00<?, ?it/s]/opt/venv-client/lib/python3.8/site-packages/numba/np/arraymath.py:3845: DeprecationWarning: `np.MachAr` is deprecated (NumPy 1.22).
+  @overload(np.MachAr)
+
+  0%|          | 0/50 [00:00<?, ?it/s][AINFO:root:
+Task: put both the alphabet soup and the tomato sauce in the basket
+INFO:root:Starting episode 1...
+  0%|          | 0/50 [00:11<?, ?it/s]
+  0%|          | 0/2 [00:14<?, ?it/s]
+Traceback (most recent call last):
+  File "scripts/spec/spec_client_libero.py", line 648, in <module>
+    eval_libero(tyro.cli(Args))
+  File "scripts/spec/spec_client_libero.py", line 183, in eval_libero
+    out = client.infer(element)
+  File "/opt/flash/packages/openpi-client/src/openpi_client/websocket_client_policy.py", line 79, in infer
+    response = self._ws.recv()
+  File "/opt/venv-client/lib/python3.8/site-packages/websockets/sync/connection.py", line 207, in recv
+    return self.recv_messages.get(timeout)
+  File "/opt/venv-client/lib/python3.8/site-packages/websockets/sync/messages.py", line 96, in get
+    completed = self.message_complete.wait(timeout)
+  File "/root/.local/share/uv/python/cpython-3.8-linux-x86_64-gnu/lib/python3.8/threading.py", line 558, in wait
+    signaled = self._cond.wait(timeout)
+  File "/root/.local/share/uv/python/cpython-3.8-linux-x86_64-gnu/lib/python3.8/threading.py", line 302, in wait
+    waiter.acquire()
+KeyboardInterrupt
+Exception ignored in: <function MjRenderContext.__del__ at 0x2b64c6308dc0>
+Traceback (most recent call last):
+  File "/opt/venv-client/lib/python3.8/site-packages/robosuite/utils/binding_utils.py", line 199, in __del__
+  File "/opt/venv-client/lib/python3.8/site-packages/robosuite/renderers/context/egl_context.py", line 149, in free
+  File "/opt/venv-client/lib/python3.8/site-packages/OpenGL/error.py", line 230, in glCheckError
+OpenGL.raw.EGL._errors.EGLError: <exception str() failed>
+Exception ignored in: <function EGLGLContext.__del__ at 0x2b64c6308c10>
+Traceback (most recent call last):
+  File "/opt/venv-client/lib/python3.8/site-packages/robosuite/renderers/context/egl_context.py", line 155, in __del__
+  File "/opt/venv-client/lib/python3.8/site-packages/robosuite/renderers/context/egl_context.py", line 149, in free
+  File "/opt/venv-client/lib/python3.8/site-packages/OpenGL/error.py", line 230, in glCheckError
+OpenGL.raw.EGL._errors.EGLError: <exception str() failed>

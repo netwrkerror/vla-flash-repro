@@ -1,0 +1,988 @@
+{
+  "mode": "full",
+  "run_id": "20261210-1757-full",
+  "budget_usd": 55.0,
+  "gpu_usd_per_h": 2.4352,
+  "mode_config": {
+    "paired": {
+      "tasks": "0,5",
+      "trials": 50
+    },
+    "main": {
+      "tasks": "0-9",
+      "trials": 50
+    },
+    "launcher": true,
+    "memory_mb": 49152,
+    "restore_set": "smoke",
+    "save_cache": false,
+    "container_timeout_s": 9000,
+    "server_timeout_s": 1800,
+    "client_timeout_s": {
+      "compiled": 9000,
+      "triton": 9000
+    }
+  },
+  "methods": {
+    "torch": {
+      "name": "torch",
+      "backend": "compiled",
+      "force_full": true
+    },
+    "triton": {
+      "name": "triton",
+      "backend": "triton",
+      "force_full": true
+    },
+    "flash": {
+      "name": "flash",
+      "backend": "compiled",
+      "force_full": false
+    },
+    "flash_triton": {
+      "name": "flash_triton",
+      "backend": "triton",
+      "force_full": false
+    }
+  },
+  "git_sha": "89918f1cac94aad71f281fc96028970720460b3c",
+  "git_dirty": true,
+  "shards": [
+    {
+      "run_id": "20261210-1757-full",
+      "seed": 7,
+      "server_timeout_s": 1800,
+      "client_timeout_s": {
+        "compiled": 9000,
+        "triton": 9000
+      },
+      "restore_cache": true,
+      "restore_set": "smoke",
+      "save_cache": false,
+      "shard_id": "paired__libero_spatial",
+      "kind": "paired",
+      "suite": "libero_spatial",
+      "settings": {
+        "tau_radius": 0.15,
+        "t_list": [
+          0.1,
+          0.05
+        ],
+        "periodic_full_every_n_draft_rounds": 0,
+        "enable_gripper_verify": true,
+        "enable_gripper_post_verify": true
+      },
+      "methods": [
+        {
+          "name": "torch",
+          "backend": "compiled",
+          "force_full": true,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        },
+        {
+          "name": "triton",
+          "backend": "triton",
+          "force_full": true,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        },
+        {
+          "name": "flash",
+          "backend": "compiled",
+          "force_full": false,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        },
+        {
+          "name": "flash_triton",
+          "backend": "triton",
+          "force_full": false,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        }
+      ],
+      "diagnostics": [],
+      "tasks": "0,5",
+      "trials": 50
+    },
+    {
+      "run_id": "20261210-1757-full",
+      "seed": 7,
+      "server_timeout_s": 1800,
+      "client_timeout_s": {
+        "compiled": 9000,
+        "triton": 9000
+      },
+      "restore_cache": true,
+      "restore_set": "smoke",
+      "save_cache": false,
+      "shard_id": "paired__libero_object",
+      "kind": "paired",
+      "suite": "libero_object",
+      "settings": {
+        "tau_radius": 0.15,
+        "t_list": [
+          0.1,
+          0.05
+        ],
+        "periodic_full_every_n_draft_rounds": 0,
+        "enable_gripper_verify": false,
+        "enable_gripper_post_verify": false
+      },
+      "methods": [
+        {
+          "name": "triton",
+          "backend": "triton",
+          "force_full": true,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        },
+        {
+          "name": "flash",
+          "backend": "compiled",
+          "force_full": false,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        },
+        {
+          "name": "flash_triton",
+          "backend": "triton",
+          "force_full": false,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        },
+        {
+          "name": "torch",
+          "backend": "compiled",
+          "force_full": true,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        }
+      ],
+      "diagnostics": [],
+      "tasks": "0,5",
+      "trials": 50
+    },
+    {
+      "run_id": "20261210-1757-full",
+      "seed": 7,
+      "server_timeout_s": 1800,
+      "client_timeout_s": {
+        "compiled": 9000,
+        "triton": 9000
+      },
+      "restore_cache": true,
+      "restore_set": "smoke",
+      "save_cache": false,
+      "shard_id": "paired__libero_goal",
+      "kind": "paired",
+      "suite": "libero_goal",
+      "settings": {
+        "tau_radius": 0.15,
+        "t_list": [
+          0.1,
+          0.05
+        ],
+        "periodic_full_every_n_draft_rounds": 4,
+        "enable_gripper_verify": true,
+        "enable_gripper_post_verify": true
+      },
+      "methods": [
+        {
+          "name": "flash",
+          "backend": "compiled",
+          "force_full": false,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        },
+        {
+          "name": "flash_triton",
+          "backend": "triton",
+          "force_full": false,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        },
+        {
+          "name": "torch",
+          "backend": "compiled",
+          "force_full": true,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        },
+        {
+          "name": "triton",
+          "backend": "triton",
+          "force_full": true,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        }
+      ],
+      "diagnostics": [],
+      "tasks": "0,5",
+      "trials": 50
+    },
+    {
+      "run_id": "20261210-1757-full",
+      "seed": 7,
+      "server_timeout_s": 1800,
+      "client_timeout_s": {
+        "compiled": 9000,
+        "triton": 9000
+      },
+      "restore_cache": true,
+      "restore_set": "smoke",
+      "save_cache": false,
+      "shard_id": "paired__libero_10",
+      "kind": "paired",
+      "suite": "libero_10",
+      "settings": {
+        "tau_radius": 0.15,
+        "t_list": [
+          0.1,
+          0.05
+        ],
+        "periodic_full_every_n_draft_rounds": 2,
+        "enable_gripper_verify": true,
+        "enable_gripper_post_verify": true
+      },
+      "methods": [
+        {
+          "name": "flash_triton",
+          "backend": "triton",
+          "force_full": false,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        },
+        {
+          "name": "torch",
+          "backend": "compiled",
+          "force_full": true,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        },
+        {
+          "name": "triton",
+          "backend": "triton",
+          "force_full": true,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        },
+        {
+          "name": "flash",
+          "backend": "compiled",
+          "force_full": false,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        }
+      ],
+      "diagnostics": [],
+      "tasks": "0,5",
+      "trials": 50
+    },
+    {
+      "run_id": "20261210-1757-full",
+      "seed": 7,
+      "server_timeout_s": 1800,
+      "client_timeout_s": {
+        "compiled": 9000,
+        "triton": 9000
+      },
+      "restore_cache": true,
+      "restore_set": "smoke",
+      "save_cache": false,
+      "shard_id": "main__torch__libero_10",
+      "kind": "main",
+      "suite": "libero_10",
+      "settings": {
+        "tau_radius": 0.15,
+        "t_list": [
+          0.1,
+          0.05
+        ],
+        "periodic_full_every_n_draft_rounds": 2,
+        "enable_gripper_verify": true,
+        "enable_gripper_post_verify": true
+      },
+      "methods": [
+        {
+          "name": "torch",
+          "backend": "compiled",
+          "force_full": true,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        }
+      ],
+      "tasks": "0-9",
+      "trials": 50
+    },
+    {
+      "run_id": "20261210-1757-full",
+      "seed": 7,
+      "server_timeout_s": 1800,
+      "client_timeout_s": {
+        "compiled": 9000,
+        "triton": 9000
+      },
+      "restore_cache": true,
+      "restore_set": "smoke",
+      "save_cache": false,
+      "shard_id": "main__triton__libero_10",
+      "kind": "main",
+      "suite": "libero_10",
+      "settings": {
+        "tau_radius": 0.15,
+        "t_list": [
+          0.1,
+          0.05
+        ],
+        "periodic_full_every_n_draft_rounds": 2,
+        "enable_gripper_verify": true,
+        "enable_gripper_post_verify": true
+      },
+      "methods": [
+        {
+          "name": "triton",
+          "backend": "triton",
+          "force_full": true,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        }
+      ],
+      "tasks": "0-9",
+      "trials": 50
+    },
+    {
+      "run_id": "20261210-1757-full",
+      "seed": 7,
+      "server_timeout_s": 1800,
+      "client_timeout_s": {
+        "compiled": 9000,
+        "triton": 9000
+      },
+      "restore_cache": true,
+      "restore_set": "smoke",
+      "save_cache": false,
+      "shard_id": "main__flash__libero_10",
+      "kind": "main",
+      "suite": "libero_10",
+      "settings": {
+        "tau_radius": 0.15,
+        "t_list": [
+          0.1,
+          0.05
+        ],
+        "periodic_full_every_n_draft_rounds": 2,
+        "enable_gripper_verify": true,
+        "enable_gripper_post_verify": true
+      },
+      "methods": [
+        {
+          "name": "flash",
+          "backend": "compiled",
+          "force_full": false,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        }
+      ],
+      "tasks": "0-9",
+      "trials": 50
+    },
+    {
+      "run_id": "20261210-1757-full",
+      "seed": 7,
+      "server_timeout_s": 1800,
+      "client_timeout_s": {
+        "compiled": 9000,
+        "triton": 9000
+      },
+      "restore_cache": true,
+      "restore_set": "smoke",
+      "save_cache": false,
+      "shard_id": "main__flash_triton__libero_10",
+      "kind": "main",
+      "suite": "libero_10",
+      "settings": {
+        "tau_radius": 0.15,
+        "t_list": [
+          0.1,
+          0.05
+        ],
+        "periodic_full_every_n_draft_rounds": 2,
+        "enable_gripper_verify": true,
+        "enable_gripper_post_verify": true
+      },
+      "methods": [
+        {
+          "name": "flash_triton",
+          "backend": "triton",
+          "force_full": false,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        }
+      ],
+      "tasks": "0-9",
+      "trials": 50
+    },
+    {
+      "run_id": "20261210-1757-full",
+      "seed": 7,
+      "server_timeout_s": 1800,
+      "client_timeout_s": {
+        "compiled": 9000,
+        "triton": 9000
+      },
+      "restore_cache": true,
+      "restore_set": "smoke",
+      "save_cache": false,
+      "shard_id": "main__torch__libero_goal",
+      "kind": "main",
+      "suite": "libero_goal",
+      "settings": {
+        "tau_radius": 0.15,
+        "t_list": [
+          0.1,
+          0.05
+        ],
+        "periodic_full_every_n_draft_rounds": 4,
+        "enable_gripper_verify": true,
+        "enable_gripper_post_verify": true
+      },
+      "methods": [
+        {
+          "name": "torch",
+          "backend": "compiled",
+          "force_full": true,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        }
+      ],
+      "tasks": "0-9",
+      "trials": 50
+    },
+    {
+      "run_id": "20261210-1757-full",
+      "seed": 7,
+      "server_timeout_s": 1800,
+      "client_timeout_s": {
+        "compiled": 9000,
+        "triton": 9000
+      },
+      "restore_cache": true,
+      "restore_set": "smoke",
+      "save_cache": false,
+      "shard_id": "main__triton__libero_goal",
+      "kind": "main",
+      "suite": "libero_goal",
+      "settings": {
+        "tau_radius": 0.15,
+        "t_list": [
+          0.1,
+          0.05
+        ],
+        "periodic_full_every_n_draft_rounds": 4,
+        "enable_gripper_verify": true,
+        "enable_gripper_post_verify": true
+      },
+      "methods": [
+        {
+          "name": "triton",
+          "backend": "triton",
+          "force_full": true,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        }
+      ],
+      "tasks": "0-9",
+      "trials": 50
+    },
+    {
+      "run_id": "20261210-1757-full",
+      "seed": 7,
+      "server_timeout_s": 1800,
+      "client_timeout_s": {
+        "compiled": 9000,
+        "triton": 9000
+      },
+      "restore_cache": true,
+      "restore_set": "smoke",
+      "save_cache": false,
+      "shard_id": "main__flash__libero_goal",
+      "kind": "main",
+      "suite": "libero_goal",
+      "settings": {
+        "tau_radius": 0.15,
+        "t_list": [
+          0.1,
+          0.05
+        ],
+        "periodic_full_every_n_draft_rounds": 4,
+        "enable_gripper_verify": true,
+        "enable_gripper_post_verify": true
+      },
+      "methods": [
+        {
+          "name": "flash",
+          "backend": "compiled",
+          "force_full": false,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        }
+      ],
+      "tasks": "0-9",
+      "trials": 50
+    },
+    {
+      "run_id": "20261210-1757-full",
+      "seed": 7,
+      "server_timeout_s": 1800,
+      "client_timeout_s": {
+        "compiled": 9000,
+        "triton": 9000
+      },
+      "restore_cache": true,
+      "restore_set": "smoke",
+      "save_cache": false,
+      "shard_id": "main__flash_triton__libero_goal",
+      "kind": "main",
+      "suite": "libero_goal",
+      "settings": {
+        "tau_radius": 0.15,
+        "t_list": [
+          0.1,
+          0.05
+        ],
+        "periodic_full_every_n_draft_rounds": 4,
+        "enable_gripper_verify": true,
+        "enable_gripper_post_verify": true
+      },
+      "methods": [
+        {
+          "name": "flash_triton",
+          "backend": "triton",
+          "force_full": false,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        }
+      ],
+      "tasks": "0-9",
+      "trials": 50
+    },
+    {
+      "run_id": "20261210-1757-full",
+      "seed": 7,
+      "server_timeout_s": 1800,
+      "client_timeout_s": {
+        "compiled": 9000,
+        "triton": 9000
+      },
+      "restore_cache": true,
+      "restore_set": "smoke",
+      "save_cache": false,
+      "shard_id": "main__torch__libero_object",
+      "kind": "main",
+      "suite": "libero_object",
+      "settings": {
+        "tau_radius": 0.15,
+        "t_list": [
+          0.1,
+          0.05
+        ],
+        "periodic_full_every_n_draft_rounds": 0,
+        "enable_gripper_verify": false,
+        "enable_gripper_post_verify": false
+      },
+      "methods": [
+        {
+          "name": "torch",
+          "backend": "compiled",
+          "force_full": true,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        }
+      ],
+      "tasks": "0-9",
+      "trials": 50
+    },
+    {
+      "run_id": "20261210-1757-full",
+      "seed": 7,
+      "server_timeout_s": 1800,
+      "client_timeout_s": {
+        "compiled": 9000,
+        "triton": 9000
+      },
+      "restore_cache": true,
+      "restore_set": "smoke",
+      "save_cache": false,
+      "shard_id": "main__triton__libero_object",
+      "kind": "main",
+      "suite": "libero_object",
+      "settings": {
+        "tau_radius": 0.15,
+        "t_list": [
+          0.1,
+          0.05
+        ],
+        "periodic_full_every_n_draft_rounds": 0,
+        "enable_gripper_verify": false,
+        "enable_gripper_post_verify": false
+      },
+      "methods": [
+        {
+          "name": "triton",
+          "backend": "triton",
+          "force_full": true,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        }
+      ],
+      "tasks": "0-9",
+      "trials": 50
+    },
+    {
+      "run_id": "20261210-1757-full",
+      "seed": 7,
+      "server_timeout_s": 1800,
+      "client_timeout_s": {
+        "compiled": 9000,
+        "triton": 9000
+      },
+      "restore_cache": true,
+      "restore_set": "smoke",
+      "save_cache": false,
+      "shard_id": "main__flash__libero_object",
+      "kind": "main",
+      "suite": "libero_object",
+      "settings": {
+        "tau_radius": 0.15,
+        "t_list": [
+          0.1,
+          0.05
+        ],
+        "periodic_full_every_n_draft_rounds": 0,
+        "enable_gripper_verify": false,
+        "enable_gripper_post_verify": false
+      },
+      "methods": [
+        {
+          "name": "flash",
+          "backend": "compiled",
+          "force_full": false,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        }
+      ],
+      "tasks": "0-9",
+      "trials": 50
+    },
+    {
+      "run_id": "20261210-1757-full",
+      "seed": 7,
+      "server_timeout_s": 1800,
+      "client_timeout_s": {
+        "compiled": 9000,
+        "triton": 9000
+      },
+      "restore_cache": true,
+      "restore_set": "smoke",
+      "save_cache": false,
+      "shard_id": "main__flash_triton__libero_object",
+      "kind": "main",
+      "suite": "libero_object",
+      "settings": {
+        "tau_radius": 0.15,
+        "t_list": [
+          0.1,
+          0.05
+        ],
+        "periodic_full_every_n_draft_rounds": 0,
+        "enable_gripper_verify": false,
+        "enable_gripper_post_verify": false
+      },
+      "methods": [
+        {
+          "name": "flash_triton",
+          "backend": "triton",
+          "force_full": false,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        }
+      ],
+      "tasks": "0-9",
+      "trials": 50
+    },
+    {
+      "run_id": "20261210-1757-full",
+      "seed": 7,
+      "server_timeout_s": 1800,
+      "client_timeout_s": {
+        "compiled": 9000,
+        "triton": 9000
+      },
+      "restore_cache": true,
+      "restore_set": "smoke",
+      "save_cache": false,
+      "shard_id": "main__torch__libero_spatial",
+      "kind": "main",
+      "suite": "libero_spatial",
+      "settings": {
+        "tau_radius": 0.15,
+        "t_list": [
+          0.1,
+          0.05
+        ],
+        "periodic_full_every_n_draft_rounds": 0,
+        "enable_gripper_verify": true,
+        "enable_gripper_post_verify": true
+      },
+      "methods": [
+        {
+          "name": "torch",
+          "backend": "compiled",
+          "force_full": true,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        }
+      ],
+      "tasks": "0-9",
+      "trials": 50
+    },
+    {
+      "run_id": "20261210-1757-full",
+      "seed": 7,
+      "server_timeout_s": 1800,
+      "client_timeout_s": {
+        "compiled": 9000,
+        "triton": 9000
+      },
+      "restore_cache": true,
+      "restore_set": "smoke",
+      "save_cache": false,
+      "shard_id": "main__triton__libero_spatial",
+      "kind": "main",
+      "suite": "libero_spatial",
+      "settings": {
+        "tau_radius": 0.15,
+        "t_list": [
+          0.1,
+          0.05
+        ],
+        "periodic_full_every_n_draft_rounds": 0,
+        "enable_gripper_verify": true,
+        "enable_gripper_post_verify": true
+      },
+      "methods": [
+        {
+          "name": "triton",
+          "backend": "triton",
+          "force_full": true,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        }
+      ],
+      "tasks": "0-9",
+      "trials": 50
+    },
+    {
+      "run_id": "20261210-1757-full",
+      "seed": 7,
+      "server_timeout_s": 1800,
+      "client_timeout_s": {
+        "compiled": 9000,
+        "triton": 9000
+      },
+      "restore_cache": true,
+      "restore_set": "smoke",
+      "save_cache": false,
+      "shard_id": "main__flash__libero_spatial",
+      "kind": "main",
+      "suite": "libero_spatial",
+      "settings": {
+        "tau_radius": 0.15,
+        "t_list": [
+          0.1,
+          0.05
+        ],
+        "periodic_full_every_n_draft_rounds": 0,
+        "enable_gripper_verify": true,
+        "enable_gripper_post_verify": true
+      },
+      "methods": [
+        {
+          "name": "flash",
+          "backend": "compiled",
+          "force_full": false,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        }
+      ],
+      "tasks": "0-9",
+      "trials": 50
+    },
+    {
+      "run_id": "20261210-1757-full",
+      "seed": 7,
+      "server_timeout_s": 1800,
+      "client_timeout_s": {
+        "compiled": 9000,
+        "triton": 9000
+      },
+      "restore_cache": true,
+      "restore_set": "smoke",
+      "save_cache": false,
+      "shard_id": "main__flash_triton__libero_spatial",
+      "kind": "main",
+      "suite": "libero_spatial",
+      "settings": {
+        "tau_radius": 0.15,
+        "t_list": [
+          0.1,
+          0.05
+        ],
+        "periodic_full_every_n_draft_rounds": 0,
+        "enable_gripper_verify": true,
+        "enable_gripper_post_verify": true
+      },
+      "methods": [
+        {
+          "name": "flash_triton",
+          "backend": "triton",
+          "force_full": false,
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          }
+        }
+      ],
+      "tasks": "0-9",
+      "trials": 50
+    }
+  ]
+}
