@@ -1,7 +1,12 @@
-"""Summarize one run folder (logs/<run>) into report.json + report.md.
+"""Summarize one run folder (logs/<run>) into report.json + report.md (+ explainer.json).
 
 Process dirs: <run>/remote/<run_id>/shards/<shard_id>/attempt-N/<method>/ . The highest
 attempt per shard is analyzed; earlier attempts are listed, never dropped from disk.
+Blocks: "paired" (same-GPU shards; verdict ratios, D-006) and "main" (one method per
+container; success rates, secondary ratios). Diagnostics are summarized separately and
+never enter a method row (VERDICT_CRITERIA rule 7).
+Wording until the full run + diagnosis are done (Aakash, 2026-12-10): a pair whose
+criterion (1) is not met is "not reproduced on the released code (L40S)", never "falsified".
 """
 
 from __future__ import annotations
@@ -32,8 +37,8 @@ def _attempt_num(p: Path) -> int:
     return int(m.group(1)) if m else -1
 
 
-def discover(logdir: Path) -> tuple[list[dict], dict]:
-    procs, attempts = [], {}
+def discover(logdir: Path) -> tuple[list[dict], dict, list[dict]]:
+    procs, attempts, diags = [], {}, []
     for shard in sorted(logdir.glob("remote/*/shards/*")):
         atts = sorted((a for a in shard.glob("attempt-*") if a.is_dir()), key=_attempt_num)
         if not atts:
@@ -42,18 +47,21 @@ def discover(logdir: Path) -> tuple[list[dict], dict]:
         last = atts[-1]
         spec = json.loads((last / "spec.json").read_text()) if (last / "spec.json").exists() else {}
         ss = json.loads((last / "shard_summary.json").read_text()) if (last / "shard_summary.json").exists() else {}
+        kind = spec.get("kind", "paired")
+        for d in spec.get("diagnostics", []):
+            diags.append({"shard": shard.name, "suite": spec["suite"], "name": d["name"], "dir": last / d["name"]})
         for m in spec.get("methods", []):
             mdir = last / m["name"]
             if not (mdir / "summary.json").exists():
-                procs.append({"shard": shard.name, "suite": spec["suite"], "method": m["name"],
+                procs.append({"shard": shard.name, "suite": spec["suite"], "method": m["name"], "kind": kind,
                               "backend": m["backend"], "missing": True, "container_s": ss.get("container_s")})
                 continue
             p = report.load_process(mdir)
-            p.update({"shard": shard.name, "suite": spec["suite"], "method": m["name"], "backend": m["backend"],
+            p.update({"shard": shard.name, "suite": spec["suite"], "method": m["name"], "backend": m["backend"], "kind": kind,
                       "container_s": ss.get("container_s"), "order": [x["name"] for x in spec["methods"]].index(m["name"])})
             p["analysis"] = report.analyze_process(p)
             procs.append(p)
-    return procs, attempts
+    return procs, attempts, diags
 
 
 def _pool(procs, method, key="sample_actions_ms", rounds=False):
@@ -161,9 +169,9 @@ def _pooled_per_action(procs, method) -> dict | None:
     return report.per_action(rounds)
 
 
-def explainer_export(rep: dict) -> dict:
+def explainer_export(rep: dict, source: str = "") -> dict:
     """Compact numbers for the explainer: per-route costs, acceptance, per-action latency."""
-    out = {"source": "pilot report; warm requests only; server-side sample_actions_ms; L40S",
+    out = {"source": f"{source}; warm requests only; server-side sample_actions_ms; L40S",
            "methods": {}}
     for m, v in rep["pooled_warm_by_method"].items():
         out["methods"][m] = {
@@ -189,14 +197,13 @@ def _s(xs):
     return {k: (round(v, 3) if isinstance(v, float) else v) for k, v in stats.summarize(xs).items()} if xs else None
 
 
-def build(logdir: Path) -> dict:
-    procs, attempts = discover(logdir)
+def build_block(procs: list[dict]) -> dict:
     ok = [p for p in procs if not p.get("missing")]
     methods = sorted({p["method"] for p in ok}, key=["torch", "triton", "flash", "flash_triton"].index)
 
     per_process = []
     for p in procs:
-        row = {k: p.get(k) for k in ("shard", "suite", "method", "backend", "order", "missing")}
+        row = {k: p.get(k) for k in ("shard", "kind", "suite", "method", "backend", "order", "missing")}
         if not p.get("missing"):
             a = p["analysis"]
             row.update({k: a[k] for k in ("server_startup_s", "first_request_ms", "warmup_cutoff_requests",
@@ -251,6 +258,139 @@ def build(logdir: Path) -> dict:
             paired[suite] = {f"{b}/flash_triton": round(rnd[b]["mean"] / ft, 3)
                              for b in ("triton", "torch") if rnd.get(b)}
 
+    return {
+        "per_process": per_process,
+        "pooled_warm_by_method": pooled,
+        "acceptance": acceptance,
+        "draft_full_ratio": ratios,
+        "cache_reuse": {"smoke_cold_reference": SMOKE_COLD, "processes": cache},
+        "paired_round_ratio_indicative": paired,
+        "pairs_pooled_indicative": {k: pair_ratio(ok, *v) for k, v in PAIRS.items()},
+        "stage_breakdown_warm_mean_ms": stage_breakdown(ok),
+    }
+
+
+def success_rates(procs: list[dict]) -> dict:
+    """Per method per suite + pooled, Wilson 95% CI; pair differences with power (main shards)."""
+    import math
+
+    by: dict = {}
+    for p in procs:
+        if p.get("missing"):
+            continue
+        e = p["analysis"]["episodes"]
+        d = by.setdefault(p["method"], {}).setdefault(p["suite"], {"k": 0, "n": 0})
+        d["k"] += e["success"]
+        d["n"] += e["n"]
+    out: dict = {"by_method": {}, "pairs": {}}
+    for m, suites in by.items():
+        k, n = sum(v["k"] for v in suites.values()), sum(v["n"] for v in suites.values())
+        out["by_method"][m] = {
+            "pooled": {"k": k, "n": n, **_wilson(k, n)},
+            "per_suite": {s: {**v, **_wilson(v["k"], v["n"])} for s, v in sorted(suites.items())},
+        }
+    for name, (base, treat) in PAIRS.items():
+        b, t = out["by_method"].get(base), out["by_method"].get(treat)
+        if not b or not t:
+            continue
+        kb, nb, kt, nt = b["pooled"]["k"], b["pooled"]["n"], t["pooled"]["k"], t["pooled"]["n"]
+        pb, pt = kb / nb, kt / nt
+        se = math.sqrt(pb * (1 - pb) / nb + pt * (1 - pt) / nt)
+        drop = pb - pt
+        se94 = math.sqrt(2 * 0.94 * 0.06 / min(nb, nt))
+        out["pairs"][name] = {
+            "baseline_sr": round(pb, 4), "flash_sr": round(pt, 4), "drop_pp": round(100 * drop, 2),
+            "ci95_pp": [round(100 * (drop - 1.96 * se), 2), round(100 * (drop + 1.96 * se), 2)],
+            "mde80_pp": round(100 * 2.80 * se, 2), "mde80_pp_at_p094": round(100 * 2.80 * se94, 2),
+            "n_base": nb, "n_flash": nt,
+        }
+    return out
+
+
+def _wilson(k: int, n: int) -> dict:
+    if n == 0:
+        return {"rate": None, "wilson95": None}
+    w = stats.wilson_ci(k, n)
+    return {"rate": round(k / n, 4), "wilson95": [round(w["lo"], 4), round(w["hi"], 4)]}
+
+
+def hackathon_view(lat_pairs: dict, sr: dict) -> dict:
+    """Frozen criteria (D-012) applied per pair, mechanically; wording per 2026-12-10 rule."""
+    out = {}
+    for name, label in (("pair_A_triton_over_flash_triton", "A: FLASH+Triton vs Triton"),
+                        ("pair_B_torch_over_flash", "B: FLASH-pi0 vs Torch-pi0")):
+        lat, s = lat_pairs.get(name), (sr.get("pairs") or {}).get(name)
+        c1 = c2 = "untested"
+        if lat:
+            lo, hi = lat["ci95"]
+            c1 = "not met" if hi < 1.5 else ("met" if lo >= 1.5 else "inconclusive")
+        if s:
+            lo, hi = s["ci95_pp"]
+            c2 = "not met" if (s["drop_pp"] > 2 and lo > 0) else ("met" if hi <= 2 else "inconclusive (underpowered)")
+        status = ("not reproduced on the released code (L40S)" if "not met" in (c1, c2)
+                  else "consistent with the claim" if (c1 == "met" and c2 == "met") else "inconclusive")
+        out[name] = {"pair": label, "criterion_1_latency": c1, "criterion_2_success": c2, "status": status,
+                     "latency": lat, "success": s}
+    return out
+
+
+def summarize_diag(d: dict) -> dict:
+    """Diagnostic 2: compiled verify profiling (latency-only)."""
+    import statistics
+
+    f = d["dir"] / "diag" / "diag_verify.json"
+    out: dict = {"name": d["name"], "suite": d["suite"], "present": f.exists()}
+    err = d["dir"] / "server.err"
+    if err.exists():
+        txt = err.read_text(errors="replace")
+        pats = {"graph_break": r"[Gg]raph break", "recompile": r"[Rr]ecompiling", "cudagraph_skip": r"skipping cudagraphs",
+                "cudagraph_record": r"[Rr]ecording cudagraph|cudagraph.*record"}
+        out["server_err_counts"] = {k: len(re.findall(v, txt)) for k, v in pats.items()}
+        lines = [ln.strip() for ln in txt.splitlines() if re.search("|".join(pats.values()), ln)]
+        out["server_err_examples"] = list(dict.fromkeys(ln[:300] for ln in lines))[:12]
+    if not f.exists():
+        return out
+    j = json.loads(f.read_text())
+    out.update({"logs_enabled": j.get("logs_enabled"), "errors": j.get("errors"), "calls": j.get("calls"),
+                "config": j.get("config")})
+    for kind in ("verify", "full"):
+        recs = j["records"].get(kind, [])
+        timed = [r["wall_ms"] for r in recs if r.get("phase") == "timed" and "wall_ms" in r]
+        prof = [r for r in recs if r.get("phase") == "profiled" and "cuda_kernels" in r]
+        api: dict = {}
+        for r in prof:
+            for k2, v in (r.get("runtime_api_counts") or {}).items():
+                api[k2] = api.get(k2, 0) + v
+        regions: dict = {}
+        for r in prof:
+            for k2, v in (r.get("compiled_region_counts") or {}).items():
+                regions[k2] = regions.get(k2, 0) + v
+        out[kind] = {
+            "timed_n": len(timed), "timed_wall_ms_mean": round(statistics.mean(timed), 3) if timed else None,
+            "timed_wall_ms_p50": round(statistics.median(timed), 3) if timed else None,
+            "profiled_n": len(prof),
+            "kernels_per_call_mean": round(statistics.mean(r["cuda_kernels"] for r in prof), 1) if prof else None,
+            "cuda_kernel_ms_per_call_mean": round(statistics.mean(r["cuda_kernel_ms"] for r in prof), 3) if prof else None,
+            "wall_ms_under_profiler_mean": round(statistics.mean(r["wall_ms_under_profiler"] for r in prof), 3) if prof else None,
+            "runtime_api_counts_per_call": {k2: round(v / len(prof), 2) for k2, v in api.items()} if prof else None,
+            "compiled_region_counts_per_call": {k2: round(v / len(prof), 2) for k2, v in regions.items()} if prof else None,
+            "top_by_self_cpu_example": prof[-1].get("top_by_self_cpu") if prof else None,
+        }
+    c = j.get("dynamo_counters") or {}
+    out["dynamo"] = {"graph_break": c.get("graph_break"), "stats": c.get("stats"),
+                     "inductor_cudagraph": {k: v for k, v in (c.get("inductor") or {}).items() if "cudagraph" in k},
+                     "recompiles": {k: v for k, v in (c.get("stats") or {}).items() if "recompil" in k.lower()}}
+    return out
+
+
+def build(logdir: Path) -> dict:
+    procs, attempts, diags = discover(logdir)
+    kinds = sorted({p["kind"] for p in procs}, key=["paired", "main"].index)
+    blocks = {k: build_block([p for p in procs if p["kind"] == k]) for k in kinds}
+    primary = "paired" if "paired" in blocks else kinds[0]
+    sr_source = "main" if "main" in blocks else primary
+    sr = success_rates([p for p in procs if p["kind"] == sr_source])
+    sr_paired = success_rates([p for p in procs if p["kind"] == "paired"]) if sr_source != "paired" else None
     shards = {}
     manifest = json.loads((logdir / "manifest.json").read_text()) if (logdir / "manifest.json").exists() else []
     for item in manifest:
@@ -261,14 +401,12 @@ def build(logdir: Path) -> dict:
     return {
         "definitions": report.__doc__,
         "attempts": attempts,
-        "per_process": per_process,
-        "pooled_warm_by_method": pooled,
-        "acceptance": acceptance,
-        "draft_full_ratio": ratios,
-        "cache_reuse": {"smoke_cold_reference": SMOKE_COLD, "processes": cache},
-        "paired_round_ratio_indicative": paired,
-        "pairs_pooled_indicative": {k: pair_ratio(ok, *v) for k, v in PAIRS.items()},
-        "stage_breakdown_warm_mean_ms": stage_breakdown(ok),
+        "primary_block": primary,
+        "blocks": blocks,
+        "success_rates": {"source": sr_source, **sr},
+        "success_rates_paired_separate": sr_paired,
+        "hackathon_per_pair": hackathon_view(blocks[primary]["pairs_pooled_indicative"], sr),
+        "diagnostics": [summarize_diag(d) for d in diags],
         "shards": shards,
         "est_usd_total_from_container_s": round(sum(v["est_usd"] or 0 for v in shards.values()), 3),
     }
@@ -278,11 +416,8 @@ def _fmt(x, nd=1):
     return "-" if x is None else (f"{x:.{nd}f}" if isinstance(x, float) else str(x))
 
 
-def to_md(rep: dict, logdir: Path) -> str:
-    L = [f"# Run report: {logdir.name}", "",
-         "Server-side `sample_actions_ms`, warm requests only (cut-off rule in report.json `definitions`).",
-         "Pilot numbers carry no verdict.", "",
-         "## Per server process", "",
+def block_md(rep: dict, title: str, ex: dict) -> list[str]:
+    L = [f"## {title}", "", "### Per server process", "",
          "| suite | method | order | startup s | 1st req ms | cut-off (req) | warmup ms | warm req | req mean | req p50 | req p90 | req p99 | rounds | round mean | round p50 | round p90 | round p99 | ms/action | slow after | eps ok |",
          "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rep["per_process"]:
@@ -297,7 +432,7 @@ def to_md(rep: dict, logdir: Path) -> str:
                  f"{r['n_warm_rounds']} | {_fmt(d.get('mean'), 2)} | {_fmt(d.get('p50'), 2)} | {_fmt(d.get('p90'), 2)} | "
                  f"{_fmt(d.get('p99'), 2)} | {_fmt((r['per_executed_action_ms'] or {}).get('ms_per_action'), 3)} | "
                  f"{r['slow_after_cutoff']} | {e['success']}/{e['n']} |")
-    L += ["", "## Pooled warm latency by method (all suites)", "",
+    L += ["", "### Pooled warm latency by method (all suites)", "",
           "| method | req n | req mean | req p50 | req p90 | req p99 | round n | round mean | round p50 | round p90 | round p99 | ms / executed action (actions) |",
           "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for m, v in rep["pooled_warm_by_method"].items():
@@ -307,42 +442,81 @@ def to_md(rep: dict, logdir: Path) -> str:
                  f"{_fmt(d.get('p90'), 2)} | {_fmt(d.get('p99'), 2)} | "
                  f"{_fmt((v.get('per_executed_action_ms') or {}).get('ms_per_action'), 3)} "
                  f"({(v.get('per_executed_action_ms') or {}).get('actions')}) |")
-    L += ["", "## Acceptance (all draft requests)", "", "| method | draft | n | P(L>0) | P(L=12) | mean L | L histogram |",
+    L += ["", "### Acceptance (all draft requests)", "", "| method | draft | n | P(L>0) | P(L=12) | mean L | L histogram |",
           "|---|---|---|---|---|---|---|"]
-    ex = rep.get("explainer", {}).get("methods", {})
     for m, a in rep["acceptance"].items():
         L.append(f"| {m} | {a['draft_backend']} | {a['n_draft_requests']} | {a['accept_any']} | {a['accept_full_chunk']} | "
                  f"{a['mean_accepted_len']} | {(ex.get(m, {}).get('acceptance') or {}).get('L_hist')} |")
-    L += ["", "## Draft / full latency ratio (warm, pooled)", "",
+    L += ["", "### Draft / full latency ratio (warm, pooled)", "",
           "| method | n draft | n full | ratio (sample_actions_ms) | 95% CI (request-level) | ratio (total_ms) | n >= 20 both |",
           "|---|---|---|---|---|---|---|"]
     for m, r in rep["draft_full_ratio"].items():
         L.append(f"| {m} | {r['n_num']} | {r['n_den']} | {r['ratio']} | {r.get('ci95_request_level')} | "
                  f"{r['total_ms']['ratio']} | {r['meets_min_n']} |")
-    L += ["", "## Where the time goes: warm mean per upstream stage timer (ms)", "",
+    L += ["", "### Where the time goes: warm mean per upstream stage timer (ms)", "",
           "| method | route | n | encoder | prefill | draft | verify | full | total_ms | sample_actions_ms |",
           "|---|---|---|---|---|---|---|---|---|---|"]
     for m, routes in rep["stage_breakdown_warm_mean_ms"].items():
         for route, d in sorted(routes.items()):
             L.append(f"| {m} | {route} | {d['n']} | {d['encoder_ms']} | {d['vlm_prefill_ms']} | {d['draft_ms']} | "
                      f"{d['action_verify_ms']} | {d['full_fallback_ms']} | {d['total_ms']} | {d['sample_actions_ms']} |")
-    L += ["", "## Compile cache reuse (vs smoke cold, libero_spatial, no cache)", "",
+    L += ["", "### Compile cache reuse (vs smoke cold, libero_spatial, no cache)", "",
           "| suite | method | order | startup s | 1st req ms | warmup ms | warmup / smoke cold | new cache files |",
           "|---|---|---|---|---|---|---|---|"]
     for c in rep["cache_reuse"]["processes"]:
         L.append(f"| {c['suite']} | {c['method']} | {c['order_in_container']} | {_fmt(c['startup_s'])} | {_fmt(c['first_request_ms'])} | "
                  f"{_fmt(c['warmup_ms'])} | {c['warmup_vs_smoke_cold']} | {c['new_cache_files']} |")
-    L += ["", "## Frozen-criteria pairs, pooled per-round (pilot: indicative, no verdict)", "",
+    L += ["", "### Latency pairs, pooled per round", "",
           "| pair | ratio | 95% CI (episode bootstrap, stratified by suite) | episodes base/treat | rounds base/treat |",
           "|---|---|---|---|---|"]
     for k, v in rep["pairs_pooled_indicative"].items():
         if v:
             L.append(f"| {k} | {v['ratio']} | {v['ci95']} | {v['episodes_base']}/{v['episodes_treat']} | "
                      f"{v['rounds_base']}/{v['rounds_treat']} |")
-    L += ["", "## Paired per-round mean ratios (same container; indicative only)", ""]
+    L += ["", "### Per-suite per-round mean ratios", ""]
     for s, v in rep["paired_round_ratio_indicative"].items():
         L.append(f"- {s}: " + ", ".join(f"{k} = {x}" for k, x in v.items()))
-    L += ["", "## Shards and cost", "", "| shard | container s | est $ | error |", "|---|---|---|---|"]
+    L.append("")
+    return L
+
+
+def to_md(rep: dict, logdir: Path) -> str:
+    ex = rep.get("explainer", {}).get("methods", {})
+    L = [f"# Run report: {logdir.name}", "",
+         "Server-side `sample_actions_ms`, warm requests only (cut-off rule in report.json `definitions`).",
+         "Not a verdict: VERDICT.md is written after the full run. Wording rule (2026-12-10): a pair",
+         "with criterion (1) not met is \"not reproduced on the released code (L40S)\", not \"falsified\".", "",
+         "## Frozen criteria (D-012) applied per pair", "",
+         f"| pair | latency ratio ({rep['primary_block']}) | 95% CI | (1) latency | SR drop pp ({rep['success_rates']['source']}) | 95% CI pp | MDE80 pp | (2) success | status |",
+         "|---|---|---|---|---|---|---|---|---|"]
+    for v in rep["hackathon_per_pair"].values():
+        lat, s = v["latency"] or {}, v["success"] or {}
+        L.append(f"| {v['pair']} | {lat.get('ratio')} | {lat.get('ci95')} | {v['criterion_1_latency']} | "
+                 f"{s.get('drop_pp')} | {s.get('ci95_pp')} | {s.get('mde80_pp')} | {v['criterion_2_success']} | {v['status']} |")
+    sr = rep["success_rates"]
+    L += ["", f"## Success rates (source: {sr['source']} shards; Wilson 95% CI)", "",
+          "| method | pooled k/n | rate | Wilson 95% | per suite (rate) |", "|---|---|---|---|---|"]
+    for m, v in sr["by_method"].items():
+        ps = ", ".join(f"{s[7:]} {x['rate']}" for s, x in v["per_suite"].items())
+        L.append(f"| {m} | {v['pooled']['k']}/{v['pooled']['n']} | {v['pooled']['rate']} | {v['pooled']['wilson95']} | {ps} |")
+    L += ["", "| pair | baseline SR | FLASH SR | drop pp | 95% CI pp | MDE (80% power) pp | MDE at p=0.94 pp |",
+          "|---|---|---|---|---|---|---|"]
+    for k, v in sr["pairs"].items():
+        L.append(f"| {k} | {v['baseline_sr']} | {v['flash_sr']} | {v['drop_pp']} | {v['ci95_pp']} | {v['mde80_pp']} | {v['mde80_pp_at_p094']} |")
+    L.append("")
+    names = {"paired": "Same-GPU (paired) shards: primary", "main": "Per-method containers (main): secondary"}
+    for kind, blk in rep["blocks"].items():
+        L += block_md(blk, names.get(kind, kind), ex)
+    for d in rep["diagnostics"]:
+        L += [f"## Diagnostic: {d['name']} ({d['suite']}; latency-only, not a row)", "",
+              "```json", json.dumps({k: v for k, v in d.items() if k not in ("verify", "full")}, indent=1, default=str)[:4000], "```", ""]
+        for kind in ("verify", "full"):
+            if d.get(kind):
+                dd = {k: v for k, v in d[kind].items() if k != "top_by_self_cpu_example"}
+                L += [f"**{kind}**: `{json.dumps(dd, default=str)}`", ""]
+                if d[kind].get("top_by_self_cpu_example"):
+                    L += ["```", d[kind]["top_by_self_cpu_example"], "```", ""]
+    L += ["## Shards and cost", "", "| shard | container s | est $ | error |", "|---|---|---|---|"]
     for k, v in rep["shards"].items():
         L.append(f"| {k} | {_fmt(v['container_s'])} | {_fmt(v['est_usd'], 3)} | {v['error'] or ''} |")
     L += ["", f"Estimated from container time: ${rep['est_usd_total_from_container_s']}. "
@@ -353,7 +527,7 @@ def to_md(rep: dict, logdir: Path) -> str:
 def main(logdir: Path) -> None:
     logdir = Path(logdir)
     rep = build(logdir)
-    rep["explainer"] = explainer_export(rep)
+    rep["explainer"] = explainer_export(rep["blocks"][rep["primary_block"]], source=f"{rep['primary_block']} shards")
     (logdir / "report.json").write_text(json.dumps(rep, indent=2, default=str))
     (logdir / "report.md").write_text(to_md(rep, logdir))
     (logdir / "explainer.json").write_text(json.dumps(rep["explainer"], indent=2))
