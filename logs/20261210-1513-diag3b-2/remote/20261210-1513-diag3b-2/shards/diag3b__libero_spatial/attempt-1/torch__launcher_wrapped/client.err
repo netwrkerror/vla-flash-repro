@@ -1,0 +1,93 @@
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /opt/venv-client/lib/python3.8/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+INFO:root:Task suite: libero_spatial
+INFO:root:Client will run task id(s): [0, 1, 2, 3] (LIBERO '[info] using task orders [...]' is suite reordering, not this list)
+INFO:root:Waiting for server at ws://127.0.0.1:8000...
+  0%|          | 0/4 [00:00<?, ?it/s]/opt/venv-client/lib/python3.8/site-packages/numba/np/arraymath.py:3845: DeprecationWarning: `np.MachAr` is deprecated (NumPy 1.22).
+  @overload(np.MachAr)
+
+  0%|          | 0/1 [00:00<?, ?it/s][AINFO:root:
+Task: pick up the black bowl between the plate and the ramekin and place it on the plate
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 1
+INFO:root:# successes: 1 (100.0%)
+
+100%|██████████| 1/1 [01:36<00:00, 96.15s/it][A100%|██████████| 1/1 [01:36<00:00, 96.15s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 1.000
+ 25%|██▌       | 1/4 [01:38<04:54, 98.10s/it]
+  0%|          | 0/1 [00:00<?, ?it/s][AINFO:root:
+Task: pick up the black bowl next to the ramekin and place it on the plate
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 2
+INFO:root:# successes: 2 (100.0%)
+
+100%|██████████| 1/1 [00:04<00:00,  4.56s/it][A100%|██████████| 1/1 [00:04<00:00,  4.56s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 1.000
+ 50%|█████     | 2/4 [01:43<01:26, 43.49s/it]
+  0%|          | 0/1 [00:00<?, ?it/s][AINFO:root:
+Task: pick up the black bowl from table center and place it on the plate
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 3
+INFO:root:# successes: 3 (100.0%)
+
+100%|██████████| 1/1 [00:03<00:00,  3.68s/it][A100%|██████████| 1/1 [00:03<00:00,  3.68s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 1.000
+ 75%|███████▌  | 3/4 [01:47<00:25, 25.63s/it]
+  0%|          | 0/1 [00:00<?, ?it/s][AINFO:root:
+Task: pick up the black bowl on the cookie box and place it on the plate
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 4
+INFO:root:# successes: 4 (100.0%)
+
+100%|██████████| 1/1 [00:04<00:00,  4.76s/it][A100%|██████████| 1/1 [00:04<00:00,  4.76s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 1.000
+100%|██████████| 4/4 [01:53<00:00, 17.67s/it]100%|██████████| 4/4 [01:53<00:00, 28.30s/it]
+INFO:root:Total success rate: 1.000
+INFO:root:Total episodes: 4
+Exception ignored in: <function MjRenderContext.__del__ at 0x2ad391507dc0>
+Traceback (most recent call last):
+  File "/opt/venv-client/lib/python3.8/site-packages/robosuite/utils/binding_utils.py", line 199, in __del__
+    self.gl_ctx.free()
+  File "/opt/venv-client/lib/python3.8/site-packages/robosuite/renderers/context/egl_context.py", line 149, in free
+    EGL.eglMakeCurrent(EGL_DISPLAY, EGL.EGL_NO_SURFACE, EGL.EGL_NO_SURFACE, EGL.EGL_NO_CONTEXT)
+  File "/opt/venv-client/lib/python3.8/site-packages/OpenGL/error.py", line 230, in glCheckError
+    raise self._errorClass(
+OpenGL.raw.EGL._errors.EGLError: EGLError(
+	err = EGL_NOT_INITIALIZED,
+	baseOperation = eglMakeCurrent,
+	cArguments = (
+		<OpenGL._opaque.EGLDisplay_pointer object at 0x2ad3a1bcb340>,
+		<OpenGL._opaque.EGLSurface_pointer object at 0x2ad39145cbc0>,
+		<OpenGL._opaque.EGLSurface_pointer object at 0x2ad39145cbc0>,
+		<OpenGL._opaque.EGLContext_pointer object at 0x2ad39145cc40>,
+	),
+	result = 0
+)
+Exception ignored in: <function EGLGLContext.__del__ at 0x2ad391507c10>
+Traceback (most recent call last):
+  File "/opt/venv-client/lib/python3.8/site-packages/robosuite/renderers/context/egl_context.py", line 155, in __del__
+    self.free()
+  File "/opt/venv-client/lib/python3.8/site-packages/robosuite/renderers/context/egl_context.py", line 149, in free
+    EGL.eglMakeCurrent(EGL_DISPLAY, EGL.EGL_NO_SURFACE, EGL.EGL_NO_SURFACE, EGL.EGL_NO_CONTEXT)
+  File "/opt/venv-client/lib/python3.8/site-packages/OpenGL/error.py", line 230, in glCheckError
+    raise self._errorClass(
+OpenGL.raw.EGL._errors.EGLError: EGLError(
+	err = EGL_NOT_INITIALIZED,
+	baseOperation = eglMakeCurrent,
+	cArguments = (
+		<OpenGL._opaque.EGLDisplay_pointer object at 0x2ad3a1bcb340>,
+		<OpenGL._opaque.EGLSurface_pointer object at 0x2ad39145cbc0>,
+		<OpenGL._opaque.EGLSurface_pointer object at 0x2ad39145cbc0>,
+		<OpenGL._opaque.EGLContext_pointer object at 0x2ad39145cc40>,
+	),
+	result = 0
+)
