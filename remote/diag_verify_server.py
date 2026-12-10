@@ -27,13 +27,14 @@ FLASH = os.environ.get("FLASH_ROOT", "/opt/flash")
 OUT = Path(os.environ["DIAG_OUT"])
 SKIP = int(os.environ.get("DIAG_SKIP", "8"))
 N = int(os.environ.get("DIAG_N", "20"))
+WRAP = os.environ.get("DIAG_WRAP", "1") != "0"  # 0 = logs + counters only (diagnostic 3)
 sys.path.insert(0, FLASH)
 os.chdir(FLASH)
 
 import torch  # noqa: E402
 
 STATE: dict = {"calls": {"verify": 0, "full": 0}, "records": {"verify": [], "full": []},
-               "logs_enabled": [], "errors": [], "config": {"skip": SKIP, "n": N}}
+               "logs_enabled": [], "errors": [], "config": {"skip": SKIP, "n": N, "wrap": WRAP}}
 
 
 def _enable_logs() -> None:
@@ -123,14 +124,30 @@ def _wrap(kind: str, fn):
     return inner
 
 
+def _periodic_dump(every_s: float = 10.0) -> None:
+    import threading
+
+    def loop():
+        while True:
+            time.sleep(every_s)
+            try:
+                _dump()
+            except Exception:
+                pass
+
+    threading.Thread(target=loop, daemon=True).start()
+
+
 def main() -> None:
     _enable_logs()
     from scripts.spec.triton import triton_pi0_runtime as rt
 
-    cls = rt.CompiledSpecVerifyRuntime
-    cls.run_verify_semantics_with_timing = _wrap("verify", cls.run_verify_semantics_with_timing)
-    cls.run_full_with_timing = _wrap("full", cls.run_full_with_timing)
+    if WRAP:
+        cls = rt.CompiledSpecVerifyRuntime
+        cls.run_verify_semantics_with_timing = _wrap("verify", cls.run_verify_semantics_with_timing)
+        cls.run_full_with_timing = _wrap("full", cls.run_full_with_timing)
     _dump()
+    _periodic_dump()
     sys.argv = ["scripts/spec/spec_serve_policy.py", *sys.argv[1:]]
     runpy.run_path(f"{FLASH}/scripts/spec/spec_serve_policy.py", run_name="__main__")
 

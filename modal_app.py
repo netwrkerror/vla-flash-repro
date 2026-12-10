@@ -429,11 +429,13 @@ CACHE_ARCHIVES = {  # restored into one shared local dir per kind, from the smok
 }
 
 
-def _cache_archives() -> dict[str, list[Path]]:
-    """Smoke archives + every per-shard archive saved by earlier runs (cache/<run_id>/...)."""
+def _cache_archives(restore_set: str = "all") -> dict[str, list[Path]]:
+    """"smoke": the 4 smoke archives only (what the reduced-run rows restored).
+    "all": smoke + every per-shard archive saved by earlier runs (cache/<run_id>/...)."""
     out = {d: [Path(CK) / n for n in names] for d, names in CACHE_ARCHIVES.items()}
-    for kind, d in (("inductor", "/tmp/cache/inductor"), ("triton", "/tmp/cache/triton")):
-        out[d] += sorted(Path(CK, "cache").glob(f"*/*-{kind}.tgz"))
+    if restore_set == "all":
+        for kind, d in (("inductor", "/tmp/cache/inductor"), ("triton", "/tmp/cache/triton")):
+            out[d] += sorted(Path(CK, "cache").glob(f"*/*-{kind}.tgz"))
     return out
 
 
@@ -459,7 +461,7 @@ def run_shard(spec: dict) -> dict:
     runs_vol.commit()
 
     cache = {"restored": {}, "files_after_restore": {}}
-    for d, srcs in _cache_archives().items():
+    for d, srcs in _cache_archives(spec.get("restore_set", "all")).items():
         Path(d).mkdir(parents=True, exist_ok=True)
         for src in srcs:
             ok = False
@@ -479,13 +481,24 @@ def run_shard(spec: dict) -> dict:
         draft_dir = f"/tmp/art/{m['name']}/draft_{suite}"  # server writes its prompt cache here
         shutil.copytree(f"{CK}/converted/draft_{suite}", draft_dir, dirs_exist_ok=True)
         cmd = _server_cmd(m["backend"], suite, draft_dir, port, force_full=m["force_full"], settings=spec["settings"])
-        server_env = {**os.environ, **cache_env}
+        proc_cache_env = cache_env
+        if spec.get("isolate_cache"):  # diagnostic 3: each process gets its own cache copy (or none)
+            pc = Path("/tmp/cache-proc") / m["name"]
+            shutil.rmtree(pc, ignore_errors=True)
+            for kind in ("inductor", "triton"):
+                if m.get("cache_mode") == "empty":
+                    (pc / kind).mkdir(parents=True)
+                else:
+                    shutil.copytree(f"/tmp/cache/{kind}", pc / kind)
+            proc_cache_env = {"TORCHINDUCTOR_CACHE_DIR": str(pc / "inductor"), "TRITON_CACHE_DIR": str(pc / "triton")}
+        server_env = {**os.environ, **proc_cache_env}
         if m.get("launcher"):  # diagnostic: our launcher wraps upstream's unmodified server
             cmd[1] = m["launcher"]
             server_env.update({**m.get("env", {}), "DIAG_OUT": str(mdir / "diag")})
         (mdir / "server.cmd").write_text(shlex.join(cmd))
+        cache_dirs = list(proc_cache_env.values())
         res: dict = {"method": m, "server_cmd": shlex.join(cmd), "start": _now(), "gpu_before": _gpu_mem_mib(),
-                     "cache": {"files_before": {d: _count_files(d) for d in CACHE_ARCHIVES}}}
+                     "cache_env": proc_cache_env, "cache": {"files_before": {d: _count_files(d) for d in cache_dirs}}}
         t0 = time.perf_counter()
         with open(mdir / "server.out", "w") as so, open(mdir / "server.err", "w") as se:
             proc = subprocess.Popen(cmd, cwd=FLASH, env=server_env, stdout=so, stderr=se)
@@ -502,9 +515,9 @@ def run_shard(spec: dict) -> dict:
             res["server_returncode_before_stop"] = proc.poll()
             _stop(proc)
         res["method_total_s"] = round(time.perf_counter() - t0, 2)
-        res["cache"]["files_after"] = {d: _count_files(d) for d in CACHE_ARCHIVES}
+        res["cache"]["files_after"] = {d: _count_files(d) for d in cache_dirs}
         res["cache"]["new_files"] = {d: res["cache"]["files_after"][d] - res["cache"]["files_before"][d]
-                                     for d in CACHE_ARCHIVES}
+                                     for d in cache_dirs}
         res["end"] = _now()
         (mdir / "summary.json").write_text(json.dumps(res, indent=2))
         out["methods"][m["name"]] = res
@@ -512,9 +525,9 @@ def run_shard(spec: dict) -> dict:
 
     # Save this container's compile caches for later runs (the pilot's were not kept).
     save_dir = Path(CK) / "cache" / spec["run_id"]
-    save_dir.mkdir(parents=True, exist_ok=True)
     out["cache_saved"] = {}
-    for kind, d in (("inductor", "/tmp/cache/inductor"), ("triton", "/tmp/cache/triton")):
+    for kind, d in (("inductor", "/tmp/cache/inductor"), ("triton", "/tmp/cache/triton")) if spec.get("save_cache", True) else ():
+        save_dir.mkdir(parents=True, exist_ok=True)
         dst = save_dir / f"{spec['shard_id']}-{kind}.tgz"
         rc = subprocess.run(["tar", "-C", d, "-czf", str(dst), "."]).returncode
         out["cache_saved"][dst.name] = rc == 0

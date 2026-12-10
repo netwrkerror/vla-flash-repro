@@ -57,6 +57,10 @@ MODES = {
                 "diagnostics": {"libero_spatial": ["diag_verify_profile"]},
                 "container_timeout_s": 5400, "server_timeout_s": 1800,
                 "client_timeout_s": {"compiled": 5400, "triton": 5400}},
+    # Diagnostic 3 (approved 2026-12-10, <= $2): launch path x compile cache, FLASH-pi0 and
+    # Torch-pi0, libero_spatial, one container, each process with its own cache copy.
+    "diag3": {"paired": None, "main": None, "container_timeout_s": 2940, "server_timeout_s": 1800,
+              "client_timeout_s": {"compiled": 1800, "triton": 1200}},
     # Not approved yet; sizes to be proposed after the reduced run.
     "full": {"paired": {"tasks": "0-9", "trials": 3}, "main": {"tasks": "0-9", "trials": 50},
              "container_timeout_s": 8 * 3600, "server_timeout_s": 1800,
@@ -98,11 +102,32 @@ def paper_settings() -> tuple[dict, dict]:
     return per_suite, spec["client_base_args"]
 
 
+DIAG3_CONDITIONS = {  # launch path x cache; "row" = upstream script exactly as the Table 1 rows
+    "row_restored": {"cache_mode": "restored"},
+    "launcher_logs": {"cache_mode": "restored", "launcher": "/opt/remote/diag_verify_server.py", "env": {"DIAG_WRAP": "0"}},
+    "launcher_wrapped": {"cache_mode": "restored", "launcher": "/opt/remote/diag_verify_server.py",
+                         "env": {"DIAG_WRAP": "1", "DIAG_SKIP": "8", "DIAG_N": "20"}},
+    "row_empty": {"cache_mode": "empty"},
+}
+DIAG3_ORDER = ["flash__row_restored", "torch__launcher_logs", "flash__launcher_wrapped", "torch__row_restored",
+               "flash__launcher_logs", "torch__launcher_wrapped", "flash__row_empty", "torch__row_empty"]
+
+
 def build_shards(mode: str, run_id: str) -> list[dict]:
     cfg = MODES[mode]
     settings, client = paper_settings()
     common = {"run_id": run_id, "seed": client["seed"], "server_timeout_s": cfg["server_timeout_s"],
               "client_timeout_s": cfg["client_timeout_s"], "restore_cache": True}
+    if mode == "diag3":
+        procs = []
+        for name in DIAG3_ORDER:
+            meth, cond = name.split("__")
+            procs.append({**METHODS[meth], **DIAG3_CONDITIONS[cond], "name": name, "condition": cond,
+                          "row_method": meth, "tasks": "0-3", "trials": 1})
+        return [{**common, "shard_id": "diag3__libero_spatial", "kind": "diag3", "suite": "libero_spatial",
+                 "settings": settings["libero_spatial"], "methods": [], "diagnostics": procs,
+                 "tasks": "0-3", "trials": 1, "isolate_cache": True, "save_cache": False,
+                 "restore_set": "smoke"}]  # exactly what the reduced-run rows restored
     shards = []
     if cfg["paired"]:
         for i, suite in enumerate(SUITES):
