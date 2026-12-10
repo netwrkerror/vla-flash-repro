@@ -15,6 +15,11 @@ analyzer expects its sweep folder layout, so the formulas are reimplemented here
   sum(executed_action_count) over successful episodes (:47-60, :426-430; task-level :312 prefers
   the action ratio). draft_infer_ratio = mean over tasks of draft_rounds / infer_calls over
   successful episodes (:263-264, task mean in the suite summary).
+- Acc ("accepted_ratio_mean") = client per-episode accepted_action_len_mean (spec_client_libero.py
+  :207-209, :320-323: sum of accepted_prefix_len over requests flagged include_in_draft_accept_metrics,
+  which draft rounds set to 1 and full rounds to 0 (spec_serve_policy.py:480, :636), divided by
+  draft rounds), averaged over successful episodes per task (:309-311), then tasks (:418), then
+  suites (:738-740), and reported / max_exec_steps (12) x 100 (:105-112).
 """
 
 from __future__ import annotations
@@ -43,7 +48,7 @@ def suite_metrics(episodes: list[dict], log_dir: Path, warmup: int) -> dict:
     tasks: dict[int, list[dict]] = {}
     for r in episodes:
         tasks.setdefault(int(r["task_id"]), []).append(r)
-    t_lat, t_sr, t_dir = [], [], []
+    t_lat, t_sr, t_dir, t_acc = [], [], [], []
     eff_sum, eff_n, act_sum, act_n = 0.0, 0, 0.0, 0
     ok_all = []
     for tid in sorted(tasks):
@@ -53,6 +58,7 @@ def suite_metrics(episodes: list[dict], log_dir: Path, warmup: int) -> dict:
         ok_all += ok
         t_sr.append(sum(bool(r.get("success")) for r in recs) / len(recs))
         t_lat.append(_mean([r.get("infer_latency_mean_ms") for r in lat]))
+        t_acc.append(_mean([r.get("accepted_action_len_mean") for r in ok]))
         for r in lat:
             c = _effective_chunks(r, log_dir)
             if r.get("infer_latency_sum_ms") is not None and c and c > 0:
@@ -77,6 +83,7 @@ def suite_metrics(episodes: list[dict], log_dir: Path, warmup: int) -> dict:
         "avg_latency_per_action_ms": act_sum / act_n if act_n else None,
         "draft_ratio_action": w / tot if tot else None,
         "draft_infer_ratio": _mean(t_dir),
+        "accepted_ratio_pct": (_mean(t_acc) / 12.0 * 100.0) if _mean(t_acc) is not None else None,
         "n_episodes": len(episodes), "n_tasks": len(tasks),
     }
 

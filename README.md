@@ -1,31 +1,108 @@
 # Reproducing Realtime-VLA FLASH (arXiv 2605.13778), Table 1
 
-**Verdict:** pending. The pilot is running. No reduced or full results exist yet.
+## Re-run it
 
-Claim tested: on LIBERO with π0, FLASH speculative inference cuts per-replanning-round
-latency (FLASH+Triton-π0 vs Triton-π0, FLASH-π0 vs Torch-π0) without losing more than ~2
-points of success rate. Verdict rules: [VERDICT_CRITERIA.md](VERDICT_CRITERIA.md), frozen
-2026-12-09 before any non-smoke run.
+**Prerequisites**
+- [uv](https://docs.astral.sh/uv/) ≥ 0.12 (it installs the pinned Python 3.12.13 itself).
+- A [Modal](https://modal.com) account with a payment method (Modal requires one for L40S
+  functions), logged in: `uv run modal setup`. Runs use up to 10 L40S GPUs at once.
+- Hugging Face login (`hf auth login`) only if you want the official-tokenizer check (accept the
+  license of `google/paligemma-3b-pt-224` first) or to download our per-episode traces. All
+  checkpoints are public.
 
-## Scale and deviations
+**Commands** (from the repo root; costs and times are what our recorded runs took, at Modal's
+Dec 2026 prices, L40S $1.99/h)
 
-- **GPU:** Modal NVIDIA L40S (Ada, sm_89, ~864 GB/s) instead of the paper's RTX 4090D
-  (Ada, sm_89, ~1008 GB/s). The hackathon criterion asks for the "same GPU class"; treating
-  L40S and 4090D as the same class (same Ada architecture and compute capability) is our
-  reading. Absolute milliseconds are not compared; ratios are.
-- **Upstream:** `dexmal/realtime-vla-flash@da6cecc`, with the patches listed in
-  [patches/README.md](patches/README.md). None touch the server, the policy or the timing
-  code.
-- **Torch-π0:** the paper doesn't define it. Ours is upstream's `--backend compiled
-  --force-full-each-round` (torch.compile max-autotune, π0 in bf16).
-- **Precision:** upstream's compiled FLASH path runs the draft head in fp32, while the
-  Triton path runs it in bf16. Each row keeps upstream's behaviour.
-- **Draft checkpoints:** the released `Dexmal/RealtimeVLA-Flash@77b9a6f` drafts. Whether
-  these are the exact weights behind Table 1 is unknown.
-- **Image base:** Ubuntu 22.04, like upstream's LIBERO Dockerfile. Debian trixie could not
-  load the LIBERO client's torch 1.11.
+| Step | Command | Cost | Wall time |
+|---|---|---|---|
+| 0. Install | `uv sync` | – | 1 min |
+| 1. Image, checkpoints, smoke test | `uv run modal run modal_app.py::smoke` | ≈ $1 (all smoke attempts: $1.16) | ≈ 45 min first time (image build, checkpoint download and conversion, one episode per backend) |
+| 2. Pilot | `uv run run.py --mode pilot --budget-usd 10` | $1.71 | 16 min |
+| 3. Reduced | `uv run run.py --mode reduced --budget-usd 15` | $11.14 | 31 min |
+| 4. Full | `caffeinate -i uv run run.py --mode full --budget-usd 55` | $35.32 | 107 min |
 
-## Setup fix (D-013): launch-path sensitivity in our environment
+- `--budget-usd` is a hard guard: `run.py` cancels all shards once projected spend passes it.
+- Apps run detached. If your machine disconnects, re-attach with
+  `uv run run.py --resume logs/<run>` (do not relaunch). `caffeinate -i` (macOS) keeps the
+  machine awake.
+- Re-analyse a run without any GPU: `uv run run.py --analyze-only logs/<run>`. Per-episode traces
+  are in the Hub dataset `causalerror/vla-flash-repro-runs`; extract a run's
+  `episode_traces.tar.gz` into `logs/<run>/` and check it with `sha256sum -c EPISODE_TRACES.sha256`.
+
+**Where outputs land**
+- `logs/<UTC YYYYMMDD-HHMM>-<mode>/`: `command.txt`, `config.json` (every shard's exact server and
+  client flags), `env.json`, `stdout.txt`/`stderr.txt`, `calls.json`, `manifest.json`, billing
+  snapshots, and `remote/` (each container's logs, server/client output, episode records).
+- `results/<mode>/<run>/`: `report.md` and `report.json` (all tables below), `explainer.json`,
+  and `per_task_setup.md` (`uv run analysis/per_task_setup.py logs/<run>`).
+- `results/diag3/`: launch-path diagnostics (`uv run analysis/diag3.py`).
+
+## Verdict
+
+**Inconclusive. Nothing was falsified.** Under upstream's own analyzer the FLASH speedups match
+the paper (2.07x vs 2.08x for FLASH+Triton-π0 vs Triton-π0; 1.68x vs 1.66x for FLASH-π0 vs
+Torch-π0) with no meaningful success-rate loss. The label is inconclusive because of interval
+width (pair A's success-rate drop has a 95% CI upper bound of 2.04 points) and the per-task warmup
+accounting for pair A. Details, per pair, with our own criteria alongside: [VERDICT.md](VERDICT.md).
+Rules: [VERDICT_CRITERIA.md](VERDICT_CRITERIA.md), frozen before any non-smoke run.
+
+## Takeaway
+
+> **[STUB: written by Aakash]**
+
+## Results (full run)
+
+Run `logs/20261210-1809-full`; report `results/full/20261210-1809-full/report.md`. Modal NVIDIA
+L40S; upstream `dexmal/realtime-vla-flash@da6cecc` plus `patches/`; released drafts
+`Dexmal/RealtimeVLA-Flash@77b9a6f`; all methods started through the same launcher (D-013); seed 7;
+tau 0.15 and per-suite settings from upstream's `main_exp.json`.
+- **Same-GPU shards** (latency verdict): one container per suite runs all four methods in turn on
+  tasks 0 and 5 × 50 trials (400 episodes per method).
+- **Per-method containers** (success rates): 10 tasks × 50 trials per suite (2,000 episodes per method).
+
+**Table 1, side by side.** Paper: RTX 4090D. Ours: L40S, same-GPU shards, upstream's analyzer
+(`effective_infer_latency_mean_ms`, 3 warmup episodes per task, successful episodes). Success
+rates from the per-method containers (n = 2,000 each, Wilson 95% CI in the report).
+
+| Method | Paper SR % | Our SR % | Paper Lat ms | Our Lat ms | Paper /Act ms | Our ms/action | Paper speedup | Our speedup |
+|---|---|---|---|---|---|---|---|---|
+| Torch-π0 | 94.1 | 94.1 | 58.0 | 40.37 | 5.0 | 3.51 | 1.00x | 1.00x |
+| Triton-π0 | 94.2 | 93.6 | 39.7 | 32.00 | 3.5 | 2.78 | 1.46x | 1.26x |
+| FLASH-π0 | 93.4 | 93.7 | 34.9 | 24.09 | 3.0 | 2.49 | 1.66x | 1.68x |
+| FLASH+Triton-π0 | 93.8 | 93.1 | 19.1 | 15.46 | 1.9 | 1.60 | 3.04x | 2.61x |
+
+Milliseconds differ by GPU and are not compared; ratios are.
+
+**The pairs the verdict uses** (baseline ÷ FLASH, per replanning round, same-GPU shards, 95% CI
+from resampling episodes within each suite):
+
+| | Frozen rule (warmup cut once per server process) | Per-task view (sensitivity) | Upstream analyzer, warmup 3 | Paper |
+|---|---|---|---|---|
+| Pair A: Triton-π0 / FLASH+Triton-π0 | 1.687 [1.306, 2.177] | 1.934 [1.886, 1.984] | 2.07 | 2.08 |
+| Pair B: Torch-π0 / FLASH-π0 | 1.563 [1.506, 1.611] | 1.563 [1.506, 1.611] | 1.68 | 1.66 |
+| Ratio 2: Torch-π0 / FLASH+Triton-π0 (secondary) | 1.894 [1.503, 2.370] | 2.438 [2.377, 2.501] | 2.61 | 3.04 |
+
+**Success-rate drop** (baseline − FLASH, per-method containers): pair A 0.5 pp [−1.04, 2.04], pair
+B 0.4 pp [−1.08, 1.88]. The smallest drop detectable with 80% power at this n is about 2.1 pp.
+
+**Latency by method** (same-GPU shards, warm requests, server-side `sample_actions_ms`, frozen rule):
+
+| | Torch-π0 | Triton-π0 | FLASH-π0 | FLASH+Triton-π0 |
+|---|---|---|---|---|
+| Per replanning round, mean (ms) | 40.17 | 35.79 | 25.70 | 21.21 |
+| Per replanning round, p99 (ms) | 41.99 | 32.51 | 56.31 | 40.06 |
+| Per request, mean (ms) | 40.17 | 35.79 | 22.29 | 18.66 |
+| Per executed action (ms) | 3.461 | 3.089 | 2.702 | 2.265 |
+| Per round, per-task view, mean (ms) | 40.17 | 31.86 | 25.70 | 16.47 |
+
+**Acceptance and flash-path rate** (same-GPU shards): P(accepted prefix L > 0) is 0.813 for
+FLASH-π0 (fp32 draft) and 0.832 for FLASH+Triton-π0 (bf16 draft); mean L is 7.08 and 7.10. Under
+upstream's analyzer definitions (below), FLASH+Triton-π0's flash-path rate is 66.6% (paper 66.8%)
+and its acceptance 68.8% (paper 69.7%).
+
+## Findings
+
+### 1. Setup fix (D-013): launch-path sensitivity in our environment
 
 How upstream's server process is started changes FLASH-π0's latency in our environment. Upstream's
 code is unchanged in both cases.
@@ -43,47 +120,103 @@ code is unchanged in both cases.
   1–2 ms to Torch-π0's full round (diag 3).
 - Mechanism not identified. Untested hypothesis: upstream's script imports `jax` (whose CUDA
   wheels ship their own CUDA libraries) before `torch`, while the launcher imports `torch` first.
-- From the full run on, **all four methods** start through the bare launcher. The reduced run's
-  compiled rows are marked superseded and kept (`logs/20261210-1318-reduced-2/SUPERSEDED.md`).
-  Under the documented launch (reduced run, n = 400 episodes per method, per-method containers),
-  pair B (Torch-π0 / FLASH-π0 per replanning round) was **0.93** [0.92, 0.94], and 0.94 [0.87, 0.99]
-  in the same-GPU shards: no speedup.
+- **Pair B under each launch.** With the launcher (full run, same-GPU): **1.563x [1.506, 1.611]**.
+  With the documented launch (reduced run): **0.94x [0.87, 0.99]** same-GPU and 0.93x [0.92, 0.94]
+  per-method containers (n = 400 episodes per method), i.e. no speedup. In our environment the
+  FLASH-π0 speedup appears only under the launcher. The reduced run's compiled rows are marked
+  superseded and kept (`logs/20261210-1318-reduced-2/SUPERSEDED.md`).
 
-## Finding: Triton per-task setup cost (separate from the verdict)
+### 2. Tail latency: a rejected draft pays for two requests
+
+FLASH-π0's per-round p99 is **56.3 ms**, against **42.0 ms** for Torch-π0 (same-GPU, frozen rule);
+FLASH+Triton-π0's is 40.1 ms against Triton-π0's 32.5 ms. When verification rejects a draft
+(L = 0; 18.7% of FLASH-π0's draft requests, 1,047 of 5,612), the round pays the draft request and
+then a full request on the same step. FLASH lowers the mean but raises the tail; the median FLASH
+round is a cheap draft (p50 15.4 ms for FLASH-π0, 7.7 ms for FLASH+Triton-π0).
+
+### 3. Triton per-task setup cost
 
 On upstream's Triton backend (Triton-π0 and FLASH+Triton-π0), the **first request of each new
-LIBERO task** in a server process takes seconds. In the reduced run (L40S, upstream da6cecc,
-n = 72 new tasks per method, excluding each process's first task, which is warmup):
+LIBERO task** in a server process takes seconds. Full run, n = 40 new tasks per method (excluding
+each process's first task, which is warmup); `results/full/20261210-1809-full/per_task_setup.md`:
 
 | | p50 | p99 | max | upstream staged `total_ms` p50 |
 |---|---|---|---|---|
-| Triton-π0, first request per new task | 5.76 s | 9.49 s | 9.53 s | 32.1 ms |
-| FLASH+Triton-π0, first request per new task | 5.55 s | 9.26 s | 9.64 s | 32.2 ms |
-| FLASH+Triton-π0, first draft per new task | 0.76 s | – | 2.97 s | – |
+| Triton-π0, first request per new task | 6.25 s | 9.70 s | 10.13 s | 32.3 ms |
+| FLASH+Triton-π0, first request per new task | 6.32 s | 9.61 s | 9.63 s | 32.0 ms |
+| FLASH+Triton-π0, first draft per new task | 0.71 s | – | 3.07 s | – |
+| Torch-π0 / FLASH-π0 (compiled), first request per new task | 41.0 / 41.7 ms | 42.4 / 43.4 ms | – | – |
 
-The staged timers stay normal, so the cost sits outside them (session setup for a new
-prompt is our reading; not traced further). 68 of 72 new tasks pay it on each Triton
-method; the 4 that don't are all in libero_10 (2 per process). The compiled backend shows no
-such cost (first request per new task p50 40.3–40.4 ms). Later episodes of the same task run
-at normal latency. How much this weighs in an average depends on trials per task (3 in our
-same-GPU shards, 10 in reduced, 50 in the paper's protocol); the frozen verdict rule keeps
-these requests in, and a per-task sensitivity view is reported alongside
-([VERDICT_CRITERIA.md](VERDICT_CRITERIA.md) rule 5; `analysis/per_task_setup.py`,
-`results/reduced/20261210-1318-reduced-2/per_task_setup.md`).
+The staged timers stay normal, so the cost sits outside them (session setup for a new prompt is
+our reading; not traced further). The reduced run shows the same pattern (n = 72 per method;
+`results/reduced/20261210-1318-reduced-2/per_task_setup.md`). Later episodes of the same task run
+at normal latency. How much this weighs in an average depends on trials per task, which is why
+pair A's frozen-rule ratio differs from the per-task view and from upstream's analyzer (which
+skips the first episodes of each task).
+
+### 4. Flash-path rate and acceptance: definitions matter (upstream issue #4)
+
+Upstream's analyzer reports flash-path rate **action-level** (actions executed from draft rounds /
+all executed actions, over successful episodes; `analyze_sweep.py:312`, `:426-430`) and acceptance
+as the mean accepted prefix per draft request averaged over successful episodes, then tasks, then
+suites, ÷ 12 (`:105-112`, `:309-311`; client `spec_client_libero.py:207-209`, `:320-323`). Under
+these definitions (full run, per-method containers / same-GPU):
+
+| | FR, ours | FR, paper | Acc, ours | Acc, paper |
+|---|---|---|---|---|
+| FLASH+Triton-π0 | 66.6% / 66.6% | 66.8% | 69.6% / 68.8% | 69.7% |
+| FLASH-π0 | 66.8% / 66.0% | 66.3% | 70.1% / 67.8% | 79.4% |
+
+A first pass pooled acceptance over all requests and gave about 59%; that was a definition
+mismatch, not a discrepancy. FLASH-π0's acceptance stays below the paper's under the paper's own
+definition (by suite: lower on spatial, goal and libero_10, higher on object). Per-suite FR both
+ways (round- and action-level) is in the report, next to Table 2 and issue #4's numbers.
+
+### 5. Ratio 2 is secondary and hardware-dependent
+
+Ratio 2 (Torch-π0 / FLASH+Triton-π0) combines the FLASH effect with the gain of Triton kernels over
+our Torch-π0 (torch.compile). That kernel gain alone, Triton-π0 vs Torch-π0, is **1.26x** on the
+L40S (same-GPU, per-task view 1.261 [1.259, 1.262]; upstream analyzer 1.26) against 1.46x in the
+paper on an RTX 4090D. Our ratio 2 (2.61 under upstream's analyzer, paper 3.04) inherits that gap,
+so we treat it as secondary.
+
+## Scale and deviations
+
+- **GPU:** Modal NVIDIA L40S (Ada, sm_89, ~864 GB/s) instead of the paper's RTX 4090D (Ada, sm_89,
+  ~1008 GB/s). The hackathon criterion asks for the "same GPU class"; treating L40S and 4090D as the
+  same class (same Ada architecture and compute capability) is our reading. Absolute milliseconds
+  are not compared; ratios are.
+- **Trials:** per-method containers run the paper's 10 tasks × 50 trials per suite. The same-GPU
+  shards that carry the latency verdict run 2 tasks (0 and 5) × 50 trials per suite, to keep the
+  paper's 50 trials per task at a cost we could afford.
+- **Upstream:** `dexmal/realtime-vla-flash@da6cecc`, with the patches listed in
+  [patches/README.md](patches/README.md). None touch the server, the policy or the timing code.
+- **Launch (D-013):** every method starts through the same thin launcher (Finding 1). The pilot
+  and reduced runs used the documented launch; their compiled rows are superseded and kept.
+- **Torch-π0:** the paper doesn't define it. Ours is upstream's `--backend compiled
+  --force-full-each-round` (torch.compile max-autotune, π0 in bf16).
+- **Precision:** upstream's compiled FLASH path runs the draft head in fp32, while the Triton path
+  runs it in bf16. Each row keeps upstream's behaviour.
+- **Tokenizer:** `--tokenizer-source local` on every run; it gives identical token IDs to the
+  official PaliGemma tokenizer on three LIBERO prompts (smoke run, `logs/20261209-0114-smoke-gpu`).
+- **Draft checkpoints:** the released `Dexmal/RealtimeVLA-Flash@77b9a6f` drafts. Whether these are
+  the exact weights behind Table 1 is unknown.
+- **Image base:** Ubuntu 22.04, like upstream's LIBERO Dockerfile. Debian trixie could not load
+  the LIBERO client's torch 1.11.
+- **Failed runs are kept:** the first full attempt (`logs/20261210-1648-full/FAILED.md`) was
+  stopped by a local client disconnect; so was the first diagnostic-3 container.
 
 ## Upstream issues and sources consulted
 
 - **dexmal/realtime-vla-flash#4** ("Question about Flash Rate (FR) calculation in LIBERO
-  evaluation", opened 2026-10-01, open, no replies when we read it on 2026-12-10). It
-  reports FR computed round-level (draft rounds / inference calls) and action-level
-  (actions executed from draft rounds / all executed actions), and finds that the
-  action-level values match the paper's Table 2. We read it and report our FR both ways,
-  per suite, next to Table 2 and the issue's numbers (`analysis/summarize_run.py`,
-  snapshot in `logs/*-upstream-issue4/`).
+  evaluation", opened 2026-10-01, open, no replies when we read it on 2026-12-10). It reports FR
+  computed round-level and action-level and finds that the action-level values match the paper's
+  Table 2. We read it, report our FR both ways per suite next to Table 2 and the issue's numbers,
+  and found in upstream's analyzer code that the reported FR is action-level (Finding 4).
+  Snapshot: `logs/*-upstream-issue4/`.
 - Paper values (Tables 1 and 2) were read from the arXiv PDF of 2605.13778 (sha256
   `7f69c62457d39d7e4308d0446db179a578c751248e31d886266f6c792a486b50`, fetched 2026-12-10).
-  Table 1's "/Act" column is per-action latency; we report per-executed-action latency
-  for it.
+  Table 1's "/Act" column is per-action latency; we report per-executed-action latency for it.
 
 ## Disclosure
 

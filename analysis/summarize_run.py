@@ -94,6 +94,7 @@ PAIRS = {  # name: (baseline, treatment); VERDICT_CRITERIA.md (frozen, D-012)
     "pair_A_triton_over_flash_triton": ("triton", "flash_triton"),
     "pair_B_torch_over_flash": ("torch", "flash"),
     "ratio2_torch_over_flash_triton": ("torch", "flash_triton"),
+    "secondary_torch_over_triton": ("torch", "triton"),  # Triton kernels alone; hardware-dependent
 }
 
 
@@ -210,7 +211,7 @@ def _s(xs):
 
 
 UPSTREAM_KEYS = ("success_rate_mean", "infer_latency_mean_ms", "effective_infer_latency_mean_ms",
-                 "avg_latency_per_action_ms", "draft_ratio_action", "draft_infer_ratio")
+                 "avg_latency_per_action_ms", "draft_ratio_action", "draft_infer_ratio", "accepted_ratio_pct")
 
 
 def upstream_block(ok: list[dict]) -> dict:
@@ -604,14 +605,15 @@ def block_md(rep: dict, title: str, ex: dict) -> list[str]:
     ua = rep.get("upstream_analyzer") or {}
     if ua.get("by_method"):
         L += ["", "### Upstream analyzer metrics (analyze_sweep.py @ da6cecc, reimplemented; successful episodes; warmup per task)", "",
-              "| method | warmup eps/task | SR mean | infer_latency_mean_ms | effective_infer_latency_mean_ms | ms/action | FR action | FR round |",
-              "|---|---|---|---|---|---|---|---|"]
+              "| method | warmup eps/task | SR mean | infer_latency_mean_ms | effective_infer_latency_mean_ms | ms/action | FR action | FR round | Acc % |",
+              "|---|---|---|---|---|---|---|---|---|"]
         for m, suites in ua["by_method"].items():
             for w in ("warmup_0", "warmup_3"):
                 v = suites["mean_over_suites"][w]
                 L.append(f"| {m} | {w[-1]} | {_fmt(v['success_rate_mean'], 4)} | {_fmt(v['infer_latency_mean_ms'], 2)} | "
                          f"{_fmt(v['effective_infer_latency_mean_ms'], 2)} | {_fmt(v['avg_latency_per_action_ms'], 3)} | "
-                         f"{_fmt(v['draft_ratio_action'], 3)} | {_fmt(v['draft_infer_ratio'], 3)} |")
+                         f"{_fmt(v['draft_ratio_action'], 3)} | {_fmt(v['draft_infer_ratio'], 3)} | "
+                         f"{_fmt(v.get('accepted_ratio_pct'), 1)} |")
         L += ["", "| pair | warmup eps/task | ratio of infer_latency_mean_ms | ratio of effective_infer_latency_mean_ms |", "|---|---|---|---|"]
         for k, v in ua["pairs"].items():
             for w in ("warmup_0", "warmup_3"):

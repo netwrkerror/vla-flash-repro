@@ -4298,6 +4298,23 @@
           "episodes_treat": 400,
           "rounds_base": 5547,
           "rounds_treat": 7069
+        },
+        "secondary_torch_over_triton": {
+          "ratio": 1.1224,
+          "ci95": [
+            0.9808,
+            1.2419
+          ],
+          "suites": [
+            "libero_10",
+            "libero_goal",
+            "libero_object",
+            "libero_spatial"
+          ],
+          "episodes_base": 400,
+          "episodes_treat": 400,
+          "rounds_base": 5547,
+          "rounds_treat": 5493
         }
       },
       "stage_breakdown_warm_mean_ms": {
@@ -4488,6 +4505,7 @@
                 "avg_latency_per_action_ms": 3.313168825730893,
                 "draft_ratio_action": 0.49514613778705635,
                 "draft_infer_ratio": 0.6282949233584643,
+                "accepted_ratio_pct": 61.3706708587807,
                 "n_episodes": 100,
                 "n_tasks": 2
               },
@@ -4499,6 +4517,7 @@
                 "avg_latency_per_action_ms": 1.8945119347889008,
                 "draft_ratio_action": 0.49514613778705635,
                 "draft_infer_ratio": 0.6282949233584643,
+                "accepted_ratio_pct": 61.3706708587807,
                 "n_episodes": 100,
                 "n_tasks": 2
               }
@@ -4512,6 +4531,7 @@
                 "avg_latency_per_action_ms": 3.9197881676655553,
                 "draft_ratio_action": 0.6810861277522757,
                 "draft_infer_ratio": 0.7637325413127958,
+                "accepted_ratio_pct": 69.81924288189103,
                 "n_episodes": 100,
                 "n_tasks": 2
               },
@@ -4523,6 +4543,7 @@
                 "avg_latency_per_action_ms": 1.5797633440143586,
                 "draft_ratio_action": 0.6810861277522757,
                 "draft_infer_ratio": 0.7637325413127958,
+                "accepted_ratio_pct": 69.81924288189103,
                 "n_episodes": 100,
                 "n_tasks": 2
               }
@@ -4536,6 +4557,7 @@
                 "avg_latency_per_action_ms": 2.144731184243917,
                 "draft_ratio_action": 0.866597494997406,
                 "draft_infer_ratio": 0.887501545447393,
+                "accepted_ratio_pct": 86.97247603295398,
                 "n_episodes": 100,
                 "n_tasks": 2
               },
@@ -4547,6 +4569,7 @@
                 "avg_latency_per_action_ms": 1.0167782774706677,
                 "draft_ratio_action": 0.866597494997406,
                 "draft_infer_ratio": 0.887501545447393,
+                "accepted_ratio_pct": 86.97247603295398,
                 "n_episodes": 100,
                 "n_tasks": 2
               }
@@ -4560,6 +4583,7 @@
                 "avg_latency_per_action_ms": 5.559773162667744,
                 "draft_ratio_action": 0.6217610364683301,
                 "draft_infer_ratio": 0.712852365026278,
+                "accepted_ratio_pct": 56.924650084676124,
                 "n_episodes": 100,
                 "n_tasks": 2
               },
@@ -4571,6 +4595,7 @@
                 "avg_latency_per_action_ms": 1.9085796032169775,
                 "draft_ratio_action": 0.6217610364683301,
                 "draft_infer_ratio": 0.712852365026278,
+                "accepted_ratio_pct": 56.924650084676124,
                 "n_episodes": 100,
                 "n_tasks": 2
               }
@@ -4582,7 +4607,8 @@
                 "effective_infer_latency_mean_ms": 35.866464409184935,
                 "avg_latency_per_action_ms": 3.7343653350770274,
                 "draft_ratio_action": 0.666147699251267,
-                "draft_infer_ratio": 0.7480953437862328
+                "draft_infer_ratio": 0.7480953437862328,
+                "accepted_ratio_pct": 68.77175996457545
               },
               "warmup_3": {
                 "success_rate_mean": 0.9225,
@@ -4590,7 +4616,8 @@
                 "effective_infer_latency_mean_ms": 15.459700719568863,
                 "avg_latency_per_action_ms": 1.5999082898727262,
                 "draft_ratio_action": 0.666147699251267,
-                "draft_infer_ratio": 0.7480953437862328
+                "draft_infer_ratio": 0.7480953437862328,
+                "accepted_ratio_pct": 68.77175996457545
               }
             }
           },
@@ -4604,6 +4631,7 @@
                 "avg_latency_per_action_ms": 6.1125967378266175,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 100,
                 "n_tasks": 2
               },
@@ -4615,6 +4643,7 @@
                 "avg_latency_per_action_ms": 3.3456833879822567,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 100,
                 "n_tasks": 2
               }
@@ -4628,6 +4657,7 @@
                 "avg_latency_per_action_ms": 7.390901278566754,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 100,
                 "n_tasks": 2
               },
@@ -4639,6 +4669,7 @@
                 "avg_latency_per_action_ms": 3.5439591069154734,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 100,
                 "n_tasks": 2
               }
@@ -4652,6 +4683,7 @@
                 "avg_latency_per_action_ms": 7.1573958051859545,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 100,
                 "n_tasks": 2
               },
@@ -4663,6 +4695,7 @@
                 "avg_latency_per_action_ms": 3.5341374448218237,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 100,
                 "n_tasks": 2
               }
@@ -4676,6 +4709,7 @@
                 "avg_latency_per_action_ms": 9.472607493200588,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 100,
                 "n_tasks": 2
               },
@@ -4687,6 +4721,7 @@
                 "avg_latency_per_action_ms": 3.610676487757482,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 100,
                 "n_tasks": 2
               }
@@ -4698,7 +4733,8 @@
                 "effective_infer_latency_mean_ms": 86.54555207263783,
                 "avg_latency_per_action_ms": 7.533375328694978,
                 "draft_ratio_action": 0.0,
-                "draft_infer_ratio": 0.0
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": 0.0
               },
               "warmup_3": {
                 "success_rate_mean": 0.9325,
@@ -4706,7 +4742,8 @@
                 "effective_infer_latency_mean_ms": 40.37180090976821,
                 "avg_latency_per_action_ms": 3.508614106869259,
                 "draft_ratio_action": 0.0,
-                "draft_infer_ratio": 0.0
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": 0.0
               }
             }
           },
@@ -4720,6 +4757,7 @@
                 "avg_latency_per_action_ms": 2.9432433477883686,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 100,
                 "n_tasks": 2
               },
@@ -4731,6 +4769,7 @@
                 "avg_latency_per_action_ms": 2.6859850522855413,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 100,
                 "n_tasks": 2
               }
@@ -4744,6 +4783,7 @@
                 "avg_latency_per_action_ms": 3.6311602569866896,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 100,
                 "n_tasks": 2
               },
@@ -4755,6 +4795,7 @@
                 "avg_latency_per_action_ms": 2.761692772877268,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 100,
                 "n_tasks": 2
               }
@@ -4768,6 +4809,7 @@
                 "avg_latency_per_action_ms": 3.86125050144927,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 100,
                 "n_tasks": 2
               },
@@ -4779,6 +4821,7 @@
                 "avg_latency_per_action_ms": 2.7914028363780052,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 100,
                 "n_tasks": 2
               }
@@ -4792,6 +4835,7 @@
                 "avg_latency_per_action_ms": 5.32308948688339,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 100,
                 "n_tasks": 2
               },
@@ -4803,6 +4847,7 @@
                 "avg_latency_per_action_ms": 2.878719379918469,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 100,
                 "n_tasks": 2
               }
@@ -4814,7 +4859,8 @@
                 "effective_infer_latency_mean_ms": 45.234605676922854,
                 "avg_latency_per_action_ms": 3.9396858982769296,
                 "draft_ratio_action": 0.0,
-                "draft_infer_ratio": 0.0
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": 0.0
               },
               "warmup_3": {
                 "success_rate_mean": 0.95,
@@ -4822,7 +4868,8 @@
                 "effective_infer_latency_mean_ms": 31.995814768392847,
                 "avg_latency_per_action_ms": 2.7794500103648208,
                 "draft_ratio_action": 0.0,
-                "draft_infer_ratio": 0.0
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": 0.0
               }
             }
           },
@@ -4836,6 +4883,7 @@
                 "avg_latency_per_action_ms": 5.830181114817176,
                 "draft_ratio_action": 0.4753215518142842,
                 "draft_infer_ratio": 0.6223670658561706,
+                "accepted_ratio_pct": 59.64400650516707,
                 "n_episodes": 100,
                 "n_tasks": 2
               },
@@ -4847,6 +4895,7 @@
                 "avg_latency_per_action_ms": 2.732422635800993,
                 "draft_ratio_action": 0.4753215518142842,
                 "draft_infer_ratio": 0.6223670658561706,
+                "accepted_ratio_pct": 59.64400650516707,
                 "n_episodes": 100,
                 "n_tasks": 2
               }
@@ -4860,6 +4909,7 @@
                 "avg_latency_per_action_ms": 6.415420123622164,
                 "draft_ratio_action": 0.6704127944672574,
                 "draft_infer_ratio": 0.7531685023017112,
+                "accepted_ratio_pct": 68.13089914297117,
                 "n_episodes": 100,
                 "n_tasks": 2
               },
@@ -4871,6 +4921,7 @@
                 "avg_latency_per_action_ms": 2.5358983622832056,
                 "draft_ratio_action": 0.6704127944672574,
                 "draft_infer_ratio": 0.7531685023017112,
+                "accepted_ratio_pct": 68.13089914297117,
                 "n_episodes": 100,
                 "n_tasks": 2
               }
@@ -4884,6 +4935,7 @@
                 "avg_latency_per_action_ms": 10.302925811017795,
                 "draft_ratio_action": 0.8666316421495046,
                 "draft_infer_ratio": 0.8878066378066378,
+                "accepted_ratio_pct": 86.71497809255962,
                 "n_episodes": 100,
                 "n_tasks": 2
               },
@@ -4895,6 +4947,7 @@
                 "avg_latency_per_action_ms": 1.8199068207420184,
                 "draft_ratio_action": 0.8666316421495046,
                 "draft_infer_ratio": 0.8878066378066378,
+                "accepted_ratio_pct": 86.71497809255962,
                 "n_episodes": 100,
                 "n_tasks": 2
               }
@@ -4908,6 +4961,7 @@
                 "avg_latency_per_action_ms": 9.457394229695046,
                 "draft_ratio_action": 0.6268528727183633,
                 "draft_infer_ratio": 0.7173197948067058,
+                "accepted_ratio_pct": 56.672559817396774,
                 "n_episodes": 100,
                 "n_tasks": 2
               },
@@ -4919,6 +4973,7 @@
                 "avg_latency_per_action_ms": 2.8850015368777853,
                 "draft_ratio_action": 0.6268528727183633,
                 "draft_infer_ratio": 0.7173197948067058,
+                "accepted_ratio_pct": 56.672559817396774,
                 "n_episodes": 100,
                 "n_tasks": 2
               }
@@ -4930,7 +4985,8 @@
                 "effective_infer_latency_mean_ms": 78.26780853488802,
                 "avg_latency_per_action_ms": 8.001480319788046,
                 "draft_ratio_action": 0.6598047152873524,
-                "draft_infer_ratio": 0.7451655001928064
+                "draft_infer_ratio": 0.7451655001928064,
+                "accepted_ratio_pct": 67.79061088952366
               },
               "warmup_3": {
                 "success_rate_mean": 0.9325,
@@ -4938,7 +4994,8 @@
                 "effective_infer_latency_mean_ms": 24.093348671408044,
                 "avg_latency_per_action_ms": 2.4933073389260008,
                 "draft_ratio_action": 0.6598047152873524,
-                "draft_infer_ratio": 0.7451655001928064
+                "draft_infer_ratio": 0.7451655001928064,
+                "accepted_ratio_pct": 67.79061088952366
               }
             }
           }
@@ -4972,6 +5029,16 @@
             "warmup_3": {
               "infer_latency_mean_ms": 2.9382,
               "effective_infer_latency_mean_ms": 2.6114
+            }
+          },
+          "secondary_torch_over_triton": {
+            "warmup_0": {
+              "infer_latency_mean_ms": 1.9101,
+              "effective_infer_latency_mean_ms": 1.9133
+            },
+            "warmup_3": {
+              "infer_latency_mean_ms": 1.2618,
+              "effective_infer_latency_mean_ms": 1.2618
             }
           }
         }
@@ -15611,6 +15678,23 @@
           "episodes_treat": 2000,
           "rounds_base": 28517,
           "rounds_treat": 33961
+        },
+        "secondary_torch_over_triton": {
+          "ratio": 1.057,
+          "ci95": [
+            0.9918,
+            1.1263
+          ],
+          "suites": [
+            "libero_10",
+            "libero_goal",
+            "libero_object",
+            "libero_spatial"
+          ],
+          "episodes_base": 2000,
+          "episodes_treat": 2000,
+          "rounds_base": 28517,
+          "rounds_treat": 28377
         }
       },
       "stage_breakdown_warm_mean_ms": {
@@ -15801,6 +15885,7 @@
                 "avg_latency_per_action_ms": 3.6295388892387987,
                 "draft_ratio_action": 0.4963946171864235,
                 "draft_infer_ratio": 0.6193374797669189,
+                "accepted_ratio_pct": 62.56718578632123,
                 "n_episodes": 500,
                 "n_tasks": 10
               },
@@ -15812,6 +15897,7 @@
                 "avg_latency_per_action_ms": 2.8807968834745132,
                 "draft_ratio_action": 0.4963946171864235,
                 "draft_infer_ratio": 0.6193374797669189,
+                "accepted_ratio_pct": 62.56718578632123,
                 "n_episodes": 500,
                 "n_tasks": 10
               }
@@ -15825,6 +15911,7 @@
                 "avg_latency_per_action_ms": 3.5735956960123167,
                 "draft_ratio_action": 0.6282545898683624,
                 "draft_infer_ratio": 0.7050931192568932,
+                "accepted_ratio_pct": 67.72575934177837,
                 "n_episodes": 500,
                 "n_tasks": 10
               },
@@ -15836,6 +15923,7 @@
                 "avg_latency_per_action_ms": 2.5419571390574416,
                 "draft_ratio_action": 0.6282545898683624,
                 "draft_infer_ratio": 0.7050931192568932,
+                "accepted_ratio_pct": 67.72575934177837,
                 "n_episodes": 500,
                 "n_tasks": 10
               }
@@ -15849,6 +15937,7 @@
                 "avg_latency_per_action_ms": 4.248074721641896,
                 "draft_ratio_action": 0.8571842454369406,
                 "draft_infer_ratio": 0.8752913816009753,
+                "accepted_ratio_pct": 88.60038328155856,
                 "n_episodes": 500,
                 "n_tasks": 10
               },
@@ -15860,6 +15949,7 @@
                 "avg_latency_per_action_ms": 1.8460989215261256,
                 "draft_ratio_action": 0.8571842454369406,
                 "draft_infer_ratio": 0.8752913816009753,
+                "accepted_ratio_pct": 88.60038328155856,
                 "n_episodes": 500,
                 "n_tasks": 10
               }
@@ -15873,6 +15963,7 @@
                 "avg_latency_per_action_ms": 4.367603728911469,
                 "draft_ratio_action": 0.6911880100439423,
                 "draft_infer_ratio": 0.7540139302041553,
+                "accepted_ratio_pct": 61.52098631205646,
                 "n_episodes": 500,
                 "n_tasks": 10
               },
@@ -15884,6 +15975,7 @@
                 "avg_latency_per_action_ms": 2.7468590336374574,
                 "draft_ratio_action": 0.6911880100439423,
                 "draft_infer_ratio": 0.7540139302041553,
+                "accepted_ratio_pct": 61.52098631205646,
                 "n_episodes": 500,
                 "n_tasks": 10
               }
@@ -15895,7 +15987,8 @@
                 "effective_infer_latency_mean_ms": 40.070789708369986,
                 "avg_latency_per_action_ms": 3.9547032589511204,
                 "draft_ratio_action": 0.6682553656339172,
-                "draft_infer_ratio": 0.7384339777072357
+                "draft_infer_ratio": 0.7384339777072357,
+                "accepted_ratio_pct": 70.10357868042865
               },
               "warmup_3": {
                 "success_rate_mean": 0.937,
@@ -15903,7 +15996,8 @@
                 "effective_infer_latency_mean_ms": 25.266586350313347,
                 "avg_latency_per_action_ms": 2.5039279944238846,
                 "draft_ratio_action": 0.6682553656339172,
-                "draft_infer_ratio": 0.7384339777072357
+                "draft_infer_ratio": 0.7384339777072357,
+                "accepted_ratio_pct": 70.10357868042865
               }
             }
           },
@@ -15917,6 +16011,7 @@
                 "avg_latency_per_action_ms": 2.2806611547321056,
                 "draft_ratio_action": 0.49695602947454387,
                 "draft_infer_ratio": 0.6193081889343774,
+                "accepted_ratio_pct": 62.008747045050725,
                 "n_episodes": 500,
                 "n_tasks": 10
               },
@@ -15928,6 +16023,7 @@
                 "avg_latency_per_action_ms": 1.9085361201219386,
                 "draft_ratio_action": 0.49695602947454387,
                 "draft_infer_ratio": 0.6193081889343774,
+                "accepted_ratio_pct": 62.008747045050725,
                 "n_episodes": 500,
                 "n_tasks": 10
               }
@@ -15941,6 +16037,7 @@
                 "avg_latency_per_action_ms": 3.248106532026713,
                 "draft_ratio_action": 0.6216008455847026,
                 "draft_infer_ratio": 0.7032958868369515,
+                "accepted_ratio_pct": 67.0779278083968,
                 "n_episodes": 500,
                 "n_tasks": 10
               },
@@ -15952,6 +16049,7 @@
                 "avg_latency_per_action_ms": 1.7112502451509919,
                 "draft_ratio_action": 0.6216008455847026,
                 "draft_infer_ratio": 0.7032958868369515,
+                "accepted_ratio_pct": 67.0779278083968,
                 "n_episodes": 500,
                 "n_tasks": 10
               }
@@ -15965,6 +16063,7 @@
                 "avg_latency_per_action_ms": 2.14861023315252,
                 "draft_ratio_action": 0.8567880794701986,
                 "draft_infer_ratio": 0.877130995667688,
+                "accepted_ratio_pct": 88.32464753321689,
                 "n_episodes": 500,
                 "n_tasks": 10
               },
@@ -15976,6 +16075,7 @@
                 "avg_latency_per_action_ms": 1.0314090674855507,
                 "draft_ratio_action": 0.8567880794701986,
                 "draft_infer_ratio": 0.877130995667688,
+                "accepted_ratio_pct": 88.32464753321689,
                 "n_episodes": 500,
                 "n_tasks": 10
               }
@@ -15989,6 +16089,7 @@
                 "avg_latency_per_action_ms": 3.374154470138212,
                 "draft_ratio_action": 0.6900189131748786,
                 "draft_infer_ratio": 0.7564551526991454,
+                "accepted_ratio_pct": 61.129231860548494,
                 "n_episodes": 500,
                 "n_tasks": 10
               },
@@ -16000,6 +16101,7 @@
                 "avg_latency_per_action_ms": 1.7213340929917735,
                 "draft_ratio_action": 0.6900189131748786,
                 "draft_infer_ratio": 0.7564551526991454,
+                "accepted_ratio_pct": 61.129231860548494,
                 "n_episodes": 500,
                 "n_tasks": 10
               }
@@ -16011,7 +16113,8 @@
                 "effective_infer_latency_mean_ms": 27.60554429586167,
                 "avg_latency_per_action_ms": 2.7628830975123875,
                 "draft_ratio_action": 0.6663409669260809,
-                "draft_infer_ratio": 0.7390475560345406
+                "draft_infer_ratio": 0.7390475560345406,
+                "accepted_ratio_pct": 69.63513856180323
               },
               "warmup_3": {
                 "success_rate_mean": 0.931,
@@ -16019,7 +16122,8 @@
                 "effective_infer_latency_mean_ms": 15.969002168997005,
                 "avg_latency_per_action_ms": 1.5931323814375637,
                 "draft_ratio_action": 0.6663409669260809,
-                "draft_infer_ratio": 0.7390475560345406
+                "draft_infer_ratio": 0.7390475560345406,
+                "accepted_ratio_pct": 69.63513856180323
               }
             }
           },
@@ -16033,6 +16137,7 @@
                 "avg_latency_per_action_ms": 4.267260674248405,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 500,
                 "n_tasks": 10
               },
@@ -16044,6 +16149,7 @@
                 "avg_latency_per_action_ms": 3.577140738587351,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 500,
                 "n_tasks": 10
               }
@@ -16057,6 +16163,7 @@
                 "avg_latency_per_action_ms": 5.054466860580304,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 500,
                 "n_tasks": 10
               },
@@ -16068,6 +16175,7 @@
                 "avg_latency_per_action_ms": 3.6526697093524545,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 500,
                 "n_tasks": 10
               }
@@ -16081,6 +16189,7 @@
                 "avg_latency_per_action_ms": 4.258723320175117,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 500,
                 "n_tasks": 10
               },
@@ -16092,6 +16201,7 @@
                 "avg_latency_per_action_ms": 3.5221398466833924,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 500,
                 "n_tasks": 10
               }
@@ -16105,6 +16215,7 @@
                 "avg_latency_per_action_ms": 4.510062736748591,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 500,
                 "n_tasks": 10
               },
@@ -16116,6 +16227,7 @@
                 "avg_latency_per_action_ms": 3.558920130255,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 500,
                 "n_tasks": 10
               }
@@ -16127,7 +16239,8 @@
                 "effective_infer_latency_mean_ms": 52.119664718122465,
                 "avg_latency_per_action_ms": 4.522628397938104,
                 "draft_ratio_action": 0.0,
-                "draft_infer_ratio": 0.0
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": 0.0
               },
               "warmup_3": {
                 "success_rate_mean": 0.941,
@@ -16135,7 +16248,8 @@
                 "effective_infer_latency_mean_ms": 41.24674495036212,
                 "avg_latency_per_action_ms": 3.5777176062195495,
                 "draft_ratio_action": 0.0,
-                "draft_infer_ratio": 0.0
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": 0.0
               }
             }
           },
@@ -16149,6 +16263,7 @@
                 "avg_latency_per_action_ms": 3.140029286621379,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 500,
                 "n_tasks": 10
               },
@@ -16160,6 +16275,7 @@
                 "avg_latency_per_action_ms": 2.7020959725914984,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 500,
                 "n_tasks": 10
               }
@@ -16173,6 +16289,7 @@
                 "avg_latency_per_action_ms": 4.280134571324616,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 500,
                 "n_tasks": 10
               },
@@ -16184,6 +16301,7 @@
                 "avg_latency_per_action_ms": 2.8226418727753657,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 500,
                 "n_tasks": 10
               }
@@ -16197,6 +16315,7 @@
                 "avg_latency_per_action_ms": 3.5978580819687096,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 500,
                 "n_tasks": 10
               },
@@ -16208,6 +16327,7 @@
                 "avg_latency_per_action_ms": 2.756681040425265,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 500,
                 "n_tasks": 10
               }
@@ -16221,6 +16341,7 @@
                 "avg_latency_per_action_ms": 4.303160033188696,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 500,
                 "n_tasks": 10
               },
@@ -16232,6 +16353,7 @@
                 "avg_latency_per_action_ms": 2.8347094216808086,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
                 "n_episodes": 500,
                 "n_tasks": 10
               }
@@ -16243,7 +16365,8 @@
                 "effective_infer_latency_mean_ms": 44.12745590337616,
                 "avg_latency_per_action_ms": 3.8302954932758504,
                 "draft_ratio_action": 0.0,
-                "draft_infer_ratio": 0.0
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": 0.0
               },
               "warmup_3": {
                 "success_rate_mean": 0.936,
@@ -16251,7 +16374,8 @@
                 "effective_infer_latency_mean_ms": 32.05656441299984,
                 "avg_latency_per_action_ms": 2.7790320768682344,
                 "draft_ratio_action": 0.0,
-                "draft_infer_ratio": 0.0
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": 0.0
               }
             }
           }
@@ -16285,6 +16409,16 @@
             "warmup_3": {
               "infer_latency_mean_ms": 2.9588,
               "effective_infer_latency_mean_ms": 2.5829
+            }
+          },
+          "secondary_torch_over_triton": {
+            "warmup_0": {
+              "infer_latency_mean_ms": 1.1215,
+              "effective_infer_latency_mean_ms": 1.1811
+            },
+            "warmup_3": {
+              "infer_latency_mean_ms": 1.2871,
+              "effective_infer_latency_mean_ms": 1.2867
             }
           }
         }
@@ -16530,6 +16664,19 @@
         "mde80_pp_at_p094": 2.1,
         "n_base": 2000,
         "n_flash": 2000
+      },
+      "secondary_torch_over_triton": {
+        "baseline_sr": 0.941,
+        "flash_sr": 0.936,
+        "drop_pp": 0.5,
+        "ci95_pp": [
+          -0.99,
+          1.99
+        ],
+        "mde80_pp": 2.13,
+        "mde80_pp_at_p094": 2.1,
+        "n_base": 2000,
+        "n_flash": 2000
       }
     }
   },
@@ -16771,6 +16918,19 @@
         "mde80_pp_at_p094": 4.7,
         "n_base": 400,
         "n_flash": 400
+      },
+      "secondary_torch_over_triton": {
+        "baseline_sr": 0.9325,
+        "flash_sr": 0.95,
+        "drop_pp": -1.75,
+        "ci95_pp": [
+          -5.01,
+          1.51
+        ],
+        "mde80_pp": 4.65,
+        "mde80_pp_at_p094": 4.7,
+        "n_base": 400,
+        "n_flash": 400
       }
     }
   },
@@ -16828,6 +16988,23 @@
           "episodes_treat": 400,
           "rounds_base": 5547,
           "rounds_treat": 7062
+        },
+        "secondary_torch_over_triton": {
+          "ratio": 1.2606,
+          "ci95": [
+            1.2591,
+            1.2621
+          ],
+          "suites": [
+            "libero_10",
+            "libero_goal",
+            "libero_object",
+            "libero_spatial"
+          ],
+          "episodes_base": 400,
+          "episodes_treat": 400,
+          "rounds_base": 5547,
+          "rounds_treat": 5489
         }
       },
       "pooled": {
@@ -16998,6 +17175,23 @@
           "episodes_treat": 2000,
           "rounds_base": 28517,
           "rounds_treat": 33899
+        },
+        "secondary_torch_over_triton": {
+          "ratio": 1.2964,
+          "ci95": [
+            1.2955,
+            1.2975
+          ],
+          "suites": [
+            "libero_10",
+            "libero_goal",
+            "libero_object",
+            "libero_spatial"
+          ],
+          "episodes_base": 2000,
+          "episodes_treat": 2000,
+          "rounds_base": 28517,
+          "rounds_treat": 28343
         }
       },
       "pooled": {

@@ -53,12 +53,14 @@ MAX_CONCURRENT = 10  # Modal GPU concurrency we plan for
 
 MODES = {
     # Paired only: one container per suite runs all 4 methods on the same GPU (D-006).
-    "pilot": {"paired": {"tasks": "0", "trials": 3}, "main": None,
+    # Re-runs of every mode launch all methods via the bare launcher (D-013). The recorded pilot
+    # and reduced runs (logs/) used the documented launch; their config.json says so.
+    "pilot": {"paired": {"tasks": "0", "trials": 3}, "main": None, "launcher": True,
               "container_timeout_s": 3480, "server_timeout_s": 1800,
               "client_timeout_s": {"compiled": 2400, "triton": 1200}},
     # Approved 2026-12-10: paired 10 tasks x 3 trials; reduced main 10 x 10; diagnostic 2
     # (compiled verify profiling) in the paired libero_spatial container. Budget <= $15.
-    "reduced": {"paired": {"tasks": "0-9", "trials": 3}, "main": {"tasks": "0-9", "trials": 10},
+    "reduced": {"paired": {"tasks": "0-9", "trials": 3}, "main": {"tasks": "0-9", "trials": 10}, "launcher": True,
                 "diagnostics": {"libero_spatial": ["diag_verify_profile"]},
                 "container_timeout_s": 5400, "server_timeout_s": 1800,
                 "client_timeout_s": {"compiled": 5400, "triton": 5400}},
