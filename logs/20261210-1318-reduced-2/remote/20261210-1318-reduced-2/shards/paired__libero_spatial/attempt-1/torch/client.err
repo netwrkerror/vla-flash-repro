@@ -1,0 +1,299 @@
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /opt/venv-client/lib/python3.8/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+INFO:root:Task suite: libero_spatial
+INFO:root:Client will run task id(s): [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] (LIBERO '[info] using task orders [...]' is suite reordering, not this list)
+INFO:root:Waiting for server at ws://127.0.0.1:8000...
+  0%|          | 0/10 [00:00<?, ?it/s]/opt/venv-client/lib/python3.8/site-packages/numba/np/arraymath.py:3845: DeprecationWarning: `np.MachAr` is deprecated (NumPy 1.22).
+  @overload(np.MachAr)
+
+  0%|          | 0/3 [00:00<?, ?it/s][AINFO:root:
+Task: pick up the black bowl between the plate and the ramekin and place it on the plate
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 1
+INFO:root:# successes: 1 (100.0%)
+
+ 33%|███▎      | 1/3 [00:52<01:45, 52.89s/it][AINFO:root:
+Task: pick up the black bowl between the plate and the ramekin and place it on the plate
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 2
+INFO:root:# successes: 2 (100.0%)
+
+ 67%|██████▋   | 2/3 [00:55<00:23, 23.43s/it][AINFO:root:
+Task: pick up the black bowl between the plate and the ramekin and place it on the plate
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 3
+INFO:root:# successes: 3 (100.0%)
+
+100%|██████████| 3/3 [00:58<00:00, 13.96s/it][A100%|██████████| 3/3 [00:58<00:00, 19.46s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 1.000
+ 10%|█         | 1/10 [01:01<09:10, 61.21s/it]
+  0%|          | 0/3 [00:00<?, ?it/s][AINFO:root:
+Task: pick up the black bowl next to the ramekin and place it on the plate
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 4
+INFO:root:# successes: 4 (100.0%)
+
+ 33%|███▎      | 1/3 [00:03<00:07,  3.67s/it][AINFO:root:
+Task: pick up the black bowl next to the ramekin and place it on the plate
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 5
+INFO:root:# successes: 5 (100.0%)
+
+ 67%|██████▋   | 2/3 [00:07<00:03,  3.66s/it][AINFO:root:
+Task: pick up the black bowl next to the ramekin and place it on the plate
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 6
+INFO:root:# successes: 6 (100.0%)
+
+100%|██████████| 3/3 [00:11<00:00,  3.70s/it][A100%|██████████| 3/3 [00:11<00:00,  3.69s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 1.000
+ 20%|██        | 2/10 [01:12<04:16, 32.10s/it]
+  0%|          | 0/3 [00:00<?, ?it/s][AINFO:root:
+Task: pick up the black bowl from table center and place it on the plate
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 7
+INFO:root:# successes: 7 (100.0%)
+
+ 33%|███▎      | 1/3 [00:03<00:06,  3.41s/it][AINFO:root:
+Task: pick up the black bowl from table center and place it on the plate
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 8
+INFO:root:# successes: 8 (100.0%)
+
+ 67%|██████▋   | 2/3 [00:06<00:03,  3.28s/it][AINFO:root:
+Task: pick up the black bowl from table center and place it on the plate
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 9
+INFO:root:# successes: 9 (100.0%)
+
+100%|██████████| 3/3 [00:09<00:00,  3.26s/it][A100%|██████████| 3/3 [00:09<00:00,  3.28s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 1.000
+ 30%|███       | 3/10 [01:23<02:35, 22.24s/it]
+  0%|          | 0/3 [00:00<?, ?it/s][AINFO:root:
+Task: pick up the black bowl on the cookie box and place it on the plate
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 10
+INFO:root:# successes: 10 (100.0%)
+
+ 33%|███▎      | 1/3 [00:02<00:05,  2.94s/it][AINFO:root:
+Task: pick up the black bowl on the cookie box and place it on the plate
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 11
+INFO:root:# successes: 11 (100.0%)
+
+ 67%|██████▋   | 2/3 [00:06<00:03,  3.01s/it][AINFO:root:
+Task: pick up the black bowl on the cookie box and place it on the plate
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 12
+INFO:root:# successes: 12 (100.0%)
+
+100%|██████████| 3/3 [00:09<00:00,  3.12s/it][A100%|██████████| 3/3 [00:09<00:00,  3.08s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 1.000
+ 40%|████      | 4/10 [01:33<01:44, 17.36s/it]
+  0%|          | 0/3 [00:00<?, ?it/s][AINFO:root:
+Task: pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 13
+INFO:root:# successes: 13 (100.0%)
+
+ 33%|███▎      | 1/3 [00:04<00:08,  4.17s/it][AINFO:root:
+Task: pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 14
+INFO:root:# successes: 14 (100.0%)
+
+ 67%|██████▋   | 2/3 [00:08<00:04,  4.50s/it][AINFO:root:
+Task: pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 15
+INFO:root:# successes: 15 (100.0%)
+
+100%|██████████| 3/3 [00:12<00:00,  4.29s/it][A100%|██████████| 3/3 [00:12<00:00,  4.31s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 1.000
+ 50%|█████     | 5/10 [01:46<01:20, 16.00s/it]
+  0%|          | 0/3 [00:00<?, ?it/s][AINFO:root:
+Task: pick up the black bowl on the ramekin and place it on the plate
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 16
+INFO:root:# successes: 16 (100.0%)
+
+ 33%|███▎      | 1/3 [00:03<00:06,  3.29s/it][AINFO:root:
+Task: pick up the black bowl on the ramekin and place it on the plate
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 17
+INFO:root:# successes: 17 (100.0%)
+
+ 67%|██████▋   | 2/3 [00:06<00:03,  3.38s/it][AINFO:root:
+Task: pick up the black bowl on the ramekin and place it on the plate
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 18
+INFO:root:# successes: 18 (100.0%)
+
+100%|██████████| 3/3 [00:09<00:00,  3.31s/it][A100%|██████████| 3/3 [00:09<00:00,  3.32s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 1.000
+ 60%|██████    | 6/10 [01:57<00:56, 14.18s/it]
+  0%|          | 0/3 [00:00<?, ?it/s][AINFO:root:
+Task: pick up the black bowl next to the cookie box and place it on the plate
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 19
+INFO:root:# successes: 19 (100.0%)
+
+ 33%|███▎      | 1/3 [00:03<00:07,  3.59s/it][AINFO:root:
+Task: pick up the black bowl next to the cookie box and place it on the plate
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 20
+INFO:root:# successes: 20 (100.0%)
+
+ 67%|██████▋   | 2/3 [00:07<00:03,  3.63s/it][AINFO:root:
+Task: pick up the black bowl next to the cookie box and place it on the plate
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 21
+INFO:root:# successes: 21 (100.0%)
+
+100%|██████████| 3/3 [00:10<00:00,  3.62s/it][A100%|██████████| 3/3 [00:10<00:00,  3.62s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 1.000
+ 70%|███████   | 7/10 [02:09<00:39, 13.31s/it]
+  0%|          | 0/3 [00:00<?, ?it/s][AINFO:root:
+Task: pick up the black bowl on the stove and place it on the plate
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 22
+INFO:root:# successes: 22 (100.0%)
+
+ 33%|███▎      | 1/3 [00:04<00:08,  4.45s/it][AINFO:root:
+Task: pick up the black bowl on the stove and place it on the plate
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 23
+INFO:root:# successes: 23 (100.0%)
+
+ 67%|██████▋   | 2/3 [00:08<00:03,  4.00s/it][AINFO:root:
+Task: pick up the black bowl on the stove and place it on the plate
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 24
+INFO:root:# successes: 24 (100.0%)
+
+100%|██████████| 3/3 [00:12<00:00,  4.02s/it][A100%|██████████| 3/3 [00:12<00:00,  4.06s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 1.000
+ 80%|████████  | 8/10 [02:21<00:26, 13.15s/it]
+  0%|          | 0/3 [00:00<?, ?it/s][AINFO:root:
+Task: pick up the black bowl next to the plate and place it on the plate
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 25
+INFO:root:# successes: 25 (100.0%)
+
+ 33%|███▎      | 1/3 [00:03<00:06,  3.27s/it][AINFO:root:
+Task: pick up the black bowl next to the plate and place it on the plate
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 26
+INFO:root:# successes: 26 (100.0%)
+
+ 67%|██████▋   | 2/3 [00:06<00:03,  3.26s/it][AINFO:root:
+Task: pick up the black bowl next to the plate and place it on the plate
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 27
+INFO:root:# successes: 27 (100.0%)
+
+100%|██████████| 3/3 [00:09<00:00,  3.23s/it][A100%|██████████| 3/3 [00:09<00:00,  3.24s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 1.000
+ 90%|█████████ | 9/10 [02:32<00:12, 12.28s/it]
+  0%|          | 0/3 [00:00<?, ?it/s][AINFO:root:
+Task: pick up the black bowl on the wooden cabinet and place it on the plate
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 28
+INFO:root:# successes: 28 (100.0%)
+
+ 33%|███▎      | 1/3 [00:04<00:08,  4.10s/it][AINFO:root:
+Task: pick up the black bowl on the wooden cabinet and place it on the plate
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 29
+INFO:root:# successes: 29 (100.0%)
+
+ 67%|██████▋   | 2/3 [00:08<00:04,  4.04s/it][AINFO:root:
+Task: pick up the black bowl on the wooden cabinet and place it on the plate
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 30
+INFO:root:# successes: 30 (100.0%)
+
+100%|██████████| 3/3 [00:12<00:00,  4.00s/it][A100%|██████████| 3/3 [00:12<00:00,  4.02s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 1.000
+100%|██████████| 10/10 [02:44<00:00, 12.40s/it]100%|██████████| 10/10 [02:44<00:00, 16.49s/it]
+INFO:root:Total success rate: 1.000
+INFO:root:Total episodes: 30
+Exception ignored in: <function MjRenderContext.__del__ at 0x2b3312377820>
+Traceback (most recent call last):
+  File "/opt/venv-client/lib/python3.8/site-packages/robosuite/utils/binding_utils.py", line 199, in __del__
+    self.gl_ctx.free()
+  File "/opt/venv-client/lib/python3.8/site-packages/robosuite/renderers/context/egl_context.py", line 149, in free
+    EGL.eglMakeCurrent(EGL_DISPLAY, EGL.EGL_NO_SURFACE, EGL.EGL_NO_SURFACE, EGL.EGL_NO_CONTEXT)
+  File "/opt/venv-client/lib/python3.8/site-packages/OpenGL/error.py", line 230, in glCheckError
+    raise self._errorClass(
+OpenGL.raw.EGL._errors.EGLError: EGLError(
+	err = EGL_NOT_INITIALIZED,
+	baseOperation = eglMakeCurrent,
+	cArguments = (
+		<OpenGL._opaque.EGLDisplay_pointer object at 0x2b3322837740>,
+		<OpenGL._opaque.EGLSurface_pointer object at 0x2b33122d19c0>,
+		<OpenGL._opaque.EGLSurface_pointer object at 0x2b33122d19c0>,
+		<OpenGL._opaque.EGLContext_pointer object at 0x2b33122d1a40>,
+	),
+	result = 0
+)
+Exception ignored in: <function EGLGLContext.__del__ at 0x2b3312377670>
+Traceback (most recent call last):
+  File "/opt/venv-client/lib/python3.8/site-packages/robosuite/renderers/context/egl_context.py", line 155, in __del__
+    self.free()
+  File "/opt/venv-client/lib/python3.8/site-packages/robosuite/renderers/context/egl_context.py", line 149, in free
+    EGL.eglMakeCurrent(EGL_DISPLAY, EGL.EGL_NO_SURFACE, EGL.EGL_NO_SURFACE, EGL.EGL_NO_CONTEXT)
+  File "/opt/venv-client/lib/python3.8/site-packages/OpenGL/error.py", line 230, in glCheckError
+    raise self._errorClass(
+OpenGL.raw.EGL._errors.EGLError: EGLError(
+	err = EGL_NOT_INITIALIZED,
+	baseOperation = eglMakeCurrent,
+	cArguments = (
+		<OpenGL._opaque.EGLDisplay_pointer object at 0x2b3322837740>,
+		<OpenGL._opaque.EGLSurface_pointer object at 0x2b33122d19c0>,
+		<OpenGL._opaque.EGLSurface_pointer object at 0x2b33122d19c0>,
+		<OpenGL._opaque.EGLContext_pointer object at 0x2b33122d1a40>,
+	),
+	result = 0
+)

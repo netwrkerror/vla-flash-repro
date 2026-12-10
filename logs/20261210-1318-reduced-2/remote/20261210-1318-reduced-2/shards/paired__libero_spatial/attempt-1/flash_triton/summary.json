@@ -1,0 +1,37 @@
+{
+  "method": {
+    "name": "flash_triton",
+    "backend": "triton",
+    "force_full": false
+  },
+  "server_cmd": "/opt/venv-server/bin/python scripts/spec/spec_serve_policy.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/flash_triton/draft_libero_spatial --draft-checkpoint /ckpts/drafts/draft_libero_spatial.pt --task-suite-name libero_spatial --backend triton --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 0 --enable-gripper-verify --enable-gripper-post-verify --no-force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+  "start": "2026-12-10T13:30:48+00:00",
+  "gpu_before": "9 MiB, 240 MHz, 9001 MHz, 33.61, 61.44 W",
+  "cache": {
+    "files_before": {
+      "/tmp/cache/inductor": 1928,
+      "/tmp/cache/triton": 12038
+    },
+    "files_after": {
+      "/tmp/cache/inductor": 1928,
+      "/tmp/cache/triton": 12346
+    },
+    "new_files": {
+      "/tmp/cache/inductor": 0,
+      "/tmp/cache/triton": 308
+    }
+  },
+  "server_startup_s": 18.01,
+  "server_healthy": true,
+  "client": {
+    "name": "client",
+    "start": "2026-12-10T13:31:06+00:00",
+    "exit": 0,
+    "seconds": 188.69,
+    "end": "2026-12-10T13:34:15+00:00"
+  },
+  "gpu_after": "6636 MiB, 2520 MHz, 9001 MHz, 34.30, 89.11 W",
+  "server_returncode_before_stop": null,
+  "method_total_s": 206.92,
+  "end": "2026-12-10T13:34:15+00:00"
+}

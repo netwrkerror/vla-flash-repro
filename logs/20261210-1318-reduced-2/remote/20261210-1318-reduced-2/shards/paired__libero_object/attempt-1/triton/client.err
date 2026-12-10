@@ -1,0 +1,299 @@
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /opt/venv-client/lib/python3.8/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+INFO:root:Task suite: libero_object
+INFO:root:Client will run task id(s): [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] (LIBERO '[info] using task orders [...]' is suite reordering, not this list)
+INFO:root:Waiting for server at ws://127.0.0.1:8000...
+  0%|          | 0/10 [00:00<?, ?it/s]/opt/venv-client/lib/python3.8/site-packages/numba/np/arraymath.py:3845: DeprecationWarning: `np.MachAr` is deprecated (NumPy 1.22).
+  @overload(np.MachAr)
+
+  0%|          | 0/3 [00:00<?, ?it/s][AINFO:root:
+Task: pick up the alphabet soup and place it in the basket
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 1
+INFO:root:# successes: 1 (100.0%)
+
+ 33%|███▎      | 1/3 [00:20<00:41, 20.77s/it][AINFO:root:
+Task: pick up the alphabet soup and place it in the basket
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 2
+INFO:root:# successes: 2 (100.0%)
+
+ 67%|██████▋   | 2/3 [00:24<00:10, 10.68s/it][AINFO:root:
+Task: pick up the alphabet soup and place it in the basket
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 3
+INFO:root:# successes: 3 (100.0%)
+
+100%|██████████| 3/3 [00:28<00:00,  7.69s/it][A100%|██████████| 3/3 [00:28<00:00,  9.51s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 1.000
+ 10%|█         | 1/10 [00:31<04:39, 31.07s/it]
+  0%|          | 0/3 [00:00<?, ?it/s][AINFO:root:
+Task: pick up the cream cheese and place it in the basket
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 4
+INFO:root:# successes: 4 (100.0%)
+
+ 33%|███▎      | 1/3 [00:06<00:12,  6.13s/it][AINFO:root:
+Task: pick up the cream cheese and place it in the basket
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 5
+INFO:root:# successes: 5 (100.0%)
+
+ 67%|██████▋   | 2/3 [00:09<00:04,  4.29s/it][AINFO:root:
+Task: pick up the cream cheese and place it in the basket
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 6
+INFO:root:# successes: 6 (100.0%)
+
+100%|██████████| 3/3 [00:12<00:00,  3.77s/it][A100%|██████████| 3/3 [00:12<00:00,  4.09s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 1.000
+ 20%|██        | 2/10 [00:44<02:43, 20.42s/it]
+  0%|          | 0/3 [00:00<?, ?it/s][AINFO:root:
+Task: pick up the salad dressing and place it in the basket
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 7
+INFO:root:# successes: 7 (100.0%)
+
+ 33%|███▎      | 1/3 [00:05<00:11,  5.99s/it][AINFO:root:
+Task: pick up the salad dressing and place it in the basket
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 8
+INFO:root:# successes: 8 (100.0%)
+
+ 67%|██████▋   | 2/3 [00:09<00:04,  4.35s/it][AINFO:root:
+Task: pick up the salad dressing and place it in the basket
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 9
+INFO:root:# successes: 9 (100.0%)
+
+100%|██████████| 3/3 [00:12<00:00,  3.67s/it][A100%|██████████| 3/3 [00:12<00:00,  4.02s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 1.000
+ 30%|███       | 3/10 [00:56<01:58, 16.90s/it]
+  0%|          | 0/3 [00:00<?, ?it/s][AINFO:root:
+Task: pick up the bbq sauce and place it in the basket
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 10
+INFO:root:# successes: 10 (100.0%)
+
+ 33%|███▎      | 1/3 [00:05<00:11,  5.78s/it][AINFO:root:
+Task: pick up the bbq sauce and place it in the basket
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 11
+INFO:root:# successes: 11 (100.0%)
+
+ 67%|██████▋   | 2/3 [00:08<00:04,  4.14s/it][AINFO:root:
+Task: pick up the bbq sauce and place it in the basket
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 12
+INFO:root:# successes: 12 (100.0%)
+
+100%|██████████| 3/3 [00:11<00:00,  3.68s/it][A100%|██████████| 3/3 [00:11<00:00,  3.97s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 1.000
+ 40%|████      | 4/10 [01:09<01:31, 15.21s/it]
+  0%|          | 0/3 [00:00<?, ?it/s][AINFO:root:
+Task: pick up the ketchup and place it in the basket
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 13
+INFO:root:# successes: 13 (100.0%)
+
+ 33%|███▎      | 1/3 [00:11<00:22, 11.39s/it][AINFO:root:
+Task: pick up the ketchup and place it in the basket
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 14
+INFO:root:# successes: 14 (100.0%)
+
+ 67%|██████▋   | 2/3 [00:14<00:06,  6.76s/it][AINFO:root:
+Task: pick up the ketchup and place it in the basket
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 15
+INFO:root:# successes: 15 (100.0%)
+
+100%|██████████| 3/3 [00:18<00:00,  5.19s/it][A100%|██████████| 3/3 [00:18<00:00,  6.08s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 1.000
+ 50%|█████     | 5/10 [01:28<01:22, 16.52s/it]
+  0%|          | 0/3 [00:00<?, ?it/s][AINFO:root:
+Task: pick up the tomato sauce and place it in the basket
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 16
+INFO:root:# successes: 16 (100.0%)
+
+ 33%|███▎      | 1/3 [00:08<00:17,  8.98s/it][AINFO:root:
+Task: pick up the tomato sauce and place it in the basket
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 17
+INFO:root:# successes: 17 (100.0%)
+
+ 67%|██████▋   | 2/3 [00:12<00:05,  5.51s/it][AINFO:root:
+Task: pick up the tomato sauce and place it in the basket
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 18
+INFO:root:# successes: 18 (100.0%)
+
+100%|██████████| 3/3 [00:16<00:00,  5.05s/it][A100%|██████████| 3/3 [00:16<00:00,  5.52s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 1.000
+ 60%|██████    | 6/10 [01:45<01:06, 16.74s/it]
+  0%|          | 0/3 [00:00<?, ?it/s][AINFO:root:
+Task: pick up the butter and place it in the basket
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 19
+INFO:root:# successes: 19 (100.0%)
+
+ 33%|███▎      | 1/3 [00:10<00:21, 10.64s/it][AINFO:root:
+Task: pick up the butter and place it in the basket
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 20
+INFO:root:# successes: 20 (100.0%)
+
+ 67%|██████▋   | 2/3 [00:14<00:06,  6.73s/it][AINFO:root:
+Task: pick up the butter and place it in the basket
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 21
+INFO:root:# successes: 21 (100.0%)
+
+100%|██████████| 3/3 [00:18<00:00,  5.36s/it][A100%|██████████| 3/3 [00:18<00:00,  6.13s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 1.000
+ 70%|███████   | 7/10 [02:04<00:52, 17.48s/it]
+  0%|          | 0/3 [00:00<?, ?it/s][AINFO:root:
+Task: pick up the milk and place it in the basket
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 22
+INFO:root:# successes: 22 (100.0%)
+
+ 33%|███▎      | 1/3 [00:06<00:12,  6.22s/it][AINFO:root:
+Task: pick up the milk and place it in the basket
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 23
+INFO:root:# successes: 23 (100.0%)
+
+ 67%|██████▋   | 2/3 [00:09<00:04,  4.47s/it][AINFO:root:
+Task: pick up the milk and place it in the basket
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 24
+INFO:root:# successes: 24 (100.0%)
+
+100%|██████████| 3/3 [00:14<00:00,  4.90s/it][A100%|██████████| 3/3 [00:14<00:00,  4.96s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 1.000
+ 80%|████████  | 8/10 [02:19<00:33, 16.85s/it]
+  0%|          | 0/3 [00:00<?, ?it/s][AINFO:root:
+Task: pick up the chocolate pudding and place it in the basket
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 25
+INFO:root:# successes: 25 (100.0%)
+
+ 33%|███▎      | 1/3 [00:09<00:18,  9.18s/it][AINFO:root:
+Task: pick up the chocolate pudding and place it in the basket
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 26
+INFO:root:# successes: 26 (100.0%)
+
+ 67%|██████▋   | 2/3 [00:12<00:05,  5.84s/it][AINFO:root:
+Task: pick up the chocolate pudding and place it in the basket
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 27
+INFO:root:# successes: 27 (100.0%)
+
+100%|██████████| 3/3 [00:16<00:00,  4.88s/it][A100%|██████████| 3/3 [00:16<00:00,  5.48s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 1.000
+ 90%|█████████ | 9/10 [02:36<00:16, 16.92s/it]
+  0%|          | 0/3 [00:00<?, ?it/s][AINFO:root:
+Task: pick up the orange juice and place it in the basket
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 28
+INFO:root:# successes: 28 (100.0%)
+
+ 33%|███▎      | 1/3 [00:06<00:13,  6.54s/it][AINFO:root:
+Task: pick up the orange juice and place it in the basket
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 29
+INFO:root:# successes: 29 (100.0%)
+
+ 67%|██████▋   | 2/3 [00:09<00:04,  4.54s/it][AINFO:root:
+Task: pick up the orange juice and place it in the basket
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 30
+INFO:root:# successes: 30 (100.0%)
+
+100%|██████████| 3/3 [00:12<00:00,  3.83s/it][A100%|██████████| 3/3 [00:12<00:00,  4.22s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 1.000
+100%|██████████| 10/10 [02:50<00:00, 15.81s/it]100%|██████████| 10/10 [02:50<00:00, 17.03s/it]
+INFO:root:Total success rate: 1.000
+INFO:root:Total episodes: 30
+Exception ignored in: <function MjRenderContext.__del__ at 0x2ab3b396d820>
+Traceback (most recent call last):
+  File "/opt/venv-client/lib/python3.8/site-packages/robosuite/utils/binding_utils.py", line 199, in __del__
+    self.gl_ctx.free()
+  File "/opt/venv-client/lib/python3.8/site-packages/robosuite/renderers/context/egl_context.py", line 149, in free
+    EGL.eglMakeCurrent(EGL_DISPLAY, EGL.EGL_NO_SURFACE, EGL.EGL_NO_SURFACE, EGL.EGL_NO_CONTEXT)
+  File "/opt/venv-client/lib/python3.8/site-packages/OpenGL/error.py", line 230, in glCheckError
+    raise self._errorClass(
+OpenGL.raw.EGL._errors.EGLError: EGLError(
+	err = EGL_NOT_INITIALIZED,
+	baseOperation = eglMakeCurrent,
+	cArguments = (
+		<OpenGL._opaque.EGLDisplay_pointer object at 0x2ab3c3df7740>,
+		<OpenGL._opaque.EGLSurface_pointer object at 0x2ab3b38c79c0>,
+		<OpenGL._opaque.EGLSurface_pointer object at 0x2ab3b38c79c0>,
+		<OpenGL._opaque.EGLContext_pointer object at 0x2ab3b38c7a40>,
+	),
+	result = 0
+)
+Exception ignored in: <function EGLGLContext.__del__ at 0x2ab3b396d670>
+Traceback (most recent call last):
+  File "/opt/venv-client/lib/python3.8/site-packages/robosuite/renderers/context/egl_context.py", line 155, in __del__
+    self.free()
+  File "/opt/venv-client/lib/python3.8/site-packages/robosuite/renderers/context/egl_context.py", line 149, in free
+    EGL.eglMakeCurrent(EGL_DISPLAY, EGL.EGL_NO_SURFACE, EGL.EGL_NO_SURFACE, EGL.EGL_NO_CONTEXT)
+  File "/opt/venv-client/lib/python3.8/site-packages/OpenGL/error.py", line 230, in glCheckError
+    raise self._errorClass(
+OpenGL.raw.EGL._errors.EGLError: EGLError(
+	err = EGL_NOT_INITIALIZED,
+	baseOperation = eglMakeCurrent,
+	cArguments = (
+		<OpenGL._opaque.EGLDisplay_pointer object at 0x2ab3c3df7740>,
+		<OpenGL._opaque.EGLSurface_pointer object at 0x2ab3b38c79c0>,
+		<OpenGL._opaque.EGLSurface_pointer object at 0x2ab3b38c79c0>,
+		<OpenGL._opaque.EGLContext_pointer object at 0x2ab3b38c7a40>,
+	),
+	result = 0
+)

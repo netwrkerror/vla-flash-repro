@@ -439,6 +439,35 @@ def summarize_diag(d: dict) -> dict:
     return out
 
 
+def per_task_segments(procs: list[dict]) -> list[dict]:
+    """SENSITIVITY ONLY (not the frozen metric): apply the warmup cut-off per (process, task),
+    because the Triton backend pays a one-time setup on the first request(s) of each new task
+    prompt (reduced run 20261210-1318). Frozen rule 5 cuts once per process."""
+    out = []
+    for p in procs:
+        if p.get("missing"):
+            continue
+        tasks: dict = {}
+        for r in p["requests"]:
+            tasks.setdefault(r["task_id"], []).append(r)
+        for reqs in tasks.values():
+            q = {**p, "requests": [dict(r) for r in reqs]}
+            report.analyze_process(q)
+            out.append(q)
+    return out
+
+
+def sensitivity_per_task(procs: list[dict]) -> dict:
+    seg = per_task_segments(procs)
+    methods = sorted({p["method"] for p in seg}, key=["torch", "triton", "flash", "flash_triton"].index)
+    return {
+        "note": "SENSITIVITY, not the frozen metric (D-012 rule 5): warmup cut-off applied per (process, task).",
+        "pairs": {k: pair_ratio(seg, *v) for k, v in PAIRS.items()},
+        "pooled": {m: {"per_request_ms": _s(_pool(seg, m)), "per_round_ms": _s(_pool(seg, m, rounds=True)),
+                       "per_executed_action_ms": _pooled_per_action(seg, m)} for m in methods},
+    }
+
+
 def build(logdir: Path) -> dict:
     procs, attempts, diags = discover(logdir)
     kinds = sorted({p["kind"] for p in procs}, key=["paired", "main"].index)
@@ -462,6 +491,7 @@ def build(logdir: Path) -> dict:
         "success_rates": {"source": sr_source, **sr},
         "success_rates_paired_separate": sr_paired,
         "hackathon_per_pair": hackathon_view(blocks[primary]["pairs_pooled_indicative"], sr),
+        "sensitivity_per_task_warmup": {k: sensitivity_per_task([p for p in procs if p["kind"] == k]) for k in kinds},
         "diagnostics": [summarize_diag(d) for d in diags],
         "shards": shards,
         "est_usd_total_from_container_s": round(sum(v["est_usd"] or 0 for v in shards.values()), 3),
@@ -577,6 +607,18 @@ def to_md(rep: dict, logdir: Path) -> str:
                          f"{i4['action'].get(suite, '-')} | {kind} | {v['FR_round_pct']} | {v['FR_action_pct']} | "
                          f"{paper['Acc'].get(suite, '-')} | {v['Acc_all_draft_pct']} | {v['Acc_accepted_only_pct']} | "
                          f"{v['n_episodes']} | {v['n_draft_requests']} |")
+    L += ["", "## SENSITIVITY (not the frozen metric): warmup cut-off per (process, task)", "",
+          "| block | pair | ratio | 95% CI | rounds base/treat |", "|---|---|---|---|---|"]
+    for kind, sens in rep.get("sensitivity_per_task_warmup", {}).items():
+        for k, v in sens["pairs"].items():
+            if v:
+                L.append(f"| {kind} | {k} | {v['ratio']} | {v['ci95']} | {v['rounds_base']}/{v['rounds_treat']} |")
+    L += ["", "| block | method | round mean | round p99 | req mean | req p99 | ms / executed action |", "|---|---|---|---|---|---|---|"]
+    for kind, sens in rep.get("sensitivity_per_task_warmup", {}).items():
+        for m, v in sens["pooled"].items():
+            d, q = v["per_round_ms"] or {}, v["per_request_ms"] or {}
+            L.append(f"| {kind} | {m} | {_fmt(d.get('mean'), 2)} | {_fmt(d.get('p99'), 2)} | {_fmt(q.get('mean'), 2)} | "
+                     f"{_fmt(q.get('p99'), 2)} | {_fmt((v.get('per_executed_action_ms') or {}).get('ms_per_action'), 3)} |")
     L.append("")
     names = {"paired": "Same-GPU (paired) shards: primary", "main": "Per-method containers (main): secondary"}
     for kind, blk in rep["blocks"].items():
