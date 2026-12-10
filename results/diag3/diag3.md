@@ -12,6 +12,11 @@ process (diag 3) or shared within the container (reduced run). Latency-only, nev
 | 20261210-1513-diag3b-2 | flash | row_empty | 96.05 | 831.7 | 30 | 32.54 | 43.54 | 40.6 | 12968 | None |
 | 20261210-1513-diag3b-2 | torch | launcher_wrapped | 96.07 | 81.7 | 0 | None | None | 42.88 | 0 | 3 |
 | 20261210-1513-diag3b-2 | torch | row_restored | 90.05 | 65.6 | 0 | None | None | 40.5 | 0 | None |
+| 20261210-1623-diag3c | flash | launcher_nologs | 100.07 | 53.6 | 35 | 4.17 | 13.96 | 40.1 | 0 | None |
+| 20261210-1623-diag3c | flash | row_torchlogs | 96.06 | 55.1 | 34 | 18.86 | 29.35 | 40.3 | 0 | None |
+| 20261210-1623-diag3c | flash_triton | launcher_logs | 16.01 | 13.0 | 51 | 2.08 | 7.66 | 31.52 | 411 | 8 |
+| 20261210-1623-diag3c | flash_triton | launcher_nologs | 16.01 | 13.0 | 30 | 2.07 | 7.62 | 31.71 | 411 | None |
+| 20261210-1623-diag3c | flash_triton | row_restored | 20.01 | 13.4 | 6 | 2.07 | 7.64 | 31.73 | 411 | None |
 | 20261210-1318-reduced-2 | flash | row_restored_shared (reduced) | 84.04 | 43.2 | 320 | 16.35 | 26.39 | 39.89 | 0 | None |
 | 20261210-1318-reduced-2 | flash | row_restored_shared (reduced) | 84.04 | 42.6 | 1018 | 16.36 | 26.66 | 40.09 | 0 | None |
 | 20261210-1318-reduced-2 | torch | row_restored_shared (reduced) | 84.05 | 43.1 | 0 | None | None | 40.12 | 0 | None |

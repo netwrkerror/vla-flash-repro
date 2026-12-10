@@ -1,0 +1,17 @@
+{
+  "definitions": "Per-server-process analysis of upstream client outputs (infer.jsonl + episode_log.json).\n\nA \"process\" is one server launch serving one method on one suite (one LIBERO client run).\nInputs per process directory (as written by modal_app.run_shard / smoke_gpu):\n  summary.json                      runner record (startup, cache stats, exit codes)\n  client/<name>/episode_log.json    upstream episode records (+ patch 0002 timing)\n  client/<name>/episodes/*/infer.jsonl\n\nDefinitions (also written into every report):\n  latency            server-side `sample_actions_ms` (upstream's metric); `total_ms` secondary.\n  request order      episodes in client order, then infer_id.\n  warmup cut-off k   per process, in requests. For each route (full/draft), ref = the\n                     route's minimum latency in the process (robust when compile outliers\n                     outnumber warm requests, as in smoke 20261209-0126 compiled: 2 of 3 full\n                     requests were compiles). A request is slow if latency > SLOW_FACTOR x ref.\n                     k = smallest index such that the next WINDOW requests (or all remaining)\n                     contain no slow request. Requests [0, k) are warmup and excluded from\n                     latency (D-010). Slow requests after k are counted, not excluded.\n  replanning round   requests sharing (task_id, episode_idx, env_step): a rejected draft\n                     (L=0) and its full fallback land on the same env_step (frame_idx differs).\n                     Round latency = sum. A round is warm only if all its requests are >= k.\n  acceptance         over ALL draft requests (a policy property, not a latency): share with\n                     accepted_prefix_len > 0, share with L = 12, mean L, histogram of L.\n  executed actions   counted from the client's trace.jsonl (actions actually stepped, per\n                     infer_id): min(12, L) after a draft round, 0 after a rejection, and a\n                     final chunk cut short when the episode ends. `chunk_exec_len` is the plan.\n  per-action latency warm rounds only: sum of round latency / sum of actions executed in them.\n",
+  "attempts": {
+    "diag3c__libero_spatial": [
+      "attempt-1"
+    ]
+  },
+  "primary_block": null,
+  "blocks": {},
+  "diagnostics_only": [
+    "flash__launcher_nologs",
+    "flash__row_torchlogs",
+    "flash_triton__row_restored",
+    "flash_triton__launcher_logs",
+    "flash_triton__launcher_nologs"
+  ]
+}

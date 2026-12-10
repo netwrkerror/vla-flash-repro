@@ -25,6 +25,30 @@ points of success rate. Verdict rules: [VERDICT_CRITERIA.md](VERDICT_CRITERIA.md
 - **Image base:** Ubuntu 22.04, like upstream's LIBERO Dockerfile. Debian trixie could not
   load the LIBERO client's torch 1.11.
 
+## Setup fix (D-013): launch-path sensitivity in our environment
+
+How upstream's server process is started changes FLASH-π0's latency in our environment. Upstream's
+code is unchanged in both cases.
+
+| FLASH-π0 compiled verification, libero_spatial, L40S | verify p50 | draft request p50 |
+|---|---|---|
+| Documented launch, `python scripts/spec/spec_serve_policy.py` (reduced run and diag 3) | 16.4–32.5 ms | 26.4–43.5 ms |
+| Same script via our bare launcher (diag 3c) | 4.2 ms | 14.0 ms |
+
+- The compile cache is not the cause: a process compiled from an empty cache was as slow.
+- PyTorch logging is not the cause: the documented launch with `TORCH_LOGS` set stayed slow.
+- The bare launcher imports `torch` and upstream's runtime module from the repo root, then runs
+  the unmodified server script with `runpy` (`remote/diag_verify_server.py` with `DIAG_WRAP=0
+  DIAG_LOGS=0 DIAG_DUMP=0`). It does not change Triton latency (within 0.2 ms) and adds about
+  1–2 ms to Torch-π0's full round (diag 3).
+- Mechanism not identified. Untested hypothesis: upstream's script imports `jax` (whose CUDA
+  wheels ship their own CUDA libraries) before `torch`, while the launcher imports `torch` first.
+- From the full run on, **all four methods** start through the bare launcher. The reduced run's
+  compiled rows are marked superseded and kept (`logs/20261210-1318-reduced-2/SUPERSEDED.md`).
+  Under the documented launch (reduced run, n = 400 episodes per method, per-method containers),
+  pair B (Torch-π0 / FLASH-π0 per replanning round) was **0.93** [0.92, 0.94], and 0.94 [0.87, 0.99]
+  in the same-GPU shards: no speedup.
+
 ## Finding: Triton per-task setup cost (separate from the verdict)
 
 On upstream's Triton backend (Triton-π0 and FLASH+Triton-π0), the **first request of each new

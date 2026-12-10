@@ -1,0 +1,57 @@
+{
+  "calls": {
+    "verify": 0,
+    "full": 0
+  },
+  "records": {
+    "verify": [],
+    "full": []
+  },
+  "logs_enabled": [
+    "graph_breaks",
+    "recompiles",
+    "perf_hints",
+    "cudagraphs",
+    "cudagraph_static_inputs"
+  ],
+  "errors": [],
+  "config": {
+    "skip": 8,
+    "n": 20,
+    "wrap": false,
+    "logs": true,
+    "dump": true
+  },
+  "dynamo_counters": {
+    "frames": {
+      "total": 11,
+      "ok": 11
+    },
+    "stats": {
+      "calls_captured": 56,
+      "unique_graphs": 8
+    },
+    "inductor": {
+      "extern_calls": 16,
+      "fxgraph_cache_hit": 7,
+      "async_compile_cache_miss": 7,
+      "async_compile_cache_hit": 4,
+      "pattern_matcher_count": 2,
+      "pattern_matcher_nodes": 5,
+      "fxgraph_cache_miss": 1,
+      "triton_bundler_save_kernel": 7
+    },
+    "aot_autograd": {
+      "total": 8,
+      "autograd_cache_hit": 7,
+      "ok": 8,
+      "autograd_cache_miss": 1,
+      "autograd_cache_saved": 1
+    },
+    "graph_break": {},
+    "aten_mm_info": {
+      "aten.mm_s2_s1_256": 1,
+      "aten.mm_s2_256_s1": 1
+    }
+  }
+}

@@ -1,0 +1,1 @@
+/opt/venv-client/bin/python scripts/spec/spec_client_libero.py --host 127.0.0.1 --port 8000 --task-suite-name libero_spatial --task 0-3 --num-trials-per-task 1 --seed 7 --video-out-path /runs/20261210-1623-diag3c/shards/diag3c__libero_spatial/attempt-1/flash__row_torchlogs/client --run-name flash__row_torchlogs

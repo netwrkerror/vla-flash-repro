@@ -1,0 +1,143 @@
+{
+  "mode": "diag3c",
+  "run_id": "20261210-1623-diag3c",
+  "budget_usd": 0.7,
+  "gpu_usd_per_h": 2.4352,
+  "mode_config": {
+    "paired": null,
+    "main": null,
+    "container_timeout_s": 960,
+    "server_timeout_s": 600,
+    "client_timeout_s": {
+      "compiled": 600,
+      "triton": 400
+    },
+    "memory_mb": 49152
+  },
+  "methods": {
+    "torch": {
+      "name": "torch",
+      "backend": "compiled",
+      "force_full": true
+    },
+    "triton": {
+      "name": "triton",
+      "backend": "triton",
+      "force_full": true
+    },
+    "flash": {
+      "name": "flash",
+      "backend": "compiled",
+      "force_full": false
+    },
+    "flash_triton": {
+      "name": "flash_triton",
+      "backend": "triton",
+      "force_full": false
+    }
+  },
+  "git_sha": "71ff77a97fc296feb3b3befefbf2510e6232df39",
+  "git_dirty": false,
+  "shards": [
+    {
+      "run_id": "20261210-1623-diag3c",
+      "seed": 7,
+      "server_timeout_s": 600,
+      "client_timeout_s": {
+        "compiled": 600,
+        "triton": 400
+      },
+      "restore_cache": true,
+      "shard_id": "diag3c__libero_spatial",
+      "kind": "diag3",
+      "suite": "libero_spatial",
+      "settings": {
+        "tau_radius": 0.15,
+        "t_list": [
+          0.1,
+          0.05
+        ],
+        "periodic_full_every_n_draft_rounds": 0,
+        "enable_gripper_verify": true,
+        "enable_gripper_post_verify": true
+      },
+      "methods": [],
+      "diagnostics": [
+        {
+          "name": "flash__launcher_nologs",
+          "backend": "compiled",
+          "force_full": false,
+          "cache_mode": "restored",
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          },
+          "condition": "launcher_nologs",
+          "row_method": "flash",
+          "tasks": "0-3",
+          "trials": 1
+        },
+        {
+          "name": "flash__row_torchlogs",
+          "backend": "compiled",
+          "force_full": false,
+          "cache_mode": "restored",
+          "env": {
+            "TORCH_LOGS": "cudagraph_static_inputs"
+          },
+          "condition": "row_torchlogs",
+          "row_method": "flash",
+          "tasks": "0-3",
+          "trials": 1
+        },
+        {
+          "name": "flash_triton__row_restored",
+          "backend": "triton",
+          "force_full": false,
+          "cache_mode": "restored",
+          "condition": "row_restored",
+          "row_method": "flash_triton",
+          "tasks": "0-3",
+          "trials": 1
+        },
+        {
+          "name": "flash_triton__launcher_logs",
+          "backend": "triton",
+          "force_full": false,
+          "cache_mode": "restored",
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0"
+          },
+          "condition": "launcher_logs",
+          "row_method": "flash_triton",
+          "tasks": "0-3",
+          "trials": 1
+        },
+        {
+          "name": "flash_triton__launcher_nologs",
+          "backend": "triton",
+          "force_full": false,
+          "cache_mode": "restored",
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0",
+            "DIAG_LOGS": "0",
+            "DIAG_DUMP": "0"
+          },
+          "condition": "launcher_nologs",
+          "row_method": "flash_triton",
+          "tasks": "0-3",
+          "trials": 1
+        }
+      ],
+      "tasks": "0-3",
+      "trials": 1,
+      "isolate_cache": true,
+      "save_cache": false,
+      "restore_set": "smoke"
+    }
+  ]
+}

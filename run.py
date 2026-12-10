@@ -30,7 +30,12 @@ import time
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-GPU_USD_PER_H = 1.99 + 4 * 0.0473 + 32 * 0.008  # L40S + 4 cores + 32 GiB (modal billing rates, 2026-12-08)
+def usd_per_h(memory_mb: int = 32768) -> float:
+    """L40S + 4 cores + memory (modal billing rates, 2026-12-08)."""
+    return 1.99 + 4 * 0.0473 + memory_mb / 1024 * 0.008
+
+
+GPU_USD_PER_H = usd_per_h()
 SUITES = ("libero_spatial", "libero_object", "libero_goal", "libero_10")
 METHODS = {
     "torch": {"name": "torch", "backend": "compiled", "force_full": True},
@@ -68,10 +73,12 @@ MODES = {
     # Diagnostic 3c (approved 2026-12-10, <= $0.70, one attempt): bisect the launcher; Triton check.
     "diag3c": {"paired": None, "main": None, "container_timeout_s": 960, "server_timeout_s": 600,
                "client_timeout_s": {"compiled": 600, "triton": 400}, "memory_mb": 49152},
-    # Not approved yet; sizes to be proposed after the reduced run.
-    "full": {"paired": {"tasks": "0-9", "trials": 3}, "main": {"tasks": "0-9", "trials": 50},
-             "container_timeout_s": 8 * 3600, "server_timeout_s": 1800,
-             "client_timeout_s": {"compiled": 8 * 3600, "triton": 8 * 3600}},
+    # Approved 2026-12-10 (D-015): same-GPU tasks 0 and 5 x 50 trials; main 10 x 50; guard $55.
+    # D-013: every method through the bare launcher (upstream server script unmodified).
+    "full": {"paired": {"tasks": "0,5", "trials": 50}, "main": {"tasks": "0-9", "trials": 50},
+             "launcher": True, "memory_mb": 49152, "restore_set": "smoke", "save_cache": False,
+             "container_timeout_s": 9000, "server_timeout_s": 1800,
+             "client_timeout_s": {"compiled": 9000, "triton": 9000}},
 }
 
 
@@ -109,6 +116,14 @@ def paper_settings() -> tuple[dict, dict]:
     return per_suite, spec["client_base_args"]
 
 
+# D-013 (2026-12-10): launch-path sensitivity in our environment. Upstream's server, started as
+# `python scripts/spec/spec_serve_policy.py`, runs the compiled verify at 16-33 ms; started via
+# this launcher (imports torch and upstream's runtime module from the repo root, then runs the
+# unmodified script with runpy; no logging, wrapping or dumps) it runs at ~4-5 ms. Triton
+# unchanged. Tested in diagnostics 3/3c (results/diag3/). Mechanism not identified.
+BARE_LAUNCHER = {"launcher": "/opt/remote/diag_verify_server.py",
+                 "env": {"DIAG_WRAP": "0", "DIAG_LOGS": "0", "DIAG_DUMP": "0"}}
+
 DIAG3_CONDITIONS = {  # launch path x cache; "row" = upstream script exactly as the Table 1 rows
     "row_restored": {"cache_mode": "restored"},
     "launcher_logs": {"cache_mode": "restored", "launcher": "/opt/remote/diag_verify_server.py", "env": {"DIAG_WRAP": "0"}},
@@ -133,7 +148,13 @@ def build_shards(mode: str, run_id: str) -> list[dict]:
     cfg = MODES[mode]
     settings, client = paper_settings()
     common = {"run_id": run_id, "seed": client["seed"], "server_timeout_s": cfg["server_timeout_s"],
-              "client_timeout_s": cfg["client_timeout_s"], "restore_cache": True}
+              "client_timeout_s": cfg["client_timeout_s"], "restore_cache": True,
+              "restore_set": cfg.get("restore_set", "all"), "save_cache": cfg.get("save_cache", True)}
+    launch = BARE_LAUNCHER if cfg.get("launcher") else {}
+
+    def meth(name: str) -> dict:
+        return {**METHODS[name], **launch}
+
     if mode in DIAG3_ORDER:
         procs = []
         for name in DIAG3_ORDER[mode]:
@@ -150,13 +171,13 @@ def build_shards(mode: str, run_id: str) -> list[dict]:
             order = METHOD_ORDER[i:] + METHOD_ORDER[:i]  # rotate so no method always runs first
             diags = [DIAGNOSTICS[d] for d in cfg.get("diagnostics", {}).get(suite, [])]
             shards.append({**common, "shard_id": f"paired__{suite}", "kind": "paired", "suite": suite,
-                           "settings": settings[suite], "methods": [METHODS[m] for m in order],
+                           "settings": settings[suite], "methods": [meth(m) for m in order],
                            "diagnostics": diags, **cfg["paired"]})
     if cfg["main"]:
         for suite in reversed(SUITES):  # longest suite (libero_10) first
             for m in METHOD_ORDER:
                 shards.append({**common, "shard_id": f"main__{m}__{suite}", "kind": "main", "suite": suite,
-                               "settings": settings[suite], "methods": [METHODS[m]], **cfg["main"]})
+                               "settings": settings[suite], "methods": [meth(m)], **cfg["main"]})
     return shards
 
 
@@ -206,7 +227,7 @@ def launch(shards: list[dict], timeout_s: int, budget_usd: float, logdir: Path, 
                     print(f"[run.py] FAILED {c['spec']['shard_id']}: {c['error']}", flush=True)
             now = time.time()
             # Conservative: every container billed from spawn until it returns.
-            est = sum(((c["t1"] or now) - c["t0"]) for c in calls) / 3600 * GPU_USD_PER_H
+            est = sum(((c["t1"] or now) - c["t0"]) for c in calls) / 3600 * usd_per_h(memory_mb)
             if not cancelled and est > budget_usd:
                 print(f"[run.py] BUDGET GUARD: projected ${est:.2f} > ${budget_usd:.2f}; cancelling", flush=True)
                 for c in calls:
@@ -260,7 +281,7 @@ def main() -> int:
               "shards": shards}
     (logdir / "config.json").write_text(json.dumps(config, indent=2))
     (logdir / "env.json").write_text(_sh([sys.executable, "-m", "harness.env_info"]))
-    worst = len(shards) * cfg["container_timeout_s"] / 3600 * GPU_USD_PER_H
+    worst = len(shards) * cfg["container_timeout_s"] / 3600 * usd_per_h(cfg.get("memory_mb", 32768))
     print(f"[run.py] {run_id}: {len(shards)} shards; timeout-bound worst case ${worst:.2f}; budget ${args.budget_usd:.2f}")
     if config["git_dirty"]:
         print("[run.py] WARNING: tracked files have uncommitted changes")

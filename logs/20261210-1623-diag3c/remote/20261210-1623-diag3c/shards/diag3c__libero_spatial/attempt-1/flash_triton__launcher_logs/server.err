@@ -1,0 +1,345 @@
+INFO:root:Norm stats not found in /opt/flash/assets/pi0_libero/physical-intelligence/libero, skipping.
+INFO:root:Loaded norm stats from /__modal/volumes/vo-0jodizQr1EaLD0MBoW1mpd/converted/base/assets/physical-intelligence/libero
+INFO:root:Loaded 10 LIBERO prompts from local BDDL files for libero_spatial
+INFO:root:Creating Triton server (host: modal, ip: 127.0.0.1, port: 8000)
+INFO:websockets.server:server listening on 127.0.0.1:8000
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34011) opened
+V1210 16:32:55.420000 3971 torch/_functorch/aot_autograd.py:1061] [0/0] [__cudagraph_static_inputs] Non-static input pos 0 for source L['QKV']
+V1210 16:32:57.541000 3971 torch/_functorch/aot_autograd.py:1061] [1/0] [__cudagraph_static_inputs] Non-static input pos 0 for source L['K']
+V1210 16:32:57.542000 3971 torch/_functorch/aot_autograd.py:1061] [1/0] [__cudagraph_static_inputs] Non-static input pos 1 for source L['Q']
+V1210 16:32:57.542000 3971 torch/_functorch/aot_autograd.py:1061] [1/0] [__cudagraph_static_inputs] Non-static input pos 2 for source L['V']
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=12977.82 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=4.17 prefill=14.27 draft=0.00 verify=0.00 denoise=13.46 total=31.89
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=6 max_exec=12 total_ms=7187.36 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.10 prefill=0.00 draft=2759.12 verify=4408.57 denoise=0.00 total=7171.79
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=7.72 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.09 prefill=0.00 draft=0.99 verify=2.09 denoise=0.00 total=7.17
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=0 max_exec=12 total_ms=7.71 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.09 prefill=0.00 draft=0.98 verify=2.09 denoise=0.00 total=7.16
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=31.55 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=4.02 prefill=14.20 draft=0.00 verify=0.00 denoise=12.90 total=31.12
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=7.74 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.10 prefill=0.00 draft=0.98 verify=2.10 denoise=0.00 total=7.19
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=7.82 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.09 prefill=0.00 draft=1.00 verify=2.10 denoise=0.00 total=7.19
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=0 max_exec=12 total_ms=7.73 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.09 prefill=0.00 draft=0.99 verify=2.09 denoise=0.00 total=7.18
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=31.52 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=4.03 prefill=14.22 draft=0.00 verify=0.00 denoise=12.93 total=31.17
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=0 max_exec=12 total_ms=7.71 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.09 prefill=0.00 draft=0.99 verify=2.12 denoise=0.00 total=7.20
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=31.45 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=4.02 prefill=14.22 draft=0.00 verify=0.00 denoise=12.86 total=31.09
+V1210 16:33:19.646000 3971 torch/_functorch/aot_autograd.py:1061] [2/0] [__cudagraph_static_inputs] Non-static input pos 0 for source L['QKV']
+V1210 16:33:20.330000 3971 torch/_functorch/aot_autograd.py:1061] [3/0] [__cudagraph_static_inputs] Non-static input pos 0 for source L['K'].size()[0]
+V1210 16:33:20.331000 3971 torch/_functorch/aot_autograd.py:1061] [3/0] [__cudagraph_static_inputs] Non-static input pos 1 for source L['K']
+V1210 16:33:20.331000 3971 torch/_functorch/aot_autograd.py:1061] [3/0] [__cudagraph_static_inputs] Non-static input pos 2 for source L['Q'].size()[0]
+V1210 16:33:20.331000 3971 torch/_functorch/aot_autograd.py:1061] [3/0] [__cudagraph_static_inputs] Non-static input pos 3 for source L['Q']
+V1210 16:33:20.332000 3971 torch/_functorch/aot_autograd.py:1061] [3/0] [__cudagraph_static_inputs] Non-static input pos 4 for source L['V']
+V1210 16:33:20.369000 3971 torch/_functorch/_aot_autograd/collect_metadata_analysis.py:750] [3/0] [__cudagraph_static_inputs] static input indices metadata analysis: []
+V1210 16:33:20.668000 3971 torch/_inductor/compile_fx.py:658] [3/0] [__cudagraph_static_inputs] static input idxs compile_fx_inner: []
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=10023.09 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=4.24 prefill=14.35 draft=0.00 verify=0.00 denoise=13.36 total=31.95
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=2768.33 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.11 prefill=0.00 draft=1650.61 verify=1112.99 denoise=0.00 total=2767.71
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=5 max_exec=12 total_ms=7.67 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.10 prefill=0.00 draft=0.99 verify=2.08 denoise=0.00 total=7.17
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=7.60 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.10 prefill=0.00 draft=0.98 verify=2.07 denoise=0.00 total=7.15
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=7.71 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.12 prefill=0.00 draft=0.99 verify=2.08 denoise=0.00 total=7.19
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=0 max_exec=12 total_ms=7.64 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.12 prefill=0.00 draft=0.99 verify=2.07 denoise=0.00 total=7.17
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=31.49 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=4.05 prefill=14.27 draft=0.00 verify=0.00 denoise=12.83 total=31.14
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=6 max_exec=12 total_ms=7.78 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.13 prefill=0.00 draft=1.00 verify=2.11 denoise=0.00 total=7.23
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=11 max_exec=12 total_ms=7.66 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.11 prefill=0.00 draft=0.99 verify=2.08 denoise=0.00 total=7.19
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=2 max_exec=12 total_ms=7.60 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.11 prefill=0.00 draft=0.98 verify=2.07 denoise=0.00 total=7.16
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=2 max_exec=12 total_ms=7.55 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.11 prefill=0.00 draft=0.97 verify=2.06 denoise=0.00 total=7.13
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=1 max_exec=12 total_ms=7.57 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.11 prefill=0.00 draft=0.98 verify=2.06 denoise=0.00 total=7.15
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=1 max_exec=12 total_ms=7.79 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.12 prefill=0.00 draft=1.01 verify=2.08 denoise=0.00 total=7.21
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=2 max_exec=12 total_ms=7.66 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.11 prefill=0.00 draft=0.98 verify=2.07 denoise=0.00 total=7.16
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=1 max_exec=12 total_ms=7.65 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.11 prefill=0.00 draft=0.98 verify=2.07 denoise=0.00 total=7.16
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=2 max_exec=12 total_ms=7.65 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.11 prefill=0.00 draft=0.98 verify=2.06 denoise=0.00 total=7.16
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=3 max_exec=12 total_ms=7.58 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.10 prefill=0.00 draft=0.98 verify=2.06 denoise=0.00 total=7.14
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=3 max_exec=12 total_ms=7.79 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.14 prefill=0.00 draft=1.00 verify=2.08 denoise=0.00 total=7.21
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=3 max_exec=12 total_ms=7.79 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.12 prefill=0.00 draft=1.00 verify=2.08 denoise=0.00 total=7.20
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=5 max_exec=12 total_ms=7.75 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.11 prefill=0.00 draft=0.99 verify=2.08 denoise=0.00 total=7.18
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=1 max_exec=12 total_ms=7.75 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.12 prefill=0.00 draft=0.99 verify=2.09 denoise=0.00 total=7.21
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=5 max_exec=12 total_ms=7.68 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.11 prefill=0.00 draft=0.99 verify=2.07 denoise=0.00 total=7.18
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=2 max_exec=12 total_ms=7.79 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.12 prefill=0.00 draft=0.99 verify=2.08 denoise=0.00 total=7.19
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=4 max_exec=12 total_ms=7.79 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.13 prefill=0.00 draft=0.99 verify=2.08 denoise=0.00 total=7.21
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=4 max_exec=12 total_ms=7.81 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.13 prefill=0.00 draft=0.99 verify=2.09 denoise=0.00 total=7.20
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=0 max_exec=12 total_ms=7.68 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.12 prefill=0.00 draft=0.99 verify=2.06 denoise=0.00 total=7.17
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=31.58 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=4.05 prefill=14.29 draft=0.00 verify=0.00 denoise=12.82 total=31.17
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=0 max_exec=12 total_ms=7.80 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.11 prefill=0.00 draft=0.99 verify=2.12 denoise=0.00 total=7.22
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=31.53 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=4.05 prefill=14.27 draft=0.00 verify=0.00 denoise=12.82 total=31.14
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=0 max_exec=12 total_ms=7.79 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.11 prefill=0.00 draft=0.99 verify=2.11 denoise=0.00 total=7.21
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=31.51 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=4.05 prefill=14.27 draft=0.00 verify=0.00 denoise=12.83 total=31.15
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=0 max_exec=12 total_ms=7.63 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.10 prefill=0.00 draft=0.98 verify=2.10 denoise=0.00 total=7.18
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=31.46 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=4.04 prefill=14.28 draft=0.00 verify=0.00 denoise=12.82 total=31.13
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=0 max_exec=12 total_ms=7.60 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.10 prefill=0.00 draft=0.98 verify=2.09 denoise=0.00 total=7.16
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=31.58 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=4.06 prefill=14.29 draft=0.00 verify=0.00 denoise=12.82 total=31.17
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=0 max_exec=12 total_ms=7.61 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.12 prefill=0.00 draft=0.98 verify=2.08 denoise=0.00 total=7.18
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=31.48 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=4.05 prefill=14.27 draft=0.00 verify=0.00 denoise=12.84 total=31.15
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=0 max_exec=12 total_ms=7.63 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.10 prefill=0.00 draft=0.98 verify=2.09 denoise=0.00 total=7.17
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=31.45 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=4.04 prefill=14.26 draft=0.00 verify=0.00 denoise=12.83 total=31.13
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=1 max_exec=12 total_ms=7.63 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.10 prefill=0.00 draft=0.98 verify=2.09 denoise=0.00 total=7.18
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=1 max_exec=12 total_ms=7.57 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.10 prefill=0.00 draft=0.97 verify=2.06 denoise=0.00 total=7.14
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=1 max_exec=12 total_ms=7.56 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.11 prefill=0.00 draft=0.97 verify=2.06 denoise=0.00 total=7.14
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=6 max_exec=12 total_ms=7.55 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.10 prefill=0.00 draft=0.98 verify=2.06 denoise=0.00 total=7.13
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=6 max_exec=12 total_ms=7.54 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.10 prefill=0.00 draft=0.97 verify=2.05 denoise=0.00 total=7.13
+V1210 16:33:41.090000 3971 torch/_functorch/aot_autograd.py:1061] [4/0] [__cudagraph_static_inputs] Non-static input pos 0 for source L['QKV']
+V1210 16:33:41.669000 3971 torch/_functorch/aot_autograd.py:1061] [5/0] [__cudagraph_static_inputs] Non-static input pos 0 for source L['K'].size()[0]
+V1210 16:33:41.670000 3971 torch/_functorch/aot_autograd.py:1061] [5/0] [__cudagraph_static_inputs] Non-static input pos 1 for source L['K']
+V1210 16:33:41.670000 3971 torch/_functorch/aot_autograd.py:1061] [5/0] [__cudagraph_static_inputs] Non-static input pos 2 for source L['Q'].size()[0]
+V1210 16:33:41.671000 3971 torch/_functorch/aot_autograd.py:1061] [5/0] [__cudagraph_static_inputs] Non-static input pos 3 for source L['Q']
+V1210 16:33:41.671000 3971 torch/_functorch/aot_autograd.py:1061] [5/0] [__cudagraph_static_inputs] Non-static input pos 4 for source L['V']
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=8618.19 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=4.22 prefill=14.27 draft=0.00 verify=0.00 denoise=13.45 total=31.93
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=2665.63 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.10 prefill=0.00 draft=1596.39 verify=1064.53 denoise=0.00 total=2665.02
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=7.65 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.10 prefill=0.00 draft=0.99 verify=2.07 denoise=0.00 total=7.16
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=0 max_exec=12 total_ms=7.78 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.12 prefill=0.00 draft=1.00 verify=2.07 denoise=0.00 total=7.19
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=31.45 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=4.04 prefill=14.22 draft=0.00 verify=0.00 denoise=12.83 total=31.09
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=7.68 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.09 prefill=0.00 draft=0.98 verify=2.10 denoise=0.00 total=7.18
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=7.58 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.09 prefill=0.00 draft=0.98 verify=2.06 denoise=0.00 total=7.13
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=6 max_exec=12 total_ms=7.70 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.10 prefill=0.00 draft=1.00 verify=2.08 denoise=0.00 total=7.18
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=6 max_exec=12 total_ms=7.62 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.09 prefill=0.00 draft=0.99 verify=2.07 denoise=0.00 total=7.15
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=6 max_exec=12 total_ms=7.71 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.11 prefill=0.00 draft=0.99 verify=2.08 denoise=0.00 total=7.18
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=6 max_exec=12 total_ms=7.58 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.09 prefill=0.00 draft=0.98 verify=2.06 denoise=0.00 total=7.13
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=0 max_exec=12 total_ms=7.64 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.09 prefill=0.00 draft=0.99 verify=2.06 denoise=0.00 total=7.15
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=31.45 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=4.04 prefill=14.22 draft=0.00 verify=0.00 denoise=12.82 total=31.08
+V1210 16:33:57.448000 3971 torch/_functorch/aot_autograd.py:1061] [6/0] [__cudagraph_static_inputs] Non-static input pos 0 for source L['QKV']
+V1210 16:33:58.017000 3971 torch/_functorch/aot_autograd.py:1061] [7/0] [__cudagraph_static_inputs] Non-static input pos 0 for source L['K'].size()[0]
+V1210 16:33:58.017000 3971 torch/_functorch/aot_autograd.py:1061] [7/0] [__cudagraph_static_inputs] Non-static input pos 1 for source L['K']
+V1210 16:33:58.017000 3971 torch/_functorch/aot_autograd.py:1061] [7/0] [__cudagraph_static_inputs] Non-static input pos 2 for source L['Q'].size()[0]
+V1210 16:33:58.018000 3971 torch/_functorch/aot_autograd.py:1061] [7/0] [__cudagraph_static_inputs] Non-static input pos 3 for source L['Q']
+V1210 16:33:58.018000 3971 torch/_functorch/aot_autograd.py:1061] [7/0] [__cudagraph_static_inputs] Non-static input pos 4 for source L['V']
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=9019.55 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=4.22 prefill=14.78 draft=0.00 verify=0.00 denoise=13.48 total=32.48
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=2820.93 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.10 prefill=0.00 draft=1664.64 verify=1151.55 denoise=0.00 total=2820.29
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=7.72 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.11 prefill=0.00 draft=1.00 verify=2.09 denoise=0.00 total=7.19
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=0 max_exec=12 total_ms=7.71 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.10 prefill=0.00 draft=0.99 verify=2.08 denoise=0.00 total=7.17
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=31.82 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=4.05 prefill=14.76 draft=0.00 verify=0.00 denoise=12.66 total=31.47
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=6 max_exec=12 total_ms=7.71 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.12 prefill=0.00 draft=1.00 verify=2.10 denoise=0.00 total=7.22
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=7.59 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.10 prefill=0.00 draft=0.98 verify=2.07 denoise=0.00 total=7.16
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=7.72 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.12 prefill=0.00 draft=0.99 verify=2.09 denoise=0.00 total=7.20
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=0 max_exec=12 total_ms=7.62 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.10 prefill=0.00 draft=0.99 verify=2.08 denoise=0.00 total=7.17
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=31.76 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=4.04 prefill=14.74 draft=0.00 verify=0.00 denoise=12.64 total=31.42
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 34011) closed
