@@ -1,0 +1,1289 @@
+{
+  "run": "20261210-1318-reduced-2",
+  "by_method": {
+    "flash": {
+      "backend": "compiled",
+      "first_request_per_task_ms": {
+        "n": 72,
+        "mean": 40.36,
+        "std": 0.3,
+        "p50": 40.3,
+        "p90": 40.75,
+        "p99": 41.12,
+        "min": 39.8,
+        "max": 41.5
+      },
+      "first_request_per_task_total_ms": {
+        "n": 72,
+        "mean": 39.47,
+        "std": 0.27,
+        "p50": 39.4,
+        "p90": 39.9,
+        "p99": 40.08,
+        "min": 38.96,
+        "max": 40.21
+      },
+      "first_draft_per_task_ms": {
+        "n": 72,
+        "mean": 33.86,
+        "std": 8.98,
+        "p50": 27.66,
+        "p90": 46.19,
+        "p99": 48.27,
+        "min": 26.01,
+        "max": 48.31
+      }
+    },
+    "flash_triton": {
+      "backend": "triton",
+      "first_request_per_task_ms": {
+        "n": 72,
+        "mean": 5167.2,
+        "std": 2313.84,
+        "p50": 5548.13,
+        "p90": 7609.61,
+        "p99": 9257.12,
+        "min": 32.2,
+        "max": 9641.95
+      },
+      "first_request_per_task_total_ms": {
+        "n": 72,
+        "mean": 32.2,
+        "std": 0.54,
+        "p50": 32.18,
+        "p90": 32.88,
+        "p99": 33.23,
+        "min": 31.0,
+        "max": 33.35
+      },
+      "first_draft_per_task_ms": {
+        "n": 72,
+        "mean": 1292.81,
+        "std": 1129.73,
+        "p50": 764.39,
+        "p90": 2804.38,
+        "p99": 2950.82,
+        "min": 7.63,
+        "max": 2971.38
+      }
+    },
+    "torch": {
+      "backend": "compiled",
+      "first_request_per_task_ms": {
+        "n": 72,
+        "mean": 40.62,
+        "std": 0.94,
+        "p50": 40.4,
+        "p90": 41.05,
+        "p99": 45.44,
+        "min": 40.01,
+        "max": 46.55
+      },
+      "first_request_per_task_total_ms": {
+        "n": 72,
+        "mean": 39.6,
+        "std": 0.47,
+        "p50": 39.51,
+        "p90": 39.9,
+        "p99": 41.84,
+        "min": 39.17,
+        "max": 42.47
+      },
+      "first_draft_per_task_ms": null
+    },
+    "triton": {
+      "backend": "triton",
+      "first_request_per_task_ms": {
+        "n": 72,
+        "mean": 5184.81,
+        "std": 2319.87,
+        "p50": 5758.74,
+        "p90": 7851.45,
+        "p99": 9494.0,
+        "min": 31.94,
+        "max": 9532.92
+      },
+      "first_request_per_task_total_ms": {
+        "n": 72,
+        "mean": 32.1,
+        "std": 0.57,
+        "p50": 32.08,
+        "p90": 32.87,
+        "p99": 33.17,
+        "min": 30.76,
+        "max": 33.27
+      },
+      "first_draft_per_task_ms": null
+    }
+  },
+  "processes": [
+    {
+      "shard": "main__flash__libero_10",
+      "kind": "main",
+      "suite": "libero_10",
+      "method": "flash",
+      "backend": "compiled",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 40.27,
+        "std": 0.2,
+        "p50": 40.24,
+        "p90": 40.51,
+        "p99": 40.58,
+        "min": 39.97,
+        "max": 40.59
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 39.21,
+        "std": 0.18,
+        "p50": 39.18,
+        "p90": 39.45,
+        "p99": 39.5,
+        "min": 38.96,
+        "max": 39.51
+      },
+      "first_draft_per_task_ms": {
+        "n": 9,
+        "mean": 45.74,
+        "std": 1.92,
+        "p50": 45.96,
+        "p90": 47.59,
+        "p99": 48.24,
+        "min": 41.79,
+        "max": 48.31
+      },
+      "warm_p99_ms": 48.49,
+      "warm_p99_without_first_per_task_ms": 48.49
+    },
+    {
+      "shard": "main__flash__libero_goal",
+      "kind": "main",
+      "suite": "libero_goal",
+      "method": "flash",
+      "backend": "compiled",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 40.61,
+        "std": 0.17,
+        "p50": 40.63,
+        "p90": 40.77,
+        "p99": 40.83,
+        "min": 40.39,
+        "max": 40.83
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 39.55,
+        "std": 0.15,
+        "p50": 39.55,
+        "p90": 39.7,
+        "p99": 39.78,
+        "min": 39.37,
+        "max": 39.79
+      },
+      "first_draft_per_task_ms": {
+        "n": 9,
+        "mean": 45.31,
+        "std": 2.48,
+        "p50": 45.62,
+        "p90": 48.12,
+        "p99": 48.24,
+        "min": 40.93,
+        "max": 48.25
+      },
+      "warm_p99_ms": 49.52,
+      "warm_p99_without_first_per_task_ms": 49.53
+    },
+    {
+      "shard": "main__flash__libero_object",
+      "kind": "main",
+      "suite": "libero_object",
+      "method": "flash",
+      "backend": "compiled",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 40.19,
+        "std": 0.1,
+        "p50": 40.17,
+        "p90": 40.31,
+        "p99": 40.37,
+        "min": 40.06,
+        "max": 40.38
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 39.42,
+        "std": 0.08,
+        "p50": 39.41,
+        "p90": 39.53,
+        "p99": 39.55,
+        "min": 39.3,
+        "max": 39.56
+      },
+      "first_draft_per_task_ms": {
+        "n": 9,
+        "mean": 27.32,
+        "std": 0.83,
+        "p50": 27.39,
+        "p90": 28.3,
+        "p99": 28.69,
+        "min": 26.01,
+        "max": 28.74
+      },
+      "warm_p99_ms": 40.38,
+      "warm_p99_without_first_per_task_ms": 40.38
+    },
+    {
+      "shard": "main__flash__libero_spatial",
+      "kind": "main",
+      "suite": "libero_spatial",
+      "method": "flash",
+      "backend": "compiled",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 40.37,
+        "std": 0.28,
+        "p50": 40.32,
+        "p90": 40.71,
+        "p99": 40.73,
+        "min": 40.04,
+        "max": 40.74
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 39.63,
+        "std": 0.28,
+        "p50": 39.61,
+        "p90": 39.97,
+        "p99": 40.0,
+        "min": 39.3,
+        "max": 40.01
+      },
+      "first_draft_per_task_ms": {
+        "n": 9,
+        "mean": 27.03,
+        "std": 0.71,
+        "p50": 26.98,
+        "p90": 27.94,
+        "p99": 27.97,
+        "min": 26.05,
+        "max": 27.98
+      },
+      "warm_p99_ms": 40.83,
+      "warm_p99_without_first_per_task_ms": 40.83
+    },
+    {
+      "shard": "main__flash_triton__libero_10",
+      "kind": "main",
+      "suite": "libero_10",
+      "method": "flash_triton",
+      "backend": "triton",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 3905.68,
+        "std": 2436.44,
+        "p50": 5371.73,
+        "p90": 5736.47,
+        "p99": 6461.73,
+        "min": 32.39,
+        "max": 6542.31
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 31.95,
+        "std": 0.46,
+        "p50": 32.07,
+        "p90": 32.32,
+        "p99": 32.4,
+        "min": 31.14,
+        "max": 32.41
+      },
+      "first_draft_per_task_ms": {
+        "n": 9,
+        "mean": 1719.76,
+        "std": 1285.85,
+        "p50": 2705.93,
+        "p90": 2795.55,
+        "p99": 2927.73,
+        "min": 7.91,
+        "max": 2942.42
+      },
+      "warm_p99_ms": 32.09,
+      "warm_p99_without_first_per_task_ms": 32.07
+    },
+    {
+      "shard": "main__flash_triton__libero_goal",
+      "kind": "main",
+      "suite": "libero_goal",
+      "method": "flash_triton",
+      "backend": "triton",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 6999.94,
+        "std": 2295.25,
+        "p50": 7534.38,
+        "p90": 9208.34,
+        "p99": 9598.59,
+        "min": 2065.69,
+        "max": 9641.95
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 32.15,
+        "std": 0.26,
+        "p50": 32.23,
+        "p90": 32.42,
+        "p99": 32.44,
+        "min": 31.66,
+        "max": 32.44
+      },
+      "first_draft_per_task_ms": {
+        "n": 9,
+        "mean": 1579.41,
+        "std": 1165.07,
+        "p50": 792.89,
+        "p90": 2795.39,
+        "p99": 2804.51,
+        "min": 8.01,
+        "max": 2805.52
+      },
+      "warm_p99_ms": 755.75,
+      "warm_p99_without_first_per_task_ms": 32.33
+    },
+    {
+      "shard": "main__flash_triton__libero_object",
+      "kind": "main",
+      "suite": "libero_object",
+      "method": "flash_triton",
+      "backend": "triton",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 3811.87,
+        "std": 2431.25,
+        "p50": 2004.79,
+        "p90": 6016.61,
+        "p99": 8402.57,
+        "min": 1901.32,
+        "max": 8667.68
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 31.54,
+        "std": 0.41,
+        "p50": 31.34,
+        "p90": 31.98,
+        "p99": 32.04,
+        "min": 31.0,
+        "max": 32.05
+      },
+      "first_draft_per_task_ms": {
+        "n": 9,
+        "mean": 569.5,
+        "std": 922.04,
+        "p50": 8.02,
+        "p90": 1183.49,
+        "p99": 2668.43,
+        "min": 7.89,
+        "max": 2833.42
+      },
+      "warm_p99_ms": 123.68,
+      "warm_p99_without_first_per_task_ms": 31.89
+    },
+    {
+      "shard": "main__flash_triton__libero_spatial",
+      "kind": "main",
+      "suite": "libero_spatial",
+      "method": "flash_triton",
+      "backend": "triton",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 5713.29,
+        "std": 1894.45,
+        "p50": 5042.87,
+        "p90": 7481.47,
+        "p99": 7597.19,
+        "min": 1911.18,
+        "max": 7610.05
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 32.22,
+        "std": 0.26,
+        "p50": 32.22,
+        "p90": 32.45,
+        "p99": 32.51,
+        "min": 31.63,
+        "max": 32.51
+      },
+      "first_draft_per_task_ms": {
+        "n": 9,
+        "mean": 1565.83,
+        "std": 1192.25,
+        "p50": 747.03,
+        "p90": 2829.59,
+        "p99": 2957.2,
+        "min": 8.04,
+        "max": 2971.38
+      },
+      "warm_p99_ms": 744.39,
+      "warm_p99_without_first_per_task_ms": 32.44
+    },
+    {
+      "shard": "main__torch__libero_10",
+      "kind": "main",
+      "suite": "libero_10",
+      "method": "torch",
+      "backend": "compiled",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 41.21,
+        "std": 1.46,
+        "p50": 40.7,
+        "p90": 42.19,
+        "p99": 44.7,
+        "min": 40.23,
+        "max": 44.98
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 39.8,
+        "std": 0.7,
+        "p50": 39.62,
+        "p90": 40.27,
+        "p99": 41.46,
+        "min": 39.24,
+        "max": 41.59
+      },
+      "first_draft_per_task_ms": null,
+      "warm_p99_ms": 45.28,
+      "warm_p99_without_first_per_task_ms": 45.29
+    },
+    {
+      "shard": "main__torch__libero_goal",
+      "kind": "main",
+      "suite": "libero_goal",
+      "method": "torch",
+      "backend": "compiled",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 41.34,
+        "std": 1.96,
+        "p50": 40.65,
+        "p90": 42.17,
+        "p99": 46.11,
+        "min": 40.51,
+        "max": 46.55
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 39.93,
+        "std": 0.96,
+        "p50": 39.59,
+        "p90": 40.43,
+        "p99": 42.27,
+        "min": 39.47,
+        "max": 42.47
+      },
+      "first_draft_per_task_ms": null,
+      "warm_p99_ms": 45.3,
+      "warm_p99_without_first_per_task_ms": 45.2
+    },
+    {
+      "shard": "main__torch__libero_object",
+      "kind": "main",
+      "suite": "libero_object",
+      "method": "torch",
+      "backend": "compiled",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 40.79,
+        "std": 0.4,
+        "p50": 40.72,
+        "p90": 41.36,
+        "p99": 41.5,
+        "min": 40.24,
+        "max": 41.52
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 39.63,
+        "std": 0.22,
+        "p50": 39.65,
+        "p90": 39.87,
+        "p99": 39.98,
+        "min": 39.23,
+        "max": 39.99
+      },
+      "first_draft_per_task_ms": null,
+      "warm_p99_ms": 41.65,
+      "warm_p99_without_first_per_task_ms": 41.65
+    },
+    {
+      "shard": "main__torch__libero_spatial",
+      "kind": "main",
+      "suite": "libero_spatial",
+      "method": "torch",
+      "backend": "compiled",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 40.25,
+        "std": 0.1,
+        "p50": 40.21,
+        "p90": 40.38,
+        "p99": 40.42,
+        "min": 40.12,
+        "max": 40.42
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 39.47,
+        "std": 0.09,
+        "p50": 39.46,
+        "p90": 39.57,
+        "p99": 39.66,
+        "min": 39.36,
+        "max": 39.66
+      },
+      "first_draft_per_task_ms": null,
+      "warm_p99_ms": 40.92,
+      "warm_p99_without_first_per_task_ms": 40.92
+    },
+    {
+      "shard": "main__triton__libero_10",
+      "kind": "main",
+      "suite": "libero_10",
+      "method": "triton",
+      "backend": "triton",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 3807.43,
+        "std": 2390.73,
+        "p50": 5279.8,
+        "p90": 5616.24,
+        "p99": 6294.82,
+        "min": 31.94,
+        "max": 6370.21
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 31.61,
+        "std": 0.49,
+        "p50": 31.78,
+        "p90": 31.94,
+        "p99": 31.97,
+        "min": 30.76,
+        "max": 31.98
+      },
+      "first_draft_per_task_ms": null,
+      "warm_p99_ms": 31.84,
+      "warm_p99_without_first_per_task_ms": 31.81
+    },
+    {
+      "shard": "main__triton__libero_goal",
+      "kind": "main",
+      "suite": "libero_goal",
+      "method": "triton",
+      "backend": "triton",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 6255.21,
+        "std": 2098.41,
+        "p50": 5927.52,
+        "p90": 8484.81,
+        "p99": 8986.25,
+        "min": 1885.03,
+        "max": 9041.97
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 31.89,
+        "std": 0.26,
+        "p50": 31.97,
+        "p90": 32.11,
+        "p99": 32.24,
+        "min": 31.37,
+        "max": 32.25
+      },
+      "first_draft_per_task_ms": null,
+      "warm_p99_ms": 32.68,
+      "warm_p99_without_first_per_task_ms": 32.14
+    },
+    {
+      "shard": "main__triton__libero_object",
+      "kind": "main",
+      "suite": "libero_object",
+      "method": "triton",
+      "backend": "triton",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 5146.63,
+        "std": 2388.85,
+        "p50": 3748.6,
+        "p90": 7732.85,
+        "p99": 9280.57,
+        "min": 2488.6,
+        "max": 9452.54
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 31.54,
+        "std": 0.51,
+        "p50": 31.4,
+        "p90": 32.09,
+        "p99": 32.14,
+        "min": 30.95,
+        "max": 32.15
+      },
+      "first_draft_per_task_ms": null,
+      "warm_p99_ms": 32.19,
+      "warm_p99_without_first_per_task_ms": 32.1
+    },
+    {
+      "shard": "main__triton__libero_spatial",
+      "kind": "main",
+      "suite": "libero_spatial",
+      "method": "triton",
+      "backend": "triton",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 7122.97,
+        "std": 1944.24,
+        "p50": 6399.04,
+        "p90": 9489.06,
+        "p99": 9528.54,
+        "min": 3487.95,
+        "max": 9532.92
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 32.06,
+        "std": 0.27,
+        "p50": 32.1,
+        "p90": 32.28,
+        "p99": 32.45,
+        "min": 31.47,
+        "max": 32.47
+      },
+      "first_draft_per_task_ms": null,
+      "warm_p99_ms": 32.37,
+      "warm_p99_without_first_per_task_ms": 32.18
+    },
+    {
+      "shard": "paired__libero_10",
+      "kind": "paired",
+      "suite": "libero_10",
+      "method": "flash_triton",
+      "backend": "triton",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 3960.44,
+        "std": 2522.99,
+        "p50": 5466.0,
+        "p90": 6132.54,
+        "p99": 6573.74,
+        "min": 32.2,
+        "max": 6622.76
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 31.84,
+        "std": 0.49,
+        "p50": 31.96,
+        "p90": 32.2,
+        "p99": 32.34,
+        "min": 31.0,
+        "max": 32.36
+      },
+      "first_draft_per_task_ms": {
+        "n": 9,
+        "mean": 1743.88,
+        "std": 1327.13,
+        "p50": 2776.34,
+        "p90": 2880.85,
+        "p99": 2902.18,
+        "min": 7.93,
+        "max": 2904.55
+      },
+      "warm_p99_ms": 2826.83,
+      "warm_p99_without_first_per_task_ms": 32.17
+    },
+    {
+      "shard": "paired__libero_10",
+      "kind": "paired",
+      "suite": "libero_10",
+      "method": "torch",
+      "backend": "compiled",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 40.38,
+        "std": 0.1,
+        "p50": 40.41,
+        "p90": 40.52,
+        "p99": 40.53,
+        "min": 40.24,
+        "max": 40.53
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 39.29,
+        "std": 0.09,
+        "p50": 39.28,
+        "p90": 39.4,
+        "p99": 39.44,
+        "min": 39.17,
+        "max": 39.44
+      },
+      "first_draft_per_task_ms": null,
+      "warm_p99_ms": 41.35,
+      "warm_p99_without_first_per_task_ms": 41.36
+    },
+    {
+      "shard": "paired__libero_10",
+      "kind": "paired",
+      "suite": "libero_10",
+      "method": "triton",
+      "backend": "triton",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 2492.64,
+        "std": 1401.0,
+        "p50": 3143.31,
+        "p90": 3294.79,
+        "p99": 3490.67,
+        "min": 32.17,
+        "max": 3512.43
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 31.83,
+        "std": 0.49,
+        "p50": 31.98,
+        "p90": 32.28,
+        "p99": 32.3,
+        "min": 30.95,
+        "max": 32.3
+      },
+      "first_draft_per_task_ms": null,
+      "warm_p99_ms": 33.38,
+      "warm_p99_without_first_per_task_ms": 32.24
+    },
+    {
+      "shard": "paired__libero_10",
+      "kind": "paired",
+      "suite": "libero_10",
+      "method": "flash",
+      "backend": "compiled",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 40.47,
+        "std": 0.4,
+        "p50": 40.36,
+        "p90": 40.7,
+        "p99": 41.42,
+        "min": 40.22,
+        "max": 41.5
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 39.37,
+        "std": 0.23,
+        "p50": 39.29,
+        "p90": 39.56,
+        "p99": 39.91,
+        "min": 39.22,
+        "max": 39.94
+      },
+      "first_draft_per_task_ms": {
+        "n": 9,
+        "mean": 44.68,
+        "std": 1.91,
+        "p50": 45.46,
+        "p90": 46.18,
+        "p99": 46.38,
+        "min": 40.64,
+        "max": 46.4
+      },
+      "warm_p99_ms": 67.6,
+      "warm_p99_without_first_per_task_ms": 68.01
+    },
+    {
+      "shard": "paired__libero_goal",
+      "kind": "paired",
+      "suite": "libero_goal",
+      "method": "flash",
+      "backend": "compiled",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 40.27,
+        "std": 0.37,
+        "p50": 40.41,
+        "p90": 40.7,
+        "p99": 40.74,
+        "min": 39.8,
+        "max": 40.75
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 39.45,
+        "std": 0.31,
+        "p50": 39.58,
+        "p90": 39.77,
+        "p99": 39.87,
+        "min": 39.07,
+        "max": 39.88
+      },
+      "first_draft_per_task_ms": {
+        "n": 9,
+        "mean": 27.42,
+        "std": 0.79,
+        "p50": 27.48,
+        "p90": 28.25,
+        "p99": 28.59,
+        "min": 26.15,
+        "max": 28.63
+      },
+      "warm_p99_ms": 40.9,
+      "warm_p99_without_first_per_task_ms": 40.92
+    },
+    {
+      "shard": "paired__libero_goal",
+      "kind": "paired",
+      "suite": "libero_goal",
+      "method": "flash_triton",
+      "backend": "triton",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 6627.98,
+        "std": 1673.07,
+        "p50": 6522.74,
+        "p90": 8202.74,
+        "p99": 8599.6,
+        "min": 2992.04,
+        "max": 8643.7
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 32.56,
+        "std": 0.25,
+        "p50": 32.62,
+        "p90": 32.78,
+        "p99": 32.82,
+        "min": 32.04,
+        "max": 32.82
+      },
+      "first_draft_per_task_ms": {
+        "n": 9,
+        "mean": 1436.27,
+        "std": 936.88,
+        "p50": 918.27,
+        "p90": 2459.3,
+        "p99": 2468.48,
+        "min": 7.63,
+        "max": 2469.5
+      },
+      "warm_p99_ms": 6450.97,
+      "warm_p99_without_first_per_task_ms": 32.53
+    },
+    {
+      "shard": "paired__libero_goal",
+      "kind": "paired",
+      "suite": "libero_goal",
+      "method": "torch",
+      "backend": "compiled",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 40.23,
+        "std": 0.13,
+        "p50": 40.25,
+        "p90": 40.36,
+        "p99": 40.39,
+        "min": 40.01,
+        "max": 40.39
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 39.43,
+        "std": 0.13,
+        "p50": 39.43,
+        "p90": 39.6,
+        "p99": 39.62,
+        "min": 39.25,
+        "max": 39.63
+      },
+      "first_draft_per_task_ms": null,
+      "warm_p99_ms": 40.74,
+      "warm_p99_without_first_per_task_ms": 40.74
+    },
+    {
+      "shard": "paired__libero_goal",
+      "kind": "paired",
+      "suite": "libero_goal",
+      "method": "triton",
+      "backend": "triton",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 5803.13,
+        "std": 1123.46,
+        "p50": 6129.51,
+        "p90": 6414.45,
+        "p99": 6676.41,
+        "min": 2895.65,
+        "max": 6705.51
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 32.44,
+        "std": 0.24,
+        "p50": 32.5,
+        "p90": 32.64,
+        "p99": 32.69,
+        "min": 31.99,
+        "max": 32.69
+      },
+      "first_draft_per_task_ms": null,
+      "warm_p99_ms": 6158.61,
+      "warm_p99_without_first_per_task_ms": 32.62
+    },
+    {
+      "shard": "paired__libero_object",
+      "kind": "paired",
+      "suite": "libero_object",
+      "method": "triton",
+      "backend": "triton",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 4536.18,
+        "std": 2002.83,
+        "p50": 3099.21,
+        "p90": 6928.08,
+        "p99": 7782.66,
+        "min": 2803.13,
+        "max": 7877.61
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 32.51,
+        "std": 0.28,
+        "p50": 32.33,
+        "p90": 32.87,
+        "p99": 32.88,
+        "min": 32.24,
+        "max": 32.88
+      },
+      "first_draft_per_task_ms": null,
+      "warm_p99_ms": 4232.64,
+      "warm_p99_without_first_per_task_ms": 32.79
+    },
+    {
+      "shard": "paired__libero_object",
+      "kind": "paired",
+      "suite": "libero_object",
+      "method": "flash",
+      "backend": "compiled",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 40.26,
+        "std": 0.19,
+        "p50": 40.17,
+        "p90": 40.51,
+        "p99": 40.63,
+        "min": 40.09,
+        "max": 40.64
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 39.47,
+        "std": 0.18,
+        "p50": 39.38,
+        "p90": 39.71,
+        "p99": 39.81,
+        "min": 39.32,
+        "max": 39.82
+      },
+      "first_draft_per_task_ms": {
+        "n": 9,
+        "mean": 26.43,
+        "std": 0.18,
+        "p50": 26.37,
+        "p90": 26.66,
+        "p99": 26.77,
+        "min": 26.19,
+        "max": 26.78
+      },
+      "warm_p99_ms": 40.59,
+      "warm_p99_without_first_per_task_ms": 40.56
+    },
+    {
+      "shard": "paired__libero_object",
+      "kind": "paired",
+      "suite": "libero_object",
+      "method": "flash_triton",
+      "backend": "triton",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 4442.07,
+        "std": 1850.65,
+        "p50": 3074.31,
+        "p90": 6334.85,
+        "p99": 7374.89,
+        "min": 2810.77,
+        "max": 7490.45
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 32.41,
+        "std": 0.33,
+        "p50": 32.26,
+        "p90": 32.77,
+        "p99": 32.87,
+        "min": 32.03,
+        "max": 32.88
+      },
+      "first_draft_per_task_ms": {
+        "n": 9,
+        "mean": 473.47,
+        "std": 742.8,
+        "p50": 7.71,
+        "p90": 1018.31,
+        "p99": 2143.82,
+        "min": 7.63,
+        "max": 2268.88
+      },
+      "warm_p99_ms": 3398.37,
+      "warm_p99_without_first_per_task_ms": 32.62
+    },
+    {
+      "shard": "paired__libero_object",
+      "kind": "paired",
+      "suite": "libero_object",
+      "method": "torch",
+      "backend": "compiled",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 40.54,
+        "std": 0.29,
+        "p50": 40.51,
+        "p90": 40.84,
+        "p99": 41.14,
+        "min": 40.27,
+        "max": 41.17
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 39.74,
+        "std": 0.26,
+        "p50": 39.69,
+        "p90": 40.04,
+        "p99": 40.23,
+        "min": 39.46,
+        "max": 40.25
+      },
+      "first_draft_per_task_ms": null,
+      "warm_p99_ms": 40.96,
+      "warm_p99_without_first_per_task_ms": 40.96
+    },
+    {
+      "shard": "paired__libero_spatial",
+      "kind": "paired",
+      "suite": "libero_spatial",
+      "method": "torch",
+      "backend": "compiled",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 40.24,
+        "std": 0.12,
+        "p50": 40.26,
+        "p90": 40.34,
+        "p99": 40.41,
+        "min": 40.01,
+        "max": 40.42
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 39.49,
+        "std": 0.11,
+        "p50": 39.49,
+        "p90": 39.61,
+        "p99": 39.66,
+        "min": 39.28,
+        "max": 39.67
+      },
+      "first_draft_per_task_ms": null,
+      "warm_p99_ms": 41.04,
+      "warm_p99_without_first_per_task_ms": 41.05
+    },
+    {
+      "shard": "paired__libero_spatial",
+      "kind": "paired",
+      "suite": "libero_spatial",
+      "method": "triton",
+      "backend": "triton",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 6314.28,
+        "std": 1666.83,
+        "p50": 5765.89,
+        "p90": 7795.43,
+        "p99": 8441.56,
+        "min": 2915.26,
+        "max": 8513.36
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 32.92,
+        "std": 0.25,
+        "p50": 32.92,
+        "p90": 33.16,
+        "p99": 33.26,
+        "min": 32.39,
+        "max": 33.27
+      },
+      "first_draft_per_task_ms": null,
+      "warm_p99_ms": 7465.24,
+      "warm_p99_without_first_per_task_ms": 33.03
+    },
+    {
+      "shard": "paired__libero_spatial",
+      "kind": "paired",
+      "suite": "libero_spatial",
+      "method": "flash",
+      "backend": "compiled",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 40.44,
+        "std": 0.4,
+        "p50": 40.56,
+        "p90": 40.81,
+        "p99": 40.95,
+        "min": 39.9,
+        "max": 40.96
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 39.7,
+        "std": 0.39,
+        "p50": 39.82,
+        "p90": 40.07,
+        "p99": 40.2,
+        "min": 39.18,
+        "max": 40.21
+      },
+      "first_draft_per_task_ms": {
+        "n": 9,
+        "mean": 26.96,
+        "std": 0.49,
+        "p50": 26.82,
+        "p90": 27.43,
+        "p99": 27.77,
+        "min": 26.26,
+        "max": 27.81
+      },
+      "warm_p99_ms": 40.77,
+      "warm_p99_without_first_per_task_ms": 40.73
+    },
+    {
+      "shard": "paired__libero_spatial",
+      "kind": "paired",
+      "suite": "libero_spatial",
+      "method": "flash_triton",
+      "backend": "triton",
+      "tasks": 10,
+      "tasks_after_first": 9,
+      "first_request_per_task_ms": {
+        "n": 9,
+        "mean": 5876.32,
+        "std": 1026.67,
+        "p50": 6142.58,
+        "p90": 6710.25,
+        "p99": 6953.84,
+        "min": 3552.83,
+        "max": 6980.9
+      },
+      "first_request_per_task_total_ms": {
+        "n": 9,
+        "mean": 32.98,
+        "std": 0.23,
+        "p50": 32.99,
+        "p90": 33.21,
+        "p99": 33.34,
+        "min": 32.48,
+        "max": 33.35
+      },
+      "first_draft_per_task_ms": {
+        "n": 9,
+        "mean": 1254.37,
+        "std": 935.43,
+        "p50": 608.76,
+        "p90": 2259.44,
+        "p99": 2278.55,
+        "min": 7.75,
+        "max": 2280.67
+      },
+      "warm_p99_ms": 6138.86,
+      "warm_p99_without_first_per_task_ms": 32.96
+    }
+  ]
+}

@@ -25,6 +25,28 @@ points of success rate. Verdict rules: [VERDICT_CRITERIA.md](VERDICT_CRITERIA.md
 - **Image base:** Ubuntu 22.04, like upstream's LIBERO Dockerfile. Debian trixie could not
   load the LIBERO client's torch 1.11.
 
+## Finding: Triton per-task setup cost (separate from the verdict)
+
+On upstream's Triton backend (Triton-π0 and FLASH+Triton-π0), the **first request of each new
+LIBERO task** in a server process takes seconds. In the reduced run (L40S, upstream da6cecc,
+n = 72 new tasks per method, excluding each process's first task, which is warmup):
+
+| | p50 | p99 | max | upstream staged `total_ms` p50 |
+|---|---|---|---|---|
+| Triton-π0, first request per new task | 5.76 s | 9.49 s | 9.53 s | 32.1 ms |
+| FLASH+Triton-π0, first request per new task | 5.55 s | 9.26 s | 9.64 s | 32.2 ms |
+| FLASH+Triton-π0, first draft per new task | 0.76 s | – | 2.97 s | – |
+
+The staged timers stay normal, so the cost sits outside them (session setup for a new
+prompt is our reading; not traced further). 68 of 72 new tasks pay it on each Triton
+method; the 4 that don't are all in libero_10 (2 per process). The compiled backend shows no
+such cost (first request per new task p50 40.3–40.4 ms). Later episodes of the same task run
+at normal latency. How much this weighs in an average depends on trials per task (3 in our
+same-GPU shards, 10 in reduced, 50 in the paper's protocol); the frozen verdict rule keeps
+these requests in, and a per-task sensitivity view is reported alongside
+([VERDICT_CRITERIA.md](VERDICT_CRITERIA.md) rule 5; `analysis/per_task_setup.py`,
+`results/reduced/20261210-1318-reduced-2/per_task_setup.md`).
+
 ## Upstream issues and sources consulted
 
 - **dexmal/realtime-vla-flash#4** ("Question about Flash Rate (FR) calculation in LIBERO
