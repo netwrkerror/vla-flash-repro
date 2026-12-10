@@ -1,0 +1,1 @@
+'~/workspace/repos/github/physical-ai/vla-flash-repro/.venv/bin/python3' run.py --mode diag3 --budget-usd 2.00

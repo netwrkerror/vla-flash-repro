@@ -1,0 +1,33 @@
+[modal-client] 2026-12-10T08:07:38-0700 Loop attempt for _run_app.<locals>.heartbeat failed
+Traceback (most recent call last):
+  File "~/workspace/repos/github/physical-ai/vla-flash-repro/.venv/lib/python3.12/site-packages/modal/_utils/async_utils.py", line 590, in loop_coro
+    await asyncio.wait_for(async_f(), timeout=timeout)
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "~/workspace/repos/github/physical-ai/vla-flash-repro/.venv/lib/python3.12/site-packages/modal/runner.py", line 69, in _heartbeat
+    await client._stub.AppHeartbeat(request, retry=Retry(attempt_timeout=HEARTBEAT_TIMEOUT))
+modal.exception.ConflictError: App state is APP_STATE_STOPPED
+[modal-client] 2026-12-10T08:07:54-0700 Loop attempt for _run_app.<locals>.heartbeat failed
+Traceback (most recent call last):
+  File "~/workspace/repos/github/physical-ai/vla-flash-repro/.venv/lib/python3.12/site-packages/modal/_utils/async_utils.py", line 590, in loop_coro
+    await asyncio.wait_for(async_f(), timeout=timeout)
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "~/workspace/repos/github/physical-ai/vla-flash-repro/.venv/lib/python3.12/site-packages/modal/runner.py", line 69, in _heartbeat
+    await client._stub.AppHeartbeat(request, retry=Retry(attempt_timeout=HEARTBEAT_TIMEOUT))
+modal.exception.ConflictError: App state is APP_STATE_STOPPED
+Traceback (most recent call last):
+  File "~/workspace/repos/github/physical-ai/vla-flash-repro/run.py", line 270, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "~/workspace/repos/github/physical-ai/vla-flash-repro/run.py", line 260, in main
+    summarize_run.main(logdir)
+  File "~/workspace/repos/github/physical-ai/vla-flash-repro/analysis/summarize_run.py", line 645, in main
+    rep = build(logdir)
+          ^^^^^^^^^^^^^
+  File "~/workspace/repos/github/physical-ai/vla-flash-repro/analysis/summarize_run.py", line 475, in build
+    primary = "paired" if "paired" in blocks else kinds[0]
+                                                  ~~~~~^^^
+IndexError: list index out of range

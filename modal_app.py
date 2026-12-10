@@ -335,9 +335,9 @@ def _summarize_episode(client_dir: Path) -> dict:
 GPU_ENABLED = not (modal.is_local() and os.environ.get("VLA_SKIP_GPU") == "1")
 
 
-def _gpu_function(fn=None, *, timeout: int = 2 * 3600):
+def _gpu_function(fn=None, *, timeout: int = 2 * 3600, memory: int = 32768):
     def wrap(f):
-        return app.function(gpu="L40S", cpu=4, memory=32768, timeout=timeout, volumes=VOLUMES)(f) if GPU_ENABLED else f
+        return app.function(gpu="L40S", cpu=4, memory=memory, timeout=timeout, volumes=VOLUMES)(f) if GPU_ENABLED else f
     return wrap(fn) if fn is not None else wrap
 
 
@@ -443,7 +443,8 @@ def _count_files(d: str) -> int:
     return sum(len(fs) for _, _, fs in os.walk(d)) if Path(d).exists() else 0
 
 
-@_gpu_function(timeout=int(os.environ.get("VLA_SHARD_TIMEOUT_S", "3480")))  # set by run.py per mode
+@_gpu_function(timeout=int(os.environ.get("VLA_SHARD_TIMEOUT_S", "3480")),  # set by run.py per mode
+               memory=int(os.environ.get("VLA_SHARD_MEMORY_MB", "32768")))
 def run_shard(spec: dict) -> dict:
     """One container, one suite: run spec["methods"] in order, a fresh server per method.
 

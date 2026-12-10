@@ -471,6 +471,9 @@ def sensitivity_per_task(procs: list[dict]) -> dict:
 def build(logdir: Path) -> dict:
     procs, attempts, diags = discover(logdir)
     kinds = sorted({p["kind"] for p in procs}, key=["paired", "main"].index)
+    if not kinds:  # diagnostic-only run (e.g. diag3): see analysis/diag3.py
+        return {"definitions": report.__doc__, "attempts": attempts, "primary_block": None, "blocks": {},
+                "diagnostics_only": [d["name"] for d in diags]}
     blocks = {k: build_block([p for p in procs if p["kind"] == k]) for k in kinds}
     primary = "paired" if "paired" in blocks else kinds[0]
     sr_source = "main" if "main" in blocks else primary
@@ -643,6 +646,10 @@ def to_md(rep: dict, logdir: Path) -> str:
 def main(logdir: Path) -> None:
     logdir = Path(logdir)
     rep = build(logdir)
+    if rep.get("primary_block") is None:
+        (logdir / "report.json").write_text(json.dumps(rep, indent=2, default=str))
+        print(f"[summarize_run] diagnostic-only run; see analysis/diag3.py")
+        return
     rep["explainer"] = explainer_export(rep["blocks"][rep["primary_block"]], source=f"{rep['primary_block']} shards")
     (logdir / "report.json").write_text(json.dumps(rep, indent=2, default=str))
     (logdir / "report.md").write_text(to_md(rep, logdir))

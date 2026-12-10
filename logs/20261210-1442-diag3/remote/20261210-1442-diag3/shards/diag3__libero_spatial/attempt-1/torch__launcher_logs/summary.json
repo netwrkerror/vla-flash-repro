@@ -1,0 +1,50 @@
+{
+  "method": {
+    "name": "torch__launcher_logs",
+    "backend": "compiled",
+    "force_full": true,
+    "cache_mode": "restored",
+    "launcher": "/opt/remote/diag_verify_server.py",
+    "env": {
+      "DIAG_WRAP": "0"
+    },
+    "condition": "launcher_logs",
+    "row_method": "torch",
+    "tasks": "0-3",
+    "trials": 1
+  },
+  "server_cmd": "/opt/venv-server/bin/python /opt/remote/diag_verify_server.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/torch__launcher_logs/draft_libero_spatial --draft-checkpoint /ckpts/drafts/draft_libero_spatial.pt --task-suite-name libero_spatial --backend compiled --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 0 --enable-gripper-verify --enable-gripper-post-verify --force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+  "start": "2026-12-10T14:46:30+00:00",
+  "gpu_before": "6 MiB, 210 MHz, 405 MHz, 26.63, 44.29 W",
+  "cache_env": {
+    "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache-proc/torch__launcher_logs/inductor",
+    "TRITON_CACHE_DIR": "/tmp/cache-proc/torch__launcher_logs/triton"
+  },
+  "cache": {
+    "files_before": {
+      "/tmp/cache-proc/torch__launcher_logs/inductor": 1924,
+      "/tmp/cache-proc/torch__launcher_logs/triton": 11806
+    },
+    "files_after": {
+      "/tmp/cache-proc/torch__launcher_logs/inductor": 1924,
+      "/tmp/cache-proc/torch__launcher_logs/triton": 11806
+    },
+    "new_files": {
+      "/tmp/cache-proc/torch__launcher_logs/inductor": 0,
+      "/tmp/cache-proc/torch__launcher_logs/triton": 0
+    }
+  },
+  "server_startup_s": 90.05,
+  "server_healthy": true,
+  "client": {
+    "name": "client",
+    "start": "2026-12-10T14:48:00+00:00",
+    "exit": 0,
+    "seconds": 102.95,
+    "end": "2026-12-10T14:49:43+00:00"
+  },
+  "gpu_after": "8447 MiB, 2520 MHz, 9001 MHz, 28.46, 81.64 W",
+  "server_returncode_before_stop": null,
+  "method_total_s": 193.38,
+  "end": "2026-12-10T14:49:43+00:00"
+}

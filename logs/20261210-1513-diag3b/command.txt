@@ -1,0 +1,1 @@
+'~/workspace/repos/github/physical-ai/vla-flash-repro/.venv/bin/python3' run.py --mode diag3b --budget-usd 1.54 --dry-run

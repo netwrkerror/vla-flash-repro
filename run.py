@@ -61,6 +61,10 @@ MODES = {
     # Torch-pi0, libero_spatial, one container, each process with its own cache copy.
     "diag3": {"paired": None, "main": None, "container_timeout_s": 2940, "server_timeout_s": 1800,
               "client_timeout_s": {"compiled": 1800, "triton": 1200}},
+    # Diagnostic 3, second container: the first (20261210-1442) was terminated by Modal after 3 of
+    # 8 processes. Most discriminating first; torch__row_empty left out to stay within $2 total.
+    "diag3b": {"paired": None, "main": None, "container_timeout_s": 1980, "server_timeout_s": 1800,
+               "client_timeout_s": {"compiled": 1800, "triton": 1200}, "memory_mb": 49152},
     # Not approved yet; sizes to be proposed after the reduced run.
     "full": {"paired": {"tasks": "0-9", "trials": 3}, "main": {"tasks": "0-9", "trials": 50},
              "container_timeout_s": 8 * 3600, "server_timeout_s": 1800,
@@ -109,8 +113,11 @@ DIAG3_CONDITIONS = {  # launch path x cache; "row" = upstream script exactly as 
                          "env": {"DIAG_WRAP": "1", "DIAG_SKIP": "8", "DIAG_N": "20"}},
     "row_empty": {"cache_mode": "empty"},
 }
-DIAG3_ORDER = ["flash__row_restored", "torch__launcher_logs", "flash__launcher_wrapped", "torch__row_restored",
-               "flash__launcher_logs", "torch__launcher_wrapped", "flash__row_empty", "torch__row_empty"]
+DIAG3_ORDER = {
+    "diag3": ["flash__row_restored", "torch__launcher_logs", "flash__launcher_wrapped", "torch__row_restored",
+              "flash__launcher_logs", "torch__launcher_wrapped", "flash__row_empty", "torch__row_empty"],
+    "diag3b": ["flash__launcher_logs", "torch__row_restored", "torch__launcher_wrapped", "flash__row_empty"],
+}
 
 
 def build_shards(mode: str, run_id: str) -> list[dict]:
@@ -118,13 +125,13 @@ def build_shards(mode: str, run_id: str) -> list[dict]:
     settings, client = paper_settings()
     common = {"run_id": run_id, "seed": client["seed"], "server_timeout_s": cfg["server_timeout_s"],
               "client_timeout_s": cfg["client_timeout_s"], "restore_cache": True}
-    if mode == "diag3":
+    if mode in DIAG3_ORDER:
         procs = []
-        for name in DIAG3_ORDER:
+        for name in DIAG3_ORDER[mode]:
             meth, cond = name.split("__")
             procs.append({**METHODS[meth], **DIAG3_CONDITIONS[cond], "name": name, "condition": cond,
                           "row_method": meth, "tasks": "0-3", "trials": 1})
-        return [{**common, "shard_id": "diag3__libero_spatial", "kind": "diag3", "suite": "libero_spatial",
+        return [{**common, "shard_id": f"{mode}__libero_spatial", "kind": "diag3", "suite": "libero_spatial",
                  "settings": settings["libero_spatial"], "methods": [], "diagnostics": procs,
                  "tasks": "0-3", "trials": 1, "isolate_cache": True, "save_cache": False,
                  "restore_set": "smoke"}]  # exactly what the reduced-run rows restored
@@ -158,8 +165,9 @@ def make_logdir(mode: str) -> Path:
     return d
 
 
-def launch(shards: list[dict], timeout_s: int, budget_usd: float, logdir: Path) -> list[dict]:
+def launch(shards: list[dict], timeout_s: int, budget_usd: float, logdir: Path, memory_mb: int = 32768) -> list[dict]:
     os.environ["VLA_SHARD_TIMEOUT_S"] = str(timeout_s)
+    os.environ["VLA_SHARD_MEMORY_MB"] = str(memory_mb)
     import modal
 
     import modal_app
@@ -253,7 +261,7 @@ def main() -> int:
 
     (logdir / "billing_before.txt").write_text(_sh(["modal", "billing", "summary"]))
     try:
-        launch(shards, cfg["container_timeout_s"], args.budget_usd, logdir)
+        launch(shards, cfg["container_timeout_s"], args.budget_usd, logdir, cfg.get("memory_mb", 32768))
     finally:
         pull(run_id, logdir)
         (logdir / "billing_after.txt").write_text(_sh(["modal", "billing", "summary"]))
