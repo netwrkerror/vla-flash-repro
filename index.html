@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLASH reproduction</title>
+<meta name="description" content="Reproduction of Realtime-VLA FLASH (arXiv 2605.13778) Table 1 on an NVIDIA L40S: verdict, headline numbers, and links to code, logs and data.">
+<style>
+  :root {
+    --bg: #fafaf9; --fg: #1c1917; --muted: #57534e; --line: #e7e5e4; --card: #ffffff;
+    --accent: #4338ca; --warn-bg: #fef3c7; --warn-fg: #78350f; --ok: #166534;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141414; --fg: #f5f5f4; --muted: #a8a29e; --line: #2e2c2b; --card: #1c1b1a;
+      --accent: #a5b4fc; --warn-bg: #3a2c0b; --warn-fg: #fde68a; --ok: #86efac;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 16px 48px; }
+  h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 4px; }
+  h2 { font-size: 1.1rem; margin: 32px 0 10px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .verdict { background: var(--warn-bg); color: var(--warn-fg); border-radius: 10px; padding: 16px 18px; }
+  .verdict strong.label { font-size: 1.15rem; display: block; margin-bottom: 6px; }
+  .verdict p { margin: 6px 0; }
+  .num { font-variant-numeric: tabular-nums; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; min-width: 600px; font-size: .92rem; }
+  th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { color: var(--muted); font-weight: 600; }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.ours { font-weight: 600; }
+  .note { color: var(--muted); font-size: .88rem; margin: 8px 0 0; }
+  ul.links { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px;
+             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  ul.links a { display: block; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
+               background: var(--card); color: var(--fg); text-decoration: none; }
+  ul.links a:hover { border-color: var(--accent); }
+  ul.links span { display: block; color: var(--muted); font-size: .85rem; }
+  a { color: var(--accent); }
+  footer { margin-top: 36px; color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Reproducing Realtime-VLA FLASH, Table 1</h1>
+  <p class="sub">Speculative inference for the π0 diffusion VLA on LIBERO
+    (<a href="https://arxiv.org/abs/2605.13778">arXiv 2605.13778</a>), re-run on a Modal NVIDIA L40S.</p>
+
+  <section class="verdict" aria-label="Verdict">
+    <strong class="label">Verdict: inconclusive. Nothing was falsified.</strong>
+    <p>Under upstream's own analyzer the FLASH speedups match the paper:
+      <span class="num">2.07×</span> vs <span class="num">2.08×</span> (FLASH+Triton-π0 vs Triton-π0) and
+      <span class="num">1.68×</span> vs <span class="num">1.66×</span> (FLASH-π0 vs Torch-π0),
+      with no meaningful success-rate loss.</p>
+    <p>The label is inconclusive because of interval width (the success-rate drop's 95% CI reaches
+      <span class="num">2.04</span> points against a 2-point threshold) and how warmup is counted per task for the
+      FLASH+Triton pair. The FLASH-π0 speedup appears only with our launcher; upstream's documented launch gave
+      <span class="num">0.94×</span> on this GPU.</p>
+  </section>
+
+  <h2>Headline numbers</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Method</th><th>Paper SR %</th><th>Our SR %</th><th>Paper speedup</th><th>Our speedup</th><th>Paper /Act ms</th><th>Our ms/action</th></tr>
+      </thead>
+      <tbody class="num">
+        <tr><td>Torch-π0</td><td>94.1</td><td class="ours">94.1</td><td>1.00×</td><td class="ours">1.00×</td><td>5.0</td><td class="ours">3.51</td></tr>
+        <tr><td>Triton-π0</td><td>94.2</td><td class="ours">93.6</td><td>1.46×</td><td class="ours">1.26×</td><td>3.5</td><td class="ours">2.78</td></tr>
+        <tr><td>FLASH-π0</td><td>93.4</td><td class="ours">93.7</td><td>1.66×</td><td class="ours">1.68×</td><td>3.0</td><td class="ours">2.49</td></tr>
+        <tr><td>FLASH+Triton-π0</td><td>93.8</td><td class="ours">93.1</td><td>3.04×</td><td class="ours">2.61×</td><td>1.9</td><td class="ours">1.60</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Paper: RTX 4090D. Ours: L40S; speedups are per replanning round relative to our Torch-π0, from
+    upstream's analyzer (3 warmup episodes per task, same-GPU runs, 400 episodes per method); success rates from
+    2,000 episodes per method. Milliseconds differ by GPU and are not compared. Triton's gain over our Torch-π0 is
+    hardware- or baseline-dependent, which lowers the FLASH+Triton speedup.</p>
+
+  <h2>Read more</h2>
+  <ul class="links">
+    <li><a href="https://huggingface.co/spaces/causalerror/vla-flash-repro/blob/main/README.md">README<span>Re-run it, full results, findings</span></a></li>
+    <li><a href="https://huggingface.co/spaces/causalerror/vla-flash-repro/blob/main/VERDICT.md">VERDICT.md<span>Label per pair, both criteria</span></a></li>
+    <li><a href="https://huggingface.co/spaces/causalerror/vla-flash-repro/blob/main/VERDICT_CRITERIA.md">VERDICT_CRITERIA.md<span>Rules frozen before the runs</span></a></li>
+    <li><a href="https://huggingface.co/spaces/causalerror/vla-flash-repro/tree/main/results">results/<span>Reports for every run</span></a></li>
+    <li><a href="https://huggingface.co/spaces/causalerror/vla-flash-repro/tree/main/logs">logs/<span>Every run, including failed ones</span></a></li>
+    <li><a href="https://huggingface.co/datasets/causalerror/vla-flash-repro-runs">Runs dataset<span>Per-episode traces, sha256 manifests</span></a></li>
+    <li><a href="https://huggingface.co/datasets/causalerror/vla-flash-repro-traces">Agent traces dataset<span>Scrubbed development transcripts</span></a></li>
+    <li><a href="https://huggingface.co/spaces/causalerror/vla-flash-explainer">Explainer Space<span>How FLASH works, with our numbers</span></a></li>
+    <li><a href="https://github.com/netwrkerror/vla-flash-repro">GitHub repository<span>Same code and history</span></a></li>
+  </ul>
+
+  <footer>NeurIPS 2026 ML Intern Reproductions. Code Apache-2.0; logs and results data CC BY 4.0.</footer>
+</main>
+</body>
+</html>
