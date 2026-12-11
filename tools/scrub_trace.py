@@ -3,7 +3,9 @@
 
 Replaces, in this order:
   images          with --strip-images: base64 image/document blocks in JSON(L), and
-                  data:image/...;base64 strings  ->  "[image omitted by scrub_trace]"
+                  data:image/...;base64 strings  ->  "[image omitted by scrub_trace]";
+                  any "base64" field and any 2000+ char pure-base64 string
+                  ->  "[binary data omitted by scrub_trace]"
   token patterns  hf_..., gh[pousr]_..., Modal ak-/as- keys, and generic 32+ char secrets
                   that follow a "token" or "key" field/flag name  ->  <redacted:NAME>
   email           any email address except GitHub noreply, noreply@ and anthropic.com
@@ -47,6 +49,8 @@ TOKEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
 EMAIL_RX = re.compile(
     r"(?:(?<=\\[nrt])|(?<![\\A-Za-z0-9._%+-]))[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,6}(?![A-Za-z0-9_])")
 IMAGE_PLACEHOLDER = "[image omitted by scrub_trace]"
+BLOB_PLACEHOLDER = "[binary data omitted by scrub_trace]"
+BASE64_BLOB_RX = re.compile(r"[A-Za-z0-9+/=]{2000,}")  # long, pure base64 alphabet, no spaces (not prose)
 N_EXAMPLES = 3
 
 
@@ -63,12 +67,22 @@ def _strip(obj, n: list[int]):
         if obj.get("type") in ("image", "document") and isinstance(src, dict) and src.get("type") == "base64":
             n[0] += 1
             return {"type": "text", "text": IMAGE_PLACEHOLDER}
-        return {k: _strip(v, n) for k, v in obj.items()}
+        out = {}
+        for k, v in obj.items():
+            if k == "base64" and isinstance(v, str) and len(v) >= 100:  # e.g. toolUseResult.file.base64
+                n[0] += 1
+                out[k] = BLOB_PLACEHOLDER
+            else:
+                out[k] = _strip(v, n)
+        return out
     if isinstance(obj, list):
         return [_strip(v, n) for v in obj]
     if isinstance(obj, str) and obj.startswith("data:image/") and ";base64," in obj[:64]:
         n[0] += 1
         return IMAGE_PLACEHOLDER
+    if isinstance(obj, str) and len(obj) >= 2000 and BASE64_BLOB_RX.fullmatch(obj):
+        n[0] += 1
+        return BLOB_PLACEHOLDER
     return obj
 
 

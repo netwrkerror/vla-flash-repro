@@ -205,3 +205,16 @@ class TestEmailFalsePositives(unittest.TestCase):
         out, counts, _ = scrub_trace.scrub_text(text, HOME, USER)
         self.assertEqual(counts["email"], 1)
         self.assertEqual(json.loads(out)["msg"], "line one\n<redacted:email>\nline three")
+
+
+class TestBinaryBlobs(unittest.TestCase):
+    def test_tool_use_result_base64_and_long_blobs(self) -> None:
+        rec = {"toolUseResult": {"type": "image", "file": {"base64": B64, "type": "image/jpeg"}},
+               "other": "JVBERi0xLjcK" + "Q" * 3000, "short": "abc123", "prose": "word " * 600}
+        out, n = scrub_trace.strip_images(json.dumps(rec))
+        obj = json.loads(out)
+        self.assertEqual(n, 2)
+        self.assertEqual(obj["toolUseResult"]["file"]["base64"], scrub_trace.BLOB_PLACEHOLDER)
+        self.assertEqual(obj["other"], scrub_trace.BLOB_PLACEHOLDER)
+        self.assertEqual(obj["short"], "abc123")
+        self.assertEqual(obj["prose"], rec["prose"])  # long text with spaces between words is kept
