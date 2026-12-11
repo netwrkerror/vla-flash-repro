@@ -98,7 +98,8 @@ Extract into the Space's `logs/<run_id>/` to re-run `uv run run.py --analyze-onl
 - The failed attempt is partial: it holds only the episodes that finished before the app was
   stopped (the client writes an episode's files when the episode ends), so most processes cover
   only part of their planned episodes.
-- Videos are not included.
+- Videos: **samples only** (decision D-008). A few episode videos from a pilot run are under
+  `samples/` (one per suite); all other episode videos stay on the Modal volume.
 
 ## License
 

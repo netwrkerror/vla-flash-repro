@@ -172,13 +172,25 @@ mismatch, not a discrepancy. FLASH-π0's acceptance stays below the paper's unde
 definition (by suite: lower on spatial, goal and libero_10, higher on object). Per-suite FR both
 ways (round- and action-level) is in the report, next to Table 2 and issue #4's numbers.
 
-### 5. Ratio 2 is secondary and hardware-dependent
+### 5. Ratio 2 is secondary, and hardware- or baseline-dependent
 
 Ratio 2 (Torch-π0 / FLASH+Triton-π0) combines the FLASH effect with the gain of Triton kernels over
-our Torch-π0 (torch.compile). That kernel gain alone, Triton-π0 vs Torch-π0, is **1.26x** on the
-L40S (same-GPU, per-task view 1.261 [1.259, 1.262]; upstream analyzer 1.26) against 1.46x in the
-paper on an RTX 4090D. Our ratio 2 (2.61 under upstream's analyzer, paper 3.04) inherits that gap,
-so we treat it as secondary.
+our Torch-π0. That kernel gain alone, Triton-π0 vs Torch-π0, is **1.26x** on the L40S (same-GPU,
+per-task view 1.261 [1.259, 1.262]; upstream analyzer 1.26) against 1.46x in the paper on an RTX
+4090D. The gap may come from the hardware or from the baseline: our Torch-π0 (torch.compile
+max-autotune, 40.37 ms under upstream's analyzer) may be a stronger baseline than the paper's
+Torch-π0, which the paper does not define (58.0 ms on a 4090D). Our ratio 2 (2.61 under upstream's
+analyzer, paper 3.04) inherits that gap, so we treat it as secondary. Pair B is unaffected: both of
+its sides use the same compiled backend.
+
+## Open questions
+
+- **FLASH-π0 acceptance is below the paper's.** Under upstream's own Acc definition, FLASH-π0
+  accepts 70.1% of the replan window (per-method containers; 67.8% same-GPU) against the paper's
+  79.4%, while FLASH+Triton-π0 matches (69.6% vs 69.7%). By suite it is lower on spatial, goal and
+  libero_10 and higher on object. Not investigated further. Candidate factors we have not tested:
+  the compiled path's fp32 draft vs the paper's setup, and whether the released drafts are the
+  weights behind Table 1.
 
 ## Scale and deviations
 

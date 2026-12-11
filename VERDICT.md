@@ -70,7 +70,10 @@ run standalone.
 | **Overall (our criteria)** | ratio 1 inconclusive | **Partially reproduced / inconclusive** |
 
 Ratio 2 is secondary: it mixes the FLASH effect with the gain of Triton kernels over our
-Torch-π0 (torch.compile), which depends on the GPU (README).
+Torch-π0, which is hardware- or baseline-dependent. Our Torch-π0 (torch.compile max-autotune,
+40.37 ms under upstream's analyzer) may be a stronger baseline than the paper's undefined one
+(58.0 ms on an RTX 4090D). Pair B is unaffected: both sides use the same compiled backend (README,
+Finding 5).
 
 ## Scope and limits
 
