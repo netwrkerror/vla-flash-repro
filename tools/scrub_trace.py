@@ -41,7 +41,11 @@ TOKEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
         r"(?i)((?:token|key)[A-Za-z0-9_\-]*[\"']?\s*[:=]?\s*[\"']?)([A-Za-z0-9][A-Za-z0-9_\-+=]{31,})"
     )),
 ]
-EMAIL_RX = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
+# Starts after a non-address character or a \\n/\\r/\\t escape, never inside an escape (so
+# "\\n@dataclasses.dataclass" in JSON-escaped code is not an email),
+# and a 2-6 letter top-level domain (so "@app.function" decorators are not either).
+EMAIL_RX = re.compile(
+    r"(?:(?<=\\[nrt])|(?<![\\A-Za-z0-9._%+-]))[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,6}(?![A-Za-z0-9_])")
 IMAGE_PLACEHOLDER = "[image omitted by scrub_trace]"
 N_EXAMPLES = 3
 

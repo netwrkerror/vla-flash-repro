@@ -189,3 +189,19 @@ class TestEmailsExtrasImages(unittest.TestCase):
                 self.assertNotIn(secret, out)
                 self.assertNotIn(secret, p.stdout)
             self.assertIn("images_stripped", p.stdout)
+
+
+class TestEmailFalsePositives(unittest.TestCase):
+    def test_decorators_in_escaped_code_untouched(self) -> None:
+        code = "x = 1\n@dataclasses.dataclass(frozen=True)\nclass A:\n    pass\n@app.function(cpu=8)\ndef f(): ...\n"
+        text = json.dumps({"tool_input": code, "who": f"mail {EMAIL}"})
+        out, counts, _ = scrub_trace.scrub_text(text, HOME, USER)
+        self.assertEqual(json.loads(out)["tool_input"], code)  # still valid JSON, code unchanged
+        self.assertEqual(counts["email"], 1)
+        self.assertNotIn(EMAIL, out)
+
+    def test_email_after_escaped_newline_masked(self) -> None:
+        text = json.dumps({"msg": f"line one\n{EMAIL}\nline three"})
+        out, counts, _ = scrub_trace.scrub_text(text, HOME, USER)
+        self.assertEqual(counts["email"], 1)
+        self.assertEqual(json.loads(out)["msg"], "line one\n<redacted:email>\nline three")
