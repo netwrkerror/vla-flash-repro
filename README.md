@@ -17,14 +17,16 @@ Dec 2026 prices, L40S $1.99/h)
 |---|---|---|---|
 | 0. Install | `uv sync` | – | 1 min |
 | 1. Image, checkpoints, smoke test | `caffeinate -i uv run modal run --detach modal_app.py::smoke` | ≈ $1 (all smoke attempts: $1.16) | ≈ 45 min first time (image build, checkpoint download and conversion, one episode per backend) |
-| 2. Pilot | `uv run run.py --mode pilot --budget-usd 10` | $1.71 | 16 min |
+| 2. Pilot | `uv run run.py --mode pilot --budget-usd 4` | $1.71 | 16 min |
 | 3. Reduced | `uv run run.py --mode reduced --budget-usd 15` | $11.14 | 31 min |
 | 4. Full | `caffeinate -i uv run run.py --mode full --budget-usd 55` | $35.32 | 107 min |
 
 - Step 1 runs detached (`--detach`): if your machine loses its connection to Modal, the smoke keeps
   running remotely. When it has finished, copy its outputs with
   `uv run modal volume get vla-flash-runs /<run_id> logs/<run_id>/remote` (the `run_id` is the first
-  line it prints). Without `--detach`, a dropped connection stops the app.
+  line it prints). Without `--detach`, a dropped connection stops the app. Detached mode keeps only
+  the function running at the moment of the disconnect alive: if the connection drops during the
+  CPU preparation stage, rerun with `--skip-prepare` once it has finished (checkpoints are kept).
 - `--budget-usd` is a hard guard: `run.py` cancels all shards once projected spend passes it.
 - Apps run detached. If your machine disconnects, re-attach with
   `uv run run.py --resume logs/<run>` (do not relaunch). `caffeinate -i` (macOS) keeps the
