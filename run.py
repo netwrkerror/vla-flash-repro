@@ -86,11 +86,16 @@ MODES = {
 }
 
 
+def redact(text: str) -> str:
+    """Rule 6: the repo root (wherever it is cloned) becomes '.', the home directory '~'."""
+    return text.replace(str(ROOT), ".").replace(str(Path.home()), "~")
+
+
 class Tee:
-    """Console + log file. The log copy has the home directory replaced by ~ (rule 6)."""
+    """Console + log file. The log copy is redacted (repo root -> '.', home -> '~')."""
 
     def __init__(self, console, logfile):
-        self.console, self.logfile, self.home = console, logfile, str(Path.home())
+        self.console, self.logfile = console, logfile
 
     @property
     def streams(self):
@@ -99,7 +104,7 @@ class Tee:
     def write(self, s):
         self.console.write(s)
         self.console.flush()
-        self.logfile.write(s.replace(self.home, "~"))
+        self.logfile.write(redact(s))
         self.logfile.flush()
 
     def flush(self):
@@ -187,7 +192,7 @@ def build_shards(mode: str, run_id: str) -> list[dict]:
 
 def _sh(cmd: list[str]) -> str:
     p = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
-    return (p.stdout + p.stderr).replace(str(Path.home()), "~")
+    return redact(p.stdout + p.stderr)
 
 
 def make_logdir(mode: str) -> Path:
@@ -312,7 +317,7 @@ def main() -> int:
     run_id = logdir.name
     shards = build_shards(args.mode, run_id)
     cfg = MODES[args.mode]
-    (logdir / "command.txt").write_text(shlex.join([sys.executable.replace(str(Path.home()), "~"), *sys.argv]) + "\n")
+    (logdir / "command.txt").write_text(redact(shlex.join([sys.executable, *sys.argv])) + "\n")
     config = {"mode": args.mode, "run_id": run_id, "budget_usd": args.budget_usd, "gpu_usd_per_h": GPU_USD_PER_H,
               "mode_config": cfg, "methods": METHODS, "git_sha": _sh(["git", "rev-parse", "HEAD"]).strip(),
               "git_dirty": bool(_sh(["git", "status", "--porcelain", "--untracked-files=no"]).strip()),

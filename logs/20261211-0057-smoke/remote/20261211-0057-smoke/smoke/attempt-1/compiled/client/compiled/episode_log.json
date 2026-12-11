@@ -1,0 +1,50 @@
+[
+  {
+    "run_id": "compiled",
+    "task_suite_name": "libero_spatial",
+    "task_id": 0,
+    "task_description": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "episode_idx": 0,
+    "success": true,
+    "failure_reason": null,
+    "max_steps": 220,
+    "num_steps_wait": 10,
+    "env_steps_taken": 85,
+    "infer_calls": 9,
+    "draft_rounds": 6,
+    "vlm_rounds": 0,
+    "full_rounds": 3,
+    "executed_action_count": 76,
+    "infer_latency_mean_ms": 73969.98299766667,
+    "infer_latency_sum_ms": 665729.846979,
+    "policy_time_mean_ms": 74041.97133866668,
+    "policy_time_sum_ms": 666377.7420480002,
+    "policy_time_count": 9,
+    "serve_time_mean_ms": 74042.73492833335,
+    "serve_time_sum_ms": 666384.6143550001,
+    "serve_time_count": 9,
+    "avg_latency_per_action_ms": 8759.603249723685,
+    "avg_policy_time_per_action_ms": 8768.128184842108,
+    "avg_serve_time_per_action_ms": 8768.218609934213,
+    "accepted_action_len_mean": 7.0,
+    "route_ratio_by_infer": {
+      "draft": 0.6666666666666666,
+      "full": 0.3333333333333333
+    },
+    "route_ratio_by_action": {
+      "draft": 0.5526315789473685,
+      "full": 0.4473684210526316
+    },
+    "video_path": "episodes/task00_ep000_pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_success/rollout_success.mp4",
+    "trace_path": "episodes/task00_ep000_pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_success/trace.jsonl",
+    "infer_path": "episodes/task00_ep000_pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_success/infer.jsonl",
+    "frame_count": 78,
+    "trace_record_count": 78,
+    "infer_record_count": 9,
+    "task_spec": "0",
+    "seed": 7,
+    "episode_loop_s": 668.903151529,
+    "episode_io_s": 0.22176888700005293,
+    "episode_wall_s": 669.124920416
+  }
+]

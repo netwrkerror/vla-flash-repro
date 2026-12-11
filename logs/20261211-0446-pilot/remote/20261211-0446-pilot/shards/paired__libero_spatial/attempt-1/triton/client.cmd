@@ -1,0 +1,1 @@
+/opt/venv-client/bin/python scripts/spec/spec_client_libero.py --host 127.0.0.1 --port 8000 --task-suite-name libero_spatial --task 0 --num-trials-per-task 3 --seed 7 --video-out-path /runs/20261211-0446-pilot/shards/paired__libero_spatial/attempt-1/triton/client --run-name triton

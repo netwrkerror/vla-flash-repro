@@ -1,0 +1,339 @@
+{
+  "run_id": "20261211-0057-smoke",
+  "started": "2026-12-11T00:59:47+00:00",
+  "gpu": "3 MiB, 210 MHz, 405 MHz, 34.91, 47.74 W",
+  "render": {
+    "egl": {
+      "run": {
+        "name": "render-egl",
+        "start": "2026-12-11T00:59:47+00:00",
+        "exit": 0,
+        "seconds": 11.17,
+        "end": "2026-12-11T00:59:59+00:00"
+      },
+      "result": {
+        "mujoco_gl": "egl",
+        "task": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+        "setup_s": 4.839,
+        "n_steps": 60,
+        "step_ms_mean": 58.21,
+        "step_ms_p50": 17.155,
+        "step_ms_p90": 17.352,
+        "image_shape": [
+          256,
+          256,
+          3
+        ],
+        "image_mean": 119.519,
+        "image_std": 50.642
+      }
+    }
+  },
+  "mujoco_gl": "egl",
+  "bf16": {
+    "run": {
+      "name": "bf16_check",
+      "start": "2026-12-11T01:00:00+00:00",
+      "exit": 0,
+      "seconds": 89.35,
+      "end": "2026-12-11T01:01:29+00:00"
+    },
+    "result": {
+      "raw": {
+        "libero_spatial": {
+          "pt_dtypes": {
+            "torch.float32": 12,
+            "torch.bfloat16": 2
+          },
+          "pt_norm_dtypes": {
+            "_gemma_block.input_layernorm.weight": "torch.bfloat16",
+            "_gemma_block.post_attention_layernorm.weight": "torch.bfloat16"
+          },
+          "pkl_dtypes": {
+            "torch.float32": 10,
+            "torch.bfloat16": 2
+          },
+          "pkl_norm_dtypes": {
+            "draft_input_layernorm_w": "torch.bfloat16",
+            "draft_post_attention_layernorm_w": "torch.bfloat16"
+          },
+          "norm_abs_mean": {
+            "_gemma_block.input_layernorm.weight": 1.3498749732971191,
+            "_gemma_block.post_attention_layernorm.weight": 0.7331863641738892
+          }
+        },
+        "libero_object": {
+          "pt_dtypes": {
+            "torch.float32": 12,
+            "torch.bfloat16": 2
+          },
+          "pt_norm_dtypes": {
+            "_gemma_block.input_layernorm.weight": "torch.bfloat16",
+            "_gemma_block.post_attention_layernorm.weight": "torch.bfloat16"
+          },
+          "pkl_dtypes": {
+            "torch.float32": 10,
+            "torch.bfloat16": 2
+          },
+          "pkl_norm_dtypes": {
+            "draft_input_layernorm_w": "torch.bfloat16",
+            "draft_post_attention_layernorm_w": "torch.bfloat16"
+          },
+          "norm_abs_mean": {
+            "_gemma_block.input_layernorm.weight": 1.3498749732971191,
+            "_gemma_block.post_attention_layernorm.weight": 0.7331863045692444
+          }
+        },
+        "libero_goal": {
+          "pt_dtypes": {
+            "torch.float32": 12,
+            "torch.bfloat16": 2
+          },
+          "pt_norm_dtypes": {
+            "_gemma_block.input_layernorm.weight": "torch.bfloat16",
+            "_gemma_block.post_attention_layernorm.weight": "torch.bfloat16"
+          },
+          "pkl_dtypes": {
+            "torch.float32": 10,
+            "torch.bfloat16": 2
+          },
+          "pkl_norm_dtypes": {
+            "draft_input_layernorm_w": "torch.bfloat16",
+            "draft_post_attention_layernorm_w": "torch.bfloat16"
+          },
+          "norm_abs_mean": {
+            "_gemma_block.input_layernorm.weight": 1.3498752117156982,
+            "_gemma_block.post_attention_layernorm.weight": 0.7331861257553101
+          }
+        },
+        "libero_10": {
+          "pt_dtypes": {
+            "torch.float32": 12,
+            "torch.bfloat16": 2
+          },
+          "pt_norm_dtypes": {
+            "_gemma_block.input_layernorm.weight": "torch.bfloat16",
+            "_gemma_block.post_attention_layernorm.weight": "torch.bfloat16"
+          },
+          "pkl_dtypes": {
+            "torch.float32": 10,
+            "torch.bfloat16": 2
+          },
+          "pkl_norm_dtypes": {
+            "draft_input_layernorm_w": "torch.bfloat16",
+            "draft_post_attention_layernorm_w": "torch.bfloat16"
+          },
+          "norm_abs_mean": {
+            "_gemma_block.input_layernorm.weight": 1.3498748540878296,
+            "_gemma_block.post_attention_layernorm.weight": 0.7331855893135071
+          }
+        }
+      },
+      "runtime": {
+        "triton": {
+          "compute_dtype": "torch.bfloat16",
+          "norm_dtypes": {
+            "draft_input_layernorm_w": "torch.bfloat16",
+            "draft_post_attention_layernorm_w": "torch.bfloat16"
+          },
+          "qkv_scaled_dtype": "torch.bfloat16"
+        },
+        "compiled": {
+          "base_first_param_dtype": "torch.float32",
+          "draft_param_dtypes": {
+            "torch.float32": 14
+          },
+          "norm_dtypes": {
+            "_gemma_block.input_layernorm.weight": "torch.float32",
+            "_gemma_block.post_attention_layernorm.weight": "torch.float32"
+          },
+          "device": "cuda:0",
+          "model_numel_by_dtype": {
+            "torch.float32": 114624167,
+            "torch.bfloat16": 3497036912
+          },
+          "model_numel_by_prefix": {
+            "_draft_head._action_head.bias": {
+              "torch.float32": 7
+            },
+            "_draft_head._action_head.weight": {
+              "torch.float32": 14336
+            },
+            "_draft_head._action_queries.weight": {
+              "torch.float32": 102400
+            },
+            "_draft_head._gemma_block.input_layernorm": {
+              "torch.float32": 2048
+            },
+            "_draft_head._gemma_block.mlp": {
+              "torch.float32": 100663296
+            },
+            "_draft_head._gemma_block.post_attention_layernorm": {
+              "torch.float32": 2048
+            },
+            "_draft_head._gemma_block.self_attn": {
+              "torch.float32": 9437184
+            },
+            "_draft_head._state_token.bias": {
+              "torch.float32": 2048
+            },
+            "_draft_head._state_token.weight": {
+              "torch.float32": 65536
+            },
+            "action_in_proj.bias": {
+              "torch.float32": 1024
+            },
+            "action_in_proj.weight": {
+              "torch.float32": 32768
+            },
+            "action_out_proj.bias": {
+              "torch.float32": 32
+            },
+            "action_out_proj.weight": {
+              "torch.float32": 32768
+            },
+            "action_time_mlp_in.bias": {
+              "torch.float32": 1024
+            },
+            "action_time_mlp_in.weight": {
+              "torch.float32": 2097152
+            },
+            "action_time_mlp_out.bias": {
+              "torch.float32": 1024
+            },
+            "action_time_mlp_out.weight": {
+              "torch.float32": 1048576
+            },
+            "paligemma_with_expert.gemma_expert.lm_head": {
+              "torch.bfloat16": 263323648
+            },
+            "paligemma_with_expert.gemma_expert.model": {
+              "torch.bfloat16": 311427072,
+              "torch.float32": 37888
+            },
+            "paligemma_with_expert.paligemma.model": {
+              "torch.float32": 1049216,
+              "torch.bfloat16": 2922286192
+            },
+            "state_proj.bias": {
+              "torch.float32": 1024
+            },
+            "state_proj.weight": {
+              "torch.float32": 32768
+            }
+          }
+        }
+      }
+    }
+  },
+  "backends": {
+    "triton": {
+      "server_cmd": "/opt/venv-server/bin/python scripts/spec/spec_serve_policy.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/triton/draft_libero_spatial --draft-checkpoint /ckpts/drafts/draft_libero_spatial.pt --task-suite-name libero_spatial --backend triton --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 0 --enable-gripper-verify --enable-gripper-post-verify --no-force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+      "server_startup_s": 14.01,
+      "server_healthy": true,
+      "gpu_after_startup": "3 MiB, 210 MHz, 405 MHz, 30.77, 33.43 W",
+      "client": {
+        "name": "client",
+        "start": "2026-12-11T01:01:44+00:00",
+        "exit": 0,
+        "seconds": 29.87,
+        "end": "2026-12-11T01:02:13+00:00"
+      },
+      "gpu_after_episode": "6331 MiB, 2520 MHz, 9001 MHz, 33.38, 102.36 W",
+      "episode": {
+        "n_requests": 11,
+        "first_request": {
+          "infer_id": 0,
+          "frame_idx": 0,
+          "env_step": 10,
+          "route_type": "full",
+          "accepted_prefix_len": 12,
+          "chunk_exec_len": 12,
+          "sample_actions_ms": 14120.379270000001,
+          "client_roundtrip_ms": 15979.397503999991,
+          "encoder_ms": 4.227765999985422,
+          "vlm_prefill_ms": 15.24441199998705,
+          "draft_ms": 0.0,
+          "action_verify_ms": 0.0,
+          "full_fallback_ms": 13.536647999984552,
+          "total_ms": 33.008825999957025,
+          "policy_time_ms": 15977.377651999986
+        },
+        "warm_by_route_ms": {
+          "draft": {
+            "n": 8,
+            "mean": 905.447,
+            "min": 7.753,
+            "max": 7188.892
+          },
+          "full": {
+            "n": 2,
+            "mean": 32.561,
+            "min": 32.557,
+            "max": 32.565
+          }
+        },
+        "episode": {
+          "parse_error": "JSONDecodeError: Extra data: line 49 column 1 (char 1906)"
+        }
+      },
+      "server_returncode_before_stop": null,
+      "server_total_s": 44.12
+    },
+    "compiled": {
+      "server_cmd": "/opt/venv-server/bin/python scripts/spec/spec_serve_policy.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/compiled/draft_libero_spatial --draft-checkpoint /ckpts/drafts/draft_libero_spatial.pt --task-suite-name libero_spatial --backend compiled --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 0 --enable-gripper-verify --enable-gripper-post-verify --no-force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+      "server_startup_s": 80.05,
+      "server_healthy": true,
+      "gpu_after_startup": "7615 MiB, 2520 MHz, 9001 MHz, 30.51, 80.52 W",
+      "client": {
+        "name": "client",
+        "start": "2026-12-11T01:03:36+00:00",
+        "exit": 0,
+        "seconds": 672.88,
+        "end": "2026-12-11T01:14:49+00:00"
+      },
+      "gpu_after_episode": "8635 MiB, 2520 MHz, 9001 MHz, 34.88, 87.63 W",
+      "episode": {
+        "n_requests": 9,
+        "first_request": {
+          "infer_id": 0,
+          "frame_idx": 0,
+          "env_step": 10,
+          "route_type": "full",
+          "accepted_prefix_len": 12,
+          "chunk_exec_len": 12,
+          "sample_actions_ms": 554106.8870379999,
+          "client_roundtrip_ms": 554735.7828919999,
+          "encoder_ms": 100211.12816399998,
+          "vlm_prefill_ms": 65873.79958399998,
+          "draft_ms": 0.0,
+          "action_verify_ms": 0.0,
+          "full_fallback_ms": 387995.54653800005,
+          "total_ms": 554080.474286,
+          "policy_time_ms": 554727.541328
+        },
+        "warm_by_route_ms": {
+          "draft": {
+            "n": 6,
+            "mean": 17118.133,
+            "min": 26.344,
+            "max": 94090.554
+          },
+          "full": {
+            "n": 2,
+            "mean": 4457.081,
+            "min": 40.756,
+            "max": 8873.407
+          }
+        },
+        "episode": {
+          "parse_error": "JSONDecodeError: Extra data: line 49 column 1 (char 1884)"
+        }
+      },
+      "server_returncode_before_stop": null,
+      "server_total_s": 753.26
+    }
+  },
+  "container_s": 926.24,
+  "finished": "2026-12-11T01:15:13+00:00"
+}

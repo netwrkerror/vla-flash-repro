@@ -11,7 +11,8 @@ base="$root/logs/$(date -u +%Y%m%d-%H%M)-$slug"
 dir="$base"; i=2
 while [ -e "$dir" ]; do dir="$base-$i"; i=$((i + 1)); done
 mkdir -p "$dir"
-redact() { sed -e "s#$HOME#~#g"; }
+# Redact the repo root (wherever it is cloned), the home directory, and the username (rule 6).
+redact() { sed -e "s#$root#.#g" -e "s#$HOME#~#g" -e "s#$USER#<user>#g"; }
 printf '%q ' "$@" | redact > "$dir/command.txt"; echo >> "$dir/command.txt"
 export LOGRUN_DIR="$dir"
 "$@" > >(tee "$dir/stdout.raw") 2> >(tee "$dir/stderr.raw" >&2)

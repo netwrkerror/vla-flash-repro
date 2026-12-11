@@ -1,0 +1,1 @@
+/opt/venv-server/bin/python /opt/remote/bf16_check.py --ckpt-root /ckpts

@@ -1,0 +1,317 @@
+✓ Initialized. View run at 
+https://modal.com/apps/causalerror/main/ap-Vfjd1e1vmzuyHxiXseNvDm
+✓ Created objects.
+├── ✓ Uploaded 
+│   /private/tmp/claude-502/-Users-<user>-workspace-repos-github-physical-ai-vla-f
+│   lash-repro/902fc545-a910-48b5-91b7-3b8620d79f21/scratchpad/fresh/modal_app.p
+│   y
+├── ✓ Uploaded 
+│   /private/tmp/claude-502/-Users-<user>-workspace-repos-github-physical-ai-vla-f
+│   lash-repro/902fc545-a910-48b5-91b7-3b8620d79f21/scratchpad/fresh/remote
+├── ✓ Uploaded 
+│   /private/tmp/claude-502/-Users-<user>-workspace-repos-github-physical-ai-vla-f
+│   lash-repro/902fc545-a910-48b5-91b7-3b8620d79f21/scratchpad/fresh/patches
+├── ✓ Created Function prepare_checkpoints.
+├── ✓ Created Function tokenizer_check.
+├── ✓ Created Function smoke_gpu.
+└── ✓ Created Function run_shard.
+run_id=20261211-0031-smoke
+[2026-12-11T00:31:28+00:00] nvidia-smi: exit=0 0.02s
+[2026-12-11T00:31:28+00:00] nvidia-smi-L: exit=0 0.0s
+[2026-12-11T00:31:29+00:00] freeze-server: exit=0 0.39s
+[2026-12-11T00:31:29+00:00] freeze-client: exit=0 0.27s
+[2026-12-11T00:31:31+00:00] upstream-git: exit=0 1.44s
+[2026-12-11T00:31:31+00:00] os: exit=0 0.12s
+[2026-12-11T00:32:36+00:00] verify-pytorch-keys: exit=0 65.39s
+[2026-12-11T00:32:36+00:00] du: exit=0 0.05s
+{
+  "run_id": "20261211-0031-smoke",
+  "steps": [
+    {
+      "name": "download-pi0",
+      "skipped": "exists: /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero/params"
+    },
+    {
+      "name": "download-drafts",
+      "skipped": "exists: /ckpts/drafts/draft_libero_10.pt"
+    },
+    {
+      "name": "convert-base-triton",
+      "skipped": "exists: /ckpts/converted/base/base_weights.pkl"
+    },
+    {
+      "name": "convert-draft-triton-libero_spatial",
+      "skipped": "exists: /ckpts/converted/draft_libero_spatial/draft_triton.pkl"
+    },
+    {
+      "name": "convert-draft-triton-libero_object",
+      "skipped": "exists: /ckpts/converted/draft_libero_object/draft_triton.pkl"
+    },
+    {
+      "name": "convert-draft-triton-libero_goal",
+      "skipped": "exists: /ckpts/converted/draft_libero_goal/draft_triton.pkl"
+    },
+    {
+      "name": "convert-draft-triton-libero_10",
+      "skipped": "exists: /ckpts/converted/draft_libero_10/draft_triton.pkl"
+    },
+    {
+      "name": "convert-pytorch",
+      "skipped": "exists: /ckpts/pi0_libero_pytorch/model.safetensors"
+    },
+    {
+      "name": "verify-pytorch-keys",
+      "start": "2026-12-11T00:31:31+00:00",
+      "exit": 0,
+      "seconds": 65.39,
+      "end": "2026-12-11T00:32:36+00:00"
+    },
+    {
+      "name": "sha256",
+      "skipped": "exists: /ckpts/MANIFEST.sha256"
+    }
+  ],
+  "finished": "2026-12-11T00:32:36+00:00"
+}
+{
+  "run": {
+    "name": "tokenizer_check",
+    "start": "2026-12-11T00:32:42+00:00",
+    "exit": 0,
+    "seconds": 23.99,
+    "end": "2026-12-11T00:33:06+00:00"
+  },
+  "result": {
+    "sha256_big_vision_sp_model": "8986bb4f423f07f8c7f70d0dbe3526fb2316056c17bae71b1ea975e77a168fc6",
+    "sha256_hf_tokenizer_model": "8986bb4f423f07f8c7f70d0dbe3526fb2316056c17bae71b1ea975e77a168fc6",
+    "hf_official": "loaded GemmaTokenizerFast from hf_dir",
+    "big_vision_sp_vocab": 257152,
+    "rows": [
+      {
+        "suite": "libero_spatial",
+        "prompt": "Pick the akita black bowl between the plate and the ramekin and place it on the plate",
+        "local": [
+          2,
+          21585,
+          573,
+          5179,
+          2170,
+          2656,
+          14581,
+          1865,
+          573,
+          8811,
+          578,
+          573,
+          117064,
+          4074,
+          578,
+          2040,
+          665,
+          611,
+          573,
+          8811,
+          108
+        ],
+        "sp_joint": [
+          2,
+          21585,
+          573,
+          5179,
+          2170,
+          2656,
+          14581,
+          1865,
+          573,
+          8811,
+          578,
+          573,
+          117064,
+          4074,
+          578,
+          2040,
+          665,
+          611,
+          573,
+          8811,
+          108
+        ],
+        "local_pieces": [
+          "<bos>",
+          "Pick",
+          "\u2581the",
+          "\u2581ak",
+          "ita",
+          "\u2581black",
+          "\u2581bowl",
+          "\u2581between",
+          "\u2581the",
+          "\u2581plate",
+          "\u2581and",
+          "\u2581the",
+          "\u2581rame",
+          "kin",
+          "\u2581and",
+          "\u2581place",
+          "\u2581it",
+          "\u2581on",
+          "\u2581the",
+          "\u2581plate",
+          "\n"
+        ],
+        "local_eq_sp_joint": true,
+        "hf_path": [
+          2,
+          21585,
+          573,
+          5179,
+          2170,
+          2656,
+          14581,
+          1865,
+          573,
+          8811,
+          578,
+          573,
+          117064,
+          4074,
+          578,
+          2040,
+          665,
+          611,
+          573,
+          8811,
+          108
+        ],
+        "local_eq_hf_path": true
+      },
+      {
+        "suite": "libero_object",
+        "prompt": "Pick the alphabet soup and place it in the basket",
+        "local": [
+          2,
+          21585,
+          573,
+          40027,
+          21078,
+          578,
+          2040,
+          665,
+          575,
+          573,
+          12220,
+          108
+        ],
+        "sp_joint": [
+          2,
+          21585,
+          573,
+          40027,
+          21078,
+          578,
+          2040,
+          665,
+          575,
+          573,
+          12220,
+          108
+        ],
+        "local_pieces": [
+          "<bos>",
+          "Pick",
+          "\u2581the",
+          "\u2581alphabet",
+          "\u2581soup",
+          "\u2581and",
+          "\u2581place",
+          "\u2581it",
+          "\u2581in",
+          "\u2581the",
+          "\u2581basket",
+          "\n"
+        ],
+        "local_eq_sp_joint": true,
+        "hf_path": [
+          2,
+          21585,
+          573,
+          40027,
+          21078,
+          578,
+          2040,
+          665,
+          575,
+          573,
+          12220,
+          108
+        ],
+        "local_eq_hf_path": true
+      },
+      {
+        "suite": "libero_goal",
+        "prompt": "Open the middle layer of the drawer",
+        "local": [
+          2,
+          6047,
+          573,
+          7185,
+          8651,
+          576,
+          573,
+          39635,
+          108
+        ],
+        "sp_joint": [
+          2,
+          6047,
+          573,
+          7185,
+          8651,
+          576,
+          573,
+          39635,
+          108
+        ],
+        "local_pieces": [
+          "<bos>",
+          "Open",
+          "\u2581the",
+          "\u2581middle",
+          "\u2581layer",
+          "\u2581of",
+          "\u2581the",
+          "\u2581drawer",
+          "\n"
+        ],
+        "local_eq_sp_joint": true,
+        "hf_path": [
+          2,
+          6047,
+          573,
+          7185,
+          8651,
+          576,
+          573,
+          39635,
+          108
+        ],
+        "local_eq_hf_path": true
+      }
+    ],
+    "all_local_eq_hf_path": true
+  }
+}
+[2026-12-11T00:33:06+00:00] tokenizer_check: exit=0 23.99s
+[2026-12-11T00:33:12+00:00] nvidia-smi: exit=0 0.06s
+[2026-12-11T00:33:12+00:00] nvidia-smi-L: exit=0 0.05s
+[2026-12-11T00:33:12+00:00] freeze-server: exit=0 0.29s
+[2026-12-11T00:33:12+00:00] freeze-client: exit=0 0.29s
+[2026-12-11T00:33:12+00:00] upstream-git: exit=0 0.25s
+[2026-12-11T00:33:12+00:00] os: exit=0 0.02s
+[2026-12-11T00:33:29+00:00] render-egl: exit=0 16.52s
+[2026-12-11T00:35:10+00:00] bf16_check: exit=0 100.04s
+[2026-12-11T00:35:59+00:00] client: exit=0 34.14s
+[modal-client] 2026-12-11T00:46:18+0000 Received a cancellation signal while processing input ('in-01M9H896KGTH4NKWVM74WKBCES:1796949187185-0',)
+[modal-client] 2026-12-11T00:46:18+0000 Successfully canceled input ('in-01M9H896KGTH4NKWVM74WKBCES:1796949187185-0',)
+Stopping app - local client disconnected. Use `modal run --detach` to keep apps running even if your local client disconnects.
+✓ Finished downloading files to local!
