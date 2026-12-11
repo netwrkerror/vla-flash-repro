@@ -1,3 +1,26 @@
+---
+title: Realtime-VLA FLASH reproduction
+emoji: ⚡
+colorFrom: indigo
+colorTo: gray
+sdk: static
+app_file: index.html
+pinned: false
+license: apache-2.0
+short_description: Reproducing FLASH speculative inference for pi0 on LIBERO (L40S)
+datasets:
+- causalerror/vla-flash-repro-runs
+- causalerror/vla-flash-repro-traces
+models:
+- Dexmal/RealtimeVLA-Flash
+tags:
+- robotics
+- vla
+- libero
+- speculative-decoding
+- reproducibility
+---
+
 # Reproducing Realtime-VLA FLASH (arXiv 2605.13778), Table 1
 
 ## Re-run it
@@ -257,6 +280,15 @@ its sides use the same compiled backend.
   `7f69c62457d39d7e4308d0446db179a578c751248e31d886266f6c792a486b50`, fetched 2026-12-10).
   Table 1's "/Act" column is per-action latency; we report per-executed-action latency for it.
 
+## License
+
+Code in this repository is released under the [Apache License 2.0](LICENSE), the same license as
+upstream `dexmal/realtime-vla-flash` (patch 0001 vendors an Apache-2.0 file from openpi). The data
+in `logs/` and `results/` (run logs, reports, tables) is released under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), like the per-episode traces in the
+`causalerror/vla-flash-repro-runs` dataset. Model weights are not redistributed here; their own
+licenses apply (π0 / PaliGemma, released FLASH drafts).
+
 ## Disclosure
 
 Before the hackathon (Nov 19–25) I read the upstream code, inspected one released draft
@@ -265,5 +297,12 @@ verdict criteria in a private sandbox. Those utilities were copied in at commit 
 are marked as such. No GPU runs or LIBERO episodes happened before Dec 8. All
 FLASH-specific code and all results here were produced Dec 8–13.
 
-Development used Claude Code with Modal's agent skill (`.agents/skills/modal`, kept out of
-the repo). Agent traces go to `causalerror/vla-flash-repro-traces`.
+AI assistance, all of it disclosed:
+- **Claude Code** wrote and ran the code, runs and analysis in this repo (main session), and the
+  explainer (a separate docs session), with Modal's agent skill (`.agents/skills/modal`, kept out of
+  the repo).
+- **ML Intern** audited the paper (claims, settings, Table 1/2 numbers).
+- **A separate chat assistant (Claude)** reviewed plans and drafts between sessions.
+
+Agent traces (scrubbed of local paths, usernames, emails and tokens) go to
+`causalerror/vla-flash-repro-traces`.
