@@ -23,3 +23,7 @@ __pycache__/
 
 # Videos go to the Hub dataset, not git (D-008)
 *.mp4
+
+# Per-episode traces live in the Hub dataset (EPISODE_TRACES.* manifests stay in git)
+logs/**/episodes/**/*.jsonl
+logs/**/_publish/

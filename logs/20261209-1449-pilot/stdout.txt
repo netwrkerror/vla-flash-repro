@@ -1,0 +1,94 @@
+[run.py] 20261209-1449-pilot: 4 shards; timeout-bound worst case $9.42; budget $9.70
+✓ Initialized. View run at 
+https://modal.com/apps/causalerror/main/ap-pAYDwUYCMsZjX6PB0GM78v
+Building image im-bW1w4RGHirh4BJR6zPMSrJ
+
+=> Step 0: FROM base
+
+=> Step 1: COPY . /
+Saving image...
+Image saved, took 1.90s
+
+Built image im-bW1w4RGHirh4BJR6zPMSrJ in 4.84s
+
+
+Building image im-7ZdR50s9ATTl5Ob5fiKqkA
+
+=> Step 0: FROM base
+
+=> Step 1: RUN cd /opt/flash && for p in /opt/patches/*.patch; do git apply "$p" || exit 1; done
+
+=> Step 2: RUN cd /opt/flash && git status --short > /opt/patches/applied_status.txt
+Saving image...
+Image saved, took 2.33s
+
+Built image im-7ZdR50s9ATTl5Ob5fiKqkA in 10.12s
+
+
+✓ Created objects.
+├── ✓ Uploaded 
+│   ~/workspace/repos/github/physical-ai/vla-flash-repro/modal_app.py
+├── ✓ Uploaded 
+│   ~/workspace/repos/github/physical-ai/vla-flash-repro/remote
+├── ✓ Uploaded 
+│   ~/workspace/repos/github/physical-ai/vla-flash-repro/patches
+├── ✓ Created Function prepare_checkpoints.
+├── ✓ Created Function tokenizer_check.
+├── ✓ Created Function smoke_gpu.
+└── ✓ Created Function run_shard.
+[run.py] spawned paired__libero_spatial
+[run.py] spawned paired__libero_object
+[run.py] spawned paired__libero_goal
+[run.py] spawned paired__libero_10
+[2026-12-09T14:50:04+00:00] nvidia-smi: exit=0 0.02s
+[2026-12-09T14:50:04+00:00] nvidia-smi-L: exit=0 0.03s
+[2026-12-09T14:50:04+00:00] freeze-server: exit=0 0.21s
+[2026-12-09T14:50:04+00:00] freeze-client: exit=0 0.19s
+[2026-12-09T14:50:04+00:00] upstream-git: exit=0 0.22s
+[2026-12-09T14:50:04+00:00] os: exit=0 0.01s
+[2026-12-09T14:50:04+00:00] main_exp_sha256: exit=0 0.0s
+[2026-12-09T14:50:15+00:00] nvidia-smi: exit=0 0.03s
+[2026-12-09T14:50:15+00:00] nvidia-smi-L: exit=0 0.03s
+[2026-12-09T14:50:16+00:00] freeze-server: exit=0 0.36s
+[2026-12-09T14:50:16+00:00] freeze-client: exit=0 0.32s
+[2026-12-09T14:50:17+00:00] upstream-git: exit=0 0.48s
+[2026-12-09T14:50:17+00:00] os: exit=0 0.02s
+[2026-12-09T14:50:17+00:00] main_exp_sha256: exit=0 0.01s
+[2026-12-09T14:51:31+00:00] client: exit=0 44.79s
+[2026-12-09T14:52:22+00:00] nvidia-smi: exit=0 0.02s
+[2026-12-09T14:52:22+00:00] nvidia-smi-L: exit=0 0.03s
+[2026-12-09T14:52:22+00:00] freeze-server: exit=0 0.35s
+[2026-12-09T14:52:22+00:00] freeze-client: exit=0 0.26s
+[2026-12-09T14:52:23+00:00] upstream-git: exit=0 0.4s
+[2026-12-09T14:52:23+00:00] os: exit=0 0.01s
+[2026-12-09T14:52:23+00:00] main_exp_sha256: exit=0 0.01s
+[2026-12-09T14:52:26+00:00] nvidia-smi: exit=0 0.02s
+[2026-12-09T14:52:26+00:00] nvidia-smi-L: exit=0 0.02s
+[2026-12-09T14:52:27+00:00] freeze-server: exit=0 0.28s
+[2026-12-09T14:52:27+00:00] freeze-client: exit=0 0.18s
+[2026-12-09T14:52:30+00:00] upstream-git: exit=0 3.13s
+[2026-12-09T14:52:30+00:00] os: exit=0 0.01s
+[2026-12-09T14:52:30+00:00] main_exp_sha256: exit=0 0.0s
+[2026-12-09T14:53:11+00:00] client: exit=0 77.99s
+[2026-12-09T14:54:03+00:00] client: exit=0 29.4s
+[2026-12-09T14:54:46+00:00] client: exit=0 71.03s
+[2026-12-09T14:55:48+00:00] client: exit=0 99.11s
+[2026-12-09T14:56:10+00:00] client: exit=0 179.37s
+[2026-12-09T14:56:46+00:00] client: exit=0 36.05s
+[2026-12-09T14:56:58+00:00] client: exit=0 75.45s
+[2026-12-09T14:57:05+00:00] client: exit=0 32.01s
+[2026-12-09T14:57:51+00:00] client: exit=0 30.91s
+[run.py] done paired__libero_spatial in 492s
+[2026-12-09T14:58:33+00:00] client: exit=0 85.27s
+[2026-12-09T14:59:30+00:00] client: exit=0 35.11s
+[2026-12-09T14:59:47+00:00] client: exit=0 84.94s
+[2026-12-09T15:00:17+00:00] client: exit=0 89.93s
+[run.py] done paired__libero_object in 629s
+[2026-12-09T15:00:38+00:00] client: exit=0 28.93s
+[run.py] done paired__libero_goal in 660s
+[2026-12-09T15:02:41+00:00] client: exit=0 91.34s
+[run.py] done paired__libero_10 in 780s
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/causalerror/main/ap-pAYDwUYCMsZjX6PB0GM78v
+[summarize_run] wrote ~/workspace/repos/github/physical-ai/vla-flash-repro/logs/20261209-1449-pilot/report.md

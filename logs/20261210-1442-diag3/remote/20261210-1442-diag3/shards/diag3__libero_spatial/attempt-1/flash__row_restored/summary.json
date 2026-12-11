@@ -1,0 +1,46 @@
+{
+  "method": {
+    "name": "flash__row_restored",
+    "backend": "compiled",
+    "force_full": false,
+    "cache_mode": "restored",
+    "condition": "row_restored",
+    "row_method": "flash",
+    "tasks": "0-3",
+    "trials": 1
+  },
+  "server_cmd": "/opt/venv-server/bin/python scripts/spec/spec_serve_policy.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/flash__row_restored/draft_libero_spatial --draft-checkpoint /ckpts/drafts/draft_libero_spatial.pt --task-suite-name libero_spatial --backend compiled --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 0 --enable-gripper-verify --enable-gripper-post-verify --no-force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+  "start": "2026-12-10T14:43:05+00:00",
+  "gpu_before": "6 MiB, 210 MHz, 405 MHz, 23.89, 31.53 W",
+  "cache_env": {
+    "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache-proc/flash__row_restored/inductor",
+    "TRITON_CACHE_DIR": "/tmp/cache-proc/flash__row_restored/triton"
+  },
+  "cache": {
+    "files_before": {
+      "/tmp/cache-proc/flash__row_restored/inductor": 1924,
+      "/tmp/cache-proc/flash__row_restored/triton": 11806
+    },
+    "files_after": {
+      "/tmp/cache-proc/flash__row_restored/inductor": 1924,
+      "/tmp/cache-proc/flash__row_restored/triton": 11806
+    },
+    "new_files": {
+      "/tmp/cache-proc/flash__row_restored/inductor": 0,
+      "/tmp/cache-proc/flash__row_restored/triton": 0
+    }
+  },
+  "server_startup_s": 96.06,
+  "server_healthy": true,
+  "client": {
+    "name": "client",
+    "start": "2026-12-10T14:44:41+00:00",
+    "exit": 0,
+    "seconds": 103.36,
+    "end": "2026-12-10T14:46:25+00:00"
+  },
+  "gpu_after": "8533 MiB, 2520 MHz, 9001 MHz, 28.23, 92.34 W",
+  "server_returncode_before_stop": null,
+  "method_total_s": 199.78,
+  "end": "2026-12-10T14:46:25+00:00"
+}

@@ -1,0 +1,215 @@
+{
+  "spec": {
+    "run_id": "20261209-1449-pilot",
+    "seed": 7,
+    "server_timeout_s": 1800,
+    "client_timeout_s": {
+      "compiled": 2400,
+      "triton": 1200
+    },
+    "restore_cache": true,
+    "shard_id": "paired__libero_10",
+    "kind": "paired",
+    "suite": "libero_10",
+    "settings": {
+      "tau_radius": 0.15,
+      "t_list": [
+        0.1,
+        0.05
+      ],
+      "periodic_full_every_n_draft_rounds": 2,
+      "enable_gripper_verify": true,
+      "enable_gripper_post_verify": true
+    },
+    "methods": [
+      {
+        "name": "flash_triton",
+        "backend": "triton",
+        "force_full": false
+      },
+      {
+        "name": "torch",
+        "backend": "compiled",
+        "force_full": true
+      },
+      {
+        "name": "triton",
+        "backend": "triton",
+        "force_full": true
+      },
+      {
+        "name": "flash",
+        "backend": "compiled",
+        "force_full": false
+      }
+    ],
+    "tasks": "0",
+    "trials": 3
+  },
+  "attempt_dir": "attempt-1",
+  "started": "2026-12-09T14:52:26+00:00",
+  "methods": {
+    "flash_triton": {
+      "method": {
+        "name": "flash_triton",
+        "backend": "triton",
+        "force_full": false
+      },
+      "server_cmd": "/opt/venv-server/bin/python scripts/spec/spec_serve_policy.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/flash_triton/draft_libero_10 --draft-checkpoint /ckpts/drafts/draft_libero_10.pt --task-suite-name libero_10 --backend triton --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 2 --enable-gripper-verify --enable-gripper-post-verify --no-force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+      "start": "2026-12-09T14:52:55+00:00",
+      "gpu_before": "5 MiB, 210 MHz, 405 MHz, 32.74, 33.89 W",
+      "cache": {
+        "files_before": {
+          "/tmp/cache/inductor": 1924,
+          "/tmp/cache/triton": 11806
+        },
+        "files_after": {
+          "/tmp/cache/inductor": 1928,
+          "/tmp/cache/triton": 11946
+        },
+        "new_files": {
+          "/tmp/cache/inductor": 4,
+          "/tmp/cache/triton": 140
+        }
+      },
+      "server_startup_s": 40.03,
+      "server_healthy": true,
+      "client": {
+        "name": "client",
+        "start": "2026-12-09T14:53:35+00:00",
+        "exit": 0,
+        "seconds": 71.03,
+        "end": "2026-12-09T14:54:46+00:00"
+      },
+      "gpu_after": "6332 MiB, 2520 MHz, 9001 MHz, 35.34, 90.52 W",
+      "server_returncode_before_stop": null,
+      "method_total_s": 111.27,
+      "end": "2026-12-09T14:54:47+00:00"
+    },
+    "torch": {
+      "method": {
+        "name": "torch",
+        "backend": "compiled",
+        "force_full": true
+      },
+      "server_cmd": "/opt/venv-server/bin/python scripts/spec/spec_serve_policy.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/torch/draft_libero_10 --draft-checkpoint /ckpts/drafts/draft_libero_10.pt --task-suite-name libero_10 --backend compiled --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 2 --enable-gripper-verify --enable-gripper-post-verify --force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+      "start": "2026-12-09T14:54:51+00:00",
+      "gpu_before": "5 MiB, 210 MHz, 9001 MHz, 34.21, 60.62 W",
+      "cache": {
+        "files_before": {
+          "/tmp/cache/inductor": 1928,
+          "/tmp/cache/triton": 11946
+        },
+        "files_after": {
+          "/tmp/cache/inductor": 1928,
+          "/tmp/cache/triton": 11946
+        },
+        "new_files": {
+          "/tmp/cache/inductor": 0,
+          "/tmp/cache/triton": 0
+        }
+      },
+      "server_startup_s": 136.07,
+      "server_healthy": true,
+      "client": {
+        "name": "client",
+        "start": "2026-12-09T14:57:07+00:00",
+        "exit": 0,
+        "seconds": 85.27,
+        "end": "2026-12-09T14:58:33+00:00"
+      },
+      "gpu_after": "8446 MiB, 2520 MHz, 9001 MHz, 35.72, 93.32 W",
+      "server_returncode_before_stop": null,
+      "method_total_s": 221.61,
+      "end": "2026-12-09T14:58:33+00:00"
+    },
+    "triton": {
+      "method": {
+        "name": "triton",
+        "backend": "triton",
+        "force_full": true
+      },
+      "server_cmd": "/opt/venv-server/bin/python scripts/spec/spec_serve_policy.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/triton/draft_libero_10 --draft-checkpoint /ckpts/drafts/draft_libero_10.pt --task-suite-name libero_10 --backend triton --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 2 --enable-gripper-verify --enable-gripper-post-verify --force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+      "start": "2026-12-09T14:58:37+00:00",
+      "gpu_before": "5 MiB, 330 MHz, 9001 MHz, 34.56, 61.20 W",
+      "cache": {
+        "files_before": {
+          "/tmp/cache/inductor": 1928,
+          "/tmp/cache/triton": 11946
+        },
+        "files_after": {
+          "/tmp/cache/inductor": 1928,
+          "/tmp/cache/triton": 11946
+        },
+        "new_files": {
+          "/tmp/cache/inductor": 0,
+          "/tmp/cache/triton": 0
+        }
+      },
+      "server_startup_s": 18.01,
+      "server_healthy": true,
+      "client": {
+        "name": "client",
+        "start": "2026-12-09T14:58:55+00:00",
+        "exit": 0,
+        "seconds": 35.11,
+        "end": "2026-12-09T14:59:30+00:00"
+      },
+      "gpu_after": "6686 MiB, 2520 MHz, 9001 MHz, 35.75, 84.27 W",
+      "server_returncode_before_stop": null,
+      "method_total_s": 53.32,
+      "end": "2026-12-09T14:59:30+00:00"
+    },
+    "flash": {
+      "method": {
+        "name": "flash",
+        "backend": "compiled",
+        "force_full": false
+      },
+      "server_cmd": "/opt/venv-server/bin/python scripts/spec/spec_serve_policy.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/flash/draft_libero_10 --draft-checkpoint /ckpts/drafts/draft_libero_10.pt --task-suite-name libero_10 --backend compiled --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 2 --enable-gripper-verify --enable-gripper-post-verify --no-force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+      "start": "2026-12-09T14:59:34+00:00",
+      "gpu_before": "5 MiB, 330 MHz, 9001 MHz, 34.65, 61.45 W",
+      "cache": {
+        "files_before": {
+          "/tmp/cache/inductor": 1928,
+          "/tmp/cache/triton": 11946
+        },
+        "files_after": {
+          "/tmp/cache/inductor": 1928,
+          "/tmp/cache/triton": 11946
+        },
+        "new_files": {
+          "/tmp/cache/inductor": 0,
+          "/tmp/cache/triton": 0
+        }
+      },
+      "server_startup_s": 96.06,
+      "server_healthy": true,
+      "client": {
+        "name": "client",
+        "start": "2026-12-09T15:01:10+00:00",
+        "exit": 0,
+        "seconds": 91.34,
+        "end": "2026-12-09T15:02:41+00:00"
+      },
+      "gpu_after": "8532 MiB, 2520 MHz, 9001 MHz, 36.07, 104.93 W",
+      "server_returncode_before_stop": null,
+      "method_total_s": 187.65,
+      "end": "2026-12-09T15:02:42+00:00"
+    }
+  },
+  "cache": {
+    "restored": {
+      "torchinductor_cache_dir-compiled.tgz": true,
+      "torchinductor_cache_dir-triton.tgz": true,
+      "triton_cache_dir-compiled.tgz": true,
+      "triton_cache_dir-triton.tgz": true
+    },
+    "files_after_restore": {
+      "/tmp/cache/inductor": 1924,
+      "/tmp/cache/triton": 11806
+    }
+  },
+  "container_s": 618.34,
+  "finished": "2026-12-09T15:02:45+00:00"
+}

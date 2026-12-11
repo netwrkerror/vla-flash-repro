@@ -1,0 +1,172 @@
+{
+  "mode": "diag3",
+  "run_id": "20261210-1438-diag3",
+  "budget_usd": 2.0,
+  "gpu_usd_per_h": 2.4352,
+  "mode_config": {
+    "paired": null,
+    "main": null,
+    "container_timeout_s": 2940,
+    "server_timeout_s": 1800,
+    "client_timeout_s": {
+      "compiled": 1800,
+      "triton": 1200
+    }
+  },
+  "methods": {
+    "torch": {
+      "name": "torch",
+      "backend": "compiled",
+      "force_full": true
+    },
+    "triton": {
+      "name": "triton",
+      "backend": "triton",
+      "force_full": true
+    },
+    "flash": {
+      "name": "flash",
+      "backend": "compiled",
+      "force_full": false
+    },
+    "flash_triton": {
+      "name": "flash_triton",
+      "backend": "triton",
+      "force_full": false
+    }
+  },
+  "git_sha": "dff0de29e6e7928564c9e7f4a81fc29789ec92ad",
+  "git_dirty": true,
+  "shards": [
+    {
+      "run_id": "20261210-1438-diag3",
+      "seed": 7,
+      "server_timeout_s": 1800,
+      "client_timeout_s": {
+        "compiled": 1800,
+        "triton": 1200
+      },
+      "restore_cache": true,
+      "shard_id": "diag3__libero_spatial",
+      "kind": "diag3",
+      "suite": "libero_spatial",
+      "settings": {
+        "tau_radius": 0.15,
+        "t_list": [
+          0.1,
+          0.05
+        ],
+        "periodic_full_every_n_draft_rounds": 0,
+        "enable_gripper_verify": true,
+        "enable_gripper_post_verify": true
+      },
+      "methods": [],
+      "diagnostics": [
+        {
+          "name": "flash__row_restored",
+          "backend": "compiled",
+          "force_full": false,
+          "cache_mode": "restored",
+          "condition": "row_restored",
+          "row_method": "flash",
+          "tasks": "0-3",
+          "trials": 1
+        },
+        {
+          "name": "torch__launcher_logs",
+          "backend": "compiled",
+          "force_full": true,
+          "cache_mode": "restored",
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0"
+          },
+          "condition": "launcher_logs",
+          "row_method": "torch",
+          "tasks": "0-3",
+          "trials": 1
+        },
+        {
+          "name": "flash__launcher_wrapped",
+          "backend": "compiled",
+          "force_full": false,
+          "cache_mode": "restored",
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "1",
+            "DIAG_SKIP": "8",
+            "DIAG_N": "20"
+          },
+          "condition": "launcher_wrapped",
+          "row_method": "flash",
+          "tasks": "0-3",
+          "trials": 1
+        },
+        {
+          "name": "torch__row_restored",
+          "backend": "compiled",
+          "force_full": true,
+          "cache_mode": "restored",
+          "condition": "row_restored",
+          "row_method": "torch",
+          "tasks": "0-3",
+          "trials": 1
+        },
+        {
+          "name": "flash__launcher_logs",
+          "backend": "compiled",
+          "force_full": false,
+          "cache_mode": "restored",
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "0"
+          },
+          "condition": "launcher_logs",
+          "row_method": "flash",
+          "tasks": "0-3",
+          "trials": 1
+        },
+        {
+          "name": "torch__launcher_wrapped",
+          "backend": "compiled",
+          "force_full": true,
+          "cache_mode": "restored",
+          "launcher": "/opt/remote/diag_verify_server.py",
+          "env": {
+            "DIAG_WRAP": "1",
+            "DIAG_SKIP": "8",
+            "DIAG_N": "20"
+          },
+          "condition": "launcher_wrapped",
+          "row_method": "torch",
+          "tasks": "0-3",
+          "trials": 1
+        },
+        {
+          "name": "flash__row_empty",
+          "backend": "compiled",
+          "force_full": false,
+          "cache_mode": "empty",
+          "condition": "row_empty",
+          "row_method": "flash",
+          "tasks": "0-3",
+          "trials": 1
+        },
+        {
+          "name": "torch__row_empty",
+          "backend": "compiled",
+          "force_full": true,
+          "cache_mode": "empty",
+          "condition": "row_empty",
+          "row_method": "torch",
+          "tasks": "0-3",
+          "trials": 1
+        }
+      ],
+      "tasks": "0-3",
+      "trials": 1,
+      "isolate_cache": true,
+      "save_cache": false
+    }
+  ]
+}

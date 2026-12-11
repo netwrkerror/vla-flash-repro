@@ -1,0 +1,32 @@
+[run.py] 20261210-1623-diag3c: 1 shards; timeout-bound worst case $0.65; budget $0.70
+✓ Initialized. View run at 
+https://modal.com/apps/causalerror/main/ap-KlBGdlBur6waZ3E1gf43vH
+✓ Created objects.
+├── ✓ Uploaded 
+│   ~/workspace/repos/github/physical-ai/vla-flash-repro/modal_app.py
+├── ✓ Uploaded 
+│   ~/workspace/repos/github/physical-ai/vla-flash-repro/remote
+├── ✓ Uploaded 
+│   ~/workspace/repos/github/physical-ai/vla-flash-repro/patches
+├── ✓ Created Function prepare_checkpoints.
+├── ✓ Created Function tokenizer_check.
+├── ✓ Created Function smoke_gpu.
+└── ✓ Created Function run_shard.
+[run.py] spawned diag3c__libero_spatial
+[2026-12-10T16:24:07+00:00] nvidia-smi: exit=0 0.03s
+[2026-12-10T16:24:07+00:00] nvidia-smi-L: exit=0 0.04s
+[2026-12-10T16:24:07+00:00] freeze-server: exit=0 0.33s
+[2026-12-10T16:24:08+00:00] freeze-client: exit=0 0.58s
+[2026-12-10T16:24:11+00:00] upstream-git: exit=0 2.81s
+[2026-12-10T16:24:11+00:00] os: exit=0 0.01s
+[2026-12-10T16:24:11+00:00] main_exp_sha256: exit=0 0.0s
+[2026-12-10T16:27:30+00:00] client: exit=0 90.87s
+[2026-12-10T16:30:39+00:00] client: exit=0 87.67s
+[2026-12-10T16:32:23+00:00] client: exit=0 79.12s
+[2026-12-10T16:34:07+00:00] client: exit=0 82.93s
+[2026-12-10T16:35:47+00:00] client: exit=0 78.83s
+[run.py] done diag3c__libero_spatial in 710s
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/causalerror/main/ap-KlBGdlBur6waZ3E1gf43vH
+[summarize_run] diagnostic-only run; see analysis/diag3.py

@@ -1,0 +1,1397 @@
+{
+  "calls": {
+    "verify": 160,
+    "full": 48
+  },
+  "records": {
+    "verify": [
+      {
+        "i": 8,
+        "phase": "timed",
+        "wall_ms": 4.5881,
+        "upstream_timing": {
+          "action_verify_ms": 4.327914999976201
+        }
+      },
+      {
+        "i": 9,
+        "phase": "timed",
+        "wall_ms": 4.5672,
+        "upstream_timing": {
+          "action_verify_ms": 4.314305000207241
+        }
+      },
+      {
+        "i": 10,
+        "phase": "timed",
+        "wall_ms": 4.6474,
+        "upstream_timing": {
+          "action_verify_ms": 4.3877900000097725
+        }
+      },
+      {
+        "i": 11,
+        "phase": "timed",
+        "wall_ms": 4.6724,
+        "upstream_timing": {
+          "action_verify_ms": 4.416281999965577
+        }
+      },
+      {
+        "i": 12,
+        "phase": "timed",
+        "wall_ms": 4.6242,
+        "upstream_timing": {
+          "action_verify_ms": 4.373501000145552
+        }
+      },
+      {
+        "i": 13,
+        "phase": "timed",
+        "wall_ms": 4.6563,
+        "upstream_timing": {
+          "action_verify_ms": 4.406557999800498
+        }
+      },
+      {
+        "i": 14,
+        "phase": "timed",
+        "wall_ms": 4.5647,
+        "upstream_timing": {
+          "action_verify_ms": 4.316227000117578
+        }
+      },
+      {
+        "i": 15,
+        "phase": "timed",
+        "wall_ms": 4.496,
+        "upstream_timing": {
+          "action_verify_ms": 4.24639500010926
+        }
+      },
+      {
+        "i": 16,
+        "phase": "timed",
+        "wall_ms": 4.4744,
+        "upstream_timing": {
+          "action_verify_ms": 4.2325639999489795
+        }
+      },
+      {
+        "i": 17,
+        "phase": "timed",
+        "wall_ms": 4.4576,
+        "upstream_timing": {
+          "action_verify_ms": 4.201299999976982
+        }
+      },
+      {
+        "i": 18,
+        "phase": "timed",
+        "wall_ms": 4.4395,
+        "upstream_timing": {
+          "action_verify_ms": 4.1921700001239515
+        }
+      },
+      {
+        "i": 19,
+        "phase": "timed",
+        "wall_ms": 4.5543,
+        "upstream_timing": {
+          "action_verify_ms": 4.305833999978859
+        }
+      },
+      {
+        "i": 20,
+        "phase": "timed",
+        "wall_ms": 4.6672,
+        "upstream_timing": {
+          "action_verify_ms": 4.405609000059485
+        }
+      },
+      {
+        "i": 21,
+        "phase": "timed",
+        "wall_ms": 4.5773,
+        "upstream_timing": {
+          "action_verify_ms": 4.324552999833031
+        }
+      },
+      {
+        "i": 22,
+        "phase": "timed",
+        "wall_ms": 4.3668,
+        "upstream_timing": {
+          "action_verify_ms": 4.114995999998428
+        }
+      },
+      {
+        "i": 23,
+        "phase": "timed",
+        "wall_ms": 4.1562,
+        "upstream_timing": {
+          "action_verify_ms": 3.9165220000541012
+        }
+      },
+      {
+        "i": 24,
+        "phase": "timed",
+        "wall_ms": 4.4752,
+        "upstream_timing": {
+          "action_verify_ms": 4.223382999953174
+        }
+      },
+      {
+        "i": 25,
+        "phase": "timed",
+        "wall_ms": 4.5619,
+        "upstream_timing": {
+          "action_verify_ms": 4.31266600003255
+        }
+      },
+      {
+        "i": 26,
+        "phase": "timed",
+        "wall_ms": 4.3683,
+        "upstream_timing": {
+          "action_verify_ms": 4.1240730001845805
+        }
+      },
+      {
+        "i": 27,
+        "phase": "timed",
+        "wall_ms": 4.3924,
+        "upstream_timing": {
+          "action_verify_ms": 4.151557000113826
+        }
+      },
+      {
+        "i": 28,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 40.1257,
+        "cuda_kernels": 376,
+        "cuda_kernel_ms": 2.2313,
+        "runtime_api_counts": {
+          "cudaLaunchKernel": 2,
+          "cudaDeviceSynchronize": 4,
+          "cudaMemcpyAsync": 41,
+          "cudaGraphLaunch": 1
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 4/0": 1,
+          "cudaGraphLaunch": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        37.04%       2.098ms        37.04%       2.098ms     524.622us       0.000us         0.00%       0.000us       0.000us             4  \n                             Torch-Compiled Region: 4/0        33.58%       1.903ms        45.61%       2.584ms       2.584ms       2.166ms        97.06%       2.227ms       2.227ms             1  \n                               TorchDynamo Cache Lookup         6.90%     390.923us         6.90%     390.923us     390.923us       0.000us         0.00%       0.000us       0.000us             1  \n                                        cudaGraphLaunch         6.73%     381.323us         6.73%     381.323us     381.323us       0.000us         0.00%       0.000us       0.000us             1  \n                                           Unrecognized         4.86%     275.385us         4.86%     275.385us     275.385us       0.000us         0.00%       0.000us       0.000us             1  \n                                        cudaMemcpyAsync         3.15%     178.535us         3.15%     178.535us       4.355us       0.000us         0.00%       0.000us       0.000us            41  \n                                            aten::copy_         2.09%     118.467us         5.84%     330.825us       7.694us      65.691us         2.94%      65.691us       1.528us            43  \n                                        aten::unsqueeze         1.41%      80.067us         1.82%     103.073us       1.412us       0.000us         0.00%       0.000us       0.000us            73  \n                                           aten::select         0.84%      47.849us         1.00%      56.394us       1.567us       0.000us         0.00%       0.000us       0.000us            36  \n                                       cudaLaunchKernel         0.60%      33.823us         0.60%      33.823us      16.912us       0.000us         0.00%       0.000us       0.000us             2  \n                                       aten::as_strided         0.59%      33.149us         0.59%      33.149us       0.299us       0.000us         0.00%       0.000us       0.000us           111  \n                                   aten::_foreach_copy_         0.57%      32.082us         5.27%     298.772us     298.772us       0.000us         0.00%      61.276us      61.276us             1  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 5.666ms\nSelf CUDA time total: 2.231ms\n",
+        "upstream_timing": {
+          "action_verify_ms": 5.141361999903893
+        }
+      },
+      {
+        "i": 29,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 10.3963,
+        "cuda_kernels": 376,
+        "cuda_kernel_ms": 2.2367,
+        "runtime_api_counts": {
+          "cudaLaunchKernel": 2,
+          "cudaDeviceSynchronize": 4,
+          "cudaMemcpyAsync": 41,
+          "cudaGraphLaunch": 1
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 4/0": 1,
+          "cudaGraphLaunch": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        38.73%       2.120ms        38.73%       2.120ms     530.045us       0.000us         0.00%       0.000us       0.000us             4  \n                             Torch-Compiled Region: 4/0        32.92%       1.802ms        44.97%       2.461ms       2.461ms       2.170ms        97.02%       2.232ms       2.232ms             1  \n                                        cudaGraphLaunch         6.71%     367.511us         6.71%     367.511us     367.511us       0.000us         0.00%       0.000us       0.000us             1  \n                               TorchDynamo Cache Lookup         6.69%     366.320us         6.69%     366.320us     366.320us       0.000us         0.00%       0.000us       0.000us             1  \n                                           Unrecognized         5.12%     280.270us         5.12%     280.270us     280.270us       0.000us         0.00%       0.000us       0.000us             1  \n                                        cudaMemcpyAsync         3.23%     176.648us         3.23%     176.648us       4.308us       0.000us         0.00%       0.000us       0.000us            41  \n                                            aten::copy_         1.78%      97.344us         5.48%     299.831us       6.973us      66.590us         2.98%      66.590us       1.549us            43  \n                                        aten::unsqueeze         1.33%      72.719us         1.66%      90.677us       1.242us       0.000us         0.00%       0.000us       0.000us            73  \n                                           aten::select         0.87%      47.428us         1.03%      56.196us       1.561us       0.000us         0.00%       0.000us       0.000us            36  \n                                   aten::_foreach_copy_         0.56%      30.381us         5.32%     290.936us     290.936us       0.000us         0.00%      62.142us      62.142us             1  \n                                       aten::as_strided         0.51%      27.861us         0.51%      27.861us       0.251us       0.000us         0.00%       0.000us       0.000us           111  \n                                               aten::to         0.51%      27.652us         6.79%     371.610us      37.161us       0.000us         0.00%       4.448us       0.445us            10  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 5.474ms\nSelf CUDA time total: 2.237ms\n",
+        "upstream_timing": {
+          "action_verify_ms": 4.993841999976212
+        }
+      },
+      {
+        "i": 30,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 10.837,
+        "cuda_kernels": 376,
+        "cuda_kernel_ms": 2.2322,
+        "runtime_api_counts": {
+          "cudaLaunchKernel": 2,
+          "cudaDeviceSynchronize": 4,
+          "cudaMemcpyAsync": 41,
+          "cudaGraphLaunch": 1
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 4/0": 1,
+          "cudaGraphLaunch": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        39.03%       2.116ms        39.03%       2.116ms     528.891us       0.000us         0.00%       0.000us       0.000us             4  \n                             Torch-Compiled Region: 4/0        32.62%       1.768ms        44.36%       2.404ms       2.404ms       2.165ms        97.01%       2.228ms       2.228ms             1  \n                               TorchDynamo Cache Lookup         6.65%     360.397us         6.65%     360.397us     360.397us       0.000us         0.00%       0.000us       0.000us             1  \n                                        cudaGraphLaunch         6.45%     349.697us         6.45%     349.697us     349.697us       0.000us         0.00%       0.000us       0.000us             1  \n                                           Unrecognized         5.45%     295.195us         5.45%     295.195us     295.195us       0.000us         0.00%       0.000us       0.000us             1  \n                                        cudaMemcpyAsync         3.18%     172.442us         3.18%     172.442us       4.206us       0.000us         0.00%       0.000us       0.000us            41  \n                                            aten::copy_         1.77%      96.073us         5.42%     293.807us       6.833us      66.719us         2.99%      66.719us       1.552us            43  \n                                        aten::unsqueeze         1.33%      71.996us         1.70%      92.281us       1.264us       0.000us         0.00%       0.000us       0.000us            73  \n                                           aten::select         0.86%      46.806us         1.03%      55.803us       1.550us       0.000us         0.00%       0.000us       0.000us            36  \n                                       aten::as_strided         0.56%      30.597us         0.56%      30.597us       0.276us       0.000us         0.00%       0.000us       0.000us           111  \n                                   aten::_foreach_copy_         0.56%      30.235us         5.27%     285.859us     285.859us       0.000us         0.00%      62.239us      62.239us             1  \n                                               aten::to         0.49%      26.574us         7.09%     384.117us      38.412us       0.000us         0.00%       4.480us       0.448us            10  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 5.420ms\nSelf CUDA time total: 2.232ms\n",
+        "upstream_timing": {
+          "action_verify_ms": 4.927665000195702
+        }
+      },
+      {
+        "i": 31,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 10.7231,
+        "cuda_kernels": 376,
+        "cuda_kernel_ms": 2.2313,
+        "runtime_api_counts": {
+          "cudaLaunchKernel": 2,
+          "cudaDeviceSynchronize": 4,
+          "cudaMemcpyAsync": 41,
+          "cudaGraphLaunch": 1
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 4/0": 1,
+          "cudaGraphLaunch": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        36.97%       2.113ms        36.97%       2.113ms     528.304us       0.000us         0.00%       0.000us       0.000us             4  \n                             Torch-Compiled Region: 4/0        31.06%       1.775ms        42.35%       2.421ms       2.421ms       2.165ms        97.01%       2.227ms       2.227ms             1  \n                                        cudaGraphLaunch         6.33%     361.990us         6.33%     361.990us     361.990us       0.000us         0.00%       0.000us       0.000us             1  \n                               TorchDynamo Cache Lookup         6.31%     360.791us         6.31%     360.791us     360.791us       0.000us         0.00%       0.000us       0.000us             1  \n                                       cudaLaunchKernel         5.34%     305.059us         5.34%     305.059us     152.530us       0.000us         0.00%       0.000us       0.000us             2  \n                                           Unrecognized         5.00%     285.920us         5.00%     285.920us     285.920us       0.000us         0.00%       0.000us       0.000us             1  \n                                        cudaMemcpyAsync         2.93%     167.221us         2.93%     167.221us       4.079us       0.000us         0.00%       0.000us       0.000us            41  \n                                            aten::copy_         1.85%     105.512us        10.11%     577.792us      13.437us      66.759us         2.99%      66.759us       1.553us            43  \n                                        aten::unsqueeze         1.23%      70.462us         1.56%      89.243us       1.223us       0.000us         0.00%       0.000us       0.000us            73  \n                                           aten::select         0.83%      47.306us         0.97%      55.723us       1.548us       0.000us         0.00%       0.000us       0.000us            36  \n                                   aten::_foreach_copy_         0.54%      31.007us         4.94%     282.477us     282.477us       0.000us         0.00%      62.279us      62.279us             1  \n                                       aten::as_strided         0.50%      28.796us         0.50%      28.796us       0.259us       0.000us         0.00%       0.000us       0.000us           111  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 5.716ms\nSelf CUDA time total: 2.231ms\n",
+        "upstream_timing": {
+          "action_verify_ms": 4.94249000007585
+        }
+      },
+      {
+        "i": 32,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 10.9197,
+        "cuda_kernels": 376,
+        "cuda_kernel_ms": 2.2337,
+        "runtime_api_counts": {
+          "cudaLaunchKernel": 2,
+          "cudaDeviceSynchronize": 4,
+          "cudaMemcpyAsync": 41,
+          "cudaGraphLaunch": 1
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 4/0": 1,
+          "cudaGraphLaunch": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        37.26%       2.122ms        37.26%       2.122ms     530.546us       0.000us         0.00%       0.000us       0.000us             4  \n                             Torch-Compiled Region: 4/0        30.47%       1.735ms        41.69%       2.374ms       2.374ms       2.168ms        97.05%       2.229ms       2.229ms             1  \n                                        cudaGraphLaunch         6.21%     353.757us         6.21%     353.757us     353.757us       0.000us         0.00%       0.000us       0.000us             1  \n                               TorchDynamo Cache Lookup         6.13%     348.904us         6.13%     348.904us     348.904us       0.000us         0.00%       0.000us       0.000us             1  \n                                           Unrecognized         5.69%     323.890us         5.69%     323.890us     323.890us       0.000us         0.00%       0.000us       0.000us             1  \n                                       cudaLaunchKernel         5.34%     304.377us         5.34%     304.377us     152.188us       0.000us         0.00%       0.000us       0.000us             2  \n                                        cudaMemcpyAsync         3.00%     170.792us         3.00%     170.792us       4.166us       0.000us         0.00%       0.000us       0.000us            41  \n                                            aten::copy_         1.76%     100.214us        10.10%     575.383us      13.381us      65.954us         2.95%      65.954us       1.534us            43  \n                                        aten::unsqueeze         1.21%      68.663us         1.53%      86.911us       1.191us       0.000us         0.00%       0.000us       0.000us            73  \n                                           aten::select         0.78%      44.501us         0.92%      52.247us       1.451us       0.000us         0.00%       0.000us       0.000us            36  \n                                   aten::_foreach_copy_         0.52%      29.701us         4.99%     284.408us     284.408us       0.000us         0.00%      61.538us      61.538us             1  \n                                       aten::as_strided         0.48%      27.372us         0.48%      27.372us       0.247us       0.000us         0.00%       0.000us       0.000us           111  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 5.695ms\nSelf CUDA time total: 2.234ms\n",
+        "upstream_timing": {
+          "action_verify_ms": 4.891496000027473
+        }
+      },
+      {
+        "i": 33,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 10.6256,
+        "cuda_kernels": 376,
+        "cuda_kernel_ms": 2.2322,
+        "runtime_api_counts": {
+          "cudaLaunchKernel": 2,
+          "cudaDeviceSynchronize": 4,
+          "cudaMemcpyAsync": 41,
+          "cudaGraphLaunch": 1
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 4/0": 1,
+          "cudaGraphLaunch": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        37.10%       2.119ms        37.10%       2.119ms     529.722us       0.000us         0.00%       0.000us       0.000us             4  \n                             Torch-Compiled Region: 4/0        30.72%       1.754ms        41.97%       2.397ms       2.397ms       2.165ms        96.98%       2.228ms       2.228ms             1  \n                               TorchDynamo Cache Lookup         6.41%     366.041us         6.41%     366.041us     366.041us       0.000us         0.00%       0.000us       0.000us             1  \n                                        cudaGraphLaunch         6.09%     347.569us         6.09%     347.569us     347.569us       0.000us         0.00%       0.000us       0.000us             1  \n                                       cudaLaunchKernel         5.33%     304.197us         5.33%     304.197us     152.098us       0.000us         0.00%       0.000us       0.000us             2  \n                                           Unrecognized         5.07%     289.483us         5.07%     289.483us     289.483us       0.000us         0.00%       0.000us       0.000us             1  \n                                        cudaMemcpyAsync         3.13%     178.917us         3.13%     178.917us       4.364us       0.000us         0.00%       0.000us       0.000us            41  \n                                            aten::copy_         1.77%     101.065us        10.23%     584.179us      13.586us      67.456us         3.02%      67.456us       1.569us            43  \n                                        aten::unsqueeze         1.27%      72.320us         1.59%      90.932us       1.246us       0.000us         0.00%       0.000us       0.000us            73  \n                                           aten::select         0.83%      47.164us         0.96%      55.087us       1.530us       0.000us         0.00%       0.000us       0.000us            36  \n                                               aten::to         0.67%      38.495us        11.81%     674.741us      67.474us       0.000us         0.00%       4.416us       0.442us            10  \n                                   aten::_foreach_copy_         0.53%      30.037us         5.15%     294.186us     294.186us       0.000us         0.00%      63.040us      63.040us             1  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 5.711ms\nSelf CUDA time total: 2.232ms\n",
+        "upstream_timing": {
+          "action_verify_ms": 4.928865000010774
+        }
+      },
+      {
+        "i": 34,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 12.0295,
+        "cuda_kernels": 376,
+        "cuda_kernel_ms": 2.2319,
+        "runtime_api_counts": {
+          "cudaLaunchKernel": 2,
+          "cudaDeviceSynchronize": 4,
+          "cudaMemcpyAsync": 41,
+          "cudaGraphLaunch": 1
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 4/0": 1,
+          "cudaGraphLaunch": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        36.89%       2.115ms        36.89%       2.115ms     528.718us       0.000us         0.00%       0.000us       0.000us             4  \n                             Torch-Compiled Region: 4/0        31.21%       1.789ms        42.32%       2.426ms       2.426ms       2.166ms        97.05%       2.228ms       2.228ms             1  \n                               TorchDynamo Cache Lookup         6.30%     361.054us         6.30%     361.054us     361.054us       0.000us         0.00%       0.000us       0.000us             1  \n                                        cudaGraphLaunch         6.04%     346.382us         6.04%     346.382us     346.382us       0.000us         0.00%       0.000us       0.000us             1  \n                                       cudaLaunchKernel         5.37%     307.860us         5.37%     307.860us     153.930us       0.000us         0.00%       0.000us       0.000us             2  \n                                           Unrecognized         5.14%     294.426us         5.14%     294.426us     294.426us       0.000us         0.00%       0.000us       0.000us             1  \n                                        cudaMemcpyAsync         3.06%     175.581us         3.06%     175.581us       4.282us       0.000us         0.00%       0.000us       0.000us            41  \n                                            aten::copy_         1.77%     101.187us        10.20%     584.628us      13.596us      65.824us         2.95%      65.824us       1.531us            43  \n                                        aten::unsqueeze         1.24%      71.054us         1.58%      90.779us       1.244us       0.000us         0.00%       0.000us       0.000us            73  \n                                           aten::select         0.80%      45.745us         0.94%      53.926us       1.498us       0.000us         0.00%       0.000us       0.000us            36  \n                                   aten::_foreach_copy_         0.54%      31.157us         5.05%     289.668us     289.668us       0.000us         0.00%      61.408us      61.408us             1  \n                                       aten::as_strided         0.52%      29.553us         0.52%      29.553us       0.266us       0.000us         0.00%       0.000us       0.000us           111  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 5.733ms\nSelf CUDA time total: 2.232ms\n",
+        "upstream_timing": {
+          "action_verify_ms": 4.949377000002642
+        }
+      },
+      {
+        "i": 35,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 10.4983,
+        "cuda_kernels": 376,
+        "cuda_kernel_ms": 2.2323,
+        "runtime_api_counts": {
+          "cudaLaunchKernel": 2,
+          "cudaDeviceSynchronize": 4,
+          "cudaMemcpyAsync": 41,
+          "cudaGraphLaunch": 1
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 4/0": 1,
+          "cudaGraphLaunch": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        37.16%       2.104ms        37.16%       2.104ms     526.042us       0.000us         0.00%       0.000us       0.000us             4  \n                             Torch-Compiled Region: 4/0        30.69%       1.738ms        41.96%       2.376ms       2.376ms       2.165ms        97.01%       2.228ms       2.228ms             1  \n                               TorchDynamo Cache Lookup         6.39%     361.954us         6.39%     361.954us     361.954us       0.000us         0.00%       0.000us       0.000us             1  \n                                        cudaGraphLaunch         6.17%     349.257us         6.17%     349.257us     349.257us       0.000us         0.00%       0.000us       0.000us             1  \n                                       cudaLaunchKernel         5.37%     303.878us         5.37%     303.878us     151.939us       0.000us         0.00%       0.000us       0.000us             2  \n                                           Unrecognized         5.12%     290.172us         5.12%     290.172us     290.172us       0.000us         0.00%       0.000us       0.000us             1  \n                                        cudaMemcpyAsync         3.05%     172.763us         3.05%     172.763us       4.214us       0.000us         0.00%       0.000us       0.000us            41  \n                                            aten::copy_         1.80%     101.880us        10.22%     578.521us      13.454us      66.853us         2.99%      66.853us       1.555us            43  \n                                        aten::unsqueeze         1.35%      76.229us         1.70%      95.983us       1.315us       0.000us         0.00%       0.000us       0.000us            73  \n                                           aten::select         0.79%      44.782us         0.94%      53.425us       1.484us       0.000us         0.00%       0.000us       0.000us            36  \n                                       aten::as_strided         0.53%      29.776us         0.53%      29.776us       0.268us       0.000us         0.00%       0.000us       0.000us           111  \n                                   aten::_foreach_copy_         0.52%      29.675us         5.08%     287.762us     287.762us       0.000us         0.00%      62.437us      62.437us             1  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 5.662ms\nSelf CUDA time total: 2.232ms\n",
+        "upstream_timing": {
+          "action_verify_ms": 4.893720999916695
+        }
+      },
+      {
+        "i": 36,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 10.3241,
+        "cuda_kernels": 376,
+        "cuda_kernel_ms": 2.2336,
+        "runtime_api_counts": {
+          "cudaLaunchKernel": 2,
+          "cudaDeviceSynchronize": 4,
+          "cudaMemcpyAsync": 41,
+          "cudaGraphLaunch": 1
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 4/0": 1,
+          "cudaGraphLaunch": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        37.68%       2.109ms        37.68%       2.109ms     527.175us       0.000us         0.00%       0.000us       0.000us             4  \n                             Torch-Compiled Region: 4/0        30.91%       1.730ms        42.01%       2.351ms       2.351ms       2.167ms        97.00%       2.229ms       2.229ms             1  \n                               TorchDynamo Cache Lookup         6.13%     343.316us         6.13%     343.316us     343.316us       0.000us         0.00%       0.000us       0.000us             1  \n                                        cudaGraphLaunch         5.98%     334.659us         5.98%     334.659us     334.659us       0.000us         0.00%       0.000us       0.000us             1  \n                                       cudaLaunchKernel         5.46%     305.351us         5.46%     305.351us     152.675us       0.000us         0.00%       0.000us       0.000us             2  \n                                           Unrecognized         4.92%     275.127us         4.92%     275.127us     275.127us       0.000us         0.00%       0.000us       0.000us             1  \n                                        cudaMemcpyAsync         3.06%     171.077us         3.06%     171.077us       4.173us       0.000us         0.00%       0.000us       0.000us            41  \n                                            aten::copy_         1.79%     100.421us        10.31%     576.849us      13.415us      66.919us         3.00%      66.919us       1.556us            43  \n                                        aten::unsqueeze         1.24%      69.213us         1.58%      88.263us       1.209us       0.000us         0.00%       0.000us       0.000us            73  \n                                           aten::select         0.80%      44.952us         0.95%      53.311us       1.481us       0.000us         0.00%       0.000us       0.000us            36  \n                                   aten::_foreach_copy_         0.55%      30.735us         5.11%     285.769us     285.769us       0.000us         0.00%      62.438us      62.438us             1  \n                                       aten::as_strided         0.51%      28.732us         0.51%      28.732us       0.259us       0.000us         0.00%       0.000us       0.000us           111  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 5.597ms\nSelf CUDA time total: 2.234ms\n",
+        "upstream_timing": {
+          "action_verify_ms": 4.846782000186067
+        }
+      },
+      {
+        "i": 37,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 10.7277,
+        "cuda_kernels": 376,
+        "cuda_kernel_ms": 2.2356,
+        "runtime_api_counts": {
+          "cudaLaunchKernel": 2,
+          "cudaDeviceSynchronize": 4,
+          "cudaMemcpyAsync": 41,
+          "cudaGraphLaunch": 1
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 4/0": 1,
+          "cudaGraphLaunch": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        36.58%       2.115ms        36.58%       2.115ms     528.688us       0.000us         0.00%       0.000us       0.000us             4  \n                             Torch-Compiled Region: 4/0        31.32%       1.811ms        42.66%       2.466ms       2.466ms       2.170ms        97.05%       2.231ms       2.231ms             1  \n                               TorchDynamo Cache Lookup         6.35%     367.370us         6.35%     367.370us     367.370us       0.000us         0.00%       0.000us       0.000us             1  \n                                        cudaGraphLaunch         6.20%     358.422us         6.20%     358.422us     358.422us       0.000us         0.00%       0.000us       0.000us             1  \n                                       cudaLaunchKernel         5.61%     324.351us         5.61%     324.351us     162.175us       0.000us         0.00%       0.000us       0.000us             2  \n                                           Unrecognized         4.76%     275.149us         4.76%     275.149us     275.149us       0.000us         0.00%       0.000us       0.000us             1  \n                                        cudaMemcpyAsync         3.12%     180.115us         3.12%     180.115us       4.393us       0.000us         0.00%       0.000us       0.000us            41  \n                                            aten::copy_         1.81%     104.595us        10.54%     609.061us      14.164us      66.046us         2.95%      66.046us       1.536us            43  \n                                        aten::unsqueeze         1.27%      73.460us         1.63%      94.314us       1.292us       0.000us         0.00%       0.000us       0.000us            73  \n                                           aten::select         0.82%      47.163us         0.98%      56.702us       1.575us       0.000us         0.00%       0.000us       0.000us            36  \n                                       aten::as_strided         0.55%      31.836us         0.55%      31.836us       0.287us       0.000us         0.00%       0.000us       0.000us           111  \n                                   aten::_foreach_copy_         0.52%      29.895us         5.12%     295.991us     295.991us       0.000us         0.00%      61.629us      61.629us             1  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 5.781ms\nSelf CUDA time total: 2.236ms\n",
+        "upstream_timing": {
+          "action_verify_ms": 4.998759000045538
+        }
+      },
+      {
+        "i": 38,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 18.0332,
+        "cuda_kernels": 376,
+        "cuda_kernel_ms": 2.2307,
+        "runtime_api_counts": {
+          "cudaLaunchKernel": 2,
+          "cudaDeviceSynchronize": 4,
+          "cudaMemcpyAsync": 41,
+          "cudaGraphLaunch": 1
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 4/0": 1,
+          "cudaGraphLaunch": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        36.95%       2.119ms        36.95%       2.119ms     529.775us       0.000us         0.00%       0.000us       0.000us             4  \n                             Torch-Compiled Region: 4/0        30.95%       1.775ms        42.19%       2.420ms       2.420ms       2.165ms        97.04%       2.226ms       2.226ms             1  \n                               TorchDynamo Cache Lookup         6.37%     365.613us         6.37%     365.613us     365.613us       0.000us         0.00%       0.000us       0.000us             1  \n                                        cudaGraphLaunch         6.13%     351.458us         6.13%     351.458us     351.458us       0.000us         0.00%       0.000us       0.000us             1  \n                                       cudaLaunchKernel         5.40%     309.907us         5.40%     309.907us     154.954us       0.000us         0.00%       0.000us       0.000us             2  \n                                           Unrecognized         5.04%     289.321us         5.04%     289.321us     289.321us       0.000us         0.00%       0.000us       0.000us             1  \n                                        cudaMemcpyAsync         3.10%     177.574us         3.10%     177.574us       4.331us       0.000us         0.00%       0.000us       0.000us            41  \n                                            aten::copy_         1.78%     101.868us        10.28%     589.349us      13.706us      65.968us         2.96%      65.968us       1.534us            43  \n                                        aten::unsqueeze         1.26%      72.512us         1.66%      94.961us       1.301us       0.000us         0.00%       0.000us       0.000us            73  \n                                           aten::select         0.79%      45.362us         0.95%      54.224us       1.506us       0.000us         0.00%       0.000us       0.000us            36  \n                                       aten::as_strided         0.58%      33.102us         0.58%      33.102us       0.298us       0.000us         0.00%       0.000us       0.000us           111  \n                                   aten::_foreach_copy_         0.53%      30.229us         5.10%     292.375us     292.375us       0.000us         0.00%      61.622us      61.622us             1  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 5.735ms\nSelf CUDA time total: 2.231ms\n",
+        "upstream_timing": {
+          "action_verify_ms": 4.955509999945207
+        }
+      },
+      {
+        "i": 39,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 10.5214,
+        "cuda_kernels": 376,
+        "cuda_kernel_ms": 2.2303,
+        "runtime_api_counts": {
+          "cudaLaunchKernel": 2,
+          "cudaDeviceSynchronize": 4,
+          "cudaMemcpyAsync": 41,
+          "cudaGraphLaunch": 1
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 4/0": 1,
+          "cudaGraphLaunch": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        37.25%       2.110ms        37.25%       2.110ms     527.517us       0.000us         0.00%       0.000us       0.000us             4  \n                             Torch-Compiled Region: 4/0        31.12%       1.763ms        42.39%       2.402ms       2.402ms       2.164ms        97.04%       2.226ms       2.226ms             1  \n                                        cudaGraphLaunch         6.21%     351.972us         6.21%     351.972us     351.972us       0.000us         0.00%       0.000us       0.000us             1  \n                               TorchDynamo Cache Lookup         6.06%     343.095us         6.06%     343.095us     343.095us       0.000us         0.00%       0.000us       0.000us             1  \n                                       cudaLaunchKernel         5.39%     305.146us         5.39%     305.146us     152.573us       0.000us         0.00%       0.000us       0.000us             2  \n                                           Unrecognized         5.04%     285.487us         5.04%     285.487us     285.487us       0.000us         0.00%       0.000us       0.000us             1  \n                                        cudaMemcpyAsync         3.06%     173.565us         3.06%     173.565us       4.233us       0.000us         0.00%       0.000us       0.000us            41  \n                                            aten::copy_         1.75%      99.068us        10.20%     577.779us      13.437us      66.017us         2.96%      66.017us       1.535us            43  \n                                        aten::unsqueeze         1.22%      69.062us         1.55%      87.914us       1.204us       0.000us         0.00%       0.000us       0.000us            73  \n                                           aten::select         0.81%      45.609us         0.95%      53.833us       1.495us       0.000us         0.00%       0.000us       0.000us            36  \n                                   aten::_foreach_copy_         0.52%      29.351us         5.04%     285.411us     285.411us       0.000us         0.00%      61.568us      61.568us             1  \n                                       aten::as_strided         0.51%      28.749us         0.51%      28.749us       0.259us       0.000us         0.00%       0.000us       0.000us           111  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 5.665ms\nSelf CUDA time total: 2.230ms\n",
+        "upstream_timing": {
+          "action_verify_ms": 4.899827999906847
+        }
+      },
+      {
+        "i": 40,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 10.5461,
+        "cuda_kernels": 376,
+        "cuda_kernel_ms": 2.2298,
+        "runtime_api_counts": {
+          "cudaLaunchKernel": 2,
+          "cudaDeviceSynchronize": 4,
+          "cudaMemcpyAsync": 41,
+          "cudaGraphLaunch": 1
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 4/0": 1,
+          "cudaGraphLaunch": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        37.19%       2.110ms        37.19%       2.110ms     527.482us       0.000us         0.00%       0.000us       0.000us             4  \n                             Torch-Compiled Region: 4/0        31.45%       1.784ms        42.67%       2.421ms       2.421ms       2.163ms        97.02%       2.225ms       2.225ms             1  \n                                        cudaGraphLaunch         6.12%     346.901us         6.12%     346.901us     346.901us       0.000us         0.00%       0.000us       0.000us             1  \n                               TorchDynamo Cache Lookup         6.02%     341.410us         6.02%     341.410us     341.410us       0.000us         0.00%       0.000us       0.000us             1  \n                                       cudaLaunchKernel         5.36%     304.083us         5.36%     304.083us     152.041us       0.000us         0.00%       0.000us       0.000us             2  \n                                           Unrecognized         4.75%     269.388us         4.75%     269.388us     269.388us       0.000us         0.00%       0.000us       0.000us             1  \n                                        cudaMemcpyAsync         3.08%     174.659us         3.08%     174.659us       4.260us       0.000us         0.00%       0.000us       0.000us            41  \n                                            aten::copy_         1.76%      99.939us        10.20%     578.681us      13.458us      66.492us         2.98%      66.492us       1.546us            43  \n                                        aten::unsqueeze         1.27%      72.249us         1.60%      90.721us       1.243us       0.000us         0.00%       0.000us       0.000us            73  \n                                           aten::select         0.83%      46.813us         0.97%      55.143us       1.532us       0.000us         0.00%       0.000us       0.000us            36  \n                                   aten::_foreach_copy_         0.54%      30.483us         5.08%     288.312us     288.312us       0.000us         0.00%      62.044us      62.044us             1  \n                                       aten::as_strided         0.50%      28.253us         0.50%      28.253us       0.255us       0.000us         0.00%       0.000us       0.000us           111  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 5.673ms\nSelf CUDA time total: 2.230ms\n",
+        "upstream_timing": {
+          "action_verify_ms": 4.91808900005708
+        }
+      },
+      {
+        "i": 41,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 10.8948,
+        "cuda_kernels": 376,
+        "cuda_kernel_ms": 2.2331,
+        "runtime_api_counts": {
+          "cudaLaunchKernel": 2,
+          "cudaDeviceSynchronize": 4,
+          "cudaMemcpyAsync": 41,
+          "cudaGraphLaunch": 1
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 4/0": 1,
+          "cudaGraphLaunch": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        35.72%       2.093ms        35.72%       2.093ms     523.217us       0.000us         0.00%       0.000us       0.000us             4  \n                             Torch-Compiled Region: 4/0        32.03%       1.876ms        43.16%       2.528ms       2.528ms       2.167ms        97.03%       2.229ms       2.229ms             1  \n                               TorchDynamo Cache Lookup         6.51%     381.269us         6.51%     381.269us     381.269us       0.000us         0.00%       0.000us       0.000us             1  \n                                        cudaGraphLaunch         6.09%     356.776us         6.09%     356.776us     356.776us       0.000us         0.00%       0.000us       0.000us             1  \n                                       cudaLaunchKernel         5.76%     337.540us         5.76%     337.540us     168.770us       0.000us         0.00%       0.000us       0.000us             2  \n                                           Unrecognized         4.84%     283.287us         4.84%     283.287us     283.287us       0.000us         0.00%       0.000us       0.000us             1  \n                                        cudaMemcpyAsync         2.99%     175.399us         2.99%     175.399us       4.278us       0.000us         0.00%       0.000us       0.000us            41  \n                                            aten::copy_         1.76%     102.877us        10.51%     615.816us      14.321us      66.433us         2.97%      66.433us       1.545us            43  \n                                        aten::unsqueeze         1.24%      72.579us         1.59%      93.314us       1.278us       0.000us         0.00%       0.000us       0.000us            73  \n                                           aten::select         0.84%      48.953us         0.99%      58.107us       1.614us       0.000us         0.00%       0.000us       0.000us            36  \n                                   aten::_foreach_copy_         0.57%      33.115us         5.02%     294.335us     294.335us       0.000us         0.00%      62.049us      62.049us             1  \n                                       aten::as_strided         0.54%      31.448us         0.54%      31.448us       0.283us       0.000us         0.00%       0.000us       0.000us           111  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 5.859ms\nSelf CUDA time total: 2.233ms\n",
+        "upstream_timing": {
+          "action_verify_ms": 5.050159000120402
+        }
+      },
+      {
+        "i": 42,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 10.7967,
+        "cuda_kernels": 376,
+        "cuda_kernel_ms": 2.2335,
+        "runtime_api_counts": {
+          "cudaLaunchKernel": 2,
+          "cudaDeviceSynchronize": 4,
+          "cudaMemcpyAsync": 41,
+          "cudaGraphLaunch": 1
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 4/0": 1,
+          "cudaGraphLaunch": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        36.27%       2.111ms        36.27%       2.111ms     527.707us       0.000us         0.00%       0.000us       0.000us             4  \n                             Torch-Compiled Region: 4/0        31.96%       1.860ms        43.39%       2.525ms       2.525ms       2.167ms        97.02%       2.229ms       2.229ms             1  \n                                        cudaGraphLaunch         6.36%     369.958us         6.36%     369.958us     369.958us       0.000us         0.00%       0.000us       0.000us             1  \n                               TorchDynamo Cache Lookup         6.01%     349.479us         6.01%     349.479us     349.479us       0.000us         0.00%       0.000us       0.000us             1  \n                                       cudaLaunchKernel         5.41%     314.667us         5.41%     314.667us     157.334us       0.000us         0.00%       0.000us       0.000us             2  \n                                           Unrecognized         4.86%     282.823us         4.86%     282.823us     282.823us       0.000us         0.00%       0.000us       0.000us             1  \n                                        cudaMemcpyAsync         3.07%     178.679us         3.07%     178.679us       4.358us       0.000us         0.00%       0.000us       0.000us            41  \n                                            aten::copy_         1.78%     103.297us        10.25%     596.643us      13.875us      66.531us         2.98%      66.531us       1.547us            43  \n                                        aten::unsqueeze         1.24%      71.890us         1.59%      92.534us       1.268us       0.000us         0.00%       0.000us       0.000us            73  \n                                           aten::select         0.84%      48.747us         0.98%      57.247us       1.590us       0.000us         0.00%       0.000us       0.000us            36  \n                                       aten::as_strided         0.53%      30.659us         0.53%      30.659us       0.276us       0.000us         0.00%       0.000us       0.000us           111  \n                                               aten::to         0.53%      30.579us        11.59%     674.680us      67.468us       0.000us         0.00%       4.416us       0.442us            10  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 5.819ms\nSelf CUDA time total: 2.234ms\n",
+        "upstream_timing": {
+          "action_verify_ms": 5.033923999917533
+        }
+      },
+      {
+        "i": 43,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 10.5982,
+        "cuda_kernels": 376,
+        "cuda_kernel_ms": 2.2324,
+        "runtime_api_counts": {
+          "cudaLaunchKernel": 2,
+          "cudaDeviceSynchronize": 4,
+          "cudaMemcpyAsync": 41,
+          "cudaGraphLaunch": 1
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 4/0": 1,
+          "cudaGraphLaunch": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        36.88%       2.116ms        36.88%       2.116ms     528.975us       0.000us         0.00%       0.000us       0.000us             4  \n                             Torch-Compiled Region: 4/0        30.95%       1.775ms        42.15%       2.418ms       2.418ms       2.166ms        97.03%       2.228ms       2.228ms             1  \n                               TorchDynamo Cache Lookup         6.45%     369.728us         6.45%     369.728us     369.728us       0.000us         0.00%       0.000us       0.000us             1  \n                                        cudaGraphLaunch         6.10%     349.878us         6.10%     349.878us     349.878us       0.000us         0.00%       0.000us       0.000us             1  \n                                       cudaLaunchKernel         5.49%     314.675us         5.49%     314.675us     157.337us       0.000us         0.00%       0.000us       0.000us             2  \n                                           Unrecognized         5.08%     291.146us         5.08%     291.146us     291.146us       0.000us         0.00%       0.000us       0.000us             1  \n                                        cudaMemcpyAsync         2.99%     171.778us         2.99%     171.778us       4.190us       0.000us         0.00%       0.000us       0.000us            41  \n                                            aten::copy_         1.86%     106.738us        10.34%     593.191us      13.795us      66.333us         2.97%      66.333us       1.543us            43  \n                                        aten::unsqueeze         1.25%      71.960us         1.58%      90.664us       1.242us       0.000us         0.00%       0.000us       0.000us            73  \n                                           aten::select         0.79%      45.329us         0.94%      53.688us       1.491us       0.000us         0.00%       0.000us       0.000us            36  \n                                   aten::_foreach_copy_         0.53%      30.238us         5.09%     291.731us     291.731us       0.000us         0.00%      61.885us      61.885us             1  \n                                       aten::as_strided         0.50%      28.675us         0.50%      28.675us       0.258us       0.000us         0.00%       0.000us       0.000us           111  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 5.737ms\nSelf CUDA time total: 2.232ms\n",
+        "upstream_timing": {
+          "action_verify_ms": 4.9496309998176
+        }
+      },
+      {
+        "i": 44,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 10.8752,
+        "cuda_kernels": 376,
+        "cuda_kernel_ms": 2.2345,
+        "runtime_api_counts": {
+          "cudaLaunchKernel": 2,
+          "cudaDeviceSynchronize": 4,
+          "cudaMemcpyAsync": 41,
+          "cudaGraphLaunch": 1
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 4/0": 1,
+          "cudaGraphLaunch": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        36.95%       2.119ms        36.95%       2.119ms     529.821us       0.000us         0.00%       0.000us       0.000us             4  \n                             Torch-Compiled Region: 4/0        31.48%       1.805ms        42.70%       2.449ms       2.449ms       2.168ms        97.03%       2.230ms       2.230ms             1  \n                               TorchDynamo Cache Lookup         6.27%     359.495us         6.27%     359.495us     359.495us       0.000us         0.00%       0.000us       0.000us             1  \n                                        cudaGraphLaunch         6.09%     349.232us         6.09%     349.232us     349.232us       0.000us         0.00%       0.000us       0.000us             1  \n                                       cudaLaunchKernel         5.32%     304.854us         5.32%     304.854us     152.427us       0.000us         0.00%       0.000us       0.000us             2  \n                                           Unrecognized         4.83%     276.966us         4.83%     276.966us     276.966us       0.000us         0.00%       0.000us       0.000us             1  \n                                        cudaMemcpyAsync         3.03%     174.073us         3.03%     174.073us       4.246us       0.000us         0.00%       0.000us       0.000us            41  \n                                            aten::copy_         1.79%     102.828us        10.14%     581.755us      13.529us      66.402us         2.97%      66.402us       1.544us            43  \n                                        aten::unsqueeze         1.23%      70.288us         1.56%      89.673us       1.228us       0.000us         0.00%       0.000us       0.000us            73  \n                                           aten::select         0.79%      45.589us         0.94%      53.923us       1.498us       0.000us         0.00%       0.000us       0.000us            36  \n                                   aten::_foreach_copy_         0.60%      34.172us         5.12%     293.536us     293.536us       0.000us         0.00%      62.017us      62.017us             1  \n                                       aten::as_strided         0.51%      29.302us         0.51%      29.302us       0.264us       0.000us         0.00%       0.000us       0.000us           111  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 5.736ms\nSelf CUDA time total: 2.234ms\n",
+        "upstream_timing": {
+          "action_verify_ms": 4.97550099998989
+        }
+      },
+      {
+        "i": 45,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 10.4827,
+        "cuda_kernels": 376,
+        "cuda_kernel_ms": 2.2342,
+        "runtime_api_counts": {
+          "cudaLaunchKernel": 2,
+          "cudaDeviceSynchronize": 4,
+          "cudaMemcpyAsync": 41,
+          "cudaGraphLaunch": 1
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 4/0": 1,
+          "cudaGraphLaunch": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        37.22%       2.120ms        37.22%       2.120ms     529.937us       0.000us         0.00%       0.000us       0.000us             4  \n                             Torch-Compiled Region: 4/0        30.66%       1.746ms        41.53%       2.365ms       2.365ms       2.168ms        97.01%       2.230ms       2.230ms             1  \n                               TorchDynamo Cache Lookup         6.45%     367.196us         6.45%     367.196us     367.196us       0.000us         0.00%       0.000us       0.000us             1  \n                                        cudaGraphLaunch         5.94%     338.345us         5.94%     338.345us     338.345us       0.000us         0.00%       0.000us       0.000us             1  \n                                           Unrecognized         5.67%     322.859us         5.67%     322.859us     322.859us       0.000us         0.00%       0.000us       0.000us             1  \n                                       cudaLaunchKernel         5.35%     304.539us         5.35%     304.539us     152.269us       0.000us         0.00%       0.000us       0.000us             2  \n                                        cudaMemcpyAsync         2.93%     166.758us         2.93%     166.758us       4.067us       0.000us         0.00%       0.000us       0.000us            41  \n                                            aten::copy_         1.76%     100.190us        10.03%     571.487us      13.290us      66.719us         2.99%      66.719us       1.552us            43  \n                                        aten::unsqueeze         1.21%      68.978us         1.53%      87.411us       1.197us       0.000us         0.00%       0.000us       0.000us            73  \n                                           aten::select         0.78%      44.393us         0.92%      52.374us       1.455us       0.000us         0.00%       0.000us       0.000us            36  \n                                   aten::_foreach_copy_         0.52%      29.535us         4.92%     280.251us     280.251us       0.000us         0.00%      62.175us      62.175us             1  \n                                       aten::as_strided         0.49%      27.859us         0.49%      27.859us       0.251us       0.000us         0.00%       0.000us       0.000us           111  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 5.695ms\nSelf CUDA time total: 2.234ms\n",
+        "upstream_timing": {
+          "action_verify_ms": 4.895837000049141
+        }
+      },
+      {
+        "i": 46,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 10.7684,
+        "cuda_kernels": 376,
+        "cuda_kernel_ms": 2.2335,
+        "runtime_api_counts": {
+          "cudaLaunchKernel": 2,
+          "cudaDeviceSynchronize": 4,
+          "cudaMemcpyAsync": 41,
+          "cudaGraphLaunch": 1
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 4/0": 1,
+          "cudaGraphLaunch": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        36.37%       2.120ms        36.37%       2.120ms     529.957us       0.000us         0.00%       0.000us       0.000us             4  \n                             Torch-Compiled Region: 4/0        31.01%       1.808ms        42.31%       2.466ms       2.466ms       2.168ms        97.06%       2.229ms       2.229ms             1  \n                                        cudaGraphLaunch         6.28%     365.983us         6.28%     365.983us     365.983us       0.000us         0.00%       0.000us       0.000us             1  \n                               TorchDynamo Cache Lookup         6.13%     357.452us         6.13%     357.452us     357.452us       0.000us         0.00%       0.000us       0.000us             1  \n                                           Unrecognized         5.54%     322.891us         5.54%     322.891us     322.891us       0.000us         0.00%       0.000us       0.000us             1  \n                                       cudaLaunchKernel         5.43%     316.704us         5.43%     316.704us     158.352us       0.000us         0.00%       0.000us       0.000us             2  \n                                        cudaMemcpyAsync         3.00%     174.731us         3.00%     174.731us       4.262us       0.000us         0.00%       0.000us       0.000us            41  \n                                            aten::copy_         1.79%     104.052us        10.22%     595.487us      13.849us      65.763us         2.94%      65.763us       1.529us            43  \n                                        aten::unsqueeze         1.29%      75.046us         1.64%      95.433us       1.307us       0.000us         0.00%       0.000us       0.000us            73  \n                                           aten::select         0.81%      47.369us         1.06%      61.741us       1.715us       0.000us         0.00%       0.000us       0.000us            36  \n                                       aten::as_strided         0.62%      36.317us         0.62%      36.317us       0.327us       0.000us         0.00%       0.000us       0.000us           111  \n                                               aten::to         0.52%      30.131us        12.33%     718.891us      71.889us       0.000us         0.00%       4.416us       0.442us            10  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 5.828ms\nSelf CUDA time total: 2.234ms\n",
+        "upstream_timing": {
+          "action_verify_ms": 4.991473000018232
+        }
+      },
+      {
+        "i": 47,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 10.0372,
+        "cuda_kernels": 376,
+        "cuda_kernel_ms": 2.2316,
+        "runtime_api_counts": {
+          "cudaLaunchKernel": 2,
+          "cudaDeviceSynchronize": 4,
+          "cudaMemcpyAsync": 41,
+          "cudaGraphLaunch": 1
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 4/0": 1,
+          "cudaGraphLaunch": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        39.49%       2.122ms        39.49%       2.122ms     530.503us       0.000us         0.00%       0.000us       0.000us             4  \n                             Torch-Compiled Region: 4/0        28.80%       1.548ms        39.99%       2.149ms       2.149ms       2.165ms        97.02%       2.227ms       2.227ms             1  \n                                        cudaGraphLaunch         5.97%     320.618us         5.97%     320.618us     320.618us       0.000us         0.00%       0.000us       0.000us             1  \n                               TorchDynamo Cache Lookup         5.91%     317.810us         5.91%     317.810us     317.810us       0.000us         0.00%       0.000us       0.000us             1  \n                                       cudaLaunchKernel         5.46%     293.591us         5.46%     293.591us     146.796us       0.000us         0.00%       0.000us       0.000us             2  \n                                           Unrecognized         5.25%     282.124us         5.25%     282.124us     282.124us       0.000us         0.00%       0.000us       0.000us             1  \n                                        cudaMemcpyAsync         3.04%     163.554us         3.04%     163.554us       3.989us       0.000us         0.00%       0.000us       0.000us            41  \n                                            aten::copy_         1.80%      96.511us        10.30%     553.656us      12.876us      66.562us         2.98%      66.562us       1.548us            43  \n                                        aten::unsqueeze         1.28%      68.967us         1.64%      88.125us       1.207us       0.000us         0.00%       0.000us       0.000us            73  \n                                           aten::select         0.84%      44.963us         1.00%      53.482us       1.486us       0.000us         0.00%       0.000us       0.000us            36  \n                                   aten::_foreach_copy_         0.64%      34.586us         5.21%     280.057us     280.057us       0.000us         0.00%      62.018us      62.018us             1  \n                                       aten::as_strided         0.54%      29.051us         0.54%      29.051us       0.262us       0.000us         0.00%       0.000us       0.000us           111  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 5.373ms\nSelf CUDA time total: 2.232ms\n",
+        "upstream_timing": {
+          "action_verify_ms": 4.632257999901412
+        }
+      }
+    ],
+    "full": [
+      {
+        "i": 8,
+        "phase": "timed",
+        "wall_ms": 40.8607,
+        "upstream_timing": {
+          "encoder_ms": 7.428136999806156,
+          "vlm_prefill_ms": 14.354233000176464,
+          "decoder_ms": 18.38272500003768,
+          "total_ms": 40.1650950000203
+        }
+      },
+      {
+        "i": 9,
+        "phase": "timed",
+        "wall_ms": 41.1768,
+        "upstream_timing": {
+          "encoder_ms": 7.50716199991075,
+          "vlm_prefill_ms": 14.304139999921972,
+          "decoder_ms": 18.647359999931723,
+          "total_ms": 40.458661999764445
+        }
+      },
+      {
+        "i": 10,
+        "phase": "timed",
+        "wall_ms": 40.9152,
+        "upstream_timing": {
+          "encoder_ms": 7.215034999944692,
+          "vlm_prefill_ms": 14.271022000002631,
+          "decoder_ms": 18.769380000094316,
+          "total_ms": 40.25543700004164
+        }
+      },
+      {
+        "i": 11,
+        "phase": "timed",
+        "wall_ms": 40.59,
+        "upstream_timing": {
+          "encoder_ms": 7.15323500003251,
+          "vlm_prefill_ms": 14.258655000048748,
+          "decoder_ms": 18.51793299988458,
+          "total_ms": 39.929822999965836
+        }
+      },
+      {
+        "i": 12,
+        "phase": "timed",
+        "wall_ms": 41.1074,
+        "upstream_timing": {
+          "encoder_ms": 7.534127999861084,
+          "vlm_prefill_ms": 14.26574999982222,
+          "decoder_ms": 18.590999000025477,
+          "total_ms": 40.39087699970878
+        }
+      },
+      {
+        "i": 13,
+        "phase": "timed",
+        "wall_ms": 41.0479,
+        "upstream_timing": {
+          "encoder_ms": 7.504267000058462,
+          "vlm_prefill_ms": 14.314978999891537,
+          "decoder_ms": 18.51512999996885,
+          "total_ms": 40.33437599991885
+        }
+      },
+      {
+        "i": 14,
+        "phase": "timed",
+        "wall_ms": 40.4597,
+        "upstream_timing": {
+          "encoder_ms": 7.267664999972112,
+          "vlm_prefill_ms": 14.138535000029151,
+          "decoder_ms": 18.382794999979524,
+          "total_ms": 39.78899499998079
+        }
+      },
+      {
+        "i": 15,
+        "phase": "timed",
+        "wall_ms": 40.9681,
+        "upstream_timing": {
+          "encoder_ms": 7.511732000011762,
+          "vlm_prefill_ms": 14.263988000038808,
+          "decoder_ms": 18.473599000117247,
+          "total_ms": 40.249319000167816
+        }
+      },
+      {
+        "i": 16,
+        "phase": "timed",
+        "wall_ms": 40.2958,
+        "upstream_timing": {
+          "encoder_ms": 7.0303300001341995,
+          "vlm_prefill_ms": 14.188318000151412,
+          "decoder_ms": 18.408728999929735,
+          "total_ms": 39.62737700021535
+        }
+      },
+      {
+        "i": 17,
+        "phase": "timed",
+        "wall_ms": 40.9904,
+        "upstream_timing": {
+          "encoder_ms": 7.478045999960159,
+          "vlm_prefill_ms": 14.360548000013296,
+          "decoder_ms": 18.4321120000277,
+          "total_ms": 40.270706000001155
+        }
+      },
+      {
+        "i": 18,
+        "phase": "timed",
+        "wall_ms": 40.4953,
+        "upstream_timing": {
+          "encoder_ms": 7.20976000002338,
+          "vlm_prefill_ms": 14.246581000179503,
+          "decoder_ms": 18.37123099994642,
+          "total_ms": 39.8275720001493
+        }
+      },
+      {
+        "i": 19,
+        "phase": "timed",
+        "wall_ms": 40.4818,
+        "upstream_timing": {
+          "encoder_ms": 7.156070000064574,
+          "vlm_prefill_ms": 14.270129999886194,
+          "decoder_ms": 18.380195999952775,
+          "total_ms": 39.80639599990354
+        }
+      },
+      {
+        "i": 20,
+        "phase": "timed",
+        "wall_ms": 40.9302,
+        "upstream_timing": {
+          "encoder_ms": 7.514426999932766,
+          "vlm_prefill_ms": 14.24926400000004,
+          "decoder_ms": 18.446877999849676,
+          "total_ms": 40.21056899978248
+        }
+      },
+      {
+        "i": 21,
+        "phase": "timed",
+        "wall_ms": 40.4323,
+        "upstream_timing": {
+          "encoder_ms": 7.150838000143267,
+          "vlm_prefill_ms": 14.254695999852629,
+          "decoder_ms": 18.35314200002358,
+          "total_ms": 39.75867600001948
+        }
+      },
+      {
+        "i": 22,
+        "phase": "timed",
+        "wall_ms": 40.9129,
+        "upstream_timing": {
+          "encoder_ms": 7.1924549999948795,
+          "vlm_prefill_ms": 14.211402000000817,
+          "decoder_ms": 18.83579499985899,
+          "total_ms": 40.239651999854686
+        }
+      },
+      {
+        "i": 23,
+        "phase": "timed",
+        "wall_ms": 42.8843,
+        "upstream_timing": {
+          "encoder_ms": 8.030342999973072,
+          "vlm_prefill_ms": 14.512545999878057,
+          "decoder_ms": 19.239685999991707,
+          "total_ms": 41.782574999842836
+        }
+      },
+      {
+        "i": 24,
+        "phase": "timed",
+        "wall_ms": 43.9734,
+        "upstream_timing": {
+          "encoder_ms": 8.72460499999761,
+          "vlm_prefill_ms": 14.525867999964248,
+          "decoder_ms": 19.44145600009506,
+          "total_ms": 42.691929000056916
+        }
+      },
+      {
+        "i": 25,
+        "phase": "timed",
+        "wall_ms": 41.3161,
+        "upstream_timing": {
+          "encoder_ms": 7.608096000012665,
+          "vlm_prefill_ms": 14.306315999874641,
+          "decoder_ms": 18.658076000065194,
+          "total_ms": 40.5724879999525
+        }
+      },
+      {
+        "i": 26,
+        "phase": "timed",
+        "wall_ms": 42.4419,
+        "upstream_timing": {
+          "encoder_ms": 7.95034099996883,
+          "vlm_prefill_ms": 14.518154999905164,
+          "decoder_ms": 19.183223000027283,
+          "total_ms": 41.65171899990128
+        }
+      },
+      {
+        "i": 27,
+        "phase": "timed",
+        "wall_ms": 41.512,
+        "upstream_timing": {
+          "encoder_ms": 7.695377999880293,
+          "vlm_prefill_ms": 14.321899999913512,
+          "decoder_ms": 18.76114099991355,
+          "total_ms": 40.778418999707355
+        }
+      },
+      {
+        "i": 28,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 83.8807,
+        "cuda_kernels": 4634,
+        "cuda_kernel_ms": 37.0416,
+        "runtime_api_counts": {
+          "cudaDeviceSynchronize": 8,
+          "cudaLaunchKernel": 9,
+          "cudaMemcpyAsync": 117,
+          "cudaGraphLaunch": 3
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 0/0": 1,
+          "CompiledFunction": 1,
+          "cudaGraphLaunch": 3,
+          "Torch-Compiled Region: 1/0": 1,
+          "Torch-Compiled Region: 2/0": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        73.37%      34.932ms        73.37%      34.932ms       4.366ms       0.000us         0.00%       0.000us       0.000us             8  \n                                        cudaGraphLaunch        13.31%       6.337ms        13.31%       6.337ms       2.112ms       0.000us         0.00%       0.000us       0.000us             3  \n                               TorchDynamo Cache Lookup         3.23%       1.537ms         3.23%       1.537ms     512.342us       0.000us         0.00%       0.000us       0.000us             3  \n                                       CompiledFunction         2.54%       1.212ms         6.08%       2.893ms       2.893ms       6.012ms        16.23%       6.019ms       6.019ms             1  \n                                        cudaMemcpyAsync         1.31%     622.635us         1.31%     622.635us       5.322us       0.000us         0.00%       0.000us       0.000us           117  \n                             Torch-Compiled Region: 2/0         1.15%     548.744us        10.64%       5.063ms       5.063ms      17.152ms        46.30%      17.196ms      17.196ms             1  \n                             Torch-Compiled Region: 0/0         1.04%     493.780us         7.11%       3.387ms       3.387ms       0.000us         0.00%       6.019ms       6.019ms             1  \n                                       cudaLaunchKernel         0.97%     460.171us         0.97%     460.171us      51.130us       0.000us         0.00%       0.000us       0.000us             9  \n                                           Unrecognized         0.77%     367.886us         0.77%     367.886us     367.886us       0.000us         0.00%       0.000us       0.000us             1  \n                                            aten::copy_         0.56%     268.835us         2.77%       1.317ms      10.881us     162.578us         0.44%     162.578us       1.344us           121  \n                                    aten::empty_strided         0.46%     218.062us         0.46%     218.062us       2.869us       0.000us         0.00%       0.000us       0.000us            76  \n                             Torch-Compiled Region: 1/0         0.40%     188.978us         1.61%     767.285us     767.285us      13.688ms        36.95%      13.695ms      13.695ms             1  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 47.608ms\nSelf CUDA time total: 37.042ms\n",
+        "upstream_timing": {
+          "encoder_ms": 9.59397299993725,
+          "vlm_prefill_ms": 14.50212399981865,
+          "decoder_ms": 22.924843999817313,
+          "total_ms": 47.02094099957321
+        }
+      },
+      {
+        "i": 29,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 75.0945,
+        "cuda_kernels": 4634,
+        "cuda_kernel_ms": 36.8588,
+        "runtime_api_counts": {
+          "cudaDeviceSynchronize": 8,
+          "cudaLaunchKernel": 9,
+          "cudaMemcpyAsync": 117,
+          "cudaGraphLaunch": 3
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 0/0": 1,
+          "CompiledFunction": 1,
+          "cudaGraphLaunch": 3,
+          "Torch-Compiled Region: 1/0": 1,
+          "Torch-Compiled Region: 2/0": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        78.17%      35.012ms        78.17%      35.012ms       4.376ms       0.000us         0.00%       0.000us       0.000us             8  \n                                        cudaGraphLaunch         9.17%       4.108ms         9.17%       4.108ms       1.369ms       0.000us         0.00%       0.000us       0.000us             3  \n                               TorchDynamo Cache Lookup         2.76%       1.235ms         2.76%       1.235ms     411.828us       0.000us         0.00%       0.000us       0.000us             3  \n                                       CompiledFunction         2.67%       1.194ms         5.23%       2.340ms       2.340ms       6.007ms        16.30%       6.014ms       6.014ms             1  \n                                        cudaMemcpyAsync         1.14%     508.859us         1.14%     508.859us       4.349us       0.000us         0.00%       0.000us       0.000us           117  \n                             Torch-Compiled Region: 2/0         1.10%     490.645us         7.72%       3.458ms       3.458ms      16.975ms        46.05%      17.018ms      17.018ms             1  \n                             Torch-Compiled Region: 0/0         1.05%     470.662us         6.28%       2.811ms       2.811ms       0.000us         0.00%       6.014ms       6.014ms             1  \n                                       cudaLaunchKernel         0.86%     384.390us         0.86%     384.390us      42.710us       0.000us         0.00%       0.000us       0.000us             9  \n                                           Unrecognized         0.77%     344.843us         0.77%     344.843us     344.843us       0.000us         0.00%       0.000us       0.000us             1  \n                                            aten::copy_         0.59%     262.894us         2.51%       1.126ms       9.307us     163.584us         0.44%     163.584us       1.352us           121  \n                                    aten::empty_strided         0.48%     213.537us         0.48%     213.537us       2.810us       0.000us         0.00%       0.000us       0.000us            76  \n                             Torch-Compiled Region: 1/0         0.37%     167.188us         1.19%     533.174us     533.174us      13.686ms        37.13%      13.694ms      13.694ms             1  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 44.788ms\nSelf CUDA time total: 36.859ms\n",
+        "upstream_timing": {
+          "encoder_ms": 8.826024999962101,
+          "vlm_prefill_ms": 14.383315000031871,
+          "decoder_ms": 21.017348999976093,
+          "total_ms": 44.226688999970065
+        }
+      },
+      {
+        "i": 30,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 83.3318,
+        "cuda_kernels": 4634,
+        "cuda_kernel_ms": 36.8616,
+        "runtime_api_counts": {
+          "cudaDeviceSynchronize": 8,
+          "cudaLaunchKernel": 9,
+          "cudaMemcpyAsync": 117,
+          "cudaGraphLaunch": 3
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 0/0": 1,
+          "CompiledFunction": 1,
+          "cudaGraphLaunch": 3,
+          "Torch-Compiled Region: 1/0": 1,
+          "Torch-Compiled Region: 2/0": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        71.81%      34.423ms        71.81%      34.423ms       4.303ms       0.000us         0.00%       0.000us       0.000us             8  \n                                        cudaGraphLaunch        13.15%       6.305ms        13.15%       6.305ms       2.102ms       0.000us         0.00%       0.000us       0.000us             3  \n                               TorchDynamo Cache Lookup         3.58%       1.718ms         3.58%       1.718ms     572.690us       0.000us         0.00%       0.000us       0.000us             3  \n                                       CompiledFunction         3.29%       1.577ms         6.97%       3.342ms       3.342ms       6.016ms        16.32%       6.023ms       6.023ms             1  \n                                        cudaMemcpyAsync         1.35%     645.863us         1.35%     645.863us       5.520us       0.000us         0.00%       0.000us       0.000us           117  \n                             Torch-Compiled Region: 0/0         1.30%     624.440us         8.27%       3.966ms       3.966ms       0.000us         0.00%       6.023ms       6.023ms             1  \n                             Torch-Compiled Region: 2/0         1.22%     586.143us        10.54%       5.050ms       5.050ms      16.976ms        46.05%      17.019ms      17.019ms             1  \n                                       cudaLaunchKernel         0.99%     472.691us         0.99%     472.691us      52.521us       0.000us         0.00%       0.000us       0.000us             9  \n                                           Unrecognized         0.81%     386.594us         0.81%     386.594us     386.594us       0.000us         0.00%       0.000us       0.000us             1  \n                                            aten::copy_         0.57%     274.540us         2.83%       1.356ms      11.204us     162.908us         0.44%     162.908us       1.346us           121  \n                                    aten::empty_strided         0.47%     225.592us         0.47%     225.592us       2.968us       0.000us         0.00%       0.000us       0.000us            76  \n                             Torch-Compiled Region: 1/0         0.46%     220.127us         1.59%     760.482us     760.482us      13.680ms        37.11%      13.688ms      13.688ms             1  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 47.934ms\nSelf CUDA time total: 36.862ms\n",
+        "upstream_timing": {
+          "encoder_ms": 10.069208999993862,
+          "vlm_prefill_ms": 14.555829999835623,
+          "decoder_ms": 22.758587999987867,
+          "total_ms": 47.38362699981735
+        }
+      },
+      {
+        "i": 31,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 73.613,
+        "cuda_kernels": 4634,
+        "cuda_kernel_ms": 36.9806,
+        "runtime_api_counts": {
+          "cudaDeviceSynchronize": 8,
+          "cudaLaunchKernel": 9,
+          "cudaMemcpyAsync": 117,
+          "cudaGraphLaunch": 3
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 0/0": 1,
+          "CompiledFunction": 1,
+          "cudaGraphLaunch": 3,
+          "Torch-Compiled Region: 1/0": 1,
+          "Torch-Compiled Region: 2/0": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        78.12%      35.088ms        78.12%      35.088ms       4.386ms       0.000us         0.00%       0.000us       0.000us             8  \n                                        cudaGraphLaunch         9.08%       4.080ms         9.08%       4.080ms       1.360ms       0.000us         0.00%       0.000us       0.000us             3  \n                               TorchDynamo Cache Lookup         2.86%       1.287ms         2.86%       1.287ms     428.900us       0.000us         0.00%       0.000us       0.000us             3  \n                                       CompiledFunction         2.76%       1.239ms         5.31%       2.383ms       2.383ms       6.015ms        16.27%       6.022ms       6.022ms             1  \n                                        cudaMemcpyAsync         1.12%     504.733us         1.12%     504.733us       4.314us       0.000us         0.00%       0.000us       0.000us           117  \n                             Torch-Compiled Region: 0/0         1.12%     501.182us         6.42%       2.884ms       2.884ms       0.000us         0.00%       6.022ms       6.022ms             1  \n                             Torch-Compiled Region: 2/0         1.09%     489.699us         7.64%       3.433ms       3.433ms      16.986ms        45.93%      17.029ms      17.029ms             1  \n                                       cudaLaunchKernel         0.81%     364.770us         0.81%     364.770us      40.530us       0.000us         0.00%       0.000us       0.000us             9  \n                                           Unrecognized         0.65%     290.921us         0.65%     290.921us     290.921us       0.000us         0.00%       0.000us       0.000us             1  \n                                            aten::copy_         0.59%     266.100us         2.46%       1.105ms       9.134us     164.038us         0.44%     164.038us       1.356us           121  \n                                    aten::empty_strided         0.48%     216.259us         0.48%     216.259us       2.846us       0.000us         0.00%       0.000us       0.000us            76  \n                             Torch-Compiled Region: 1/0         0.39%     174.105us         1.20%     540.596us     540.596us      13.789ms        37.29%      13.796ms      13.796ms             1  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 44.915ms\nSelf CUDA time total: 36.981ms\n",
+        "upstream_timing": {
+          "encoder_ms": 8.912657000109903,
+          "vlm_prefill_ms": 14.498481999908108,
+          "decoder_ms": 21.010903000160397,
+          "total_ms": 44.42204200017841
+        }
+      },
+      {
+        "i": 32,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 75.2156,
+        "cuda_kernels": 4634,
+        "cuda_kernel_ms": 36.964,
+        "runtime_api_counts": {
+          "cudaDeviceSynchronize": 8,
+          "cudaLaunchKernel": 9,
+          "cudaMemcpyAsync": 117,
+          "cudaGraphLaunch": 3
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 0/0": 1,
+          "CompiledFunction": 1,
+          "cudaGraphLaunch": 3,
+          "Torch-Compiled Region: 1/0": 1,
+          "Torch-Compiled Region: 2/0": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        79.77%      35.354ms        79.77%      35.354ms       4.419ms       0.000us         0.00%       0.000us       0.000us             8  \n                                        cudaGraphLaunch         8.86%       3.927ms         8.86%       3.927ms       1.309ms       0.000us         0.00%       0.000us       0.000us             3  \n                               TorchDynamo Cache Lookup         2.43%       1.079ms         2.43%       1.079ms     359.615us       0.000us         0.00%       0.000us       0.000us             3  \n                                       CompiledFunction         2.22%     985.552us         4.69%       2.077ms       2.077ms       6.009ms        16.26%       6.016ms       6.016ms             1  \n                                        cudaMemcpyAsync         1.10%     486.286us         1.10%     486.286us       4.156us       0.000us         0.00%       0.000us       0.000us           117  \n                             Torch-Compiled Region: 2/0         1.00%     441.666us         7.41%       3.283ms       3.283ms      17.083ms        46.22%      17.127ms      17.127ms             1  \n                             Torch-Compiled Region: 0/0         0.89%     392.964us         5.57%       2.470ms       2.470ms       0.000us         0.00%       6.016ms       6.016ms             1  \n                                       cudaLaunchKernel         0.82%     362.739us         0.82%     362.739us      40.304us       0.000us         0.00%       0.000us       0.000us             9  \n                                           Unrecognized         0.62%     274.428us         0.62%     274.428us     274.428us       0.000us         0.00%       0.000us       0.000us             1  \n                                            aten::copy_         0.58%     256.850us         2.43%       1.076ms       8.895us     164.164us         0.44%     164.164us       1.357us           121  \n                                    aten::empty_strided         0.47%     206.674us         0.47%     206.674us       2.719us       0.000us         0.00%       0.000us       0.000us            76  \n                             Torch-Compiled Region: 1/0         0.37%     163.037us         1.17%     516.717us     516.717us      13.680ms        37.01%      13.688ms      13.688ms             1  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 44.317ms\nSelf CUDA time total: 36.964ms\n",
+        "upstream_timing": {
+          "encoder_ms": 8.566993999920669,
+          "vlm_prefill_ms": 14.350089999879856,
+          "decoder_ms": 20.896614999855956,
+          "total_ms": 43.81369899965648
+        }
+      },
+      {
+        "i": 33,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 73.309,
+        "cuda_kernels": 4634,
+        "cuda_kernel_ms": 36.8701,
+        "runtime_api_counts": {
+          "cudaDeviceSynchronize": 8,
+          "cudaLaunchKernel": 9,
+          "cudaMemcpyAsync": 117,
+          "cudaGraphLaunch": 3
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 0/0": 1,
+          "CompiledFunction": 1,
+          "cudaGraphLaunch": 3,
+          "Torch-Compiled Region: 1/0": 1,
+          "Torch-Compiled Region: 2/0": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        78.06%      34.940ms        78.06%      34.940ms       4.367ms       0.000us         0.00%       0.000us       0.000us             8  \n                                        cudaGraphLaunch         8.87%       3.972ms         8.87%       3.972ms       1.324ms       0.000us         0.00%       0.000us       0.000us             3  \n                                       CompiledFunction         2.83%       1.267ms         5.39%       2.414ms       2.414ms       6.031ms        16.36%       6.038ms       6.038ms             1  \n                               TorchDynamo Cache Lookup         2.63%       1.179ms         2.63%       1.179ms     392.888us       0.000us         0.00%       0.000us       0.000us             3  \n                             Torch-Compiled Region: 2/0         1.37%     615.186us         7.83%       3.506ms       3.506ms      16.990ms        46.08%      17.034ms      17.034ms             1  \n                                        cudaMemcpyAsync         1.17%     522.252us         1.17%     522.252us       4.464us       0.000us         0.00%       0.000us       0.000us           117  \n                             Torch-Compiled Region: 0/0         1.13%     503.950us         6.52%       2.918ms       2.918ms       0.000us         0.00%       6.038ms       6.038ms             1  \n                                       cudaLaunchKernel         0.82%     368.988us         0.82%     368.988us      40.999us       0.000us         0.00%       0.000us       0.000us             9  \n                                           Unrecognized         0.64%     285.085us         0.64%     285.085us     285.085us       0.000us         0.00%       0.000us       0.000us             1  \n                                            aten::copy_         0.62%     279.139us         2.55%       1.141ms       9.429us     163.904us         0.44%     163.904us       1.355us           121  \n                                    aten::empty_strided         0.50%     223.158us         0.50%     223.158us       2.936us       0.000us         0.00%       0.000us       0.000us            76  \n                             Torch-Compiled Region: 1/0         0.39%     174.573us         1.18%     526.454us     526.454us      13.658ms        37.04%      13.666ms      13.666ms             1  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 44.757ms\nSelf CUDA time total: 36.870ms\n",
+        "upstream_timing": {
+          "encoder_ms": 8.91414700004134,
+          "vlm_prefill_ms": 14.34870499997487,
+          "decoder_ms": 21.03044199998294,
+          "total_ms": 44.29329399999915
+        }
+      },
+      {
+        "i": 34,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 82.2178,
+        "cuda_kernels": 4634,
+        "cuda_kernel_ms": 36.9116,
+        "runtime_api_counts": {
+          "cudaDeviceSynchronize": 8,
+          "cudaLaunchKernel": 9,
+          "cudaMemcpyAsync": 117,
+          "cudaGraphLaunch": 3
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 0/0": 1,
+          "CompiledFunction": 1,
+          "cudaGraphLaunch": 3,
+          "Torch-Compiled Region: 1/0": 1,
+          "Torch-Compiled Region: 2/0": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        72.90%      34.668ms        72.90%      34.668ms       4.333ms       0.000us         0.00%       0.000us       0.000us             8  \n                                        cudaGraphLaunch        13.21%       6.283ms        13.21%       6.283ms       2.094ms       0.000us         0.00%       0.000us       0.000us             3  \n                               TorchDynamo Cache Lookup         3.23%       1.537ms         3.23%       1.537ms     512.339us       0.000us         0.00%       0.000us       0.000us             3  \n                                       CompiledFunction         2.89%       1.372ms         6.48%       3.080ms       3.080ms       6.012ms        16.29%       6.018ms       6.018ms             1  \n                                        cudaMemcpyAsync         1.30%     620.240us         1.30%     620.240us       5.301us       0.000us         0.00%       0.000us       0.000us           117  \n                             Torch-Compiled Region: 2/0         1.17%     557.394us        10.58%       5.033ms       5.033ms      16.978ms        46.00%      17.022ms      17.022ms             1  \n                             Torch-Compiled Region: 0/0         1.14%     542.877us         7.62%       3.622ms       3.622ms       0.000us         0.00%       6.018ms       6.018ms             1  \n                                       cudaLaunchKernel         0.98%     467.101us         0.98%     467.101us      51.900us       0.000us         0.00%       0.000us       0.000us             9  \n                                           Unrecognized         0.81%     385.479us         0.81%     385.479us     385.479us       0.000us         0.00%       0.000us       0.000us             1  \n                                            aten::copy_         0.58%     273.581us         2.79%       1.328ms      10.972us     163.616us         0.44%     163.616us       1.352us           121  \n                                    aten::empty_strided         0.47%     223.641us         0.47%     223.641us       2.943us       0.000us         0.00%       0.000us       0.000us            76  \n                             Torch-Compiled Region: 1/0         0.42%     200.342us         1.53%     728.248us     728.248us      13.732ms        37.20%      13.739ms      13.739ms             1  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 47.558ms\nSelf CUDA time total: 36.912ms\n",
+        "upstream_timing": {
+          "encoder_ms": 9.699876000013319,
+          "vlm_prefill_ms": 14.554737000025852,
+          "decoder_ms": 22.70318999990195,
+          "total_ms": 46.95780299994112
+        }
+      },
+      {
+        "i": 35,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 72.9187,
+        "cuda_kernels": 4634,
+        "cuda_kernel_ms": 36.8862,
+        "runtime_api_counts": {
+          "cudaDeviceSynchronize": 8,
+          "cudaLaunchKernel": 9,
+          "cudaMemcpyAsync": 117,
+          "cudaGraphLaunch": 3
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 0/0": 1,
+          "CompiledFunction": 1,
+          "cudaGraphLaunch": 3,
+          "Torch-Compiled Region: 1/0": 1,
+          "Torch-Compiled Region: 2/0": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        80.03%      35.348ms        80.03%      35.348ms       4.419ms       0.000us         0.00%       0.000us       0.000us             8  \n                                        cudaGraphLaunch         8.97%       3.962ms         8.97%       3.962ms       1.321ms       0.000us         0.00%       0.000us       0.000us             3  \n                               TorchDynamo Cache Lookup         2.35%       1.036ms         2.35%       1.036ms     345.404us       0.000us         0.00%       0.000us       0.000us             3  \n                                       CompiledFunction         2.01%     888.364us         4.43%       1.955ms       1.955ms       6.014ms        16.30%       6.020ms       6.020ms             1  \n                                        cudaMemcpyAsync         1.09%     481.118us         1.09%     481.118us       4.112us       0.000us         0.00%       0.000us       0.000us           117  \n                             Torch-Compiled Region: 2/0         0.95%     420.911us         7.48%       3.306ms       3.306ms      16.979ms        46.03%      17.023ms      17.023ms             1  \n                             Torch-Compiled Region: 0/0         0.85%     375.908us         5.28%       2.331ms       2.331ms       0.000us         0.00%       6.020ms       6.020ms             1  \n                                       cudaLaunchKernel         0.81%     357.318us         0.81%     357.318us      39.702us       0.000us         0.00%       0.000us       0.000us             9  \n                                           Unrecognized         0.70%     308.128us         0.70%     308.128us     308.128us       0.000us         0.00%       0.000us       0.000us             1  \n                                            aten::copy_         0.58%     256.821us         2.42%       1.067ms       8.818us     163.460us         0.44%     163.460us       1.351us           121  \n                                    aten::empty_strided         0.47%     209.544us         0.47%     209.544us       2.757us       0.000us         0.00%       0.000us       0.000us            76  \n                             Torch-Compiled Region: 1/0         0.34%     149.418us         1.16%     512.097us     512.097us      13.704ms        37.15%      13.711ms      13.711ms             1  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 44.168ms\nSelf CUDA time total: 36.886ms\n",
+        "upstream_timing": {
+          "encoder_ms": 8.412375999796495,
+          "vlm_prefill_ms": 14.360101999955077,
+          "decoder_ms": 20.85088299986637,
+          "total_ms": 43.623360999617944
+        }
+      },
+      {
+        "i": 36,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 83.335,
+        "cuda_kernels": 4634,
+        "cuda_kernel_ms": 36.9211,
+        "runtime_api_counts": {
+          "cudaDeviceSynchronize": 8,
+          "cudaLaunchKernel": 9,
+          "cudaMemcpyAsync": 117,
+          "cudaGraphLaunch": 3
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 0/0": 1,
+          "CompiledFunction": 1,
+          "cudaGraphLaunch": 3,
+          "Torch-Compiled Region: 1/0": 1,
+          "Torch-Compiled Region: 2/0": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        71.68%      34.443ms        71.68%      34.443ms       4.305ms       0.000us         0.00%       0.000us       0.000us             8  \n                                        cudaGraphLaunch        13.10%       6.297ms        13.10%       6.297ms       2.099ms       0.000us         0.00%       0.000us       0.000us             3  \n                               TorchDynamo Cache Lookup         3.65%       1.755ms         3.65%       1.755ms     585.134us       0.000us         0.00%       0.000us       0.000us             3  \n                                       CompiledFunction         3.34%       1.605ms         7.03%       3.378ms       3.378ms       6.029ms        16.33%       6.036ms       6.036ms             1  \n                                        cudaMemcpyAsync         1.34%     645.189us         1.34%     645.189us       5.514us       0.000us         0.00%       0.000us       0.000us           117  \n                             Torch-Compiled Region: 2/0         1.30%     625.611us        10.58%       5.083ms       5.083ms      16.988ms        46.01%      17.032ms      17.032ms             1  \n                             Torch-Compiled Region: 0/0         1.28%     616.016us         8.31%       3.994ms       3.994ms       0.000us         0.00%       6.036ms       6.036ms             1  \n                                       cudaLaunchKernel         1.01%     483.563us         1.01%     483.563us      53.729us       0.000us         0.00%       0.000us       0.000us             9  \n                                           Unrecognized         0.81%     391.120us         0.81%     391.120us     391.120us       0.000us         0.00%       0.000us       0.000us             1  \n                                            aten::copy_         0.61%     290.741us         2.88%       1.382ms      11.425us     164.485us         0.45%     164.485us       1.359us           121  \n                                    aten::empty_strided         0.48%     228.851us         0.48%     228.851us       3.011us       0.000us         0.00%       0.000us       0.000us            76  \n                             Torch-Compiled Region: 1/0         0.44%     209.920us         1.58%     758.759us     758.759us      13.712ms        37.14%      13.720ms      13.720ms             1  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 48.052ms\nSelf CUDA time total: 36.921ms\n",
+        "upstream_timing": {
+          "encoder_ms": 10.086003000196797,
+          "vlm_prefill_ms": 14.602929999909975,
+          "decoder_ms": 22.797100000161663,
+          "total_ms": 47.486033000268435
+        }
+      },
+      {
+        "i": 37,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 73.5993,
+        "cuda_kernels": 4634,
+        "cuda_kernel_ms": 36.9125,
+        "runtime_api_counts": {
+          "cudaDeviceSynchronize": 8,
+          "cudaLaunchKernel": 9,
+          "cudaMemcpyAsync": 117,
+          "cudaGraphLaunch": 3
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 0/0": 1,
+          "CompiledFunction": 1,
+          "cudaGraphLaunch": 3,
+          "Torch-Compiled Region: 1/0": 1,
+          "Torch-Compiled Region: 2/0": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        78.18%      34.969ms        78.18%      34.969ms       4.371ms       0.000us         0.00%       0.000us       0.000us             8  \n                                        cudaGraphLaunch         9.03%       4.039ms         9.03%       4.039ms       1.346ms       0.000us         0.00%       0.000us       0.000us             3  \n                                       CompiledFunction         2.87%       1.284ms         5.41%       2.418ms       2.418ms       6.011ms        16.28%       6.017ms       6.017ms             1  \n                               TorchDynamo Cache Lookup         2.79%       1.247ms         2.79%       1.247ms     415.577us       0.000us         0.00%       0.000us       0.000us             3  \n                             Torch-Compiled Region: 0/0         1.14%     509.540us         6.55%       2.928ms       2.928ms       0.000us         0.00%       6.017ms       6.017ms             1  \n                                        cudaMemcpyAsync         1.11%     497.013us         1.11%     497.013us       4.248us       0.000us         0.00%       0.000us       0.000us           117  \n                             Torch-Compiled Region: 2/0         1.08%     483.899us         7.60%       3.400ms       3.400ms      16.973ms        45.98%      17.016ms      17.016ms             1  \n                                       cudaLaunchKernel         0.83%     371.931us         0.83%     371.931us      41.326us       0.000us         0.00%       0.000us       0.000us             9  \n                                           Unrecognized         0.63%     282.585us         0.63%     282.585us     282.585us       0.000us         0.00%       0.000us       0.000us             1  \n                                            aten::copy_         0.59%     265.858us         2.47%       1.105ms       9.134us     162.275us         0.44%     162.275us       1.341us           121  \n                                    aten::empty_strided         0.47%     211.436us         0.47%     211.436us       2.782us       0.000us         0.00%       0.000us       0.000us            76  \n                             Torch-Compiled Region: 1/0         0.37%     166.520us         1.19%     530.279us     530.279us      13.740ms        37.22%      13.747ms      13.747ms             1  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 44.726ms\nSelf CUDA time total: 36.912ms\n",
+        "upstream_timing": {
+          "encoder_ms": 8.879134000153499,
+          "vlm_prefill_ms": 14.440436000086265,
+          "decoder_ms": 20.944821999819396,
+          "total_ms": 44.26439200005916
+        }
+      },
+      {
+        "i": 38,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 83.2085,
+        "cuda_kernels": 4634,
+        "cuda_kernel_ms": 36.925,
+        "runtime_api_counts": {
+          "cudaDeviceSynchronize": 8,
+          "cudaLaunchKernel": 9,
+          "cudaMemcpyAsync": 117,
+          "cudaGraphLaunch": 3
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 0/0": 1,
+          "CompiledFunction": 1,
+          "cudaGraphLaunch": 3,
+          "Torch-Compiled Region: 1/0": 1,
+          "Torch-Compiled Region: 2/0": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        71.89%      34.499ms        71.89%      34.499ms       4.312ms       0.000us         0.00%       0.000us       0.000us             8  \n                                        cudaGraphLaunch        13.19%       6.330ms        13.19%       6.330ms       2.110ms       0.000us         0.00%       0.000us       0.000us             3  \n                               TorchDynamo Cache Lookup         3.58%       1.716ms         3.58%       1.716ms     572.128us       0.000us         0.00%       0.000us       0.000us             3  \n                                       CompiledFunction         3.29%       1.578ms         6.96%       3.338ms       3.338ms       6.025ms        16.32%       6.031ms       6.031ms             1  \n                                        cudaMemcpyAsync         1.34%     641.441us         1.34%     641.441us       5.482us       0.000us         0.00%       0.000us       0.000us           117  \n                             Torch-Compiled Region: 0/0         1.28%     615.509us         8.24%       3.954ms       3.954ms       0.000us         0.00%       6.031ms       6.031ms             1  \n                             Torch-Compiled Region: 2/0         1.17%     560.433us        10.52%       5.046ms       5.046ms      16.978ms        45.98%      17.021ms      17.021ms             1  \n                                       cudaLaunchKernel         1.01%     482.674us         1.01%     482.674us      53.630us       0.000us         0.00%       0.000us       0.000us             9  \n                                           Unrecognized         0.81%     390.842us         0.81%     390.842us     390.842us       0.000us         0.00%       0.000us       0.000us             1  \n                                            aten::copy_         0.58%     276.815us         2.84%       1.364ms      11.276us     162.527us         0.44%     162.527us       1.343us           121  \n                                    aten::empty_strided         0.47%     227.427us         0.47%     227.427us       2.992us       0.000us         0.00%       0.000us       0.000us            76  \n                             Torch-Compiled Region: 1/0         0.43%     207.409us         1.55%     746.176us     746.176us      13.733ms        37.19%      13.741ms      13.741ms             1  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 47.986ms\nSelf CUDA time total: 36.925ms\n",
+        "upstream_timing": {
+          "encoder_ms": 10.060751999844797,
+          "vlm_prefill_ms": 14.59080399990853,
+          "decoder_ms": 22.754382999892186,
+          "total_ms": 47.405938999645514
+        }
+      },
+      {
+        "i": 39,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 73.6398,
+        "cuda_kernels": 4634,
+        "cuda_kernel_ms": 36.8896,
+        "runtime_api_counts": {
+          "cudaDeviceSynchronize": 8,
+          "cudaLaunchKernel": 9,
+          "cudaMemcpyAsync": 117,
+          "cudaGraphLaunch": 3
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 0/0": 1,
+          "CompiledFunction": 1,
+          "cudaGraphLaunch": 3,
+          "Torch-Compiled Region: 1/0": 1,
+          "Torch-Compiled Region: 2/0": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        78.26%      34.986ms        78.26%      34.986ms       4.373ms       0.000us         0.00%       0.000us       0.000us             8  \n                                        cudaGraphLaunch         9.01%       4.029ms         9.01%       4.029ms       1.343ms       0.000us         0.00%       0.000us       0.000us             3  \n                                       CompiledFunction         2.82%       1.259ms         5.40%       2.413ms       2.413ms       6.015ms        16.31%       6.022ms       6.022ms             1  \n                               TorchDynamo Cache Lookup         2.77%       1.236ms         2.77%       1.236ms     412.139us       0.000us         0.00%       0.000us       0.000us             3  \n                             Torch-Compiled Region: 0/0         1.12%     499.893us         6.52%       2.913ms       2.913ms       0.000us         0.00%       6.022ms       6.022ms             1  \n                                        cudaMemcpyAsync         1.11%     496.502us         1.11%     496.502us       4.244us       0.000us         0.00%       0.000us       0.000us           117  \n                             Torch-Compiled Region: 2/0         1.05%     470.810us         7.55%       3.374ms       3.374ms      16.988ms        46.05%      17.031ms      17.031ms             1  \n                                       cudaLaunchKernel         0.80%     357.147us         0.80%     357.147us      39.683us       0.000us         0.00%       0.000us       0.000us             9  \n                                           Unrecognized         0.65%     292.453us         0.65%     292.453us     292.453us       0.000us         0.00%       0.000us       0.000us             1  \n                                            aten::copy_         0.59%     263.138us         2.43%       1.088ms       8.991us     163.841us         0.44%     163.841us       1.354us           121  \n                                    aten::empty_strided         0.51%     229.252us         0.51%     229.252us       3.016us       0.000us         0.00%       0.000us       0.000us            76  \n                             Torch-Compiled Region: 1/0         0.40%     179.176us         1.17%     524.921us     524.921us      13.696ms        37.13%      13.704ms      13.704ms             1  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 44.703ms\nSelf CUDA time total: 36.890ms\n",
+        "upstream_timing": {
+          "encoder_ms": 8.875906999946892,
+          "vlm_prefill_ms": 14.413376999982574,
+          "decoder_ms": 20.92787100013993,
+          "total_ms": 44.2171550000694
+        }
+      },
+      {
+        "i": 40,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 82.4082,
+        "cuda_kernels": 4634,
+        "cuda_kernel_ms": 36.8924,
+        "runtime_api_counts": {
+          "cudaDeviceSynchronize": 8,
+          "cudaLaunchKernel": 9,
+          "cudaMemcpyAsync": 117,
+          "cudaGraphLaunch": 3
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 0/0": 1,
+          "CompiledFunction": 1,
+          "cudaGraphLaunch": 3,
+          "Torch-Compiled Region: 1/0": 1,
+          "Torch-Compiled Region: 2/0": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        72.98%      34.638ms        72.98%      34.638ms       4.330ms       0.000us         0.00%       0.000us       0.000us             8  \n                                        cudaGraphLaunch        13.19%       6.259ms        13.19%       6.259ms       2.086ms       0.000us         0.00%       0.000us       0.000us             3  \n                               TorchDynamo Cache Lookup         3.27%       1.553ms         3.27%       1.553ms     517.577us       0.000us         0.00%       0.000us       0.000us             3  \n                                       CompiledFunction         2.92%       1.388ms         6.54%       3.104ms       3.104ms       6.005ms        16.28%       6.011ms       6.011ms             1  \n                                        cudaMemcpyAsync         1.30%     616.246us         1.30%     616.246us       5.267us       0.000us         0.00%       0.000us       0.000us           117  \n                             Torch-Compiled Region: 0/0         1.08%     512.638us         7.62%       3.617ms       3.617ms       0.000us         0.00%       6.011ms       6.011ms             1  \n                             Torch-Compiled Region: 2/0         1.06%     501.486us        10.43%       4.953ms       4.953ms      16.989ms        46.05%      17.033ms      17.033ms             1  \n                                       cudaLaunchKernel         1.01%     481.230us         1.01%     481.230us      53.470us       0.000us         0.00%       0.000us       0.000us             9  \n                                           Unrecognized         0.80%     381.382us         0.80%     381.382us     381.382us       0.000us         0.00%       0.000us       0.000us             1  \n                                            aten::copy_         0.58%     274.170us         2.79%       1.325ms      10.948us     163.966us         0.44%     163.966us       1.355us           121  \n                                    aten::empty_strided         0.48%     226.412us         0.48%     226.412us       2.979us       0.000us         0.00%       0.000us       0.000us            76  \n                             Torch-Compiled Region: 1/0         0.42%     200.209us         1.55%     735.680us     735.680us      13.707ms        37.15%      13.715ms      13.715ms             1  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 47.465ms\nSelf CUDA time total: 36.892ms\n",
+        "upstream_timing": {
+          "encoder_ms": 9.66185599986602,
+          "vlm_prefill_ms": 14.571474000149465,
+          "decoder_ms": 22.64760599996407,
+          "total_ms": 46.880935999979556
+        }
+      },
+      {
+        "i": 41,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 82.6523,
+        "cuda_kernels": 4634,
+        "cuda_kernel_ms": 36.855,
+        "runtime_api_counts": {
+          "cudaDeviceSynchronize": 8,
+          "cudaLaunchKernel": 9,
+          "cudaMemcpyAsync": 117,
+          "cudaGraphLaunch": 3
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 0/0": 1,
+          "CompiledFunction": 1,
+          "cudaGraphLaunch": 3,
+          "Torch-Compiled Region: 1/0": 1,
+          "Torch-Compiled Region: 2/0": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        74.58%      34.997ms        74.58%      34.997ms       4.375ms       0.000us         0.00%       0.000us       0.000us             8  \n                                        cudaGraphLaunch        13.19%       6.189ms        13.19%       6.189ms       2.063ms       0.000us         0.00%       0.000us       0.000us             3  \n                               TorchDynamo Cache Lookup         2.78%       1.305ms         2.78%       1.305ms     435.084us       0.000us         0.00%       0.000us       0.000us             3  \n                                       CompiledFunction         2.16%       1.012ms         5.59%       2.625ms       2.625ms       6.012ms        16.31%       6.019ms       6.019ms             1  \n                                        cudaMemcpyAsync         1.30%     608.494us         1.30%     608.494us       5.201us       0.000us         0.00%       0.000us       0.000us           117  \n                             Torch-Compiled Region: 2/0         1.07%     500.017us        10.56%       4.956ms       4.956ms      16.985ms        46.09%      17.029ms      17.029ms             1  \n                                       cudaLaunchKernel         1.00%     469.034us         1.00%     469.034us      52.115us       0.000us         0.00%       0.000us       0.000us             9  \n                             Torch-Compiled Region: 0/0         0.85%     400.565us         6.45%       3.026ms       3.026ms       0.000us         0.00%       6.019ms       6.019ms             1  \n                                           Unrecognized         0.80%     376.500us         0.80%     376.500us     376.500us       0.000us         0.00%       0.000us       0.000us             1  \n                                            aten::copy_         0.57%     269.517us         2.80%       1.314ms      10.856us     163.612us         0.44%     163.612us       1.352us           121  \n                                    aten::empty_strided         0.47%     221.775us         0.47%     221.775us       2.918us       0.000us         0.00%       0.000us       0.000us            76  \n                             Torch-Compiled Region: 1/0         0.39%     180.759us         1.53%     718.061us     718.061us      13.667ms        37.08%      13.675ms      13.675ms             1  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 46.925ms\nSelf CUDA time total: 36.855ms\n",
+        "upstream_timing": {
+          "encoder_ms": 9.183551999967676,
+          "vlm_prefill_ms": 14.461183000094024,
+          "decoder_ms": 22.638237999899502,
+          "total_ms": 46.2829729999612
+        }
+      },
+      {
+        "i": 42,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 82.6552,
+        "cuda_kernels": 4634,
+        "cuda_kernel_ms": 36.8886,
+        "runtime_api_counts": {
+          "cudaDeviceSynchronize": 8,
+          "cudaLaunchKernel": 9,
+          "cudaMemcpyAsync": 117,
+          "cudaGraphLaunch": 3
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 0/0": 1,
+          "CompiledFunction": 1,
+          "cudaGraphLaunch": 3,
+          "Torch-Compiled Region: 1/0": 1,
+          "Torch-Compiled Region: 2/0": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        72.17%      34.493ms        72.17%      34.493ms       4.312ms       0.000us         0.00%       0.000us       0.000us             8  \n                                        cudaGraphLaunch        13.16%       6.288ms        13.16%       6.288ms       2.096ms       0.000us         0.00%       0.000us       0.000us             3  \n                               TorchDynamo Cache Lookup         3.56%       1.699ms         3.56%       1.699ms     566.401us       0.000us         0.00%       0.000us       0.000us             3  \n                                       CompiledFunction         3.25%       1.553ms         6.93%       3.313ms       3.313ms       6.031ms        16.35%       6.037ms       6.037ms             1  \n                                        cudaMemcpyAsync         1.31%     626.690us         1.31%     626.690us       5.356us       0.000us         0.00%       0.000us       0.000us           117  \n                             Torch-Compiled Region: 0/0         1.25%     596.869us         8.18%       3.910ms       3.910ms       0.000us         0.00%       6.037ms       6.037ms             1  \n                             Torch-Compiled Region: 2/0         1.15%     549.249us        10.41%       4.978ms       4.978ms      16.986ms        46.05%      17.029ms      17.029ms             1  \n                                       cudaLaunchKernel         0.97%     465.597us         0.97%     465.597us      51.733us       0.000us         0.00%       0.000us       0.000us             9  \n                                           Unrecognized         0.78%     374.481us         0.78%     374.481us     374.481us       0.000us         0.00%       0.000us       0.000us             1  \n                                            aten::copy_         0.57%     273.668us         2.78%       1.330ms      10.991us     162.624us         0.44%     162.624us       1.344us           121  \n                                    aten::empty_strided         0.46%     218.476us         0.46%     218.476us       2.875us       0.000us         0.00%       0.000us       0.000us            76  \n                             Torch-Compiled Region: 1/0         0.43%     204.242us         1.58%     753.780us     753.780us      13.683ms        37.09%      13.691ms      13.691ms             1  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 47.796ms\nSelf CUDA time total: 36.889ms\n",
+        "upstream_timing": {
+          "encoder_ms": 10.005636999949274,
+          "vlm_prefill_ms": 14.558009999973365,
+          "decoder_ms": 22.672387000056915,
+          "total_ms": 47.236033999979554
+        }
+      },
+      {
+        "i": 43,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 81.8842,
+        "cuda_kernels": 4634,
+        "cuda_kernel_ms": 36.8867,
+        "runtime_api_counts": {
+          "cudaDeviceSynchronize": 8,
+          "cudaLaunchKernel": 9,
+          "cudaMemcpyAsync": 117,
+          "cudaGraphLaunch": 3
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 0/0": 1,
+          "CompiledFunction": 1,
+          "cudaGraphLaunch": 3,
+          "Torch-Compiled Region: 1/0": 1,
+          "Torch-Compiled Region: 2/0": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        74.63%      35.023ms        74.63%      35.023ms       4.378ms       0.000us         0.00%       0.000us       0.000us             8  \n                                        cudaGraphLaunch        13.20%       6.194ms        13.20%       6.194ms       2.065ms       0.000us         0.00%       0.000us       0.000us             3  \n                               TorchDynamo Cache Lookup         2.78%       1.306ms         2.78%       1.306ms     435.410us       0.000us         0.00%       0.000us       0.000us             3  \n                                       CompiledFunction         2.13%     998.564us         5.58%       2.620ms       2.620ms       6.012ms        16.30%       6.018ms       6.018ms             1  \n                                        cudaMemcpyAsync         1.28%     601.079us         1.28%     601.079us       5.137us       0.000us         0.00%       0.000us       0.000us           117  \n                             Torch-Compiled Region: 2/0         1.00%     469.832us        10.47%       4.913ms       4.913ms      16.983ms        46.04%      17.027ms      17.027ms             1  \n                                       cudaLaunchKernel         1.00%     468.015us         1.00%     468.015us      52.002us       0.000us         0.00%       0.000us       0.000us             9  \n                             Torch-Compiled Region: 0/0         0.87%     408.521us         6.45%       3.028ms       3.028ms       0.000us         0.00%       6.018ms       6.018ms             1  \n                                           Unrecognized         0.86%     404.748us         0.86%     404.748us     404.748us       0.000us         0.00%       0.000us       0.000us             1  \n                                            aten::copy_         0.58%     271.869us         2.79%       1.307ms      10.805us     162.854us         0.44%     162.854us       1.346us           121  \n                                    aten::empty_strided         0.47%     218.497us         0.47%     218.497us       2.875us       0.000us         0.00%       0.000us       0.000us            76  \n                             Torch-Compiled Region: 1/0         0.38%     177.550us         1.54%     723.544us     723.544us      13.702ms        37.15%      13.710ms      13.710ms             1  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 46.931ms\nSelf CUDA time total: 36.887ms\n",
+        "upstream_timing": {
+          "encoder_ms": 9.130658999993102,
+          "vlm_prefill_ms": 14.53592200005005,
+          "decoder_ms": 22.592572000121436,
+          "total_ms": 46.25915300016459
+        }
+      },
+      {
+        "i": 44,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 73.314,
+        "cuda_kernels": 4634,
+        "cuda_kernel_ms": 36.8856,
+        "runtime_api_counts": {
+          "cudaDeviceSynchronize": 8,
+          "cudaLaunchKernel": 9,
+          "cudaMemcpyAsync": 117,
+          "cudaGraphLaunch": 3
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 0/0": 1,
+          "CompiledFunction": 1,
+          "cudaGraphLaunch": 3,
+          "Torch-Compiled Region: 1/0": 1,
+          "Torch-Compiled Region: 2/0": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        79.81%      35.311ms        79.81%      35.311ms       4.414ms       0.000us         0.00%       0.000us       0.000us             8  \n                                        cudaGraphLaunch         9.02%       3.992ms         9.02%       3.992ms       1.331ms       0.000us         0.00%       0.000us       0.000us             3  \n                               TorchDynamo Cache Lookup         2.39%       1.056ms         2.39%       1.056ms     351.892us       0.000us         0.00%       0.000us       0.000us             3  \n                                       CompiledFunction         2.09%     926.323us         4.50%       1.992ms       1.992ms       6.013ms        16.30%       6.019ms       6.019ms             1  \n                                        cudaMemcpyAsync         1.10%     486.026us         1.10%     486.026us       4.154us       0.000us         0.00%       0.000us       0.000us           117  \n                             Torch-Compiled Region: 2/0         0.97%     430.451us         7.58%       3.353ms       3.353ms      16.976ms        46.02%      17.019ms      17.019ms             1  \n                             Torch-Compiled Region: 0/0         0.85%     375.128us         5.35%       2.367ms       2.367ms       0.000us         0.00%       6.019ms       6.019ms             1  \n                                       cudaLaunchKernel         0.85%     373.999us         0.85%     373.999us      41.555us       0.000us         0.00%       0.000us       0.000us             9  \n                                           Unrecognized         0.65%     286.046us         0.65%     286.046us     286.046us       0.000us         0.00%       0.000us       0.000us             1  \n                                            aten::copy_         0.58%     257.390us         2.46%       1.087ms       8.986us     163.684us         0.44%     163.684us       1.353us           121  \n                                    aten::empty_strided         0.47%     208.819us         0.47%     208.819us       2.748us       0.000us         0.00%       0.000us       0.000us            76  \n                             Torch-Compiled Region: 1/0         0.37%     161.885us         1.18%     522.572us     522.572us      13.707ms        37.16%      13.715ms      13.715ms             1  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 44.247ms\nSelf CUDA time total: 36.886ms\n",
+        "upstream_timing": {
+          "encoder_ms": 8.4303710000313,
+          "vlm_prefill_ms": 14.409087000103682,
+          "decoder_ms": 20.89321099992958,
+          "total_ms": 43.73266900006456
+        }
+      },
+      {
+        "i": 45,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 73.2483,
+        "cuda_kernels": 4634,
+        "cuda_kernel_ms": 36.8656,
+        "runtime_api_counts": {
+          "cudaDeviceSynchronize": 8,
+          "cudaLaunchKernel": 9,
+          "cudaMemcpyAsync": 117,
+          "cudaGraphLaunch": 3
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 0/0": 1,
+          "CompiledFunction": 1,
+          "cudaGraphLaunch": 3,
+          "Torch-Compiled Region: 1/0": 1,
+          "Torch-Compiled Region: 2/0": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        78.86%      35.068ms        78.86%      35.068ms       4.384ms       0.000us         0.00%       0.000us       0.000us             8  \n                                        cudaGraphLaunch         8.86%       3.942ms         8.86%       3.942ms       1.314ms       0.000us         0.00%       0.000us       0.000us             3  \n                                       CompiledFunction         2.63%       1.169ms         5.16%       2.293ms       2.293ms       6.033ms        16.37%       6.040ms       6.040ms             1  \n                               TorchDynamo Cache Lookup         2.59%       1.153ms         2.59%       1.153ms     384.372us       0.000us         0.00%       0.000us       0.000us             3  \n                             Torch-Compiled Region: 0/0         1.10%     490.748us         6.26%       2.783ms       2.783ms       0.000us         0.00%       6.040ms       6.040ms             1  \n                                        cudaMemcpyAsync         1.10%     488.195us         1.10%     488.195us       4.173us       0.000us         0.00%       0.000us       0.000us           117  \n                             Torch-Compiled Region: 2/0         1.06%     470.719us         7.46%       3.316ms       3.316ms      16.982ms        46.06%      17.025ms      17.025ms             1  \n                                       cudaLaunchKernel         0.81%     358.073us         0.81%     358.073us      39.786us       0.000us         0.00%       0.000us       0.000us             9  \n                                           Unrecognized         0.61%     272.789us         0.61%     272.789us     272.789us       0.000us         0.00%       0.000us       0.000us             1  \n                                            aten::copy_         0.59%     261.707us         2.43%       1.080ms       8.929us     162.647us         0.44%     162.647us       1.344us           121  \n                                    aten::empty_strided         0.49%     215.751us         0.49%     215.751us       2.839us       0.000us         0.00%       0.000us       0.000us            76  \n                             Torch-Compiled Region: 1/0         0.37%     164.692us         1.14%     506.452us     506.452us      13.662ms        37.06%      13.669ms      13.669ms             1  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 44.470ms\nSelf CUDA time total: 36.866ms\n",
+        "upstream_timing": {
+          "encoder_ms": 8.842849000075148,
+          "vlm_prefill_ms": 14.334250000047177,
+          "decoder_ms": 20.822594000037498,
+          "total_ms": 43.99969300015982
+        }
+      },
+      {
+        "i": 46,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 73.1489,
+        "cuda_kernels": 4634,
+        "cuda_kernel_ms": 37.1587,
+        "runtime_api_counts": {
+          "cudaDeviceSynchronize": 8,
+          "cudaLaunchKernel": 9,
+          "cudaMemcpyAsync": 117,
+          "cudaGraphLaunch": 3
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 0/0": 1,
+          "CompiledFunction": 1,
+          "cudaGraphLaunch": 3,
+          "Torch-Compiled Region: 1/0": 1,
+          "Torch-Compiled Region: 2/0": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        80.47%      35.618ms        80.47%      35.618ms       4.452ms       0.000us         0.00%       0.000us       0.000us             8  \n                                        cudaGraphLaunch         8.73%       3.865ms         8.73%       3.865ms       1.288ms       0.000us         0.00%       0.000us       0.000us             3  \n                               TorchDynamo Cache Lookup         2.15%     952.191us         2.15%     952.191us     317.397us       0.000us         0.00%       0.000us       0.000us             3  \n                                       CompiledFunction         2.04%     900.851us         4.41%       1.951ms       1.951ms       6.015ms        16.19%       6.021ms       6.021ms             1  \n                                        cudaMemcpyAsync         1.10%     489.081us         1.10%     489.081us       4.180us       0.000us         0.00%       0.000us       0.000us           117  \n                             Torch-Compiled Region: 2/0         0.93%     409.955us         7.30%       3.232ms       3.232ms      17.297ms        46.55%      17.341ms      17.341ms             1  \n                             Torch-Compiled Region: 0/0         0.84%     370.428us         5.24%       2.321ms       2.321ms       0.000us         0.00%       6.021ms       6.021ms             1  \n                                       cudaLaunchKernel         0.79%     351.870us         0.79%     351.870us      39.097us       0.000us         0.00%       0.000us       0.000us             9  \n                                           Unrecognized         0.64%     284.779us         0.64%     284.779us     284.779us       0.000us         0.00%       0.000us       0.000us             1  \n                                            aten::copy_         0.59%     259.586us         2.42%       1.073ms       8.868us     165.154us         0.44%     165.154us       1.365us           121  \n                                    aten::empty_strided         0.50%     223.416us         0.50%     223.416us       2.940us       0.000us         0.00%       0.000us       0.000us            76  \n                             Torch-Compiled Region: 1/0         0.34%     151.374us         1.12%     496.520us     496.520us      13.655ms        36.75%      13.663ms      13.663ms             1  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 44.261ms\nSelf CUDA time total: 37.159ms\n",
+        "upstream_timing": {
+          "encoder_ms": 8.369127000150911,
+          "vlm_prefill_ms": 14.294892999942022,
+          "decoder_ms": 21.05711700005486,
+          "total_ms": 43.72113700014779
+        }
+      },
+      {
+        "i": 47,
+        "phase": "profiled",
+        "wall_ms_under_profiler": 72.8602,
+        "cuda_kernels": 4634,
+        "cuda_kernel_ms": 37.1872,
+        "runtime_api_counts": {
+          "cudaDeviceSynchronize": 8,
+          "cudaLaunchKernel": 9,
+          "cudaMemcpyAsync": 117,
+          "cudaGraphLaunch": 3
+        },
+        "compiled_region_counts": {
+          "Torch-Compiled Region: 0/0": 1,
+          "CompiledFunction": 1,
+          "cudaGraphLaunch": 3,
+          "Torch-Compiled Region: 1/0": 1,
+          "Torch-Compiled Region: 2/0": 1
+        },
+        "top_by_self_cpu": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                  cudaDeviceSynchronize        80.51%      35.708ms        80.51%      35.708ms       4.463ms       0.000us         0.00%       0.000us       0.000us             8  \n                                        cudaGraphLaunch         8.77%       3.889ms         8.77%       3.889ms       1.296ms       0.000us         0.00%       0.000us       0.000us             3  \n                               TorchDynamo Cache Lookup         2.01%     891.236us         2.01%     891.236us     297.079us       0.000us         0.00%       0.000us       0.000us             3  \n                                       CompiledFunction         1.89%     839.216us         4.25%       1.884ms       1.884ms       6.007ms        16.15%       6.013ms       6.013ms             1  \n                             Torch-Compiled Region: 2/0         1.16%     512.347us         7.66%       3.397ms       3.397ms      17.281ms        46.47%      17.324ms      17.324ms             1  \n                                        cudaMemcpyAsync         1.13%     500.774us         1.13%     500.774us       4.280us       0.000us         0.00%       0.000us       0.000us           117  \n                                       cudaLaunchKernel         0.82%     362.876us         0.82%     362.876us      40.320us       0.000us         0.00%       0.000us       0.000us             9  \n                             Torch-Compiled Region: 0/0         0.80%     354.808us         5.05%       2.239ms       2.239ms       0.000us         0.00%       6.013ms       6.013ms             1  \n                                           Unrecognized         0.65%     289.009us         0.65%     289.009us     289.009us       0.000us         0.00%       0.000us       0.000us             1  \n                                            aten::copy_         0.60%     268.150us         2.49%       1.104ms       9.120us     164.035us         0.44%     164.035us       1.356us           121  \n                                    aten::empty_strided         0.47%     208.752us         0.47%     208.752us       2.747us       0.000us         0.00%       0.000us       0.000us            76  \n                             Torch-Compiled Region: 1/0         0.34%     149.808us         1.12%     497.697us     497.697us      13.710ms        36.87%      13.717ms      13.717ms             1  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 44.353ms\nSelf CUDA time total: 37.187ms\n",
+        "upstream_timing": {
+          "encoder_ms": 8.295605000057549,
+          "vlm_prefill_ms": 14.335605999804102,
+          "decoder_ms": 21.1985039998126,
+          "total_ms": 43.82971499967425
+        }
+      }
+    ]
+  },
+  "logs_enabled": [
+    "graph_breaks",
+    "recompiles",
+    "perf_hints",
+    "cudagraphs",
+    "cudagraph_static_inputs"
+  ],
+  "errors": [],
+  "config": {
+    "skip": 8,
+    "n": 20
+  },
+  "dynamo_counters": {
+    "frames": {
+      "total": 7,
+      "ok": 7
+    },
+    "inline_call": {},
+    "unimplemented": {},
+    "stats": {
+      "calls_captured": 18687,
+      "unique_graphs": 5
+    },
+    "inductor": {
+      "pattern_matcher_count": 3331,
+      "pattern_matcher_nodes": 4734,
+      "async_compile_cache_miss": 1126,
+      "select_algorithm_precompile": 45,
+      "select_algorithm_num_precompiles": 770,
+      "benchmarking.InductorBenchmarker.benchmark": 55,
+      "benchmarking.InductorBenchmarker.benchmark_gpu": 972,
+      "select_algorithm_autotune": 45,
+      "async_compile_cache_hit": 680,
+      "extern_calls": 580,
+      "fxgraph_cache_hit": 5,
+      "cudagraph_recorded_non_static_inputs": 88
+    },
+    "aot_autograd": {
+      "total": 5,
+      "autograd_cache_miss": 1,
+      "ok": 5,
+      "autograd_cache_hit": 4
+    },
+    "aten_mm_info": {}
+  }
+}

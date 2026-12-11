@@ -1,0 +1,1 @@
+sha256sum scripts/spec/exp/config/main_exp.json

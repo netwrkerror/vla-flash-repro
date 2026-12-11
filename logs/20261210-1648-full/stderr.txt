@@ -1,0 +1,45 @@
+[modal-client] 2026-12-10T09:50:50-0700 Warning: Received Status.UNAVAILABLE
+Service temporarily unavailable
+for /modal.client.ModalClient/FunctionGetOutputs (eccb49e9). Retrying...
+[modal-client] 2026-12-10T10:46:30-0700 Loop attempt for _run_app.<locals>.heartbeat failed
+Traceback (most recent call last):
+  File "~/workspace/repos/github/physical-ai/vla-flash-repro/.venv/lib/python3.12/site-packages/modal/_utils/async_utils.py", line 590, in loop_coro
+    await asyncio.wait_for(async_f(), timeout=timeout)
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "~/workspace/repos/github/physical-ai/vla-flash-repro/.venv/lib/python3.12/site-packages/modal/runner.py", line 69, in _heartbeat
+    await client._stub.AppHeartbeat(request, retry=Retry(attempt_timeout=HEARTBEAT_TIMEOUT))
+modal.exception.ConflictError: App state is APP_STATE_STOPPED
+[modal-client] 2026-12-10T10:46:45-0700 Loop attempt for _run_app.<locals>.heartbeat failed
+Traceback (most recent call last):
+  File "~/workspace/repos/github/physical-ai/vla-flash-repro/.venv/lib/python3.12/site-packages/modal/_utils/async_utils.py", line 590, in loop_coro
+    await asyncio.wait_for(async_f(), timeout=timeout)
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "~/workspace/repos/github/physical-ai/vla-flash-repro/.venv/lib/python3.12/site-packages/modal/runner.py", line 69, in _heartbeat
+    await client._stub.AppHeartbeat(request, retry=Retry(attempt_timeout=HEARTBEAT_TIMEOUT))
+modal.exception.ConflictError: App state is APP_STATE_STOPPED
+Traceback (most recent call last):
+  File "~/workspace/repos/github/physical-ai/vla-flash-repro/run.py", line 308, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "~/workspace/repos/github/physical-ai/vla-flash-repro/run.py", line 294, in main
+    launch(shards, cfg["container_timeout_s"], args.budget_usd, logdir, cfg.get("memory_mb", 32768))
+  File "~/workspace/repos/github/physical-ai/vla-flash-repro/run.py", line 213, in launch
+    calls.append({"spec": spec, "call": modal_app.run_shard.spawn(spec), "t0": time.time(), "t1": None})
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/workspace/repos/github/physical-ai/vla-flash-repro/.venv/lib/python3.12/site-packages/modal/_object.py", line 49, in wrapped
+    return await method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/workspace/repos/github/physical-ai/vla-flash-repro/.venv/lib/python3.12/site-packages/modal/_functions.py", line 2267, in spawn
+    invocation = await self._call_function_nowait(args, kwargs, api_pb2.FUNCTION_CALL_INVOCATION_TYPE_ASYNC)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/workspace/repos/github/physical-ai/vla-flash-repro/.venv/lib/python3.12/site-packages/modal/_functions.py", line 2051, in _call_function_nowait
+    return await _Invocation.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/workspace/repos/github/physical-ai/vla-flash-repro/.venv/lib/python3.12/site-packages/modal/_functions.py", line 199, in create
+    response = await client._stub.FunctionMap(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+modal.exception.ConflictError: The app is stopped or disabled

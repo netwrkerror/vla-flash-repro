@@ -1,0 +1,1 @@
+curl -sS -G https://datasets-server.huggingface.co/filter --data-urlencode dataset=Neurips-2026-MLIntern-Repro/papers --data-urlencode config=default --data-urlencode split=train --data-urlencode where=\"arxiv_id\"=\'2605.13778\' 

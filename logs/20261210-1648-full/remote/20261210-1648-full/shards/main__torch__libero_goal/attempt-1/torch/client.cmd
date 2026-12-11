@@ -1,0 +1,1 @@
+/opt/venv-client/bin/python scripts/spec/spec_client_libero.py --host 127.0.0.1 --port 8000 --task-suite-name libero_goal --task 0-9 --num-trials-per-task 50 --seed 7 --video-out-path /runs/20261210-1648-full/shards/main__torch__libero_goal/attempt-1/torch/client --run-name torch

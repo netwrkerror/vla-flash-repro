@@ -1,0 +1,46 @@
+{
+  "method": {
+    "name": "flash__row_empty",
+    "backend": "compiled",
+    "force_full": false,
+    "cache_mode": "empty",
+    "condition": "row_empty",
+    "row_method": "flash",
+    "tasks": "0-3",
+    "trials": 1
+  },
+  "server_cmd": "/opt/venv-server/bin/python scripts/spec/spec_serve_policy.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/flash__row_empty/draft_libero_spatial --draft-checkpoint /ckpts/drafts/draft_libero_spatial.pt --task-suite-name libero_spatial --backend compiled --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 0 --enable-gripper-verify --enable-gripper-post-verify --no-force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+  "start": "2026-12-10T15:27:32+00:00",
+  "gpu_before": "9 MiB, 2520 MHz, 9001 MHz, 35.37, 83.20 W",
+  "cache_env": {
+    "TORCHINDUCTOR_CACHE_DIR": "/tmp/cache-proc/flash__row_empty/inductor",
+    "TRITON_CACHE_DIR": "/tmp/cache-proc/flash__row_empty/triton"
+  },
+  "cache": {
+    "files_before": {
+      "/tmp/cache-proc/flash__row_empty/inductor": 0,
+      "/tmp/cache-proc/flash__row_empty/triton": 0
+    },
+    "files_after": {
+      "/tmp/cache-proc/flash__row_empty/inductor": 1913,
+      "/tmp/cache-proc/flash__row_empty/triton": 11055
+    },
+    "new_files": {
+      "/tmp/cache-proc/flash__row_empty/inductor": 1913,
+      "/tmp/cache-proc/flash__row_empty/triton": 11055
+    }
+  },
+  "server_startup_s": 96.05,
+  "server_healthy": true,
+  "client": {
+    "name": "client",
+    "start": "2026-12-10T15:29:08+00:00",
+    "exit": 0,
+    "seconds": 996.54,
+    "end": "2026-12-10T15:45:45+00:00"
+  },
+  "gpu_after": "8640 MiB, 2520 MHz, 9001 MHz, 30.77, 80.13 W",
+  "server_returncode_before_stop": null,
+  "method_total_s": 1093.05,
+  "end": "2026-12-10T15:45:45+00:00"
+}

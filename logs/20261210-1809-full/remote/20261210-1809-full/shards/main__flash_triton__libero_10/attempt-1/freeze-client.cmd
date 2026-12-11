@@ -1,0 +1,1 @@
+uv pip freeze --python /opt/venv-client/bin/python

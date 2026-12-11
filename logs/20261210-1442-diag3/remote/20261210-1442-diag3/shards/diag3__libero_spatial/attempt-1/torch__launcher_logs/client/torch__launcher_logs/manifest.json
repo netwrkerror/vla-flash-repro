@@ -1,0 +1,17 @@
+{
+  "run_id": "torch__launcher_logs",
+  "created_at": "2026-12-10T14:48:02Z",
+  "task_suite_name": "libero_spatial",
+  "task_spec": "0-3",
+  "selected_task_ids": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "num_trials_per_task": 1,
+  "replan_steps": 12,
+  "resize_size": 224,
+  "video_fps": 10,
+  "seed": 7
+}

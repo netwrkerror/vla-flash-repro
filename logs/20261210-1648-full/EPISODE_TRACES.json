@@ -1,0 +1,11 @@
+{
+  "dataset": "causalerror/vla-flash-repro-runs",
+  "repo_type": "dataset",
+  "path_in_repo": "runs/20261210-1648-full/episode_traces.tar.gz",
+  "archive_sha256": "8b6bff25992c877537c6bb35e7666395a356c45d7444f8502f90cfc49f1c0f38",
+  "archive_bytes": 95333857,
+  "n_files": 2454,
+  "uncompressed_bytes": 391553083,
+  "pattern": "remote/*/shards/*/attempt-*/*/client/*/episodes/*/*.jsonl",
+  "verify": "tar -xzf episode_traces.tar.gz && sha256sum -c EPISODE_TRACES.sha256"
+}

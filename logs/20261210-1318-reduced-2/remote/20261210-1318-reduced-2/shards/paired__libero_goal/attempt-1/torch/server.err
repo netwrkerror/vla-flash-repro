@@ -1,0 +1,1352 @@
+INFO:root:Norm stats not found in /opt/flash/assets/pi0_libero/physical-intelligence/libero, skipping.
+INFO:root:Loaded norm stats from /ckpts/pi0_libero_pytorch/assets/physical-intelligence/libero
+INFO:root:Loading model...
+INFO:openpi:train_config: TrainConfig(name='pi0_libero', project_name='openpi', exp_name=<PropagatingMissingType id='47700008656528'>, model=Pi0Config(action_dim=32, action_horizon=50, max_token_len=48, dtype='bfloat16', paligemma_variant='gemma_2b', action_expert_variant='gemma_300m', pi05=False, discrete_state_input=False), weight_loader=CheckpointWeightLoader(params_path='gs://openpi-assets/checkpoints/pi0_base/params'), pytorch_weight_path=None, pytorch_training_precision='bfloat16', lr_schedule=CosineDecaySchedule(warmup_steps=1000, peak_lr=2.5e-05, decay_steps=30000, decay_lr=2.5e-06), optimizer=AdamW(b1=0.9, b2=0.95, eps=1e-08, weight_decay=1e-10, clip_gradient_norm=1.0), ema_decay=0.99, freeze_filter=Nothing(), data=LeRobotLiberoDataConfig(repo_id='physical-intelligence/libero', assets=AssetsConfig(assets_dir=None, asset_id=None), base_config=DataConfig(repo_id=None, asset_id=None, norm_stats=None, repack_transforms=Group(inputs=(), outputs=()), data_transforms=Group(inputs=(), outputs=()), model_transforms=Group(inputs=(), outputs=()), use_quantile_norm=False, action_sequence_keys=('actions',), prompt_from_task=True, rlds_data_dir=None, action_space=None, datasets=()), extra_delta_transform=True), assets_base_dir='./assets', checkpoint_base_dir='./checkpoints', seed=42, batch_size=32, num_workers=2, num_train_steps=30000, log_interval=100, save_interval=1000, keep_period=5000, overwrite=False, resume=False, wandb_enabled=True, policy_metadata=None, fsdp_devices=1)
+INFO:root:Norm stats not found in /opt/flash/assets/pi0_libero/physical-intelligence/libero, skipping.
+INFO:root:Loaded norm stats from /__modal/volumes/vo-0jodizQr1EaLD0MBoW1mpd/pi0_libero_pytorch/assets/physical-intelligence/libero
+INFO:root:Creating Triton server (host: modal, ip: 127.0.0.1, port: 8000)
+INFO:websockets.server:server listening on 127.0.0.1:8000
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 26419) opened
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=42973.56 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=23320.30 prefill=2753.12 draft=0.00 verify=0.00 denoise=16895.72 total=42969.14
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=3109.02 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=1311.44 prefill=838.07 draft=0.00 verify=0.00 denoise=956.49 total=3106.00
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=44.29 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=10.40 prefill=14.36 draft=0.00 verify=0.00 denoise=17.89 total=42.65
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.97 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.28 prefill=14.21 draft=0.00 verify=0.00 denoise=17.71 total=39.20
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.69 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.13 prefill=14.18 draft=0.00 verify=0.00 denoise=17.64 total=38.95
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.43 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.42 prefill=14.34 draft=0.00 verify=0.00 denoise=17.84 total=39.61
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.27 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.40 prefill=14.25 draft=0.00 verify=0.00 denoise=17.82 total=39.46
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.65 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.56 prefill=14.33 draft=0.00 verify=0.00 denoise=17.89 total=39.78
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.32 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.53 prefill=14.05 draft=0.00 verify=0.00 denoise=17.87 total=39.44
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.27 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.49 prefill=14.11 draft=0.00 verify=0.00 denoise=17.86 total=39.46
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.35 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.48 prefill=14.16 draft=0.00 verify=0.00 denoise=17.87 total=39.51
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.44 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.48 prefill=14.15 draft=0.00 verify=0.00 denoise=17.86 total=39.49
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.22 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.55 prefill=13.99 draft=0.00 verify=0.00 denoise=17.84 total=39.37
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.39 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.53 prefill=14.08 draft=0.00 verify=0.00 denoise=17.92 total=39.53
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.25 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.56 prefill=13.98 draft=0.00 verify=0.00 denoise=17.84 total=39.39
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.18 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.50 prefill=13.92 draft=0.00 verify=0.00 denoise=17.83 total=39.25
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.14 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=14.00 draft=0.00 verify=0.00 denoise=17.78 total=39.25
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.14 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.48 prefill=13.99 draft=0.00 verify=0.00 denoise=17.81 total=39.28
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.12 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.50 prefill=13.96 draft=0.00 verify=0.00 denoise=17.81 total=39.27
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.34 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.50 prefill=14.03 draft=0.00 verify=0.00 denoise=17.94 total=39.47
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.09 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.52 prefill=13.92 draft=0.00 verify=0.00 denoise=17.82 total=39.26
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.95 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.41 prefill=13.94 draft=0.00 verify=0.00 denoise=17.78 total=39.14
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.07 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.49 prefill=13.98 draft=0.00 verify=0.00 denoise=17.81 total=39.28
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.47 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.53 prefill=14.13 draft=0.00 verify=0.00 denoise=17.93 total=39.60
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.29 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.52 prefill=14.05 draft=0.00 verify=0.00 denoise=17.88 total=39.45
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.43 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.54 prefill=14.08 draft=0.00 verify=0.00 denoise=17.89 total=39.51
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.56 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.55 prefill=14.24 draft=0.00 verify=0.00 denoise=17.91 total=39.69
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.20 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.51 prefill=14.06 draft=0.00 verify=0.00 denoise=17.79 total=39.36
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.29 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.45 prefill=13.92 draft=0.00 verify=0.00 denoise=17.83 total=39.20
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.41 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.50 prefill=14.14 draft=0.00 verify=0.00 denoise=17.84 total=39.48
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.07 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.52 prefill=13.91 draft=0.00 verify=0.00 denoise=17.78 total=39.21
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.06 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.48 prefill=14.01 draft=0.00 verify=0.00 denoise=17.79 total=39.28
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.74 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.30 prefill=13.87 draft=0.00 verify=0.00 denoise=17.78 total=38.95
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.32 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.43 prefill=14.17 draft=0.00 verify=0.00 denoise=17.87 total=39.48
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.34 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.45 prefill=14.21 draft=0.00 verify=0.00 denoise=17.85 total=39.51
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.01 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.42 prefill=13.99 draft=0.00 verify=0.00 denoise=17.79 total=39.19
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.01 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.39 prefill=14.00 draft=0.00 verify=0.00 denoise=17.80 total=39.19
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.96 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.44 prefill=13.89 draft=0.00 verify=0.00 denoise=17.79 total=39.12
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.00 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.41 prefill=13.99 draft=0.00 verify=0.00 denoise=17.79 total=39.19
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.16 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.52 prefill=14.03 draft=0.00 verify=0.00 denoise=17.83 total=39.38
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.00 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.42 prefill=13.88 draft=0.00 verify=0.00 denoise=17.89 total=39.18
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.00 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.24 prefill=14.10 draft=0.00 verify=0.00 denoise=17.91 total=39.25
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.12 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.36 prefill=14.12 draft=0.00 verify=0.00 denoise=17.85 total=39.33
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.75 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.26 prefill=13.95 draft=0.00 verify=0.00 denoise=17.75 total=38.97
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.80 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.36 prefill=13.88 draft=0.00 verify=0.00 denoise=17.77 total=39.00
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.02 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.45 prefill=13.95 draft=0.00 verify=0.00 denoise=17.77 total=39.17
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.31 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=13.98 draft=0.00 verify=0.00 denoise=17.82 total=39.25
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.05 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.50 prefill=13.99 draft=0.00 verify=0.00 denoise=17.78 total=39.28
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.82 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.40 prefill=13.86 draft=0.00 verify=0.00 denoise=17.77 total=39.02
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.95 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.41 prefill=13.97 draft=0.00 verify=0.00 denoise=17.77 total=39.14
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.09 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.44 prefill=13.95 draft=0.00 verify=0.00 denoise=17.86 total=39.25
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.24 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=14.11 draft=0.00 verify=0.00 denoise=17.85 total=39.42
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.72 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.33 prefill=13.82 draft=0.00 verify=0.00 denoise=17.77 total=38.92
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.00 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.42 prefill=13.98 draft=0.00 verify=0.00 denoise=17.80 total=39.19
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.85 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.43 prefill=13.83 draft=0.00 verify=0.00 denoise=17.77 total=39.03
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.26 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.49 prefill=14.13 draft=0.00 verify=0.00 denoise=17.82 total=39.44
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.04 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=13.93 draft=0.00 verify=0.00 denoise=17.79 total=39.20
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.96 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.45 prefill=13.94 draft=0.00 verify=0.00 denoise=17.75 total=39.14
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.96 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=13.90 draft=0.00 verify=0.00 denoise=17.76 total=39.13
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.21 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=14.04 draft=0.00 verify=0.00 denoise=17.83 total=39.33
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.99 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=13.87 draft=0.00 verify=0.00 denoise=17.79 total=39.12
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.25 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.49 prefill=14.11 draft=0.00 verify=0.00 denoise=17.81 total=39.42
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.21 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.56 prefill=14.01 draft=0.00 verify=0.00 denoise=17.82 total=39.39
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.18 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=14.07 draft=0.00 verify=0.00 denoise=17.81 total=39.34
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=41.78 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.53 prefill=14.09 draft=0.00 verify=0.00 denoise=17.80 total=39.42
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.12 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.45 prefill=14.01 draft=0.00 verify=0.00 denoise=17.84 total=39.30
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.38 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.50 prefill=14.15 draft=0.00 verify=0.00 denoise=17.88 total=39.53
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.17 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.45 prefill=14.02 draft=0.00 verify=0.00 denoise=17.81 total=39.29
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.04 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=13.91 draft=0.00 verify=0.00 denoise=17.80 total=39.18
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.03 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.45 prefill=13.96 draft=0.00 verify=0.00 denoise=17.79 total=39.20
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.08 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.48 prefill=13.96 draft=0.00 verify=0.00 denoise=17.87 total=39.31
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.48 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=14.23 draft=0.00 verify=0.00 denoise=17.89 total=39.60
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.26 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.48 prefill=14.10 draft=0.00 verify=0.00 denoise=17.81 total=39.39
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.01 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=13.94 draft=0.00 verify=0.00 denoise=17.78 total=39.18
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.37 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.53 prefill=14.05 draft=0.00 verify=0.00 denoise=17.87 total=39.44
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.28 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.50 prefill=14.01 draft=0.00 verify=0.00 denoise=17.84 total=39.35
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.13 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.50 prefill=13.98 draft=0.00 verify=0.00 denoise=17.79 total=39.27
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.27 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.49 prefill=14.10 draft=0.00 verify=0.00 denoise=17.81 total=39.40
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.35 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.53 prefill=14.12 draft=0.00 verify=0.00 denoise=17.94 total=39.59
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.03 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.23 prefill=14.20 draft=0.00 verify=0.00 denoise=17.85 total=39.28
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.59 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.08 prefill=14.09 draft=0.00 verify=0.00 denoise=17.70 total=38.86
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.59 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.55 prefill=14.22 draft=0.00 verify=0.00 denoise=17.94 total=39.70
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.21 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.44 prefill=13.94 draft=0.00 verify=0.00 denoise=17.84 total=39.21
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.61 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.50 prefill=14.37 draft=0.00 verify=0.00 denoise=17.93 total=39.79
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.44 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.49 prefill=14.09 draft=0.00 verify=0.00 denoise=17.93 total=39.51
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.23 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.49 prefill=14.00 draft=0.00 verify=0.00 denoise=17.90 total=39.39
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.66 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.49 prefill=14.37 draft=0.00 verify=0.00 denoise=17.95 total=39.80
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.65 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.60 prefill=14.18 draft=0.00 verify=0.00 denoise=17.93 total=39.72
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.45 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=14.15 draft=0.00 verify=0.00 denoise=17.97 total=39.59
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.51 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.49 prefill=14.23 draft=0.00 verify=0.00 denoise=17.95 total=39.67
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.27 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=14.04 draft=0.00 verify=0.00 denoise=17.88 total=39.39
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.29 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.49 prefill=14.12 draft=0.00 verify=0.00 denoise=17.86 total=39.47
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.30 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=14.02 draft=0.00 verify=0.00 denoise=17.97 total=39.46
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.34 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.60 prefill=14.04 draft=0.00 verify=0.00 denoise=17.88 total=39.52
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.34 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.51 prefill=14.06 draft=0.00 verify=0.00 denoise=17.82 total=39.39
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.29 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.50 prefill=14.03 draft=0.00 verify=0.00 denoise=17.84 total=39.37
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.42 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.50 prefill=14.11 draft=0.00 verify=0.00 denoise=17.94 total=39.55
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.47 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.57 prefill=14.16 draft=0.00 verify=0.00 denoise=17.87 total=39.60
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.33 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.53 prefill=14.08 draft=0.00 verify=0.00 denoise=17.89 total=39.50
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.27 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.52 prefill=14.05 draft=0.00 verify=0.00 denoise=17.84 total=39.41
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.44 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.49 prefill=13.97 draft=0.00 verify=0.00 denoise=17.89 total=39.36
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.49 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=14.22 draft=0.00 verify=0.00 denoise=17.87 total=39.55
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.32 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=14.03 draft=0.00 verify=0.00 denoise=17.87 total=39.36
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.56 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.51 prefill=14.24 draft=0.00 verify=0.00 denoise=17.85 total=39.61
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.08 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.48 prefill=13.94 draft=0.00 verify=0.00 denoise=17.80 total=39.22
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.33 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=14.15 draft=0.00 verify=0.00 denoise=17.80 total=39.42
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.20 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.48 prefill=14.03 draft=0.00 verify=0.00 denoise=17.81 total=39.32
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.14 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=14.04 draft=0.00 verify=0.00 denoise=17.80 total=39.29
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.65 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.30 prefill=13.81 draft=0.00 verify=0.00 denoise=17.75 total=38.86
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.15 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.50 prefill=14.06 draft=0.00 verify=0.00 denoise=17.82 total=39.37
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.97 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=13.89 draft=0.00 verify=0.00 denoise=17.77 total=39.12
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.02 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.44 prefill=13.98 draft=0.00 verify=0.00 denoise=17.79 total=39.21
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.10 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.48 prefill=13.81 draft=0.00 verify=0.00 denoise=17.87 total=39.17
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.50 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.50 prefill=14.25 draft=0.00 verify=0.00 denoise=17.89 total=39.65
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.39 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.53 prefill=13.94 draft=0.00 verify=0.00 denoise=17.93 total=39.40
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.56 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.54 prefill=14.26 draft=0.00 verify=0.00 denoise=17.88 total=39.68
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.47 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.59 prefill=14.08 draft=0.00 verify=0.00 denoise=17.84 total=39.52
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.38 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.45 prefill=14.14 draft=0.00 verify=0.00 denoise=17.83 total=39.42
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.53 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=14.07 draft=0.00 verify=0.00 denoise=17.87 total=39.41
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.41 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.49 prefill=14.01 draft=0.00 verify=0.00 denoise=17.94 total=39.45
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.12 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.48 prefill=13.98 draft=0.00 verify=0.00 denoise=17.81 total=39.27
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.18 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.44 prefill=13.98 draft=0.00 verify=0.00 denoise=17.83 total=39.26
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.49 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.50 prefill=14.09 draft=0.00 verify=0.00 denoise=17.88 total=39.47
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.06 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=13.90 draft=0.00 verify=0.00 denoise=17.78 total=39.16
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.45 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.54 prefill=14.11 draft=0.00 verify=0.00 denoise=17.85 total=39.49
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.25 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.50 prefill=13.95 draft=0.00 verify=0.00 denoise=17.89 total=39.35
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.22 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.52 prefill=13.99 draft=0.00 verify=0.00 denoise=17.87 total=39.39
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.59 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.61 prefill=14.20 draft=0.00 verify=0.00 denoise=17.87 total=39.68
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.22 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.51 prefill=13.93 draft=0.00 verify=0.00 denoise=17.82 total=39.27
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.40 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=14.10 draft=0.00 verify=0.00 denoise=17.88 total=39.44
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.64 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.52 prefill=14.25 draft=0.00 verify=0.00 denoise=17.99 total=39.75
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.51 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.51 prefill=14.08 draft=0.00 verify=0.00 denoise=17.99 total=39.58
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.85 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.49 prefill=14.41 draft=0.00 verify=0.00 denoise=18.01 total=39.90
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.33 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.55 prefill=14.13 draft=0.00 verify=0.00 denoise=17.83 total=39.51
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.11 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.49 prefill=13.96 draft=0.00 verify=0.00 denoise=17.79 total=39.23
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.28 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.48 prefill=14.10 draft=0.00 verify=0.00 denoise=17.82 total=39.41
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.51 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.49 prefill=14.07 draft=0.00 verify=0.00 denoise=17.90 total=39.47
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.32 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.44 prefill=14.10 draft=0.00 verify=0.00 denoise=17.97 total=39.51
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.47 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.44 prefill=14.26 draft=0.00 verify=0.00 denoise=17.95 total=39.65
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.19 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=14.11 draft=0.00 verify=0.00 denoise=17.81 total=39.37
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.30 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.45 prefill=14.14 draft=0.00 verify=0.00 denoise=17.89 total=39.47
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.29 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.56 prefill=14.10 draft=0.00 verify=0.00 denoise=17.84 total=39.50
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.09 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.48 prefill=13.91 draft=0.00 verify=0.00 denoise=17.81 total=39.19
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.52 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.51 prefill=14.23 draft=0.00 verify=0.00 denoise=17.91 total=39.65
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.32 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.52 prefill=14.08 draft=0.00 verify=0.00 denoise=17.85 total=39.45
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.18 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=13.99 draft=0.00 verify=0.00 denoise=17.89 total=39.34
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.26 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.44 prefill=14.12 draft=0.00 verify=0.00 denoise=17.88 total=39.43
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.59 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.60 prefill=14.14 draft=0.00 verify=0.00 denoise=17.82 total=39.56
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.12 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=13.94 draft=0.00 verify=0.00 denoise=17.79 total=39.19
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.34 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.49 prefill=14.11 draft=0.00 verify=0.00 denoise=17.95 total=39.54
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.63 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=14.34 draft=0.00 verify=0.00 denoise=17.96 total=39.76
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.74 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.51 prefill=14.40 draft=0.00 verify=0.00 denoise=17.97 total=39.88
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.18 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=14.06 draft=0.00 verify=0.00 denoise=17.85 total=39.36
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.18 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=14.06 draft=0.00 verify=0.00 denoise=17.86 total=39.38
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.45 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.50 prefill=14.05 draft=0.00 verify=0.00 denoise=17.86 total=39.41
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.26 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.45 prefill=14.09 draft=0.00 verify=0.00 denoise=17.87 total=39.41
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.36 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.56 prefill=14.12 draft=0.00 verify=0.00 denoise=17.83 total=39.51
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.29 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.41 prefill=14.11 draft=0.00 verify=0.00 denoise=17.95 total=39.47
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.45 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.43 prefill=14.31 draft=0.00 verify=0.00 denoise=17.90 total=39.63
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.08 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.40 prefill=14.05 draft=0.00 verify=0.00 denoise=17.83 total=39.28
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.05 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.43 prefill=13.96 draft=0.00 verify=0.00 denoise=17.84 total=39.22
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.17 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.53 prefill=14.06 draft=0.00 verify=0.00 denoise=17.81 total=39.40
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.39 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.50 prefill=14.15 draft=0.00 verify=0.00 denoise=17.83 total=39.48
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.10 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=13.94 draft=0.00 verify=0.00 denoise=17.80 total=39.20
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.30 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.50 prefill=14.08 draft=0.00 verify=0.00 denoise=17.86 total=39.44
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.74 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.58 prefill=14.32 draft=0.00 verify=0.00 denoise=17.97 total=39.87
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.10 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.45 prefill=13.98 draft=0.00 verify=0.00 denoise=17.85 total=39.29
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.26 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.50 prefill=14.10 draft=0.00 verify=0.00 denoise=17.85 total=39.44
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.35 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.49 prefill=14.04 draft=0.00 verify=0.00 denoise=17.89 total=39.42
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.27 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=14.10 draft=0.00 verify=0.00 denoise=17.85 total=39.41
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.36 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.45 prefill=14.15 draft=0.00 verify=0.00 denoise=17.90 total=39.50
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.22 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.49 prefill=14.02 draft=0.00 verify=0.00 denoise=17.89 total=39.40
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.68 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=14.26 draft=0.00 verify=0.00 denoise=17.95 total=39.67
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.15 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=14.00 draft=0.00 verify=0.00 denoise=17.86 total=39.32
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.39 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.49 prefill=14.17 draft=0.00 verify=0.00 denoise=17.87 total=39.53
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.25 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.50 prefill=14.15 draft=0.00 verify=0.00 denoise=17.86 total=39.50
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.60 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.25 prefill=13.85 draft=0.00 verify=0.00 denoise=17.75 total=38.84
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.95 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.30 prefill=14.11 draft=0.00 verify=0.00 denoise=17.78 total=39.19
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.77 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.27 prefill=13.92 draft=0.00 verify=0.00 denoise=17.82 total=39.01
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.37 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.49 prefill=14.17 draft=0.00 verify=0.00 denoise=17.87 total=39.53
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.01 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.45 prefill=13.91 draft=0.00 verify=0.00 denoise=17.78 total=39.14
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.36 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.51 prefill=14.16 draft=0.00 verify=0.00 denoise=17.82 total=39.49
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.28 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.51 prefill=14.00 draft=0.00 verify=0.00 denoise=17.84 total=39.35
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.34 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=14.13 draft=0.00 verify=0.00 denoise=17.82 total=39.41
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.40 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.49 prefill=14.06 draft=0.00 verify=0.00 denoise=17.90 total=39.45
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.63 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.59 prefill=14.13 draft=0.00 verify=0.00 denoise=17.95 total=39.66
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.44 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.48 prefill=14.25 draft=0.00 verify=0.00 denoise=17.85 total=39.58
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.20 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=14.09 draft=0.00 verify=0.00 denoise=17.81 total=39.36
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.21 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.49 prefill=14.05 draft=0.00 verify=0.00 denoise=17.90 total=39.43
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.53 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.51 prefill=14.23 draft=0.00 verify=0.00 denoise=17.92 total=39.66
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.29 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.45 prefill=14.07 draft=0.00 verify=0.00 denoise=17.79 total=39.32
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.38 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.48 prefill=14.07 draft=0.00 verify=0.00 denoise=17.85 total=39.40
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.39 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=14.04 draft=0.00 verify=0.00 denoise=17.92 total=39.42
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.42 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.49 prefill=14.25 draft=0.00 verify=0.00 denoise=17.85 total=39.59
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.61 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.54 prefill=14.18 draft=0.00 verify=0.00 denoise=17.89 total=39.61
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.28 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.45 prefill=14.08 draft=0.00 verify=0.00 denoise=17.83 total=39.36
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.23 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=14.10 draft=0.00 verify=0.00 denoise=17.82 total=39.38
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.01 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.45 prefill=13.94 draft=0.00 verify=0.00 denoise=17.77 total=39.16
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.34 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.49 prefill=14.12 draft=0.00 verify=0.00 denoise=17.81 total=39.42
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.11 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=14.04 draft=0.00 verify=0.00 denoise=17.82 total=39.33
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.62 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.25 prefill=13.83 draft=0.00 verify=0.00 denoise=17.75 total=38.84
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.10 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.41 prefill=14.07 draft=0.00 verify=0.00 denoise=17.78 total=39.26
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.14 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=13.97 draft=0.00 verify=0.00 denoise=17.86 total=39.31
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.32 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.42 prefill=14.25 draft=0.00 verify=0.00 denoise=17.84 total=39.51
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.01 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.38 prefill=14.03 draft=0.00 verify=0.00 denoise=17.79 total=39.20
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.81 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.27 prefill=14.01 draft=0.00 verify=0.00 denoise=17.75 total=39.04
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.54 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.24 prefill=13.81 draft=0.00 verify=0.00 denoise=17.75 total=38.80
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.55 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.07 prefill=14.08 draft=0.00 verify=0.00 denoise=17.70 total=38.85
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.34 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.09 prefill=13.78 draft=0.00 verify=0.00 denoise=17.60 total=38.47
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.30 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.49 prefill=14.14 draft=0.00 verify=0.00 denoise=17.81 total=39.44
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.25 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=14.08 draft=0.00 verify=0.00 denoise=17.82 total=39.36
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.19 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=14.12 draft=0.00 verify=0.00 denoise=17.78 total=39.35
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.39 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.45 prefill=14.07 draft=0.00 verify=0.00 denoise=17.96 total=39.48
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.55 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=14.29 draft=0.00 verify=0.00 denoise=17.91 total=39.67
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.31 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=14.13 draft=0.00 verify=0.00 denoise=17.81 total=39.41
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.17 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.44 prefill=14.09 draft=0.00 verify=0.00 denoise=17.77 total=39.29
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.18 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=14.01 draft=0.00 verify=0.00 denoise=17.81 total=39.28
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.38 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.48 prefill=14.14 draft=0.00 verify=0.00 denoise=17.82 total=39.43
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.05 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.45 prefill=14.00 draft=0.00 verify=0.00 denoise=17.77 total=39.22
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.03 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=13.97 draft=0.00 verify=0.00 denoise=17.77 total=39.21
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.23 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.48 prefill=14.05 draft=0.00 verify=0.00 denoise=17.79 total=39.32
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.04 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=13.99 draft=0.00 verify=0.00 denoise=17.76 total=39.22
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.16 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.49 prefill=14.00 draft=0.00 verify=0.00 denoise=17.80 total=39.29
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.08 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.45 prefill=14.02 draft=0.00 verify=0.00 denoise=17.77 total=39.24
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.10 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.50 prefill=14.00 draft=0.00 verify=0.00 denoise=17.80 total=39.29
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.23 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.48 prefill=14.00 draft=0.00 verify=0.00 denoise=17.84 total=39.31
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.51 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.56 prefill=14.04 draft=0.00 verify=0.00 denoise=17.82 total=39.43
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.07 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=13.98 draft=0.00 verify=0.00 denoise=17.78 total=39.24
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.79 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.34 prefill=13.87 draft=0.00 verify=0.00 denoise=17.78 total=38.99
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.59 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.22 prefill=13.91 draft=0.00 verify=0.00 denoise=17.71 total=38.84
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.95 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.42 prefill=13.94 draft=0.00 verify=0.00 denoise=17.77 total=39.13
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.02 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.42 prefill=14.00 draft=0.00 verify=0.00 denoise=17.77 total=39.19
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.29 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.62 prefill=14.00 draft=0.00 verify=0.00 denoise=17.78 total=39.41
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.87 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.31 prefill=14.02 draft=0.00 verify=0.00 denoise=17.75 total=39.08
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.27 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=14.03 draft=0.00 verify=0.00 denoise=17.81 total=39.30
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.05 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.44 prefill=14.01 draft=0.00 verify=0.00 denoise=17.76 total=39.21
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.07 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.48 prefill=13.96 draft=0.00 verify=0.00 denoise=17.78 total=39.22
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.15 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.42 prefill=13.97 draft=0.00 verify=0.00 denoise=17.81 total=39.20
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.11 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=13.98 draft=0.00 verify=0.00 denoise=17.77 total=39.22
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.42 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.55 prefill=14.06 draft=0.00 verify=0.00 denoise=17.84 total=39.44
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.28 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.50 prefill=14.04 draft=0.00 verify=0.00 denoise=17.81 total=39.36
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.37 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=14.05 draft=0.00 verify=0.00 denoise=17.91 total=39.43
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.55 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.50 prefill=14.28 draft=0.00 verify=0.00 denoise=17.89 total=39.67
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.16 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.44 prefill=14.11 draft=0.00 verify=0.00 denoise=17.79 total=39.33
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.35 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=14.11 draft=0.00 verify=0.00 denoise=17.79 total=39.36
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.86 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.31 prefill=14.02 draft=0.00 verify=0.00 denoise=17.75 total=39.08
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.24 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=14.01 draft=0.00 verify=0.00 denoise=17.87 total=39.35
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.46 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.48 prefill=14.20 draft=0.00 verify=0.00 denoise=17.89 total=39.57
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.31 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.45 prefill=14.05 draft=0.00 verify=0.00 denoise=17.81 total=39.31
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.21 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.52 prefill=14.07 draft=0.00 verify=0.00 denoise=17.79 total=39.38
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.14 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=14.02 draft=0.00 verify=0.00 denoise=17.81 total=39.29
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.09 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.43 prefill=14.03 draft=0.00 verify=0.00 denoise=17.79 total=39.26
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.00 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.37 prefill=14.02 draft=0.00 verify=0.00 denoise=17.79 total=39.18
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.92 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.38 prefill=13.90 draft=0.00 verify=0.00 denoise=17.84 total=39.12
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.10 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.38 prefill=14.09 draft=0.00 verify=0.00 denoise=17.84 total=39.31
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.68 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.24 prefill=13.91 draft=0.00 verify=0.00 denoise=17.77 total=38.92
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.98 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=13.96 draft=0.00 verify=0.00 denoise=17.79 total=39.21
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.88 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.34 prefill=13.96 draft=0.00 verify=0.00 denoise=17.76 total=39.07
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.95 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.44 prefill=13.92 draft=0.00 verify=0.00 denoise=17.77 total=39.13
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.08 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.45 prefill=13.98 draft=0.00 verify=0.00 denoise=17.83 total=39.25
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.12 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.31 prefill=14.15 draft=0.00 verify=0.00 denoise=17.86 total=39.31
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.11 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=14.04 draft=0.00 verify=0.00 denoise=17.77 total=39.27
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.31 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=14.04 draft=0.00 verify=0.00 denoise=17.79 total=39.30
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.39 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.53 prefill=14.14 draft=0.00 verify=0.00 denoise=17.83 total=39.50
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.33 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.50 prefill=14.10 draft=0.00 verify=0.00 denoise=17.82 total=39.42
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.04 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.44 prefill=14.02 draft=0.00 verify=0.00 denoise=17.75 total=39.22
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.26 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.50 prefill=14.08 draft=0.00 verify=0.00 denoise=17.80 total=39.37
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.20 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.54 prefill=13.95 draft=0.00 verify=0.00 denoise=17.80 total=39.30
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.96 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=13.85 draft=0.00 verify=0.00 denoise=17.77 total=39.10
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.21 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.49 prefill=14.09 draft=0.00 verify=0.00 denoise=17.80 total=39.38
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.01 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=13.98 draft=0.00 verify=0.00 denoise=17.79 total=39.25
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.47 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.21 prefill=13.83 draft=0.00 verify=0.00 denoise=17.67 total=38.70
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.06 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.41 prefill=14.05 draft=0.00 verify=0.00 denoise=17.80 total=39.26
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.99 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.30 prefill=14.08 draft=0.00 verify=0.00 denoise=17.83 total=39.21
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.94 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.36 prefill=14.03 draft=0.00 verify=0.00 denoise=17.76 total=39.15
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.80 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.29 prefill=13.97 draft=0.00 verify=0.00 denoise=17.76 total=39.02
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.05 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=13.95 draft=0.00 verify=0.00 denoise=17.76 total=39.16
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.08 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=14.00 draft=0.00 verify=0.00 denoise=17.86 total=39.33
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.43 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=14.27 draft=0.00 verify=0.00 denoise=17.86 total=39.59
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.27 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.41 prefill=14.20 draft=0.00 verify=0.00 denoise=17.85 total=39.46
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.24 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.44 prefill=14.02 draft=0.00 verify=0.00 denoise=17.76 total=39.23
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.10 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=13.96 draft=0.00 verify=0.00 denoise=17.78 total=39.21
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.12 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.45 prefill=13.96 draft=0.00 verify=0.00 denoise=17.81 total=39.22
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.98 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=13.96 draft=0.00 verify=0.00 denoise=17.76 total=39.18
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.07 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.44 prefill=14.01 draft=0.00 verify=0.00 denoise=17.81 total=39.25
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.06 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.34 prefill=14.12 draft=0.00 verify=0.00 denoise=17.81 total=39.26
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.13 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.35 prefill=14.13 draft=0.00 verify=0.00 denoise=17.84 total=39.32
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.22 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.39 prefill=14.02 draft=0.00 verify=0.00 denoise=17.82 total=39.23
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.05 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.45 prefill=13.99 draft=0.00 verify=0.00 denoise=17.79 total=39.22
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.27 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.44 prefill=14.05 draft=0.00 verify=0.00 denoise=17.86 total=39.35
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.23 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.44 prefill=14.05 draft=0.00 verify=0.00 denoise=17.82 total=39.32
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.39 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.56 prefill=14.18 draft=0.00 verify=0.00 denoise=17.88 total=39.63
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.25 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=14.06 draft=0.00 verify=0.00 denoise=17.86 total=39.39
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.53 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.53 prefill=14.13 draft=0.00 verify=0.00 denoise=17.92 total=39.58
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.51 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.52 prefill=14.24 draft=0.00 verify=0.00 denoise=17.94 total=39.69
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.65 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=14.33 draft=0.00 verify=0.00 denoise=17.97 total=39.77
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.26 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.51 prefill=14.02 draft=0.00 verify=0.00 denoise=17.82 total=39.35
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.39 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.48 prefill=14.12 draft=0.00 verify=0.00 denoise=17.89 total=39.49
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.35 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=13.98 draft=0.00 verify=0.00 denoise=17.86 total=39.30
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.22 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.43 prefill=14.11 draft=0.00 verify=0.00 denoise=17.85 total=39.40
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.25 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=14.10 draft=0.00 verify=0.00 denoise=17.85 total=39.41
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.24 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.44 prefill=14.12 draft=0.00 verify=0.00 denoise=17.85 total=39.41
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.36 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=14.12 draft=0.00 verify=0.00 denoise=17.88 total=39.46
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.07 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.53 prefill=13.96 draft=0.00 verify=0.00 denoise=17.81 total=39.30
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.02 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=13.96 draft=0.00 verify=0.00 denoise=17.76 total=39.20
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.03 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=13.96 draft=0.00 verify=0.00 denoise=17.76 total=39.19
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.03 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.44 prefill=13.93 draft=0.00 verify=0.00 denoise=17.83 total=39.19
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.33 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.44 prefill=14.21 draft=0.00 verify=0.00 denoise=17.87 total=39.51
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.39 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.51 prefill=14.19 draft=0.00 verify=0.00 denoise=17.87 total=39.57
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.78 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.28 prefill=13.90 draft=0.00 verify=0.00 denoise=17.80 total=38.98
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.91 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.29 prefill=14.04 draft=0.00 verify=0.00 denoise=17.80 total=39.13
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.86 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.37 prefill=13.94 draft=0.00 verify=0.00 denoise=17.76 total=39.07
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.95 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.41 prefill=13.95 draft=0.00 verify=0.00 denoise=17.78 total=39.13
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.68 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.26 prefill=13.94 draft=0.00 verify=0.00 denoise=17.71 total=38.92
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=39.71 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.29 prefill=13.89 draft=0.00 verify=0.00 denoise=17.73 total=38.92
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.06 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.50 prefill=13.95 draft=0.00 verify=0.00 denoise=17.81 total=39.27
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.14 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=13.93 draft=0.00 verify=0.00 denoise=17.77 total=39.16
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.21 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=14.01 draft=0.00 verify=0.00 denoise=17.80 total=39.27
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.30 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.52 prefill=14.04 draft=0.00 verify=0.00 denoise=17.83 total=39.40
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.59 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.55 prefill=14.11 draft=0.00 verify=0.00 denoise=17.90 total=39.56
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.63 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.65 prefill=14.05 draft=0.00 verify=0.00 denoise=17.90 total=39.60
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.41 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.53 prefill=13.98 draft=0.00 verify=0.00 denoise=17.87 total=39.37
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.24 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=14.03 draft=0.00 verify=0.00 denoise=17.81 total=39.31
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.30 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.47 prefill=14.09 draft=0.00 verify=0.00 denoise=17.82 total=39.37
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.10 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=13.98 draft=0.00 verify=0.00 denoise=17.80 total=39.23
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.09 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.45 prefill=13.95 draft=0.00 verify=0.00 denoise=17.80 total=39.20
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.28 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.44 prefill=14.11 draft=0.00 verify=0.00 denoise=17.81 total=39.36
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.03 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.42 prefill=13.99 draft=0.00 verify=0.00 denoise=17.77 total=39.18
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.14 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.50 prefill=13.95 draft=0.00 verify=0.00 denoise=17.79 total=39.24
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.17 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.46 prefill=14.06 draft=0.00 verify=0.00 denoise=17.77 total=39.29
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.17 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.42 prefill=14.03 draft=0.00 verify=0.00 denoise=17.83 total=39.28
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.09 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.43 prefill=14.01 draft=0.00 verify=0.00 denoise=17.78 total=39.21
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.17 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.45 prefill=14.00 draft=0.00 verify=0.00 denoise=17.81 total=39.25
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.03 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.42 prefill=13.98 draft=0.00 verify=0.00 denoise=17.77 total=39.18
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=40.22 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=7.45 prefill=13.94 draft=0.00 verify=0.00 denoise=17.79 total=39.18
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 26419) closed

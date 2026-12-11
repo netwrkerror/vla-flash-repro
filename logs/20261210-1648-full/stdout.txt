@@ -1,0 +1,119 @@
+[run.py] 20261210-1648-full: 20 shards; timeout-bound worst case $128.16; budget $55.00
+✓ Initialized. View run at 
+https://modal.com/apps/causalerror/main/ap-6By2Vy8mdxhPHciAgjgJJv
+✓ Created objects.
+├── ✓ Uploaded 
+│   ~/workspace/repos/github/physical-ai/vla-flash-repro/modal_app.py
+├── ✓ Uploaded 
+│   ~/workspace/repos/github/physical-ai/vla-flash-repro/remote
+├── ✓ Uploaded 
+│   ~/workspace/repos/github/physical-ai/vla-flash-repro/patches
+├── ✓ Created Function prepare_checkpoints.
+├── ✓ Created Function tokenizer_check.
+├── ✓ Created Function smoke_gpu.
+└── ✓ Created Function run_shard.
+[run.py] spawned paired__libero_spatial
+[run.py] spawned paired__libero_object
+[run.py] spawned paired__libero_goal
+[run.py] spawned paired__libero_10
+[run.py] spawned main__torch__libero_10
+[run.py] spawned main__triton__libero_10
+[run.py] spawned main__flash__libero_10
+[run.py] spawned main__flash_triton__libero_10
+[run.py] spawned main__torch__libero_goal
+[run.py] spawned main__triton__libero_goal
+[2026-12-10T16:49:02+00:00] nvidia-smi: exit=0 0.28s
+[2026-12-10T16:49:03+00:00] nvidia-smi: exit=0 0.12s
+[2026-12-10T16:49:03+00:00] nvidia-smi-L: exit=0 0.05s
+[2026-12-10T16:49:03+00:00] nvidia-smi: exit=0 0.06s
+[2026-12-10T16:49:03+00:00] nvidia-smi-L: exit=0 0.31s
+[2026-12-10T16:49:03+00:00] nvidia-smi: exit=0 0.06s
+[2026-12-10T16:49:03+00:00] nvidia-smi-L: exit=0 0.06s
+[2026-12-10T16:49:03+00:00] nvidia-smi-L: exit=0 0.05s
+[2026-12-10T16:49:03+00:00] freeze-server: exit=0 0.58s
+[2026-12-10T16:49:04+00:00] freeze-server: exit=0 0.36s
+[2026-12-10T16:49:04+00:00] freeze-client: exit=0 0.28s
+[2026-12-10T16:49:04+00:00] freeze-client: exit=0 0.25s[2026-12-10T16:49:04+00:00] upstream-git: exit=0 0.19s
+
+[2026-12-10T16:49:04+00:00] freeze-server: exit=0 0.73s
+[2026-12-10T16:49:04+00:00] os: exit=0 0.02s
+[2026-12-10T16:49:04+00:00] main_exp_sha256: exit=0 0.01s
+[2026-12-10T16:49:04+00:00] nvidia-smi: exit=0 0.1s
+[2026-12-10T16:49:04+00:00] upstream-git: exit=0 0.2s
+[2026-12-10T16:49:04+00:00] os: exit=0 0.02s
+[2026-12-10T16:49:04+00:00] main_exp_sha256: exit=0 0.01s
+[2026-12-10T16:49:04+00:00] nvidia-smi: exit=0 0.11s
+[2026-12-10T16:49:04+00:00] freeze-client: exit=0 0.26s
+[2026-12-10T16:49:04+00:00] nvidia-smi-L: exit=0 0.05s
+[2026-12-10T16:49:04+00:00] upstream-git: exit=0 0.12s
+[2026-12-10T16:49:04+00:00] os: exit=0 0.01s
+[2026-12-10T16:49:04+00:00] freeze-server: exit=0 1.08s
+[2026-12-10T16:49:04+00:00] nvidia-smi-L: exit=0 0.15s
+[2026-12-10T16:49:04+00:00] main_exp_sha256: exit=0 0.0s
+[2026-12-10T16:49:05+00:00] freeze-server: exit=0 0.33s
+[2026-12-10T16:49:05+00:00] freeze-server: exit=0 0.26s
+[2026-12-10T16:49:05+00:00] freeze-client: exit=0 0.34s
+[2026-12-10T16:49:05+00:00] freeze-client: exit=0 0.18s
+[2026-12-10T16:49:05+00:00] freeze-client: exit=0 0.25s
+[2026-12-10T16:49:05+00:00] upstream-git: exit=0 0.26s
+[2026-12-10T16:49:05+00:00] upstream-git: exit=0 0.15s
+[2026-12-10T16:49:05+00:00] os: exit=0 0.02s
+[2026-12-10T16:49:05+00:00] main_exp_sha256: exit=0 0.01s
+[2026-12-10T16:49:05+00:00] upstream-git: exit=0 0.18s
+[2026-12-10T16:49:05+00:00] os: exit=0 0.02s
+[2026-12-10T16:49:05+00:00] main_exp_sha256: exit=0 0.01s
+[2026-12-10T16:49:05+00:00] os: exit=0 0.02s
+[2026-12-10T16:49:05+00:00] main_exp_sha256: exit=0 0.01s
+[2026-12-10T16:49:07+00:00] nvidia-smi: exit=0 0.46s
+[2026-12-10T16:49:07+00:00] nvidia-smi: exit=0 0.42s
+[2026-12-10T16:49:08+00:00] nvidia-smi-L: exit=0 0.51s
+[2026-12-10T16:49:08+00:00] nvidia-smi-L: exit=0 0.49s
+[2026-12-10T16:49:09+00:00] nvidia-smi: exit=0 0.53s
+[2026-12-10T16:49:09+00:00] nvidia-smi-L: exit=0 0.46s
+[2026-12-10T16:49:10+00:00] freeze-server: exit=0 1.84s
+[2026-12-10T16:49:10+00:00] freeze-client: exit=0 0.19s
+[2026-12-10T16:49:10+00:00] freeze-server: exit=0 1.94s
+[2026-12-10T16:49:11+00:00] upstream-git: exit=0 0.15s
+[2026-12-10T16:49:11+00:00] os: exit=0 0.01s
+[2026-12-10T16:49:11+00:00] main_exp_sha256: exit=0 0.01s
+[2026-12-10T16:49:11+00:00] freeze-client: exit=0 0.19s
+[2026-12-10T16:49:11+00:00] upstream-git: exit=0 0.14s
+[2026-12-10T16:49:11+00:00] os: exit=0 0.01s
+[2026-12-10T16:49:11+00:00] main_exp_sha256: exit=0 0.01s
+[2026-12-10T16:49:11+00:00] freeze-server: exit=0 0.84s
+[2026-12-10T16:49:11+00:00] freeze-client: exit=0 0.19s
+[2026-12-10T16:49:11+00:00] upstream-git: exit=0 0.16s
+[2026-12-10T16:49:11+00:00] os: exit=0 0.01s
+[2026-12-10T16:49:11+00:00] main_exp_sha256: exit=0 0.01s
+[2026-12-10T16:50:07+00:00] nvidia-smi: exit=0 0.75s
+[2026-12-10T16:50:09+00:00] nvidia-smi-L: exit=0 0.79s
+[2026-12-10T16:50:14+00:00] freeze-server: exit=0 4.38s
+[2026-12-10T16:50:14+00:00] freeze-client: exit=0 0.2s
+[2026-12-10T16:50:14+00:00] upstream-git: exit=0 0.14s
+[2026-12-10T16:50:14+00:00] os: exit=0 0.01s
+[2026-12-10T16:50:14+00:00] main_exp_sha256: exit=0 0.01s
+[2026-12-10T16:57:13+00:00] client: exit=0 461.46s
+[2026-12-10T16:58:51+00:00] client: exit=0 480.9s
+[2026-12-10T17:00:26+00:00] client: exit=0 575.65s
+[2026-12-10T17:01:37+00:00] client: exit=0 725.55s
+Stopping app - local client disconnected. Use `modal run --detach` to keep apps running even if your local client disconnects.
+Runner terminated.
+Runner terminated.
+Runner terminated.
+Runner terminated.
+Runner terminated.
+Runner terminated.
+Runner terminated.
+Runner terminated.
+Runner terminated.
+Runner terminated.
+[run.py] FAILED paired__libero_spatial: RemoteError: 
+[run.py] FAILED paired__libero_object: RemoteError: 
+[run.py] FAILED paired__libero_goal: RemoteError: 
+[run.py] FAILED paired__libero_10: RemoteError: 
+[run.py] FAILED main__torch__libero_10: RemoteError: 
+[run.py] FAILED main__triton__libero_10: RemoteError: 
+[run.py] FAILED main__flash__libero_10: RemoteError: 
+[run.py] FAILED main__flash_triton__libero_10: RemoteError: 
+[run.py] FAILED main__torch__libero_goal: RemoteError: 
+[run.py] FAILED main__triton__libero_goal: RemoteError: 

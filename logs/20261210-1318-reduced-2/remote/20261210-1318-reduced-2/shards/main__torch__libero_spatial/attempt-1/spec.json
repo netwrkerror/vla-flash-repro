@@ -1,0 +1,32 @@
+{
+  "run_id": "20261210-1318-reduced-2",
+  "seed": 7,
+  "server_timeout_s": 1800,
+  "client_timeout_s": {
+    "compiled": 5400,
+    "triton": 5400
+  },
+  "restore_cache": true,
+  "shard_id": "main__torch__libero_spatial",
+  "kind": "main",
+  "suite": "libero_spatial",
+  "settings": {
+    "tau_radius": 0.15,
+    "t_list": [
+      0.1,
+      0.05
+    ],
+    "periodic_full_every_n_draft_rounds": 0,
+    "enable_gripper_verify": true,
+    "enable_gripper_post_verify": true
+  },
+  "methods": [
+    {
+      "name": "torch",
+      "backend": "compiled",
+      "force_full": true
+    }
+  ],
+  "tasks": "0-9",
+  "trials": 10
+}

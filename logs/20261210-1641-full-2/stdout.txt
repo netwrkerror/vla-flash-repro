@@ -1,0 +1,3 @@
+[run.py] 20261210-1641-full-2: 20 shards; timeout-bound worst case $128.16; budget $55.00
+[run.py] WARNING: tracked files have uncommitted changes
+[run.py] dry run: nothing launched

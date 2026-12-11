@@ -1,0 +1,299 @@
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /opt/venv-client/lib/python3.8/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+INFO:root:Task suite: libero_10
+INFO:root:Client will run task id(s): [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] (LIBERO '[info] using task orders [...]' is suite reordering, not this list)
+INFO:root:Waiting for server at ws://127.0.0.1:8000...
+  0%|          | 0/10 [00:00<?, ?it/s]/opt/venv-client/lib/python3.8/site-packages/numba/np/arraymath.py:3845: DeprecationWarning: `np.MachAr` is deprecated (NumPy 1.22).
+  @overload(np.MachAr)
+
+  0%|          | 0/3 [00:00<?, ?it/s][AINFO:root:
+Task: put both the alphabet soup and the tomato sauce in the basket
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 1
+INFO:root:# successes: 1 (100.0%)
+
+ 33%|███▎      | 1/3 [01:24<02:48, 84.07s/it][AINFO:root:
+Task: put both the alphabet soup and the tomato sauce in the basket
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 2
+INFO:root:# successes: 2 (100.0%)
+
+ 67%|██████▋   | 2/3 [01:32<00:39, 39.86s/it][AINFO:root:
+Task: put both the alphabet soup and the tomato sauce in the basket
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 3
+INFO:root:# successes: 3 (100.0%)
+
+100%|██████████| 3/3 [01:43<00:00, 26.35s/it][A100%|██████████| 3/3 [01:43<00:00, 34.42s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 1.000
+ 10%|█         | 1/10 [01:45<15:49, 105.54s/it]
+  0%|          | 0/3 [00:00<?, ?it/s][AINFO:root:
+Task: put both the cream cheese box and the butter in the basket
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 4
+INFO:root:# successes: 4 (100.0%)
+
+ 33%|███▎      | 1/3 [00:07<00:15,  7.51s/it][AINFO:root:
+Task: put both the cream cheese box and the butter in the basket
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 5
+INFO:root:# successes: 5 (100.0%)
+
+ 67%|██████▋   | 2/3 [00:15<00:07,  7.61s/it][AINFO:root:
+Task: put both the cream cheese box and the butter in the basket
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 6
+INFO:root:# successes: 6 (100.0%)
+
+100%|██████████| 3/3 [00:22<00:00,  7.47s/it][A100%|██████████| 3/3 [00:22<00:00,  7.50s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 1.000
+ 20%|██        | 2/10 [02:08<07:37, 57.19s/it] 
+  0%|          | 0/3 [00:00<?, ?it/s][AINFO:root:
+Task: turn on the stove and put the moka pot on it
+INFO:root:Starting episode 1...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 7
+INFO:root:# successes: 6 (85.7%)
+
+ 33%|███▎      | 1/3 [00:13<00:26, 13.04s/it][AINFO:root:
+Task: turn on the stove and put the moka pot on it
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 8
+INFO:root:# successes: 7 (87.5%)
+
+ 67%|██████▋   | 2/3 [00:21<00:10, 10.51s/it][AINFO:root:
+Task: turn on the stove and put the moka pot on it
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 9
+INFO:root:# successes: 8 (88.9%)
+
+100%|██████████| 3/3 [00:28<00:00,  8.60s/it][A100%|██████████| 3/3 [00:28<00:00,  9.37s/it]
+INFO:root:Current task success rate: 0.667
+INFO:root:Current total success rate: 0.889
+ 30%|███       | 3/10 [02:37<05:09, 44.20s/it]
+  0%|          | 0/3 [00:00<?, ?it/s][AINFO:root:
+Task: put the black bowl in the bottom drawer of the cabinet and close it
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 10
+INFO:root:# successes: 9 (90.0%)
+
+ 33%|███▎      | 1/3 [00:06<00:12,  6.04s/it][AINFO:root:
+Task: put the black bowl in the bottom drawer of the cabinet and close it
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 11
+INFO:root:# successes: 10 (90.9%)
+
+ 67%|██████▋   | 2/3 [00:12<00:06,  6.16s/it][AINFO:root:
+Task: put the black bowl in the bottom drawer of the cabinet and close it
+INFO:root:Starting episode 3...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 12
+INFO:root:# successes: 10 (83.3%)
+
+100%|██████████| 3/3 [00:25<00:00,  9.48s/it][A100%|██████████| 3/3 [00:25<00:00,  8.57s/it]
+INFO:root:Current task success rate: 0.667
+INFO:root:Current total success rate: 0.833
+ 40%|████      | 4/10 [03:04<03:43, 37.31s/it]
+  0%|          | 0/3 [00:00<?, ?it/s][AINFO:root:
+Task: put the white mug on the left plate and put the yellow and white mug on the right plate
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 13
+INFO:root:# successes: 11 (84.6%)
+
+ 33%|███▎      | 1/3 [00:06<00:13,  6.87s/it][AINFO:root:
+Task: put the white mug on the left plate and put the yellow and white mug on the right plate
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 14
+INFO:root:# successes: 12 (85.7%)
+
+ 67%|██████▋   | 2/3 [00:13<00:06,  6.94s/it][AINFO:root:
+Task: put the white mug on the left plate and put the yellow and white mug on the right plate
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 15
+INFO:root:# successes: 13 (86.7%)
+
+100%|██████████| 3/3 [00:20<00:00,  6.89s/it][A100%|██████████| 3/3 [00:20<00:00,  6.89s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 0.867
+ 50%|█████     | 5/10 [03:27<02:40, 32.06s/it]
+  0%|          | 0/3 [00:00<?, ?it/s][AINFO:root:
+Task: pick up the book and place it in the back compartment of the caddy
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 16
+INFO:root:# successes: 14 (87.5%)
+
+ 33%|███▎      | 1/3 [00:04<00:08,  4.24s/it][AINFO:root:
+Task: pick up the book and place it in the back compartment of the caddy
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 17
+INFO:root:# successes: 15 (88.2%)
+
+ 67%|██████▋   | 2/3 [00:09<00:04,  4.71s/it][AINFO:root:
+Task: pick up the book and place it in the back compartment of the caddy
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 18
+INFO:root:# successes: 16 (88.9%)
+
+100%|██████████| 3/3 [00:13<00:00,  4.55s/it][A100%|██████████| 3/3 [00:13<00:00,  4.54s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 0.889
+ 60%|██████    | 6/10 [03:41<01:44, 26.13s/it]
+  0%|          | 0/3 [00:00<?, ?it/s][AINFO:root:
+Task: put the white mug on the plate and put the chocolate pudding to the right of the plate
+INFO:root:Starting episode 1...
+INFO:root:Success: False
+INFO:root:# episodes completed so far: 19
+INFO:root:# successes: 16 (84.2%)
+
+ 33%|███▎      | 1/3 [00:13<00:27, 13.90s/it][AINFO:root:
+Task: put the white mug on the plate and put the chocolate pudding to the right of the plate
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 20
+INFO:root:# successes: 17 (85.0%)
+
+ 67%|██████▋   | 2/3 [00:20<00:09,  9.43s/it][AINFO:root:
+Task: put the white mug on the plate and put the chocolate pudding to the right of the plate
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 21
+INFO:root:# successes: 18 (85.7%)
+
+100%|██████████| 3/3 [00:26<00:00,  8.06s/it][A100%|██████████| 3/3 [00:26<00:00,  8.88s/it]
+INFO:root:Current task success rate: 0.667
+INFO:root:Current total success rate: 0.857
+ 70%|███████   | 7/10 [04:09<01:19, 26.57s/it]
+  0%|          | 0/3 [00:00<?, ?it/s][AINFO:root:
+Task: put both the alphabet soup and the cream cheese box in the basket
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 22
+INFO:root:# successes: 19 (86.4%)
+
+ 33%|███▎      | 1/3 [00:06<00:13,  6.83s/it][AINFO:root:
+Task: put both the alphabet soup and the cream cheese box in the basket
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 23
+INFO:root:# successes: 20 (87.0%)
+
+ 67%|██████▋   | 2/3 [00:13<00:06,  6.70s/it][AINFO:root:
+Task: put both the alphabet soup and the cream cheese box in the basket
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 24
+INFO:root:# successes: 21 (87.5%)
+
+100%|██████████| 3/3 [00:20<00:00,  6.74s/it][A100%|██████████| 3/3 [00:20<00:00,  6.74s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 0.875
+ 80%|████████  | 8/10 [04:30<00:49, 24.79s/it]
+  0%|          | 0/3 [00:00<?, ?it/s][AINFO:root:
+Task: put both moka pots on the stove
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 25
+INFO:root:# successes: 22 (88.0%)
+
+ 33%|███▎      | 1/3 [00:11<00:23, 11.85s/it][AINFO:root:
+Task: put both moka pots on the stove
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 26
+INFO:root:# successes: 23 (88.5%)
+
+ 67%|██████▋   | 2/3 [00:21<00:10, 10.82s/it][AINFO:root:
+Task: put both moka pots on the stove
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 27
+INFO:root:# successes: 24 (88.9%)
+
+100%|██████████| 3/3 [00:33<00:00, 11.35s/it][A100%|██████████| 3/3 [00:33<00:00, 11.31s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 0.889
+ 90%|█████████ | 9/10 [05:04<00:27, 27.80s/it]
+  0%|          | 0/3 [00:00<?, ?it/s][AINFO:root:
+Task: put the yellow and white mug in the microwave and close it
+INFO:root:Starting episode 1...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 28
+INFO:root:# successes: 25 (89.3%)
+
+ 33%|███▎      | 1/3 [00:06<00:12,  6.07s/it][AINFO:root:
+Task: put the yellow and white mug in the microwave and close it
+INFO:root:Starting episode 2...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 29
+INFO:root:# successes: 26 (89.7%)
+
+ 67%|██████▋   | 2/3 [00:13<00:07,  7.06s/it][AINFO:root:
+Task: put the yellow and white mug in the microwave and close it
+INFO:root:Starting episode 3...
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 30
+INFO:root:# successes: 27 (90.0%)
+
+100%|██████████| 3/3 [00:20<00:00,  6.85s/it][A100%|██████████| 3/3 [00:20<00:00,  6.80s/it]
+INFO:root:Current task success rate: 1.000
+INFO:root:Current total success rate: 0.900
+100%|██████████| 10/10 [05:25<00:00, 25.72s/it]100%|██████████| 10/10 [05:25<00:00, 32.57s/it]
+INFO:root:Total success rate: 0.900
+INFO:root:Total episodes: 30
+Exception ignored in: <function MjRenderContext.__del__ at 0x2ac74dc76dc0>
+Traceback (most recent call last):
+  File "/opt/venv-client/lib/python3.8/site-packages/robosuite/utils/binding_utils.py", line 199, in __del__
+    self.gl_ctx.free()
+  File "/opt/venv-client/lib/python3.8/site-packages/robosuite/renderers/context/egl_context.py", line 149, in free
+    EGL.eglMakeCurrent(EGL_DISPLAY, EGL.EGL_NO_SURFACE, EGL.EGL_NO_SURFACE, EGL.EGL_NO_CONTEXT)
+  File "/opt/venv-client/lib/python3.8/site-packages/OpenGL/error.py", line 230, in glCheckError
+    raise self._errorClass(
+OpenGL.raw.EGL._errors.EGLError: EGLError(
+	err = EGL_NOT_INITIALIZED,
+	baseOperation = eglMakeCurrent,
+	cArguments = (
+		<OpenGL._opaque.EGLDisplay_pointer object at 0x2ac75e3140c0>,
+		<OpenGL._opaque.EGLSurface_pointer object at 0x2ac74dbc9c40>,
+		<OpenGL._opaque.EGLSurface_pointer object at 0x2ac74dbc9c40>,
+		<OpenGL._opaque.EGLContext_pointer object at 0x2ac74dbc9cc0>,
+	),
+	result = 0
+)
+Exception ignored in: <function EGLGLContext.__del__ at 0x2ac74dc76c10>
+Traceback (most recent call last):
+  File "/opt/venv-client/lib/python3.8/site-packages/robosuite/renderers/context/egl_context.py", line 155, in __del__
+    self.free()
+  File "/opt/venv-client/lib/python3.8/site-packages/robosuite/renderers/context/egl_context.py", line 149, in free
+    EGL.eglMakeCurrent(EGL_DISPLAY, EGL.EGL_NO_SURFACE, EGL.EGL_NO_SURFACE, EGL.EGL_NO_CONTEXT)
+  File "/opt/venv-client/lib/python3.8/site-packages/OpenGL/error.py", line 230, in glCheckError
+    raise self._errorClass(
+OpenGL.raw.EGL._errors.EGLError: EGLError(
+	err = EGL_NOT_INITIALIZED,
+	baseOperation = eglMakeCurrent,
+	cArguments = (
+		<OpenGL._opaque.EGLDisplay_pointer object at 0x2ac75e3140c0>,
+		<OpenGL._opaque.EGLSurface_pointer object at 0x2ac74dbc9c40>,
+		<OpenGL._opaque.EGLSurface_pointer object at 0x2ac74dbc9c40>,
+		<OpenGL._opaque.EGLContext_pointer object at 0x2ac74dbc9cc0>,
+	),
+	result = 0
+)

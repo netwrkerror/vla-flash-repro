@@ -1,0 +1,1 @@
+'~/workspace/repos/github/physical-ai/vla-flash-repro/.venv/bin/python3' run.py --mode full --budget-usd 55 --dry-run

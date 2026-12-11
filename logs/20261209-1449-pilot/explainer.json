@@ -1,0 +1,136 @@
+{
+  "source": "pilot report; warm requests only; server-side sample_actions_ms; L40S",
+  "methods": {
+    "torch": {
+      "per_round_ms_mean": 40.281,
+      "per_request_ms_mean": 40.281,
+      "per_executed_action_ms": 3.4417,
+      "route_costs_ms": {
+        "full": {
+          "n": 162,
+          "encoder_ms": 7.521,
+          "vlm_prefill_ms": 13.766,
+          "draft_ms": 0.0,
+          "action_verify_ms": 0.0,
+          "full_fallback_ms": 17.92,
+          "total_ms": 39.208,
+          "sample_actions_ms": 40.281
+        }
+      }
+    },
+    "triton": {
+      "per_round_ms_mean": 31.342,
+      "per_request_ms_mean": 31.342,
+      "per_executed_action_ms": 2.7037,
+      "route_costs_ms": {
+        "full": {
+          "n": 179,
+          "encoder_ms": 4.117,
+          "vlm_prefill_ms": 14.118,
+          "draft_ms": 0.0,
+          "action_verify_ms": 0.0,
+          "full_fallback_ms": 12.68,
+          "total_ms": 30.914,
+          "sample_actions_ms": 31.342
+        }
+      }
+    },
+    "flash": {
+      "per_round_ms_mean": 42.838,
+      "per_request_ms_mean": 36.963,
+      "per_executed_action_ms": 4.1174,
+      "route_costs_ms": {
+        "draft": {
+          "n": 123,
+          "encoder_ms": 7.718,
+          "vlm_prefill_ms": 0.0,
+          "draft_ms": 2.087,
+          "action_verify_ms": 24.674,
+          "full_fallback_ms": 0.0,
+          "total_ms": 34.479,
+          "sample_actions_ms": 35.473
+        },
+        "full": {
+          "n": 52,
+          "encoder_ms": 7.451,
+          "vlm_prefill_ms": 13.879,
+          "draft_ms": 0.0,
+          "action_verify_ms": 0.0,
+          "full_fallback_ms": 18.073,
+          "total_ms": 39.403,
+          "sample_actions_ms": 40.486
+        }
+      },
+      "acceptance": {
+        "draft_backend": "compiled (fp32 draft)",
+        "n_draft_requests": 138,
+        "P_L_gt_0": 0.8116,
+        "P_L_eq_12": 0.5942,
+        "mean_L": 8.377,
+        "L_hist": {
+          "0": 26,
+          "1": 4,
+          "2": 1,
+          "3": 5,
+          "4": 2,
+          "6": 4,
+          "7": 4,
+          "8": 4,
+          "9": 3,
+          "10": 1,
+          "11": 2,
+          "12": 82
+        }
+      }
+    },
+    "flash_triton": {
+      "per_round_ms_mean": 18.133,
+      "per_request_ms_mean": 15.086,
+      "per_executed_action_ms": 1.8431,
+      "route_costs_ms": {
+        "draft": {
+          "n": 164,
+          "encoder_ms": 4.17,
+          "vlm_prefill_ms": 0.0,
+          "draft_ms": 0.979,
+          "action_verify_ms": 2.085,
+          "full_fallback_ms": 0.0,
+          "total_ms": 7.234,
+          "sample_actions_ms": 7.743
+        },
+        "full": {
+          "n": 74,
+          "encoder_ms": 4.103,
+          "vlm_prefill_ms": 14.092,
+          "draft_ms": 0.0,
+          "action_verify_ms": 0.0,
+          "full_fallback_ms": 12.79,
+          "total_ms": 30.985,
+          "sample_actions_ms": 31.359
+        }
+      },
+      "acceptance": {
+        "draft_backend": "triton (bf16 draft)",
+        "n_draft_requests": 168,
+        "P_L_gt_0": 0.7619,
+        "P_L_eq_12": 0.4405,
+        "mean_L": 6.839,
+        "L_hist": {
+          "0": 40,
+          "1": 10,
+          "2": 5,
+          "3": 3,
+          "4": 4,
+          "5": 7,
+          "6": 13,
+          "7": 4,
+          "8": 2,
+          "9": 3,
+          "10": 1,
+          "11": 2,
+          "12": 74
+        }
+      }
+    }
+  }
+}
