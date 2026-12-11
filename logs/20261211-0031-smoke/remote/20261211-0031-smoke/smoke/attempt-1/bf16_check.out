@@ -1,0 +1,187 @@
+{
+  "raw": {
+    "libero_spatial": {
+      "pt_dtypes": {
+        "torch.float32": 12,
+        "torch.bfloat16": 2
+      },
+      "pt_norm_dtypes": {
+        "_gemma_block.input_layernorm.weight": "torch.bfloat16",
+        "_gemma_block.post_attention_layernorm.weight": "torch.bfloat16"
+      },
+      "pkl_dtypes": {
+        "torch.float32": 10,
+        "torch.bfloat16": 2
+      },
+      "pkl_norm_dtypes": {
+        "draft_input_layernorm_w": "torch.bfloat16",
+        "draft_post_attention_layernorm_w": "torch.bfloat16"
+      },
+      "norm_abs_mean": {
+        "_gemma_block.input_layernorm.weight": 1.3498749732971191,
+        "_gemma_block.post_attention_layernorm.weight": 0.7331863641738892
+      }
+    },
+    "libero_object": {
+      "pt_dtypes": {
+        "torch.float32": 12,
+        "torch.bfloat16": 2
+      },
+      "pt_norm_dtypes": {
+        "_gemma_block.input_layernorm.weight": "torch.bfloat16",
+        "_gemma_block.post_attention_layernorm.weight": "torch.bfloat16"
+      },
+      "pkl_dtypes": {
+        "torch.float32": 10,
+        "torch.bfloat16": 2
+      },
+      "pkl_norm_dtypes": {
+        "draft_input_layernorm_w": "torch.bfloat16",
+        "draft_post_attention_layernorm_w": "torch.bfloat16"
+      },
+      "norm_abs_mean": {
+        "_gemma_block.input_layernorm.weight": 1.3498749732971191,
+        "_gemma_block.post_attention_layernorm.weight": 0.7331863045692444
+      }
+    },
+    "libero_goal": {
+      "pt_dtypes": {
+        "torch.float32": 12,
+        "torch.bfloat16": 2
+      },
+      "pt_norm_dtypes": {
+        "_gemma_block.input_layernorm.weight": "torch.bfloat16",
+        "_gemma_block.post_attention_layernorm.weight": "torch.bfloat16"
+      },
+      "pkl_dtypes": {
+        "torch.float32": 10,
+        "torch.bfloat16": 2
+      },
+      "pkl_norm_dtypes": {
+        "draft_input_layernorm_w": "torch.bfloat16",
+        "draft_post_attention_layernorm_w": "torch.bfloat16"
+      },
+      "norm_abs_mean": {
+        "_gemma_block.input_layernorm.weight": 1.3498752117156982,
+        "_gemma_block.post_attention_layernorm.weight": 0.7331861257553101
+      }
+    },
+    "libero_10": {
+      "pt_dtypes": {
+        "torch.float32": 12,
+        "torch.bfloat16": 2
+      },
+      "pt_norm_dtypes": {
+        "_gemma_block.input_layernorm.weight": "torch.bfloat16",
+        "_gemma_block.post_attention_layernorm.weight": "torch.bfloat16"
+      },
+      "pkl_dtypes": {
+        "torch.float32": 10,
+        "torch.bfloat16": 2
+      },
+      "pkl_norm_dtypes": {
+        "draft_input_layernorm_w": "torch.bfloat16",
+        "draft_post_attention_layernorm_w": "torch.bfloat16"
+      },
+      "norm_abs_mean": {
+        "_gemma_block.input_layernorm.weight": 1.3498748540878296,
+        "_gemma_block.post_attention_layernorm.weight": 0.7331855893135071
+      }
+    }
+  },
+  "runtime": {
+    "triton": {
+      "compute_dtype": "torch.bfloat16",
+      "norm_dtypes": {
+        "draft_input_layernorm_w": "torch.bfloat16",
+        "draft_post_attention_layernorm_w": "torch.bfloat16"
+      },
+      "qkv_scaled_dtype": "torch.bfloat16"
+    },
+    "compiled": {
+      "base_first_param_dtype": "torch.float32",
+      "draft_param_dtypes": {
+        "torch.float32": 14
+      },
+      "norm_dtypes": {
+        "_gemma_block.input_layernorm.weight": "torch.float32",
+        "_gemma_block.post_attention_layernorm.weight": "torch.float32"
+      },
+      "device": "cuda:0",
+      "model_numel_by_dtype": {
+        "torch.float32": 114624167,
+        "torch.bfloat16": 3497036912
+      },
+      "model_numel_by_prefix": {
+        "_draft_head._action_head.bias": {
+          "torch.float32": 7
+        },
+        "_draft_head._action_head.weight": {
+          "torch.float32": 14336
+        },
+        "_draft_head._action_queries.weight": {
+          "torch.float32": 102400
+        },
+        "_draft_head._gemma_block.input_layernorm": {
+          "torch.float32": 2048
+        },
+        "_draft_head._gemma_block.mlp": {
+          "torch.float32": 100663296
+        },
+        "_draft_head._gemma_block.post_attention_layernorm": {
+          "torch.float32": 2048
+        },
+        "_draft_head._gemma_block.self_attn": {
+          "torch.float32": 9437184
+        },
+        "_draft_head._state_token.bias": {
+          "torch.float32": 2048
+        },
+        "_draft_head._state_token.weight": {
+          "torch.float32": 65536
+        },
+        "action_in_proj.bias": {
+          "torch.float32": 1024
+        },
+        "action_in_proj.weight": {
+          "torch.float32": 32768
+        },
+        "action_out_proj.bias": {
+          "torch.float32": 32
+        },
+        "action_out_proj.weight": {
+          "torch.float32": 32768
+        },
+        "action_time_mlp_in.bias": {
+          "torch.float32": 1024
+        },
+        "action_time_mlp_in.weight": {
+          "torch.float32": 2097152
+        },
+        "action_time_mlp_out.bias": {
+          "torch.float32": 1024
+        },
+        "action_time_mlp_out.weight": {
+          "torch.float32": 1048576
+        },
+        "paligemma_with_expert.gemma_expert.lm_head": {
+          "torch.bfloat16": 263323648
+        },
+        "paligemma_with_expert.gemma_expert.model": {
+          "torch.bfloat16": 311427072,
+          "torch.float32": 37888
+        },
+        "paligemma_with_expert.paligemma.model": {
+          "torch.float32": 1049216,
+          "torch.bfloat16": 2922286192
+        },
+        "state_proj.bias": {
+          "torch.float32": 1024
+        },
+        "state_proj.weight": {
+          "torch.float32": 32768
+        }
+      }
+    }
+  }
+}

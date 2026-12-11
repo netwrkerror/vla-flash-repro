@@ -11,15 +11,20 @@
   checkpoints are public.
 
 **Commands** (from the repo root; costs and times are what our recorded runs took, at Modal's
-Dec 2026 prices, L40S $1.99/h)
+Dec 2026 prices, L40S $1.99/h). Steps 0–2 were re-run from a fresh clone of `main` on 2026-12-11
+exactly as written here.
 
 | Step | Command | Cost | Wall time |
 |---|---|---|---|
 | 0. Install | `uv sync` | – | 1 min |
-| 1. Image, checkpoints, smoke test | `caffeinate -i uv run modal run --detach modal_app.py::smoke` | ≈ $1 (all smoke attempts: $1.16) | ≈ 45 min first time (image build, checkpoint download and conversion, one episode per backend) |
-| 2. Pilot | `uv run run.py --mode pilot --budget-usd 4` | $1.71 | 16 min |
-| 3. Reduced | `uv run run.py --mode reduced --budget-usd 15` | $11.14 | 31 min |
+| 1. Image, checkpoints, smoke test | `caffeinate -i uv run modal run --detach modal_app.py::smoke` | ≈ $1 first time; $0.67 from the fresh clone | ≈ 45 min first time (image build, checkpoint download and conversion, one episode per backend); 17.5 min from the fresh clone (image and checkpoints already cached) |
+| 2. Pilot | `uv run run.py --mode pilot --budget-usd 4` | $1.46 (fresh clone) | 8.6 min (fresh clone) |
+| 3. Reduced | `uv run run.py --mode reduced --budget-usd 15` | $11.14* | 31 min* |
 | 4. Full | `caffeinate -i uv run run.py --mode full --budget-usd 55` | $35.32 | 107 min |
+
+\* Measured under upstream's documented server launch, before decision D-013 (and including
+diagnostic 2). Every mode now starts all methods through the same launcher (Finding 1); our
+original pilot under the documented launch took $1.71 and 16 min.
 
 - Step 1 runs detached (`--detach`): if your machine loses its connection to Modal, the smoke keeps
   running remotely. When it has finished, copy its outputs with
@@ -34,6 +39,22 @@ Dec 2026 prices, L40S $1.99/h)
 - Re-analyse a run without any GPU: `uv run run.py --analyze-only logs/<run>`. Per-episode traces
   are in the Hub dataset `causalerror/vla-flash-repro-runs`; extract a run's
   `episode_traces.tar.gz` into `logs/<run>/` and check it with `sha256sum -c EPISODE_TRACES.sha256`.
+
+**Expected pilot output.** From the fresh-clone run (`logs/20261211-0446-pilot`, report
+`results/pilot/20261211-0446-pilot/report.md`): 4 L40S containers, one per suite, each running all
+four methods on task 0 × 3 trials (n = 12 episodes per method, 3 per suite), all through the
+launcher. One run; yours will vary around these values.
+- All 4 shards end `done`, with no `FAILED` line; 11–12 of 12 episodes succeed per method (no
+  success-rate claim at this n).
+- Server startup: 14–22 s on the Triton backend, 80–94 s on the compiled backend; the compiled
+  backend's first request takes 44.6–46.6 s (compilation from the restored cache).
+- Warm mean per replanning round, pooled: Torch-π0 41.08 ms, Triton-π0 32.28, FLASH-π0 26.75,
+  FLASH+Triton-π0 17.27 (per suite: 40.70–41.20, 32.11–32.38, 20.32–31.89, 10.48–22.04).
+- Pairs, per round, 95% CI: pair A 1.87 [1.79, 1.96], pair B 1.54 [1.46, 1.61], ratio 2 2.38
+  [2.28, 2.50]. **If pair B comes out near or below 1.0, FLASH-π0 is on the slow launch path**
+  (Finding 1).
+- Acceptance P(L > 0): 0.79 for both FLASH methods.
+- Upstream analyzer metrics at warmup 3 print `None`: the pilot has only 3 episodes per task.
 
 **Where outputs land**
 - `logs/<UTC YYYYMMDD-HHMM>-<mode>/`: `command.txt`, `config.json` (every shard's exact server and

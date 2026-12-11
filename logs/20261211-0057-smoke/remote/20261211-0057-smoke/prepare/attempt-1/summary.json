@@ -1,0 +1,49 @@
+{
+  "run_id": "20261211-0057-smoke",
+  "steps": [
+    {
+      "name": "download-pi0",
+      "skipped": "exists: /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero/params"
+    },
+    {
+      "name": "download-drafts",
+      "skipped": "exists: /ckpts/drafts/draft_libero_10.pt"
+    },
+    {
+      "name": "convert-base-triton",
+      "skipped": "exists: /ckpts/converted/base/base_weights.pkl"
+    },
+    {
+      "name": "convert-draft-triton-libero_spatial",
+      "skipped": "exists: /ckpts/converted/draft_libero_spatial/draft_triton.pkl"
+    },
+    {
+      "name": "convert-draft-triton-libero_object",
+      "skipped": "exists: /ckpts/converted/draft_libero_object/draft_triton.pkl"
+    },
+    {
+      "name": "convert-draft-triton-libero_goal",
+      "skipped": "exists: /ckpts/converted/draft_libero_goal/draft_triton.pkl"
+    },
+    {
+      "name": "convert-draft-triton-libero_10",
+      "skipped": "exists: /ckpts/converted/draft_libero_10/draft_triton.pkl"
+    },
+    {
+      "name": "convert-pytorch",
+      "skipped": "exists: /ckpts/pi0_libero_pytorch/model.safetensors"
+    },
+    {
+      "name": "verify-pytorch-keys",
+      "start": "2026-12-11T00:57:55+00:00",
+      "exit": 0,
+      "seconds": 72.73,
+      "end": "2026-12-11T00:59:08+00:00"
+    },
+    {
+      "name": "sha256",
+      "skipped": "exists: /ckpts/MANIFEST.sha256"
+    }
+  ],
+  "finished": "2026-12-11T00:59:08+00:00"
+}

@@ -1,0 +1,12 @@
+2.0K	/ckpts/MANIFEST.sha256
+2.4G	/ckpts/cache
+7.7G	/ckpts/converted
+1.7G	/ckpts/drafts
+1.7G	/ckpts/hf
+21M	/ckpts/hf-tokenizer
+12G	/ckpts/openpi-cache
+6.6G	/ckpts/pi0_libero_pytorch
+72M	/ckpts/torchinductor_cache_dir-compiled.tgz
+23K	/ckpts/torchinductor_cache_dir-triton.tgz
+43M	/ckpts/triton_cache_dir-compiled.tgz
+1.7M	/ckpts/triton_cache_dir-triton.tgz

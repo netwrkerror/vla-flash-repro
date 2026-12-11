@@ -1,0 +1,1 @@
+<fresh-clone>/.venv/bin/python3 run.py --mode pilot --budget-usd 4

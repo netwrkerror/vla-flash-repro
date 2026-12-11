@@ -1,0 +1,14 @@
+{
+  "run_id": "flash_triton",
+  "created_at": "2026-12-11T04:49:48Z",
+  "task_suite_name": "libero_goal",
+  "task_spec": "0",
+  "selected_task_ids": [
+    0
+  ],
+  "num_trials_per_task": 3,
+  "replan_steps": 12,
+  "resize_size": 224,
+  "video_fps": 10,
+  "seed": 7
+}

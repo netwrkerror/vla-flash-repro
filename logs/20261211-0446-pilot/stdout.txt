@@ -1,0 +1,74 @@
+[run.py] 20261211-0446-pilot: 4 shards; timeout-bound worst case $9.42; budget $4.00
+✓ Initialized. View run at 
+https://modal.com/apps/causalerror/main/ap-DPXat2Ao3x43fxB4EBb79Z
+✓ Created objects.
+├── ✓ Uploaded 
+│   /private/tmp/claude-502/-Users-<user>-workspace-repos-github-physical-ai-vla-f
+│   lash-repro/902fc545-a910-48b5-91b7-3b8620d79f21/scratchpad/fresh/modal_app.p
+│   y
+├── ✓ Uploaded 
+│   /private/tmp/claude-502/-Users-<user>-workspace-repos-github-physical-ai-vla-f
+│   lash-repro/902fc545-a910-48b5-91b7-3b8620d79f21/scratchpad/fresh/remote
+├── ✓ Uploaded 
+│   /private/tmp/claude-502/-Users-<user>-workspace-repos-github-physical-ai-vla-f
+│   lash-repro/902fc545-a910-48b5-91b7-3b8620d79f21/scratchpad/fresh/patches
+├── ✓ Created Function prepare_checkpoints.
+├── ✓ Created Function tokenizer_check.
+├── ✓ Created Function smoke_gpu.
+└── ✓ Created Function run_shard.
+[run.py] spawned paired__libero_spatial (fc-01M9HPS1H1741B06E1H7MCR7V1)
+[run.py] spawned paired__libero_object (fc-01M9HPS1M7QQB03HZT6C4NQ5S2)
+[run.py] spawned paired__libero_goal (fc-01M9HPS1QABM57CHWTGVY97JDN)
+[run.py] spawned paired__libero_10 (fc-01M9HPS1TMQK70T6WQY7NFR9C5)
+[2026-12-11T04:46:29+00:00] nvidia-smi: exit=0 0.03s
+[2026-12-11T04:46:29+00:00] nvidia-smi-L: exit=0 0.03s
+[2026-12-11T04:46:30+00:00] freeze-server: exit=0 0.22s
+[2026-12-11T04:46:30+00:00] freeze-client: exit=0 0.19s
+[2026-12-11T04:46:30+00:00] upstream-git: exit=0 0.13s
+[2026-12-11T04:46:30+00:00] os: exit=0 0.02s
+[2026-12-11T04:46:30+00:00] main_exp_sha256: exit=0 0.0s
+[2026-12-11T04:46:31+00:00] nvidia-smi: exit=0 0.04s
+[2026-12-11T04:46:32+00:00] nvidia-smi-L: exit=0 0.03s
+[2026-12-11T04:46:32+00:00] freeze-server: exit=0 0.24s
+[2026-12-11T04:46:32+00:00] freeze-client: exit=0 0.21s
+[2026-12-11T04:46:32+00:00] upstream-git: exit=0 0.14s
+[2026-12-11T04:46:32+00:00] os: exit=0 0.01s
+[2026-12-11T04:46:32+00:00] main_exp_sha256: exit=0 0.01s
+[2026-12-11T04:46:33+00:00] nvidia-smi: exit=0 0.03s
+[2026-12-11T04:46:33+00:00] nvidia-smi-L: exit=0 0.03s
+[2026-12-11T04:46:33+00:00] nvidia-smi: exit=0 0.02s
+[2026-12-11T04:46:33+00:00] nvidia-smi-L: exit=0 0.03s
+[2026-12-11T04:46:33+00:00] freeze-server: exit=0 0.18s
+[2026-12-11T04:46:33+00:00] freeze-server: exit=0 0.18s
+[2026-12-11T04:46:34+00:00] freeze-client: exit=0 0.15s
+[2026-12-11T04:46:34+00:00] upstream-git: exit=0 0.11s
+[2026-12-11T04:46:34+00:00] os: exit=0 0.01s
+[2026-12-11T04:46:34+00:00] main_exp_sha256: exit=0 0.0s
+[2026-12-11T04:46:34+00:00] freeze-client: exit=0 0.41s
+[2026-12-11T04:46:34+00:00] upstream-git: exit=0 0.12s
+[2026-12-11T04:46:34+00:00] os: exit=0 0.01s
+[2026-12-11T04:46:34+00:00] main_exp_sha256: exit=0 0.0s
+[2026-12-11T04:47:40+00:00] client: exit=0 36.04s
+[2026-12-11T04:47:45+00:00] client: exit=0 45.24s
+[2026-12-11T04:49:07+00:00] client: exit=0 66.37s
+[2026-12-11T04:49:27+00:00] client: exit=0 73.41s
+[2026-12-11T04:49:49+00:00] client: exit=0 24.08s
+[2026-12-11T04:50:18+00:00] client: exit=0 31.41s
+[2026-12-11T04:50:22+00:00] client: exit=0 73.86s
+[2026-12-11T04:51:10+00:00] client: exit=0 32.76s
+[2026-12-11T04:51:12+00:00] client: exit=0 128.27s
+[2026-12-11T04:51:54+00:00] client: exit=0 26.26s
+[2026-12-11T04:52:16+00:00] client: exit=0 65.49s
+[2026-12-11T04:52:41+00:00] client: exit=0 61.38s
+[2026-12-11T04:52:55+00:00] client: exit=0 23.42s
+[run.py] done paired__libero_spatial in 400s
+[2026-12-11T04:53:23+00:00] client: exit=0 19.47s
+[run.py] done paired__libero_goal in 430s
+[2026-12-11T04:53:50+00:00] client: exit=0 78.15s
+[run.py] done paired__libero_10 in 461s
+[2026-12-11T04:54:19+00:00] client: exit=0 63.77s
+[run.py] done paired__libero_object in 491s
+✓ App completed. View run at 
+https://modal.com/apps/causalerror/main/ap-DPXat2Ao3x43fxB4EBb79Z
+[summarize_run] wrote <fresh-clone>/logs/20261211-0446-pilot/report.md
+[summarize_run] copied to results/pilot/20261211-0446-pilot
