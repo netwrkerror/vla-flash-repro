@@ -1,0 +1,1 @@
+/opt/venv-server/bin/python /opt/remote/tokenizer_check.py --hf-dir /ckpts/hf-tokenizer/paligemma-3b-pt-224

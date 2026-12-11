@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "scripts/spec/spec_client_libero.py", line 13, in <module>
+    from libero.libero import benchmark
+  File "/opt/flash/third_party/libero/libero/libero/benchmark/__init__.py", line 5, in <module>
+    import torch
+  File "/opt/venv-client/lib/python3.8/site-packages/torch/__init__.py", line 199, in <module>
+    from torch._C import *  # noqa: F403
+ImportError: libtorch_cpu.so: cannot enable executable stack as shared object requires: Invalid argument

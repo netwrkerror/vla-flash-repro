@@ -1,0 +1,21 @@
+┏━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃            ┃            ┃            ┃ Interval    ┃            ┃            ┃
+┃ Object ID  ┃ Descripti… ┃ Environme… ┃ Start       ┃ Resource   ┃ Cost       ┃
+┡━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━┩
+│ ap-A8fC5H… │ vla-flash… │ main       │ 2026-12-09  │ L40S       │ 0.60261752 │
+│ ap-A8fC5H… │ vla-flash… │ main       │ 2026-12-09  │ Network    │ 0.00074877 │
+│            │            │            │             │ Egress     │            │
+│ ap-A8fC5H… │ vla-flash… │ main       │ 2026-12-09  │ Memory     │ 0.08075117 │
+│ ap-A8fC5H… │ vla-flash… │ main       │ 2026-12-09  │ CPU        │ 0.08145154 │
+│ ap-VhZmsW… │ vla-flash… │ main       │ 2026-12-09  │ L40S       │ 0.14263426 │
+│ ap-VhZmsW… │ vla-flash… │ main       │ 2026-12-09  │ Network    │ 1E-8       │
+│            │            │            │             │ Egress     │            │
+│ ap-VhZmsW… │ vla-flash… │ main       │ 2026-12-09  │ Memory     │ 0.02041178 │
+│ ap-VhZmsW… │ vla-flash… │ main       │ 2026-12-09  │ CPU        │ 0.01661015 │
+│ ap-Y3H3q5… │ vla-flash… │ main       │ 2026-12-09  │ Memory     │ 0.00002785 │
+│ ap-Y3H3q5… │ vla-flash… │ main       │ 2026-12-09  │ CPU        │ 0.00021098 │
+│ ap-kixqz7… │ vla-flash… │ main       │ 2026-12-09  │ Network    │ 0.00129543 │
+│            │            │            │             │ Egress     │            │
+│ ap-kixqz7… │ vla-flash… │ main       │ 2026-12-09  │ Memory     │ 0.09428764 │
+│ ap-kixqz7… │ vla-flash… │ main       │ 2026-12-09  │ CPU        │ 0.07015603 │
+└────────────┴────────────┴────────────┴─────────────┴────────────┴────────────┘

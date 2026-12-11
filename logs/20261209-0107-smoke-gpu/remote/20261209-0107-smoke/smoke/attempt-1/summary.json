@@ -1,0 +1,227 @@
+{
+  "run_id": "20261209-0107-smoke",
+  "started": "2026-12-09T01:08:00+00:00",
+  "gpu": "5 MiB, 210 MHz, 405 MHz, 31.58, 26.67 W",
+  "render": {
+    "egl": {
+      "run": {
+        "name": "render-egl",
+        "start": "2026-12-09T01:08:02+00:00",
+        "exit": 1,
+        "seconds": 1.53,
+        "end": "2026-12-09T01:08:04+00:00"
+      },
+      "result": null
+    },
+    "osmesa": {
+      "run": {
+        "name": "render-osmesa",
+        "start": "2026-12-09T01:08:04+00:00",
+        "exit": 1,
+        "seconds": 0.17,
+        "end": "2026-12-09T01:08:04+00:00"
+      },
+      "result": null
+    }
+  },
+  "mujoco_gl": null,
+  "bf16": {
+    "run": {
+      "name": "bf16_check",
+      "start": "2026-12-09T01:08:05+00:00",
+      "exit": 0,
+      "seconds": 126.28,
+      "end": "2026-12-09T01:10:12+00:00"
+    },
+    "result": {
+      "raw": {
+        "libero_spatial": {
+          "pt_dtypes": {
+            "torch.float32": 12,
+            "torch.bfloat16": 2
+          },
+          "pt_norm_dtypes": {
+            "_gemma_block.input_layernorm.weight": "torch.bfloat16",
+            "_gemma_block.post_attention_layernorm.weight": "torch.bfloat16"
+          },
+          "pkl_dtypes": {
+            "torch.float32": 10,
+            "torch.bfloat16": 2
+          },
+          "pkl_norm_dtypes": {
+            "draft_input_layernorm_w": "torch.bfloat16",
+            "draft_post_attention_layernorm_w": "torch.bfloat16"
+          },
+          "norm_abs_mean": {
+            "_gemma_block.input_layernorm.weight": 1.3498749732971191,
+            "_gemma_block.post_attention_layernorm.weight": 0.7331863641738892
+          }
+        },
+        "libero_object": {
+          "pt_dtypes": {
+            "torch.float32": 12,
+            "torch.bfloat16": 2
+          },
+          "pt_norm_dtypes": {
+            "_gemma_block.input_layernorm.weight": "torch.bfloat16",
+            "_gemma_block.post_attention_layernorm.weight": "torch.bfloat16"
+          },
+          "pkl_dtypes": {
+            "torch.float32": 10,
+            "torch.bfloat16": 2
+          },
+          "pkl_norm_dtypes": {
+            "draft_input_layernorm_w": "torch.bfloat16",
+            "draft_post_attention_layernorm_w": "torch.bfloat16"
+          },
+          "norm_abs_mean": {
+            "_gemma_block.input_layernorm.weight": 1.3498749732971191,
+            "_gemma_block.post_attention_layernorm.weight": 0.7331863045692444
+          }
+        },
+        "libero_goal": {
+          "pt_dtypes": {
+            "torch.float32": 12,
+            "torch.bfloat16": 2
+          },
+          "pt_norm_dtypes": {
+            "_gemma_block.input_layernorm.weight": "torch.bfloat16",
+            "_gemma_block.post_attention_layernorm.weight": "torch.bfloat16"
+          },
+          "pkl_dtypes": {
+            "torch.float32": 10,
+            "torch.bfloat16": 2
+          },
+          "pkl_norm_dtypes": {
+            "draft_input_layernorm_w": "torch.bfloat16",
+            "draft_post_attention_layernorm_w": "torch.bfloat16"
+          },
+          "norm_abs_mean": {
+            "_gemma_block.input_layernorm.weight": 1.3498752117156982,
+            "_gemma_block.post_attention_layernorm.weight": 0.7331861257553101
+          }
+        },
+        "libero_10": {
+          "pt_dtypes": {
+            "torch.float32": 12,
+            "torch.bfloat16": 2
+          },
+          "pt_norm_dtypes": {
+            "_gemma_block.input_layernorm.weight": "torch.bfloat16",
+            "_gemma_block.post_attention_layernorm.weight": "torch.bfloat16"
+          },
+          "pkl_dtypes": {
+            "torch.float32": 10,
+            "torch.bfloat16": 2
+          },
+          "pkl_norm_dtypes": {
+            "draft_input_layernorm_w": "torch.bfloat16",
+            "draft_post_attention_layernorm_w": "torch.bfloat16"
+          },
+          "norm_abs_mean": {
+            "_gemma_block.input_layernorm.weight": 1.3498748540878296,
+            "_gemma_block.post_attention_layernorm.weight": 0.7331855893135071
+          }
+        }
+      },
+      "runtime": {
+        "triton": {
+          "compute_dtype": "torch.bfloat16",
+          "norm_dtypes": {
+            "draft_input_layernorm_w": "torch.bfloat16",
+            "draft_post_attention_layernorm_w": "torch.bfloat16"
+          },
+          "qkv_scaled_dtype": "torch.bfloat16"
+        },
+        "compiled": {
+          "base_first_param_dtype": "torch.float32",
+          "draft_param_dtypes": {
+            "torch.float32": 14
+          },
+          "norm_dtypes": {
+            "_gemma_block.input_layernorm.weight": "torch.float32",
+            "_gemma_block.post_attention_layernorm.weight": "torch.float32"
+          },
+          "device": "cuda:0"
+        }
+      },
+      "proxy": {
+        "note": "synthetic N(0,1) prefix, runtime-dtype head vs bf16 copy; tau_radius=0.15 for scale",
+        "rows": [
+          {
+            "trial": 0,
+            "max_abs_diff": 98.26614379882812,
+            "max_l2_per_step": 119.67223358154297,
+            "ref_action_abs_mean": 26.15315055847168
+          },
+          {
+            "trial": 1,
+            "max_abs_diff": 55.33842468261719,
+            "max_l2_per_step": 63.4754638671875,
+            "ref_action_abs_mean": 18.88904571533203
+          },
+          {
+            "trial": 2,
+            "max_abs_diff": 91.64987182617188,
+            "max_l2_per_step": 116.84941101074219,
+            "ref_action_abs_mean": 26.162857055664062
+          },
+          {
+            "trial": 3,
+            "max_abs_diff": 129.59109497070312,
+            "max_l2_per_step": 144.45484924316406,
+            "ref_action_abs_mean": 23.451961517333984
+          },
+          {
+            "trial": 4,
+            "max_abs_diff": 76.35491943359375,
+            "max_l2_per_step": 96.22024536132812,
+            "ref_action_abs_mean": 26.010822296142578
+          }
+        ]
+      }
+    }
+  },
+  "backends": {
+    "triton": {
+      "server_cmd": "/opt/venv-server/bin/python scripts/spec/spec_serve_policy.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/triton/draft_libero_spatial --draft-checkpoint /ckpts/drafts/draft_libero_spatial.pt --task-suite-name libero_spatial --backend triton --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 0 --enable-gripper-verify --enable-gripper-post-verify --no-force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+      "server_startup_s": 18.02,
+      "server_healthy": true,
+      "gpu_after_startup": "5 MiB, 210 MHz, 405 MHz, 31.38, 26.56 W",
+      "client": {
+        "name": "client",
+        "start": "2026-12-09T01:10:31+00:00",
+        "exit": 1,
+        "seconds": 0.32,
+        "end": "2026-12-09T01:10:31+00:00"
+      },
+      "gpu_after_episode": "5 MiB, 210 MHz, 405 MHz, 31.38, 26.31 W",
+      "episode": {
+        "error": "no infer.jsonl written"
+      },
+      "server_returncode_before_stop": null,
+      "server_total_s": 18.52
+    },
+    "compiled": {
+      "server_cmd": "/opt/venv-server/bin/python scripts/spec/spec_serve_policy.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/compiled/draft_libero_spatial --draft-checkpoint /ckpts/drafts/draft_libero_spatial.pt --task-suite-name libero_spatial --backend compiled --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 0 --enable-gripper-verify --enable-gripper-post-verify --no-force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+      "server_startup_s": 96.06,
+      "server_healthy": true,
+      "gpu_after_startup": "7616 MiB, 2520 MHz, 9001 MHz, 29.84, 80.08 W",
+      "client": {
+        "name": "client",
+        "start": "2026-12-09T01:12:08+00:00",
+        "exit": 1,
+        "seconds": 0.42,
+        "end": "2026-12-09T01:12:09+00:00"
+      },
+      "gpu_after_episode": "7616 MiB, 2520 MHz, 9001 MHz, 29.84, 80.08 W",
+      "episode": {
+        "error": "no infer.jsonl written"
+      },
+      "server_returncode_before_stop": null,
+      "server_total_s": 96.76
+    }
+  },
+  "container_s": 251.01,
+  "finished": "2026-12-09T01:12:11+00:00"
+}

@@ -1,0 +1,45 @@
+INFO:root:Norm stats not found in /opt/flash/assets/pi0_libero/physical-intelligence/libero, skipping.
+INFO:root:Loaded norm stats from /__modal/volumes/vo-0jodizQr1EaLD0MBoW1mpd/converted/base/assets/physical-intelligence/libero
+INFO:root:Loaded 10 LIBERO prompts from local BDDL files for libero_spatial
+INFO:root:Creating Triton server (host: modal, ip: 127.0.0.1, port: 8000)
+INFO:websockets.server:server listening on 127.0.0.1:8000
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 27304) opened
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=15996.27 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=4.27 prefill=14.27 draft=0.00 verify=0.00 denoise=13.55 total=32.09
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=8410.08 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.15 prefill=0.00 draft=3231.13 verify=5145.56 denoise=0.00 total=8380.83
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=7.73 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.15 prefill=0.00 draft=0.99 verify=2.10 denoise=0.00 total=7.24
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=0 max_exec=12 total_ms=7.66 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.14 prefill=0.00 draft=0.98 verify=2.08 denoise=0.00 total=7.20
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=31.51 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=4.09 prefill=14.21 draft=0.00 verify=0.00 denoise=12.85 total=31.15
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=7.66 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.15 prefill=0.00 draft=0.97 verify=2.10 denoise=0.00 total=7.22
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=7.63 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.14 prefill=0.00 draft=0.97 verify=2.07 denoise=0.00 total=7.18
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=0 max_exec=12 total_ms=7.62 prefill=0 fallback=0 random_verify=0
+INFO:root:timing enc=4.14 prefill=0.00 draft=0.98 verify=2.07 denoise=0.00 total=7.19
+INFO:root:Response
+INFO:root:actions shape=(50, 7)
+INFO:root:summary accepted=12 max_exec=12 total_ms=31.47 prefill=1 fallback=1 random_verify=0
+INFO:root:timing enc=4.08 prefill=14.18 draft=0.00 verify=0.00 denoise=12.89 total=31.14
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 27304) closed

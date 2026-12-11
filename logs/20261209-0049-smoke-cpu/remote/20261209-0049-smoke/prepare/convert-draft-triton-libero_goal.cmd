@@ -1,0 +1,1 @@
+/opt/venv-server/bin/python scripts/spec/triton/convert_for_triton.py --mode draft --draft-ckpt /ckpts/drafts/draft_libero_goal.pt --output /ckpts/converted/draft_libero_goal

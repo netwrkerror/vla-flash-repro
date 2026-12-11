@@ -1,0 +1,4 @@
+Loading jax weights from /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero/params
+Loaded JAX params keys: dict_keys(['PaliGemma', 'action_in_proj', 'action_out_proj', 'action_time_mlp_in', 'action_time_mlp_out', 'state_proj'])
+Saved shared Triton base checkpoint to /ckpts/converted/base/base_weights.pkl
+Copied norm stats assets to /ckpts/converted/base/assets

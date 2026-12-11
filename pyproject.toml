@@ -1,0 +1,15 @@
+[project]
+name = "vla-flash-repro"
+version = "0.1.0"
+description = "Reproduction of Realtime-VLA FLASH (arXiv 2605.13778) Table 1 on Modal L40S"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "modal==1.7.0",
+    "numpy==2.5.5",
+]
+
+[dependency-groups]
+dev = ["jsonschema==4.25.1"]
+
+[tool.uv]
+package = false

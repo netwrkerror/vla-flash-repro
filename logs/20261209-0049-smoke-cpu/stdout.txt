@@ -1,0 +1,276 @@
+✓ Initialized. View run at 
+https://modal.com/apps/causalerror/main/ap-kixqz7XgVHhCXqT7VyiJMA
+✓ Created objects.
+├── ✓ Uploaded 
+│   ~/workspace/repos/github/physical-ai/vla-flash-repro/modal_app.py
+├── ✓ Uploaded 
+│   ~/workspace/repos/github/physical-ai/vla-flash-repro/remote
+├── ✓ Uploaded 
+│   ~/workspace/repos/github/physical-ai/vla-flash-repro/patches
+├── ✓ Created Function tokenizer_check.
+└── ✓ Created Function prepare_checkpoints.
+run_id=20261209-0049-smoke
+[2026-12-09T00:49:49+00:00] nvidia-smi: exit=0 0.39s
+[2026-12-09T00:49:50+00:00] nvidia-smi-L: exit=0 0.25s
+[2026-12-09T00:49:52+00:00] freeze-server: exit=0 1.69s
+[2026-12-09T00:49:52+00:00] freeze-client: exit=0 0.35s
+[2026-12-09T00:49:53+00:00] upstream-git: exit=0 0.57s
+[2026-12-09T00:49:53+00:00] os: exit=0 0.02s
+[2026-12-09T00:51:40+00:00] download-pi0: exit=0 107.65s
+[2026-12-09T00:52:07+00:00] download-drafts: exit=0 23.35s
+[2026-12-09T00:53:15+00:00] convert-base-triton: exit=0 61.5s
+[2026-12-09T00:53:40+00:00] convert-draft-triton-libero_spatial: exit=0 9.69s
+[2026-12-09T00:53:53+00:00] convert-draft-triton-libero_object: exit=0 9.02s
+[2026-12-09T00:54:07+00:00] convert-draft-triton-libero_goal: exit=0 9.08s
+[2026-12-09T00:54:21+00:00] convert-draft-triton-libero_10: exit=0 9.59s
+Container terminated due to preemption. Your Function will be restarted with the same input. For more details, see https://modal.com/docs/guide/preemption
+[2026-12-09T00:56:24+00:00] nvidia-smi: exit=0 0.01s
+[2026-12-09T00:56:24+00:00] nvidia-smi-L: exit=0 0.01s
+[2026-12-09T00:56:24+00:00] freeze-server: exit=0 0.32s
+[2026-12-09T00:56:25+00:00] freeze-client: exit=0 0.24s
+[2026-12-09T00:56:25+00:00] upstream-git: exit=0 0.2s
+[2026-12-09T00:56:25+00:00] os: exit=0 0.02s
+[2026-12-09T00:58:12+00:00] convert-pytorch: exit=0 107.36s
+[2026-12-09T00:59:29+00:00] verify-pytorch-keys: exit=0 62.43s
+[2026-12-09T01:00:05+00:00] sha256: exit=0 36.13s
+[2026-12-09T01:00:06+00:00] du: exit=0 0.05s
+{
+  "run_id": "20261209-0049-smoke",
+  "steps": [
+    {
+      "name": "download-pi0",
+      "skipped": "exists: /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero/params"
+    },
+    {
+      "name": "download-drafts",
+      "skipped": "exists: /ckpts/drafts/draft_libero_10.pt"
+    },
+    {
+      "name": "convert-base-triton",
+      "skipped": "exists: /ckpts/converted/base/base_weights.pkl"
+    },
+    {
+      "name": "convert-draft-triton-libero_spatial",
+      "skipped": "exists: /ckpts/converted/draft_libero_spatial/draft_triton.pkl"
+    },
+    {
+      "name": "convert-draft-triton-libero_object",
+      "skipped": "exists: /ckpts/converted/draft_libero_object/draft_triton.pkl"
+    },
+    {
+      "name": "convert-draft-triton-libero_goal",
+      "skipped": "exists: /ckpts/converted/draft_libero_goal/draft_triton.pkl"
+    },
+    {
+      "name": "convert-draft-triton-libero_10",
+      "skipped": "exists: /ckpts/converted/draft_libero_10/draft_triton.pkl"
+    },
+    {
+      "name": "convert-pytorch",
+      "start": "2026-12-09T00:56:25+00:00",
+      "exit": 0,
+      "seconds": 107.36,
+      "end": "2026-12-09T00:58:12+00:00"
+    },
+    {
+      "name": "copy-assets-pytorch",
+      "exit": 0
+    },
+    {
+      "name": "verify-pytorch-keys",
+      "start": "2026-12-09T00:58:27+00:00",
+      "exit": 0,
+      "seconds": 62.43,
+      "end": "2026-12-09T00:59:29+00:00"
+    },
+    {
+      "name": "sha256",
+      "start": "2026-12-09T00:59:29+00:00",
+      "exit": 0,
+      "seconds": 36.13,
+      "end": "2026-12-09T01:00:05+00:00"
+    }
+  ],
+  "finished": "2026-12-09T01:00:06+00:00"
+}
+[2026-12-09T01:00:41+00:00] tokenizer_check: exit=0 19.32s
+✓ Finished downloading files to local!
+{
+  "run": {
+    "name": "tokenizer_check",
+    "start": "2026-12-09T01:00:22+00:00",
+    "exit": 0,
+    "seconds": 19.32,
+    "end": "2026-12-09T01:00:41+00:00"
+  },
+  "result": {
+    "hf_official": "not run: official tokenizer files missing (gated repo, access not granted)",
+    "big_vision_sp_vocab": 257152,
+    "rows": [
+      {
+        "suite": "libero_spatial",
+        "prompt": "Pick the akita black bowl between the plate and the ramekin and place it on the plate",
+        "local": [
+          2,
+          21585,
+          573,
+          5179,
+          2170,
+          2656,
+          14581,
+          1865,
+          573,
+          8811,
+          578,
+          573,
+          117064,
+          4074,
+          578,
+          2040,
+          665,
+          611,
+          573,
+          8811,
+          108
+        ],
+        "sp_joint": [
+          2,
+          21585,
+          573,
+          5179,
+          2170,
+          2656,
+          14581,
+          1865,
+          573,
+          8811,
+          578,
+          573,
+          117064,
+          4074,
+          578,
+          2040,
+          665,
+          611,
+          573,
+          8811,
+          108
+        ],
+        "local_pieces": [
+          "<bos>",
+          "Pick",
+          "\u2581the",
+          "\u2581ak",
+          "ita",
+          "\u2581black",
+          "\u2581bowl",
+          "\u2581between",
+          "\u2581the",
+          "\u2581plate",
+          "\u2581and",
+          "\u2581the",
+          "\u2581rame",
+          "kin",
+          "\u2581and",
+          "\u2581place",
+          "\u2581it",
+          "\u2581on",
+          "\u2581the",
+          "\u2581plate",
+          "\n"
+        ],
+        "local_eq_sp_joint": true
+      },
+      {
+        "suite": "libero_object",
+        "prompt": "Pick the alphabet soup and place it in the basket",
+        "local": [
+          2,
+          21585,
+          573,
+          40027,
+          21078,
+          578,
+          2040,
+          665,
+          575,
+          573,
+          12220,
+          108
+        ],
+        "sp_joint": [
+          2,
+          21585,
+          573,
+          40027,
+          21078,
+          578,
+          2040,
+          665,
+          575,
+          573,
+          12220,
+          108
+        ],
+        "local_pieces": [
+          "<bos>",
+          "Pick",
+          "\u2581the",
+          "\u2581alphabet",
+          "\u2581soup",
+          "\u2581and",
+          "\u2581place",
+          "\u2581it",
+          "\u2581in",
+          "\u2581the",
+          "\u2581basket",
+          "\n"
+        ],
+        "local_eq_sp_joint": true
+      },
+      {
+        "suite": "libero_goal",
+        "prompt": "Open the middle layer of the drawer",
+        "local": [
+          2,
+          6047,
+          573,
+          7185,
+          8651,
+          576,
+          573,
+          39635,
+          108
+        ],
+        "sp_joint": [
+          2,
+          6047,
+          573,
+          7185,
+          8651,
+          576,
+          573,
+          39635,
+          108
+        ],
+        "local_pieces": [
+          "<bos>",
+          "Open",
+          "\u2581the",
+          "\u2581middle",
+          "\u2581layer",
+          "\u2581of",
+          "\u2581the",
+          "\u2581drawer",
+          "\n"
+        ],
+        "local_eq_sp_joint": true
+      }
+    ],
+    "all_local_eq_hf_path": null
+  }
+}
+VLA_SKIP_GPU=1: GPU smoke not part of this app run
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/causalerror/main/ap-kixqz7XgVHhCXqT7VyiJMA

@@ -1,0 +1,3 @@
+Error: Image build for im-bjm82lDGcfPPbC0umlhiQv failed.
+View the build logs:
+  modal image logs im-bjm82lDGcfPPbC0umlhiQv

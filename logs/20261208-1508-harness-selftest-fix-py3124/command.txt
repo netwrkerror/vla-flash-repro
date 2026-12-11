@@ -1,0 +1,1 @@
+uv run --no-project --python 3.12.4 --with jsonschema==4.25.1 --with numpy==2.5.5 python -m unittest discover -s harness/tests -t . 

@@ -1,0 +1,19 @@
+{
+  "server_cmd": "/opt/venv-server/bin/python scripts/spec/spec_serve_policy.py --config pi0_libero --host 127.0.0.1 --port 8000 --checkpoint-dir /ckpts/pi0_libero_pytorch --jax-checkpoint-dir /ckpts/openpi-cache/openpi-assets/checkpoints/pi0_libero --base-triton-path /ckpts/converted/base --draft-triton-path /tmp/art/compiled/draft_libero_spatial --draft-checkpoint /ckpts/drafts/draft_libero_spatial.pt --task-suite-name libero_spatial --backend compiled --tau-radius 0.15 --t-list 0.1 0.05 --max-exec-steps 12 --periodic-full-every-n-draft-rounds 0 --enable-gripper-verify --enable-gripper-post-verify --no-force-full-each-round --tokenizer-source local --hf-endpoint https://huggingface.co",
+  "server_startup_s": 96.06,
+  "server_healthy": true,
+  "gpu_after_startup": "7616 MiB, 2520 MHz, 9001 MHz, 29.84, 80.08 W",
+  "client": {
+    "name": "client",
+    "start": "2026-12-09T01:12:08+00:00",
+    "exit": 1,
+    "seconds": 0.42,
+    "end": "2026-12-09T01:12:09+00:00"
+  },
+  "gpu_after_episode": "7616 MiB, 2520 MHz, 9001 MHz, 29.84, 80.08 W",
+  "episode": {
+    "error": "no infer.jsonl written"
+  },
+  "server_returncode_before_stop": null,
+  "server_total_s": 96.76
+}
