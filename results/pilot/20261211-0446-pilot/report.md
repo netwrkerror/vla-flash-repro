@@ -154,13 +154,13 @@ definition); Acc>0 = same over accepted (L > 0) drafts only. All requests and ep
 | method | warmup eps/task | SR mean | infer_latency_mean_ms | effective_infer_latency_mean_ms | ms/action | FR action | FR round | Acc % |
 |---|---|---|---|---|---|---|---|---|
 | flash_triton | 0 | 1.0000 | 357.16 | 411.93 | 39.504 | 0.672 | 0.743 | 71.9 |
-| flash_triton | 3 | 1.0000 | 0.00 | 0.00 | 0.000 | 0.672 | 0.743 | 71.9 |
-| torch | 0 | 1.0000 | 1423.67 | 1511.40 | 130.872 | 0.000 | 0.000 | 0.0 |
-| torch | 3 | 1.0000 | 0.00 | 0.00 | 0.000 | 0.000 | 0.000 | 0.0 |
-| triton | 0 | 0.9167 | 291.84 | 295.81 | 26.177 | 0.000 | 0.000 | 0.0 |
-| triton | 3 | 0.9167 | 0.00 | 0.00 | 0.000 | 0.000 | 0.000 | 0.0 |
+| flash_triton | 3 | 1.0000 | - | - | - | 0.672 | 0.743 | 71.9 |
+| torch | 0 | 1.0000 | 1423.67 | 1511.40 | 130.872 | 0.000 | 0.000 | - |
+| torch | 3 | 1.0000 | - | - | - | 0.000 | 0.000 | - |
+| triton | 0 | 0.9167 | 291.84 | 295.81 | 26.177 | 0.000 | 0.000 | - |
+| triton | 3 | 0.9167 | - | - | - | 0.000 | 0.000 | - |
 | flash | 0 | 1.0000 | 1561.87 | 1945.38 | 183.224 | 0.661 | 0.741 | 70.9 |
-| flash | 3 | 1.0000 | 0.00 | 0.00 | 0.000 | 0.661 | 0.741 | 70.9 |
+| flash | 3 | 1.0000 | - | - | - | 0.661 | 0.741 | 70.9 |
 
 | pair | warmup eps/task | ratio of infer_latency_mean_ms | ratio of effective_infer_latency_mean_ms |
 |---|---|---|---|

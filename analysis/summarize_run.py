@@ -221,15 +221,15 @@ def upstream_block(ok: list[dict]) -> dict:
     for p in ok:
         out["by_method"].setdefault(p["method"], {})[p["suite"]] = upstream_metrics.for_process(p)
     for m, suites in out["by_method"].items():
-        suites["mean_over_suites"] = {
-            w: {k: (sum(v[w][k] for v in suites.values() if v.get(w) and v[w].get(k) is not None) /
-                    max(1, sum(1 for v in suites.values() if v.get(w) and v[w].get(k) is not None)))
-                for k in UPSTREAM_KEYS}
-            for w in ("warmup_0", "warmup_3")}
+        def _mean_over(w, k):  # None when no suite has a value (e.g. warmup 3 with 3 trials per task)
+            vals = [v[w][k] for v in suites.values() if v.get(w) and v[w].get(k) is not None]
+            return sum(vals) / len(vals) if vals else None
+
+        suites["mean_over_suites"] = {w: {k: _mean_over(w, k) for k in UPSTREAM_KEYS} for w in ("warmup_0", "warmup_3")}
     for name, (b, t) in PAIRS.items():
         mb, mt = out["by_method"].get(b, {}).get("mean_over_suites"), out["by_method"].get(t, {}).get("mean_over_suites")
         if mb and mt:
-            out["pairs"][name] = {w: {k: (round(mb[w][k] / mt[w][k], 4) if mt[w][k] else None)
+            out["pairs"][name] = {w: {k: (round(mb[w][k] / mt[w][k], 4) if mt[w][k] and mb[w][k] is not None else None)
                                       for k in ("infer_latency_mean_ms", "effective_infer_latency_mean_ms")}
                                   for w in ("warmup_0", "warmup_3")}
     return out
@@ -545,6 +545,16 @@ def _fmt(x, nd=1):
     return "-" if x is None else (f"{x:.{nd}f}" if isinstance(x, float) else str(x))
 
 
+def block_L_hist(acceptance: dict) -> dict:
+    """L histogram of THIS block's draft requests (summed over its suites). Before 2026-12-11 the
+    per-method-container table showed the same-GPU block's histogram (taken from explainer.json)."""
+    hist: dict = {}
+    for suite_acc in (acceptance.get("per_suite") or {}).values():
+        for L, n in ((suite_acc or {}).get("L_hist") or {}).items():
+            hist[L] = hist.get(L, 0) + n
+    return dict(sorted(hist.items(), key=lambda kv: int(kv[0])))
+
+
 def block_md(rep: dict, title: str, ex: dict) -> list[str]:
     L = [f"## {title}", "", "### Per server process", "",
          "| suite | method | order | startup s | 1st req ms | cut-off (req) | warmup ms | warm req | req mean | req p50 | req p90 | req p99 | rounds | round mean | round p50 | round p90 | round p99 | ms/action | slow after | eps ok |",
@@ -575,7 +585,7 @@ def block_md(rep: dict, title: str, ex: dict) -> list[str]:
           "|---|---|---|---|---|---|---|"]
     for m, a in rep["acceptance"].items():
         L.append(f"| {m} | {a['draft_backend']} | {a['n_draft_requests']} | {a['accept_any']} | {a['accept_full_chunk']} | "
-                 f"{a['mean_accepted_len']} | {(ex.get(m, {}).get('acceptance') or {}).get('L_hist')} |")
+                 f"{a['mean_accepted_len']} | {block_L_hist(a)} |")
     L += ["", "### Draft / full latency ratio (warm, pooled)", "",
           "| method | n draft | n full | ratio (sample_actions_ms) | 95% CI (request-level) | ratio (total_ms) | n >= 20 both |",
           "|---|---|---|---|---|---|---|"]

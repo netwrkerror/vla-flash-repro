@@ -3162,6 +3162,23 @@
           "episodes_treat": 120,
           "rounds_base": 1725,
           "rounds_treat": 1868
+        },
+        "secondary_torch_over_triton": {
+          "ratio": 0.315,
+          "ci95": [
+            0.2524,
+            0.4016
+          ],
+          "suites": [
+            "libero_10",
+            "libero_goal",
+            "libero_object",
+            "libero_spatial"
+          ],
+          "episodes_base": 120,
+          "episodes_treat": 120,
+          "rounds_base": 1725,
+          "rounds_treat": 1784
         }
       },
       "stage_breakdown_warm_mean_ms": {
@@ -3337,6 +3354,556 @@
             "n_draft_requests": 304,
             "n_executed_actions": 3206,
             "n_episodes": 30
+          }
+        }
+      },
+      "upstream_analyzer": {
+        "by_method": {
+          "flash_triton": {
+            "libero_10": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 0.9333333333333333,
+                "infer_latency_mean_ms": 89.67325758083363,
+                "effective_infer_latency_mean_ms": 110.26879702342592,
+                "avg_latency_per_action_ms": 10.406741518170499,
+                "draft_ratio_action": 0.5017272350421446,
+                "draft_infer_ratio": 0.6177735095124799,
+                "accepted_ratio_pct": 62.97682793112901,
+                "n_episodes": 30,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 0.9333333333333333,
+                "infer_latency_mean_ms": null,
+                "effective_infer_latency_mean_ms": null,
+                "avg_latency_per_action_ms": null,
+                "draft_ratio_action": 0.5017272350421446,
+                "draft_infer_ratio": 0.6177735095124799,
+                "accepted_ratio_pct": 62.97682793112901,
+                "n_episodes": 30,
+                "n_tasks": 10
+              }
+            },
+            "libero_goal": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 0.9666666666666666,
+                "infer_latency_mean_ms": 279.81443755938733,
+                "effective_infer_latency_mean_ms": 279.7337174518936,
+                "avg_latency_per_action_ms": 29.288359305860652,
+                "draft_ratio_action": 0.6291208791208791,
+                "draft_infer_ratio": 0.7187783710581033,
+                "accepted_ratio_pct": 67.90892603173305,
+                "n_episodes": 30,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 0.9666666666666666,
+                "infer_latency_mean_ms": null,
+                "effective_infer_latency_mean_ms": null,
+                "avg_latency_per_action_ms": null,
+                "draft_ratio_action": 0.6291208791208791,
+                "draft_infer_ratio": 0.7187783710581033,
+                "accepted_ratio_pct": 67.90892603173305,
+                "n_episodes": 30,
+                "n_tasks": 10
+              }
+            },
+            "libero_object": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 1.0,
+                "infer_latency_mean_ms": 142.361032654449,
+                "effective_infer_latency_mean_ms": 154.60338059580164,
+                "avg_latency_per_action_ms": 14.536991117226165,
+                "draft_ratio_action": 0.883761105626851,
+                "draft_infer_ratio": 0.8975917111700167,
+                "accepted_ratio_pct": 90.13076121409455,
+                "n_episodes": 30,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 1.0,
+                "infer_latency_mean_ms": null,
+                "effective_infer_latency_mean_ms": null,
+                "avg_latency_per_action_ms": null,
+                "draft_ratio_action": 0.883761105626851,
+                "draft_infer_ratio": 0.8975917111700167,
+                "accepted_ratio_pct": 90.13076121409455,
+                "n_episodes": 30,
+                "n_tasks": 10
+              }
+            },
+            "libero_spatial": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 1.0,
+                "infer_latency_mean_ms": 221.2065729813816,
+                "effective_infer_latency_mean_ms": 243.0693692335359,
+                "avg_latency_per_action_ms": 25.322885004367123,
+                "draft_ratio_action": 0.6765439800374298,
+                "draft_infer_ratio": 0.7436568589205598,
+                "accepted_ratio_pct": 62.13161114389185,
+                "n_episodes": 30,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 1.0,
+                "infer_latency_mean_ms": null,
+                "effective_infer_latency_mean_ms": null,
+                "avg_latency_per_action_ms": null,
+                "draft_ratio_action": 0.6765439800374298,
+                "draft_infer_ratio": 0.7436568589205598,
+                "accepted_ratio_pct": 62.13161114389185,
+                "n_episodes": 30,
+                "n_tasks": 10
+              }
+            },
+            "mean_over_suites": {
+              "warmup_0": {
+                "success_rate_mean": 0.975,
+                "infer_latency_mean_ms": 183.2638251940129,
+                "effective_infer_latency_mean_ms": 196.91881607616426,
+                "avg_latency_per_action_ms": 19.88874423640611,
+                "draft_ratio_action": 0.6727882999568261,
+                "draft_infer_ratio": 0.7444501126652899,
+                "accepted_ratio_pct": 70.78703158021212
+              },
+              "warmup_3": {
+                "success_rate_mean": 0.975,
+                "infer_latency_mean_ms": null,
+                "effective_infer_latency_mean_ms": null,
+                "avg_latency_per_action_ms": null,
+                "draft_ratio_action": 0.6727882999568261,
+                "draft_infer_ratio": 0.7444501126652899,
+                "accepted_ratio_pct": 70.78703158021212
+              }
+            }
+          },
+          "torch": {
+            "libero_10": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 0.8333333333333334,
+                "infer_latency_mean_ms": 130.65839791117608,
+                "effective_infer_latency_mean_ms": 164.38326882051064,
+                "avg_latency_per_action_ms": 13.947671293861507,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 30,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 0.8333333333333334,
+                "infer_latency_mean_ms": null,
+                "effective_infer_latency_mean_ms": null,
+                "avg_latency_per_action_ms": null,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 30,
+                "n_tasks": 10
+              }
+            },
+            "libero_goal": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 0.9333333333333333,
+                "infer_latency_mean_ms": 179.62744009078804,
+                "effective_infer_latency_mean_ms": 201.64817143859068,
+                "avg_latency_per_action_ms": 17.617942630287658,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 30,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 0.9333333333333333,
+                "infer_latency_mean_ms": null,
+                "effective_infer_latency_mean_ms": null,
+                "avg_latency_per_action_ms": null,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 30,
+                "n_tasks": 10
+              }
+            },
+            "libero_object": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 1.0,
+                "infer_latency_mean_ms": 208.81645619462589,
+                "effective_infer_latency_mean_ms": 198.29145718182056,
+                "avg_latency_per_action_ms": 17.272604040584223,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 30,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 1.0,
+                "infer_latency_mean_ms": null,
+                "effective_infer_latency_mean_ms": null,
+                "avg_latency_per_action_ms": null,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 30,
+                "n_tasks": 10
+              }
+            },
+            "libero_spatial": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 1.0,
+                "infer_latency_mean_ms": 258.8700466115626,
+                "effective_infer_latency_mean_ms": 204.17831718928522,
+                "avg_latency_per_action_ms": 18.017626477466077,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 30,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 1.0,
+                "infer_latency_mean_ms": null,
+                "effective_infer_latency_mean_ms": null,
+                "avg_latency_per_action_ms": null,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 30,
+                "n_tasks": 10
+              }
+            },
+            "mean_over_suites": {
+              "warmup_0": {
+                "success_rate_mean": 0.9416666666666667,
+                "infer_latency_mean_ms": 194.49308520203815,
+                "effective_infer_latency_mean_ms": 192.12530365755177,
+                "avg_latency_per_action_ms": 16.713961110549867,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null
+              },
+              "warmup_3": {
+                "success_rate_mean": 0.9416666666666667,
+                "infer_latency_mean_ms": null,
+                "effective_infer_latency_mean_ms": null,
+                "avg_latency_per_action_ms": null,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null
+              }
+            }
+          },
+          "triton": {
+            "libero_10": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 0.7333333333333333,
+                "infer_latency_mean_ms": 62.665473372300134,
+                "effective_infer_latency_mean_ms": 64.83191929938818,
+                "avg_latency_per_action_ms": 5.50544316430294,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 30,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 0.7333333333333333,
+                "infer_latency_mean_ms": null,
+                "effective_infer_latency_mean_ms": null,
+                "avg_latency_per_action_ms": null,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 30,
+                "n_tasks": 10
+              }
+            },
+            "libero_goal": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 1.0,
+                "infer_latency_mean_ms": 247.38494873168128,
+                "effective_infer_latency_mean_ms": 225.42536836789148,
+                "avg_latency_per_action_ms": 19.754450510550864,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 30,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 1.0,
+                "infer_latency_mean_ms": null,
+                "effective_infer_latency_mean_ms": null,
+                "avg_latency_per_action_ms": null,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 30,
+                "n_tasks": 10
+              }
+            },
+            "libero_object": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 1.0,
+                "infer_latency_mean_ms": 180.31678259641754,
+                "effective_infer_latency_mean_ms": 178.61927169722196,
+                "avg_latency_per_action_ms": 15.45000908481497,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 30,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 1.0,
+                "infer_latency_mean_ms": null,
+                "effective_infer_latency_mean_ms": null,
+                "avg_latency_per_action_ms": null,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 30,
+                "n_tasks": 10
+              }
+            },
+            "libero_spatial": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 1.0,
+                "infer_latency_mean_ms": 258.5237345545466,
+                "effective_infer_latency_mean_ms": 269.65267472727305,
+                "avg_latency_per_action_ms": 23.70755148232404,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 30,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 1.0,
+                "infer_latency_mean_ms": null,
+                "effective_infer_latency_mean_ms": null,
+                "avg_latency_per_action_ms": null,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 30,
+                "n_tasks": 10
+              }
+            },
+            "mean_over_suites": {
+              "warmup_0": {
+                "success_rate_mean": 0.9333333333333333,
+                "infer_latency_mean_ms": 187.2227348137364,
+                "effective_infer_latency_mean_ms": 184.63230852294367,
+                "avg_latency_per_action_ms": 16.104363560498204,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null
+              },
+              "warmup_3": {
+                "success_rate_mean": 0.9333333333333333,
+                "infer_latency_mean_ms": null,
+                "effective_infer_latency_mean_ms": null,
+                "avg_latency_per_action_ms": null,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null
+              }
+            }
+          },
+          "flash": {
+            "libero_10": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 0.9,
+                "infer_latency_mean_ms": 115.32782999479575,
+                "effective_infer_latency_mean_ms": 165.10456278842693,
+                "avg_latency_per_action_ms": 15.55178462394215,
+                "draft_ratio_action": 0.5079569892473118,
+                "draft_infer_ratio": 0.6202109508010583,
+                "accepted_ratio_pct": 66.91530439284597,
+                "n_episodes": 30,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 0.9,
+                "infer_latency_mean_ms": null,
+                "effective_infer_latency_mean_ms": null,
+                "avg_latency_per_action_ms": null,
+                "draft_ratio_action": 0.5079569892473118,
+                "draft_infer_ratio": 0.6202109508010583,
+                "accepted_ratio_pct": 66.91530439284597,
+                "n_episodes": 30,
+                "n_tasks": 10
+              }
+            },
+            "libero_goal": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 0.9666666666666666,
+                "infer_latency_mean_ms": 205.67680211992678,
+                "effective_infer_latency_mean_ms": 180.83768454143723,
+                "avg_latency_per_action_ms": 18.088765350649425,
+                "draft_ratio_action": 0.6101132909643548,
+                "draft_infer_ratio": 0.7022110623581213,
+                "accepted_ratio_pct": 66.21153646643843,
+                "n_episodes": 30,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 0.9666666666666666,
+                "infer_latency_mean_ms": null,
+                "effective_infer_latency_mean_ms": null,
+                "avg_latency_per_action_ms": null,
+                "draft_ratio_action": 0.6101132909643548,
+                "draft_infer_ratio": 0.7022110623581213,
+                "accepted_ratio_pct": 66.21153646643843,
+                "n_episodes": 30,
+                "n_tasks": 10
+              }
+            },
+            "libero_object": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 1.0,
+                "infer_latency_mean_ms": 263.4717208784861,
+                "effective_infer_latency_mean_ms": 336.3631812849322,
+                "avg_latency_per_action_ms": 31.05021779691458,
+                "draft_ratio_action": 0.8755690440060698,
+                "draft_infer_ratio": 0.8908294180083051,
+                "accepted_ratio_pct": 90.92378454878455,
+                "n_episodes": 30,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 1.0,
+                "infer_latency_mean_ms": null,
+                "effective_infer_latency_mean_ms": null,
+                "avg_latency_per_action_ms": null,
+                "draft_ratio_action": 0.8755690440060698,
+                "draft_infer_ratio": 0.8908294180083051,
+                "accepted_ratio_pct": 90.92378454878455,
+                "n_episodes": 30,
+                "n_tasks": 10
+              }
+            },
+            "libero_spatial": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 0.9333333333333333,
+                "infer_latency_mean_ms": 220.15005377019094,
+                "effective_infer_latency_mean_ms": 204.51066327631352,
+                "avg_latency_per_action_ms": 21.125124579000783,
+                "draft_ratio_action": 0.6921508664627931,
+                "draft_infer_ratio": 0.7531156852302897,
+                "accepted_ratio_pct": 62.58301729135063,
+                "n_episodes": 30,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 0.9333333333333333,
+                "infer_latency_mean_ms": null,
+                "effective_infer_latency_mean_ms": null,
+                "avg_latency_per_action_ms": null,
+                "draft_ratio_action": 0.6921508664627931,
+                "draft_infer_ratio": 0.7531156852302897,
+                "accepted_ratio_pct": 62.58301729135063,
+                "n_episodes": 30,
+                "n_tasks": 10
+              }
+            },
+            "mean_over_suites": {
+              "warmup_0": {
+                "success_rate_mean": 0.95,
+                "infer_latency_mean_ms": 201.1566016908499,
+                "effective_infer_latency_mean_ms": 221.70402297277747,
+                "avg_latency_per_action_ms": 21.453973087626736,
+                "draft_ratio_action": 0.6714475476701324,
+                "draft_infer_ratio": 0.7415917790994435,
+                "accepted_ratio_pct": 71.65841067485489
+              },
+              "warmup_3": {
+                "success_rate_mean": 0.95,
+                "infer_latency_mean_ms": null,
+                "effective_infer_latency_mean_ms": null,
+                "avg_latency_per_action_ms": null,
+                "draft_ratio_action": 0.6714475476701324,
+                "draft_infer_ratio": 0.7415917790994435,
+                "accepted_ratio_pct": 71.65841067485489
+              }
+            }
+          }
+        },
+        "pairs": {
+          "pair_A_triton_over_flash_triton": {
+            "warmup_0": {
+              "infer_latency_mean_ms": 1.0216,
+              "effective_infer_latency_mean_ms": 0.9376
+            },
+            "warmup_3": {
+              "infer_latency_mean_ms": null,
+              "effective_infer_latency_mean_ms": null
+            }
+          },
+          "pair_B_torch_over_flash": {
+            "warmup_0": {
+              "infer_latency_mean_ms": 0.9669,
+              "effective_infer_latency_mean_ms": 0.8666
+            },
+            "warmup_3": {
+              "infer_latency_mean_ms": null,
+              "effective_infer_latency_mean_ms": null
+            }
+          },
+          "ratio2_torch_over_flash_triton": {
+            "warmup_0": {
+              "infer_latency_mean_ms": 1.0613,
+              "effective_infer_latency_mean_ms": 0.9757
+            },
+            "warmup_3": {
+              "infer_latency_mean_ms": null,
+              "effective_infer_latency_mean_ms": null
+            }
+          },
+          "secondary_torch_over_triton": {
+            "warmup_0": {
+              "infer_latency_mean_ms": 1.0388,
+              "effective_infer_latency_mean_ms": 1.0406
+            },
+            "warmup_3": {
+              "infer_latency_mean_ms": null,
+              "effective_infer_latency_mean_ms": null
+            }
           }
         }
       }
@@ -7573,6 +8140,23 @@
           "episodes_treat": 400,
           "rounds_base": 5697,
           "rounds_treat": 6581
+        },
+        "secondary_torch_over_triton": {
+          "ratio": 0.6167,
+          "ci95": [
+            0.5192,
+            0.7425
+          ],
+          "suites": [
+            "libero_10",
+            "libero_goal",
+            "libero_object",
+            "libero_spatial"
+          ],
+          "episodes_base": 400,
+          "episodes_treat": 400,
+          "rounds_base": 5697,
+          "rounds_treat": 5805
         }
       },
       "stage_breakdown_warm_mean_ms": {
@@ -7748,6 +8332,556 @@
             "n_draft_requests": 1057,
             "n_executed_actions": 10691,
             "n_episodes": 100
+          }
+        }
+      },
+      "upstream_analyzer": {
+        "by_method": {
+          "flash": {
+            "libero_10": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 0.9400000000000001,
+                "infer_latency_mean_ms": 69.83377586556796,
+                "effective_infer_latency_mean_ms": 80.3877331372208,
+                "avg_latency_per_action_ms": 7.7496566215791205,
+                "draft_ratio_action": 0.5018602728400166,
+                "draft_infer_ratio": 0.6217723412096865,
+                "accepted_ratio_pct": 63.03575531714534,
+                "n_episodes": 100,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 0.9400000000000001,
+                "infer_latency_mean_ms": 42.61941620171409,
+                "effective_infer_latency_mean_ms": 49.31794270193964,
+                "avg_latency_per_action_ms": 4.754935673448299,
+                "draft_ratio_action": 0.5018602728400166,
+                "draft_infer_ratio": 0.6217723412096865,
+                "accepted_ratio_pct": 63.03575531714534,
+                "n_episodes": 100,
+                "n_tasks": 10
+              }
+            },
+            "libero_goal": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 0.93,
+                "infer_latency_mean_ms": 101.13560229334135,
+                "effective_infer_latency_mean_ms": 120.27589866729417,
+                "avg_latency_per_action_ms": 12.075526740367929,
+                "draft_ratio_action": 0.636458531030556,
+                "draft_infer_ratio": 0.7077340243393733,
+                "accepted_ratio_pct": 68.92065778395987,
+                "n_episodes": 100,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 0.93,
+                "infer_latency_mean_ms": 43.31244481329345,
+                "effective_infer_latency_mean_ms": 48.962662071920455,
+                "avg_latency_per_action_ms": 4.817638089003605,
+                "draft_ratio_action": 0.636458531030556,
+                "draft_infer_ratio": 0.7077340243393733,
+                "accepted_ratio_pct": 68.92065778395987,
+                "n_episodes": 100,
+                "n_tasks": 10
+              }
+            },
+            "libero_object": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 1.0,
+                "infer_latency_mean_ms": 115.65417852386138,
+                "effective_infer_latency_mean_ms": 123.38518950330459,
+                "avg_latency_per_action_ms": 11.338655676995408,
+                "draft_ratio_action": 0.8632186526923369,
+                "draft_infer_ratio": 0.8795347068378143,
+                "accepted_ratio_pct": 89.93983675224084,
+                "n_episodes": 100,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 1.0,
+                "infer_latency_mean_ms": 28.113854911722637,
+                "effective_infer_latency_mean_ms": 29.253154980046787,
+                "avg_latency_per_action_ms": 2.701754801409199,
+                "draft_ratio_action": 0.8632186526923369,
+                "draft_infer_ratio": 0.8795347068378143,
+                "accepted_ratio_pct": 89.93983675224084,
+                "n_episodes": 100,
+                "n_tasks": 10
+              }
+            },
+            "libero_spatial": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 0.9800000000000001,
+                "infer_latency_mean_ms": 84.91108803518505,
+                "effective_infer_latency_mean_ms": 82.26230349342903,
+                "avg_latency_per_action_ms": 8.528411859788413,
+                "draft_ratio_action": 0.6966773847802786,
+                "draft_infer_ratio": 0.7521234615174184,
+                "accepted_ratio_pct": 62.69402756073509,
+                "n_episodes": 100,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 0.9800000000000001,
+                "infer_latency_mean_ms": 29.997174221977332,
+                "effective_infer_latency_mean_ms": 35.58629973212689,
+                "avg_latency_per_action_ms": 3.7466955769449037,
+                "draft_ratio_action": 0.6966773847802786,
+                "draft_infer_ratio": 0.7521234615174184,
+                "accepted_ratio_pct": 62.69402756073509,
+                "n_episodes": 100,
+                "n_tasks": 10
+              }
+            },
+            "mean_over_suites": {
+              "warmup_0": {
+                "success_rate_mean": 0.9625,
+                "infer_latency_mean_ms": 92.88366117948894,
+                "effective_infer_latency_mean_ms": 101.57778120031215,
+                "avg_latency_per_action_ms": 9.923062724682717,
+                "draft_ratio_action": 0.674553710335797,
+                "draft_infer_ratio": 0.7402911334760731,
+                "accepted_ratio_pct": 71.14756935352028
+              },
+              "warmup_3": {
+                "success_rate_mean": 0.9625,
+                "infer_latency_mean_ms": 36.010722537176875,
+                "effective_infer_latency_mean_ms": 40.78001487150844,
+                "avg_latency_per_action_ms": 4.005256035201501,
+                "draft_ratio_action": 0.674553710335797,
+                "draft_infer_ratio": 0.7402911334760731,
+                "accepted_ratio_pct": 71.14756935352028
+              }
+            }
+          },
+          "flash_triton": {
+            "libero_10": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 0.85,
+                "infer_latency_mean_ms": 39.77465522409592,
+                "effective_infer_latency_mean_ms": 47.5187367990281,
+                "avg_latency_per_action_ms": 4.565691234430649,
+                "draft_ratio_action": 0.4955582569665233,
+                "draft_infer_ratio": 0.6181180061148277,
+                "accepted_ratio_pct": 62.09168891587472,
+                "n_episodes": 100,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 0.85,
+                "infer_latency_mean_ms": 16.986088465012052,
+                "effective_infer_latency_mean_ms": 19.945987724421492,
+                "avg_latency_per_action_ms": 1.9169278880294944,
+                "draft_ratio_action": 0.4955582569665233,
+                "draft_infer_ratio": 0.6181180061148277,
+                "accepted_ratio_pct": 62.09168891587472,
+                "n_episodes": 100,
+                "n_tasks": 10
+              }
+            },
+            "libero_goal": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 0.9400000000000001,
+                "infer_latency_mean_ms": 89.88297313724229,
+                "effective_infer_latency_mean_ms": 96.7824957939848,
+                "avg_latency_per_action_ms": 9.898414869103236,
+                "draft_ratio_action": 0.6134626142084654,
+                "draft_infer_ratio": 0.7002419350837279,
+                "accepted_ratio_pct": 66.4456921951203,
+                "n_episodes": 100,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 0.9400000000000001,
+                "infer_latency_mean_ms": 14.980438457576804,
+                "effective_infer_latency_mean_ms": 17.055690868791906,
+                "avg_latency_per_action_ms": 1.7465063047223646,
+                "draft_ratio_action": 0.6134626142084654,
+                "draft_infer_ratio": 0.7002419350837279,
+                "accepted_ratio_pct": 66.4456921951203,
+                "n_episodes": 100,
+                "n_tasks": 10
+              }
+            },
+            "libero_object": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 1.0,
+                "infer_latency_mean_ms": 55.41452430800566,
+                "effective_infer_latency_mean_ms": 59.93862860064579,
+                "avg_latency_per_action_ms": 5.63490527276173,
+                "draft_ratio_action": 0.8609211126310989,
+                "draft_infer_ratio": 0.8817674034280388,
+                "accepted_ratio_pct": 88.81484395663962,
+                "n_episodes": 100,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 1.0,
+                "infer_latency_mean_ms": 10.756648099976648,
+                "effective_infer_latency_mean_ms": 11.306143341857933,
+                "avg_latency_per_action_ms": 1.0577984414706072,
+                "draft_ratio_action": 0.8609211126310989,
+                "draft_infer_ratio": 0.8817674034280388,
+                "accepted_ratio_pct": 88.81484395663962,
+                "n_episodes": 100,
+                "n_tasks": 10
+              }
+            },
+            "libero_spatial": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 0.99,
+                "infer_latency_mean_ms": 88.18188713646826,
+                "effective_infer_latency_mean_ms": 90.50138524956033,
+                "avg_latency_per_action_ms": 9.835791845477953,
+                "draft_ratio_action": 0.6934390220609302,
+                "draft_infer_ratio": 0.7614939733918418,
+                "accepted_ratio_pct": 60.47216802982122,
+                "n_episodes": 100,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 0.99,
+                "infer_latency_mean_ms": 13.767435639349609,
+                "effective_infer_latency_mean_ms": 16.213802042552167,
+                "avg_latency_per_action_ms": 1.775606884868309,
+                "draft_ratio_action": 0.6934390220609302,
+                "draft_infer_ratio": 0.7614939733918418,
+                "accepted_ratio_pct": 60.47216802982122,
+                "n_episodes": 100,
+                "n_tasks": 10
+              }
+            },
+            "mean_over_suites": {
+              "warmup_0": {
+                "success_rate_mean": 0.9450000000000001,
+                "infer_latency_mean_ms": 68.31350995145303,
+                "effective_infer_latency_mean_ms": 73.68531161080475,
+                "avg_latency_per_action_ms": 7.483700805443393,
+                "draft_ratio_action": 0.6658452514667544,
+                "draft_infer_ratio": 0.740405329504609,
+                "accepted_ratio_pct": 69.45609827436397
+              },
+              "warmup_3": {
+                "success_rate_mean": 0.9450000000000001,
+                "infer_latency_mean_ms": 14.122652665478778,
+                "effective_infer_latency_mean_ms": 16.130405994405876,
+                "avg_latency_per_action_ms": 1.6242098797726938,
+                "draft_ratio_action": 0.6658452514667544,
+                "draft_infer_ratio": 0.740405329504609,
+                "accepted_ratio_pct": 69.45609827436397
+              }
+            }
+          },
+          "torch": {
+            "libero_10": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 0.85,
+                "infer_latency_mean_ms": 79.61302677335716,
+                "effective_infer_latency_mean_ms": 77.82391910725849,
+                "avg_latency_per_action_ms": 6.618887568394341,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 100,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 0.85,
+                "infer_latency_mean_ms": 40.94557973259807,
+                "effective_infer_latency_mean_ms": 40.952805899838914,
+                "avg_latency_per_action_ms": 3.48772360877569,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 100,
+                "n_tasks": 10
+              }
+            },
+            "libero_goal": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 0.9400000000000001,
+                "infer_latency_mean_ms": 107.43222952716447,
+                "effective_infer_latency_mean_ms": 113.45811144819986,
+                "avg_latency_per_action_ms": 9.893599105933745,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 100,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 0.9400000000000001,
+                "infer_latency_mean_ms": 40.760906618193104,
+                "effective_infer_latency_mean_ms": 40.75618591176444,
+                "avg_latency_per_action_ms": 3.556463068890967,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 100,
+                "n_tasks": 10
+              }
+            },
+            "libero_object": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 1.0,
+                "infer_latency_mean_ms": 101.06490218866435,
+                "effective_infer_latency_mean_ms": 96.40284161576905,
+                "avg_latency_per_action_ms": 8.351783356784411,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 100,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 1.0,
+                "infer_latency_mean_ms": 40.62112661277062,
+                "effective_infer_latency_mean_ms": 40.62706727659315,
+                "avg_latency_per_action_ms": 3.526626197003674,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 100,
+                "n_tasks": 10
+              }
+            },
+            "libero_spatial": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 1.0,
+                "infer_latency_mean_ms": 107.88080749706153,
+                "effective_infer_latency_mean_ms": 90.6384002776635,
+                "avg_latency_per_action_ms": 7.913076647255845,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 100,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 1.0,
+                "infer_latency_mean_ms": 40.36028600506448,
+                "effective_infer_latency_mean_ms": 40.35701917199982,
+                "avg_latency_per_action_ms": 3.514655566808574,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 100,
+                "n_tasks": 10
+              }
+            },
+            "mean_over_suites": {
+              "warmup_0": {
+                "success_rate_mean": 0.9475,
+                "infer_latency_mean_ms": 98.99774149656187,
+                "effective_infer_latency_mean_ms": 94.58081811222272,
+                "avg_latency_per_action_ms": 8.194336669592087,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null
+              },
+              "warmup_3": {
+                "success_rate_mean": 0.9475,
+                "infer_latency_mean_ms": 40.671974742156564,
+                "effective_infer_latency_mean_ms": 40.67326956504908,
+                "avg_latency_per_action_ms": 3.5213671103697264,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null
+              }
+            }
+          },
+          "triton": {
+            "libero_10": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 0.82,
+                "infer_latency_mean_ms": 50.40798363218784,
+                "effective_infer_latency_mean_ms": 51.70019682747243,
+                "avg_latency_per_action_ms": 4.407399329715985,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 100,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 0.82,
+                "infer_latency_mean_ms": 31.382607355030636,
+                "effective_infer_latency_mean_ms": 31.39673914355307,
+                "avg_latency_per_action_ms": 2.6734930500000647,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 100,
+                "n_tasks": 10
+              }
+            },
+            "libero_goal": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 0.97,
+                "infer_latency_mean_ms": 110.2773254880399,
+                "effective_infer_latency_mean_ms": 103.0382594137579,
+                "avg_latency_per_action_ms": 9.025113729226637,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 100,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 0.97,
+                "infer_latency_mean_ms": 31.632881008128056,
+                "effective_infer_latency_mean_ms": 31.65951233435574,
+                "avg_latency_per_action_ms": 2.7733443560392237,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 100,
+                "n_tasks": 10
+              }
+            },
+            "libero_object": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 0.99,
+                "infer_latency_mean_ms": 79.93183170634295,
+                "effective_infer_latency_mean_ms": 79.40968873909209,
+                "avg_latency_per_action_ms": 6.889559606352877,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 100,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 0.99,
+                "infer_latency_mean_ms": 31.707526518500167,
+                "effective_infer_latency_mean_ms": 31.715681573331725,
+                "avg_latency_per_action_ms": 2.7525181251839546,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 100,
+                "n_tasks": 10
+              }
+            },
+            "libero_spatial": {
+              "warmup_0": {
+                "warmup_episodes_per_task": 0,
+                "success_rate_mean": 0.9400000000000001,
+                "infer_latency_mean_ms": 124.9993976172163,
+                "effective_infer_latency_mean_ms": 119.24893485286907,
+                "avg_latency_per_action_ms": 10.452002148095517,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 100,
+                "n_tasks": 10
+              },
+              "warmup_3": {
+                "warmup_episodes_per_task": 3,
+                "success_rate_mean": 0.9400000000000001,
+                "infer_latency_mean_ms": 31.838067649931503,
+                "effective_infer_latency_mean_ms": 31.83463228972776,
+                "avg_latency_per_action_ms": 2.7911333869931148,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null,
+                "n_episodes": 100,
+                "n_tasks": 10
+              }
+            },
+            "mean_over_suites": {
+              "warmup_0": {
+                "success_rate_mean": 0.9299999999999999,
+                "infer_latency_mean_ms": 91.40413461094676,
+                "effective_infer_latency_mean_ms": 88.34926995829787,
+                "avg_latency_per_action_ms": 7.693518703347754,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null
+              },
+              "warmup_3": {
+                "success_rate_mean": 0.9299999999999999,
+                "infer_latency_mean_ms": 31.64027063289759,
+                "effective_infer_latency_mean_ms": 31.651641335242076,
+                "avg_latency_per_action_ms": 2.7476222295540893,
+                "draft_ratio_action": 0.0,
+                "draft_infer_ratio": 0.0,
+                "accepted_ratio_pct": null
+              }
+            }
+          }
+        },
+        "pairs": {
+          "pair_A_triton_over_flash_triton": {
+            "warmup_0": {
+              "infer_latency_mean_ms": 1.338,
+              "effective_infer_latency_mean_ms": 1.199
+            },
+            "warmup_3": {
+              "infer_latency_mean_ms": 2.2404,
+              "effective_infer_latency_mean_ms": 1.9622
+            }
+          },
+          "pair_B_torch_over_flash": {
+            "warmup_0": {
+              "infer_latency_mean_ms": 1.0658,
+              "effective_infer_latency_mean_ms": 0.9311
+            },
+            "warmup_3": {
+              "infer_latency_mean_ms": 1.1294,
+              "effective_infer_latency_mean_ms": 0.9974
+            }
+          },
+          "ratio2_torch_over_flash_triton": {
+            "warmup_0": {
+              "infer_latency_mean_ms": 1.4492,
+              "effective_infer_latency_mean_ms": 1.2836
+            },
+            "warmup_3": {
+              "infer_latency_mean_ms": 2.8799,
+              "effective_infer_latency_mean_ms": 2.5215
+            }
+          },
+          "secondary_torch_over_triton": {
+            "warmup_0": {
+              "infer_latency_mean_ms": 1.0831,
+              "effective_infer_latency_mean_ms": 1.0705
+            },
+            "warmup_3": {
+              "infer_latency_mean_ms": 1.2854,
+              "effective_infer_latency_mean_ms": 1.285
+            }
           }
         }
       }
@@ -7992,6 +9126,19 @@
         "mde80_pp_at_p094": 4.7,
         "n_base": 400,
         "n_flash": 400
+      },
+      "secondary_torch_over_triton": {
+        "baseline_sr": 0.9475,
+        "flash_sr": 0.93,
+        "drop_pp": 1.75,
+        "ci95_pp": [
+          -1.57,
+          5.07
+        ],
+        "mde80_pp": 4.74,
+        "mde80_pp_at_p094": 4.7,
+        "n_base": 400,
+        "n_flash": 400
       }
     }
   },
@@ -8233,80 +9380,19 @@
         "mde80_pp_at_p094": 8.58,
         "n_base": 120,
         "n_flash": 120
-      }
-    }
-  },
-  "hackathon_per_pair": {
-    "pair_A_triton_over_flash_triton": {
-      "pair": "A: FLASH+Triton vs Triton",
-      "criterion_1_latency": "not met",
-      "criterion_2_success": "met",
-      "status": "not reproduced on the released code (L40S)",
-      "latency": {
-        "ratio": 0.9109,
-        "ci95": [
-          0.6395,
-          1.3255
-        ],
-        "suites": [
-          "libero_10",
-          "libero_goal",
-          "libero_object",
-          "libero_spatial"
-        ],
-        "episodes_base": 120,
-        "episodes_treat": 120,
-        "rounds_base": 1784,
-        "rounds_treat": 1868
       },
-      "success": {
-        "baseline_sr": 0.93,
-        "flash_sr": 0.945,
-        "drop_pp": -1.5,
+      "secondary_torch_over_triton": {
+        "baseline_sr": 0.9417,
+        "flash_sr": 0.9333,
+        "drop_pp": 0.83,
         "ci95_pp": [
-          -4.85,
-          1.85
+          -5.29,
+          6.96
         ],
-        "mde80_pp": 4.79,
-        "mde80_pp_at_p094": 4.7,
-        "n_base": 400,
-        "n_flash": 400
-      }
-    },
-    "pair_B_torch_over_flash": {
-      "pair": "B: FLASH-pi0 vs Torch-pi0",
-      "criterion_1_latency": "not met",
-      "criterion_2_success": "met",
-      "status": "not reproduced on the released code (L40S)",
-      "latency": {
-        "ratio": 0.9391,
-        "ci95": [
-          0.8707,
-          0.9943
-        ],
-        "suites": [
-          "libero_10",
-          "libero_goal",
-          "libero_object",
-          "libero_spatial"
-        ],
-        "episodes_base": 120,
-        "episodes_treat": 120,
-        "rounds_base": 1725,
-        "rounds_treat": 1907
-      },
-      "success": {
-        "baseline_sr": 0.9475,
-        "flash_sr": 0.9625,
-        "drop_pp": -1.5,
-        "ci95_pp": [
-          -4.37,
-          1.37
-        ],
-        "mde80_pp": 4.1,
-        "mde80_pp_at_p094": 4.7,
-        "n_base": 400,
-        "n_flash": 400
+        "mde80_pp": 8.75,
+        "mde80_pp_at_p094": 8.58,
+        "n_base": 120,
+        "n_flash": 120
       }
     }
   },
@@ -8364,6 +9450,23 @@
           "episodes_treat": 120,
           "rounds_base": 1725,
           "rounds_treat": 1807
+        },
+        "secondary_torch_over_triton": {
+          "ratio": 1.2553,
+          "ci95": [
+            1.2531,
+            1.2575
+          ],
+          "suites": [
+            "libero_10",
+            "libero_goal",
+            "libero_object",
+            "libero_spatial"
+          ],
+          "episodes_base": 120,
+          "episodes_treat": 120,
+          "rounds_base": 1725,
+          "rounds_treat": 1750
         }
       },
       "pooled": {
@@ -8534,6 +9637,23 @@
           "episodes_treat": 400,
           "rounds_base": 5697,
           "rounds_treat": 6520
+        },
+        "secondary_torch_over_triton": {
+          "ratio": 1.2891,
+          "ci95": [
+            1.2866,
+            1.292
+          ],
+          "suites": [
+            "libero_10",
+            "libero_goal",
+            "libero_object",
+            "libero_spatial"
+          ],
+          "episodes_base": 400,
+          "episodes_treat": 400,
+          "rounds_base": 5697,
+          "rounds_treat": 5771
         }
       },
       "pooled": {
@@ -8649,6 +9769,82 @@
             "latency_ms_sum": 114856.3
           }
         }
+      }
+    }
+  },
+  "hackathon_per_pair": {
+    "pair_A_triton_over_flash_triton": {
+      "pair": "A: FLASH+Triton vs Triton",
+      "criterion_1_latency": "not met",
+      "criterion_1_latency_sensitivity": "met",
+      "criterion_2_success": "met",
+      "status": "inconclusive (D-014: frozen (1) not met, per-task sensitivity (1) met)",
+      "latency": {
+        "ratio": 0.9109,
+        "ci95": [
+          0.6395,
+          1.3255
+        ],
+        "suites": [
+          "libero_10",
+          "libero_goal",
+          "libero_object",
+          "libero_spatial"
+        ],
+        "episodes_base": 120,
+        "episodes_treat": 120,
+        "rounds_base": 1784,
+        "rounds_treat": 1868
+      },
+      "success": {
+        "baseline_sr": 0.93,
+        "flash_sr": 0.945,
+        "drop_pp": -1.5,
+        "ci95_pp": [
+          -4.85,
+          1.85
+        ],
+        "mde80_pp": 4.79,
+        "mde80_pp_at_p094": 4.7,
+        "n_base": 400,
+        "n_flash": 400
+      }
+    },
+    "pair_B_torch_over_flash": {
+      "pair": "B: FLASH-pi0 vs Torch-pi0",
+      "criterion_1_latency": "not met",
+      "criterion_1_latency_sensitivity": "not met",
+      "criterion_2_success": "met",
+      "status": "not reproduced on the released code (L40S)",
+      "latency": {
+        "ratio": 0.9391,
+        "ci95": [
+          0.8707,
+          0.9943
+        ],
+        "suites": [
+          "libero_10",
+          "libero_goal",
+          "libero_object",
+          "libero_spatial"
+        ],
+        "episodes_base": 120,
+        "episodes_treat": 120,
+        "rounds_base": 1725,
+        "rounds_treat": 1907
+      },
+      "success": {
+        "baseline_sr": 0.9475,
+        "flash_sr": 0.9625,
+        "drop_pp": -1.5,
+        "ci95_pp": [
+          -4.37,
+          1.37
+        ],
+        "mde80_pp": 4.1,
+        "mde80_pp_at_p094": 4.7,
+        "n_base": 400,
+        "n_flash": 400
       }
     }
   },

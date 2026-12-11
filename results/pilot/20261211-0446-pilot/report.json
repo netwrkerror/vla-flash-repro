@@ -2900,9 +2900,9 @@
               },
               "warmup_3": {
                 "success_rate_mean": 1.0,
-                "infer_latency_mean_ms": 0.0,
-                "effective_infer_latency_mean_ms": 0.0,
-                "avg_latency_per_action_ms": 0.0,
+                "infer_latency_mean_ms": null,
+                "effective_infer_latency_mean_ms": null,
+                "avg_latency_per_action_ms": null,
                 "draft_ratio_action": 0.6718039438949857,
                 "draft_infer_ratio": 0.743124452988247,
                 "accepted_ratio_pct": 71.86698717948718
@@ -3022,16 +3022,16 @@
                 "avg_latency_per_action_ms": 130.8717739062556,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
-                "accepted_ratio_pct": 0.0
+                "accepted_ratio_pct": null
               },
               "warmup_3": {
                 "success_rate_mean": 1.0,
-                "infer_latency_mean_ms": 0.0,
-                "effective_infer_latency_mean_ms": 0.0,
-                "avg_latency_per_action_ms": 0.0,
+                "infer_latency_mean_ms": null,
+                "effective_infer_latency_mean_ms": null,
+                "avg_latency_per_action_ms": null,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
-                "accepted_ratio_pct": 0.0
+                "accepted_ratio_pct": null
               }
             }
           },
@@ -3148,16 +3148,16 @@
                 "avg_latency_per_action_ms": 26.17706836264341,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
-                "accepted_ratio_pct": 0.0
+                "accepted_ratio_pct": null
               },
               "warmup_3": {
                 "success_rate_mean": 0.9166666666666666,
-                "infer_latency_mean_ms": 0.0,
-                "effective_infer_latency_mean_ms": 0.0,
-                "avg_latency_per_action_ms": 0.0,
+                "infer_latency_mean_ms": null,
+                "effective_infer_latency_mean_ms": null,
+                "avg_latency_per_action_ms": null,
                 "draft_ratio_action": 0.0,
                 "draft_infer_ratio": 0.0,
-                "accepted_ratio_pct": 0.0
+                "accepted_ratio_pct": null
               }
             }
           },
@@ -3278,9 +3278,9 @@
               },
               "warmup_3": {
                 "success_rate_mean": 1.0,
-                "infer_latency_mean_ms": 0.0,
-                "effective_infer_latency_mean_ms": 0.0,
-                "avg_latency_per_action_ms": 0.0,
+                "infer_latency_mean_ms": null,
+                "effective_infer_latency_mean_ms": null,
+                "avg_latency_per_action_ms": null,
                 "draft_ratio_action": 0.6614949915641275,
                 "draft_infer_ratio": 0.7410256785641085,
                 "accepted_ratio_pct": 70.90211749751224
