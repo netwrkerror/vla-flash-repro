@@ -131,3 +131,90 @@ class TestCli(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# --- emails, extra identifiers, embedded images (added 2026-12-11) -------------------------
+
+EMAIL = "jane.doe" + "@" + "example.com"
+NOREPLY = "12345+someone" + "@" + "users.noreply.github.com"
+ANTHROPIC = "noreply" + "@" + "anthropic.com"
+EXTRA = "synth-" + "handle42"
+B64 = "iVBORw0KGgo" + "A" * 200
+
+
+class TestEmailsExtrasImages(unittest.TestCase):
+    def test_email_masked_noreply_and_anthropic_kept(self) -> None:
+        text = json.dumps({"ctx": f"user email is {EMAIL}", "author": NOREPLY, "co": ANTHROPIC})
+        out, counts, _ = scrub_trace.scrub_text(text, HOME, USER)
+        self.assertNotIn(EMAIL, out)
+        self.assertIn(NOREPLY, out)
+        self.assertIn(ANTHROPIC, out)
+        self.assertEqual(counts["email"], 1)
+        self.assertEqual(json.loads(out)["ctx"], "user email is <redacted:email>")
+
+    def test_extra_identifiers_case_insensitive(self) -> None:
+        text = json.dumps({"a": f"User: {EXTRA}", "b": EXTRA.upper(), "c": "handle42 alone"})
+        out, counts, _ = scrub_trace.scrub_text(text, HOME, USER, extra=[EXTRA, "handle42"])
+        self.assertNotIn(EXTRA, out)
+        self.assertNotIn(EXTRA.upper(), out)
+        self.assertNotIn("handle42", out.lower())
+        self.assertEqual(counts["extra_0"], 2)
+
+    def test_strip_images_keeps_valid_jsonl(self) -> None:
+        recs = [
+            {"message": {"content": [{"type": "text", "text": "see page"},
+                                     {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": B64}}]}},
+            {"message": {"content": [{"type": "document", "source": {"type": "base64", "data": B64}}]}},
+            {"note": "data:image/png;base64," + B64},
+            {"plain": "no images here"},
+        ]
+        text = "\n".join(json.dumps(r) for r in recs) + "\n"
+        out, n = scrub_trace.strip_images(text)
+        self.assertEqual(n, 3)
+        self.assertNotIn(B64, out)
+        parsed = [json.loads(line) for line in out.splitlines() if line.strip()]
+        self.assertEqual(parsed[0]["message"]["content"][1], {"type": "text", "text": scrub_trace.IMAGE_PLACEHOLDER})
+        self.assertEqual(parsed[3], recs[3])
+
+    def test_cli_strip_images_and_extra_env(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            src = Path(d) / "t.jsonl"
+            src.write_text(json.dumps({"x": f"{EXTRA} {EMAIL}", "img": {"type": "image", "source": {"type": "base64", "data": B64}}}) + "\n")
+            env = {**os.environ, "HOME": HOME, "USER": USER, "LOGNAME": USER, "SCRUB_EXTRA": EXTRA}
+            p = subprocess.run([sys.executable, str(ROOT / "tools" / "scrub_trace.py"), str(src), "--strip-images"],
+                               env=env, capture_output=True, text=True)
+            self.assertEqual(p.returncode, 0, p.stderr)
+            out = (Path(d) / "t.scrubbed.jsonl").read_text()
+            for secret in (EXTRA, EMAIL, B64):
+                self.assertNotIn(secret, out)
+                self.assertNotIn(secret, p.stdout)
+            self.assertIn("images_stripped", p.stdout)
+
+
+class TestEmailFalsePositives(unittest.TestCase):
+    def test_decorators_in_escaped_code_untouched(self) -> None:
+        code = "x = 1\n@dataclasses.dataclass(frozen=True)\nclass A:\n    pass\n@app.function(cpu=8)\ndef f(): ...\n"
+        text = json.dumps({"tool_input": code, "who": f"mail {EMAIL}"})
+        out, counts, _ = scrub_trace.scrub_text(text, HOME, USER)
+        self.assertEqual(json.loads(out)["tool_input"], code)  # still valid JSON, code unchanged
+        self.assertEqual(counts["email"], 1)
+        self.assertNotIn(EMAIL, out)
+
+    def test_email_after_escaped_newline_masked(self) -> None:
+        text = json.dumps({"msg": f"line one\n{EMAIL}\nline three"})
+        out, counts, _ = scrub_trace.scrub_text(text, HOME, USER)
+        self.assertEqual(counts["email"], 1)
+        self.assertEqual(json.loads(out)["msg"], "line one\n<redacted:email>\nline three")
+
+
+class TestBinaryBlobs(unittest.TestCase):
+    def test_tool_use_result_base64_and_long_blobs(self) -> None:
+        rec = {"toolUseResult": {"type": "image", "file": {"base64": B64, "type": "image/jpeg"}},
+               "other": "JVBERi0xLjcK" + "Q" * 3000, "short": "abc123", "prose": "word " * 600}
+        out, n = scrub_trace.strip_images(json.dumps(rec))
+        obj = json.loads(out)
+        self.assertEqual(n, 2)
+        self.assertEqual(obj["toolUseResult"]["file"]["base64"], scrub_trace.BLOB_PLACEHOLDER)
+        self.assertEqual(obj["other"], scrub_trace.BLOB_PLACEHOLDER)
+        self.assertEqual(obj["short"], "abc123")
+        self.assertEqual(obj["prose"], rec["prose"])  # long text with spaces between words is kept
