@@ -20,8 +20,12 @@ tags:
 A one-page interactive explainer for **[Realtime-VLA FLASH: Speculative Inference Framework for
 Diffusion-based VLAs](https://arxiv.org/abs/2605.13778)**, made for the
 [NeurIPS 2026 ML Intern Reproductions](https://huggingface.co/Neurips-2026-MLIntern-Repro)
-hackathon's *Best explainer* category. It sits next to our reproduction of the paper's Table 1;
-every result on the page is filled in from that run (`TBD` until it exists).
+hackathon's *Best explainer* category. It sits next to our reproduction of the paper's Table 1:
+every result on the page comes from our full run on an NVIDIA L40S (`20261210-1809-full`).
+**Verdict: inconclusive; nothing was falsified.** Under upstream's own analyzer the FLASH speedups
+match the paper (2.07× vs 2.08× for FLASH+Triton-π0 vs Triton-π0; 1.68× vs 1.66× for FLASH-π0 vs
+Torch-π0) with no meaningful success-rate loss. The label is inconclusive because of interval width
+and the per-task warmup accounting for pair A.
 
 ## Why I chose this concept
 
@@ -55,17 +59,30 @@ part of the diagram and swaps the panel under it.
 4. **Fallback.** If L = 0, nothing runs: the client asks again on the same frame and gets a full
    round, which is two requests for one replan. Full rounds are also forced every N flash rounds to
    refresh the KV cache (N per suite from upstream's `main_exp.json`). The panel replays a fixed,
-   made-up sequence of draft outcomes under each suite's N.
+   made-up sequence of draft outcomes under each suite's N. A measured callout gives the
+   tail-latency finding from our run: 18.7% of FLASH-π0's drafts were rejected, and its per-round
+   p99 is 56.3 ms against Torch-π0's 42.0 ms, while the median round is a 15.4 ms draft.
 5. **The bill.** The client only runs `min(L, 12)` actions after a flash round, so a fast round that
    accepts few actions brings the next replan sooner. Sliders for acceptance rate, mean accepted
    length and the two route costs feed a small model that shows the FLASH speedup three ways: per
-   request, per replanning round (our verdict metric), and per 12 executed actions. Until our run
-   is in, the inputs are arbitrary slider positions labeled as such. After that, one button loads
-   the measured inputs for each backend.
+   request, per replanning round (our verdict metric), and per 12 executed actions. By default the
+   sliders hold the measured inputs of our FLASH+Triton-π0 row. Tick marks show what the same run
+   actually measured, so the model's gap is visible: it predicts 2.67× per round, the run measured
+   1.69×. The model leaves out gripper-triggered full rounds, and the run's full-route mean (43.1 ms)
+   includes the Triton per-task setup spikes. "Illustrative" resets the sliders to arbitrary
+   positions in relative units.
 
-Below the scene: where the paper's 3.04× comes from (1.46× from Triton kernels × 2.08× from
-speculation on the same backend), how our measurement avoids the usual traps, our results next to
-the paper's for every Table 1 row, the verdict, and the commands to reproduce.
+Below the scene:
+- **Where 3.04× comes from.** The paper's 1.46× from Triton kernels × 2.08× from speculation on the
+  same backend. Ours under upstream's analyzer: 1.26× × 2.07× ≈ 2.61×.
+- **Measuring it honestly**, including the Triton per-task setup finding: the first request of each
+  new LIBERO task takes about 6.3 s (p50), outside upstream's staged timers. That is why pair A has
+  three values.
+- **Our results** next to the paper's for every Table 1 row, and the ratios the verdict uses.
+- **The verdict**, including that pair B's speedup depends on how the server is started.
+- **Sample episodes**: four short videos from a pilot run, one successful FLASH+Triton-π0 episode
+  per suite.
+- **The commands to reproduce.**
 
 ## The model in step 5
 
@@ -97,6 +114,8 @@ always-full baseline = C_full for all three
 - Route costs are per request and include the vision encoder. The model assumes the full route
   costs the same in the FLASH server as in the always-full baseline (same backend).
 - The verify toy uses random distances. They show the rule, not real model behaviour.
+- The measured inputs pool all four suites, while N (refresh period) is chosen per suite in the
+  model.
 
 ## Where each fact comes from
 
@@ -119,6 +138,7 @@ released `draft_libero_spatial.pt` on CPU.
 ## Files
 
 - `index.html`: the page. Inline CSS, JS and SVG, system fonts, no external requests.
-- `results.js`: the only place our measured numbers enter (`null` = TBD). See `PLACEHOLDERS.md`.
+- `results.js`: the only place our measured numbers enter, filled from the full run (`null` = TBD).
+  See `PLACEHOLDERS.md` for each key's source.
 - `check_page.py`: checks that every placeholder key is defined, that the visible text has no
   numbers beyond paper and config constants, and that no local paths or tokens appear.

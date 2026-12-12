@@ -71,6 +71,15 @@ h1 { font-size: clamp(24px, 2.9vw, 36px); line-height: 1.1; margin: 0 0 8px; let
 .note { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
 .badge { display: inline-block; font: 600 11px var(--mono); letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; background: var(--chip); color: var(--muted); border: 1px solid var(--ring); vertical-align: 1px; }
 .badge.model { color: #f2c48f; border-color: rgba(231,102,36,.45); }
+.badge.meas { color: #9fd0ff; border-color: rgba(51,140,237,.5); }
+.measured { font-size: 14px; margin: 10px 0 0; padding: 8px 12px; border-radius: 8px; background: #14202e; border: 1px solid rgba(51,140,237,.35); }
+.tick { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; background: #efefef; border-radius: 2px; box-shadow: 0 0 0 2px var(--surface); }
+.tick-key { display: inline-block; width: 3px; height: 12px; background: #efefef; border-radius: 2px; vertical-align: -1px; margin-right: 2px; }
+.val .mv { color: #c8c8c8; font-weight: 500; }
+.vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.vids figure { margin: 0; background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 8px; }
+.vids video { width: 100%; aspect-ratio: 1; display: block; border-radius: 6px; background: #000; }
+.vids figcaption { font-size: 13px; margin-top: 6px; }
 .route { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
 .route .name { width: 96px; font-weight: 600; font-size: 14px; }
 .step { padding: 5px 11px; border-radius: 8px; background: var(--chip); font-size: 14px; border-left: 3px solid var(--neutral); }
@@ -181,7 +190,7 @@ pre.cmd { background: var(--surface); border: 1px solid var(--ring); border-radi
 <main>
 <section class="scene" id="scene" data-step="1">
   <div class="top">
-    <div class="brand">FLASH · explaining <a href="https://arxiv.org/abs/2605.13778">arXiv 2605.13778</a> · <a href="#results">our reproduction ↓</a></div>
+    <div class="brand">FLASH · explaining <a href="https://arxiv.org/abs/2605.13778">arXiv 2605.13778</a> · <a href="#results">our reproduction ↓</a> · verdict: <span data-r="VERDICT_OVERALL" data-fmt="text"></span></div>
     <div class="pill" role="radiogroup" aria-label="Explainer step">
       <button role="radio" data-step="1"><span class="n">1</span>The wait</button>
       <button role="radio" data-step="2"><span class="n">2</span>Draft</button>
@@ -379,7 +388,8 @@ L = min(L_t)</pre>
         <span><i class="sw" style="background:var(--flash)"></i>flash request</span>
         <span id="strip-sum"></span>
       </div>
-      <p class="note"><span class="badge model">ILLUSTRATIVE</span> A fixed made-up sequence of draft outcomes, replayed under each suite's refresh setting. Gripper rules are not simulated. Settings from <a href="https://github.com/dexmal/realtime-vla-flash/blob/da6ceccad603695a8a3d6fa14dd410c3aadb536f/scripts/spec/exp/config/main_exp.json">main_exp.json</a>; routing in <a href="https://github.com/dexmal/realtime-vla-flash/blob/da6ceccad603695a8a3d6fa14dd410c3aadb536f/src/openpi/models_pytorch/spec_pi0_pytorch.py#L181-L208">the server</a> and <a href="https://github.com/dexmal/realtime-vla-flash/blob/da6ceccad603695a8a3d6fa14dd410c3aadb536f/scripts/spec/spec_client_libero.py#L207-L249">the client</a>.</p>
+      <p class="measured"><span class="badge meas">MEASURED</span> Full run, same GPU: verification rejected <span data-r="REJECT_PCT_FLASH" data-fmt="pct"></span>% of FLASH-π0's drafts (<span data-r="REJECT_K_FLASH" data-fmt="int"></span> of <span data-r="DRAFT_N_FLASH" data-fmt="int"></span>). Those rounds pay twice, so FLASH lowers the mean round but raises the tail: per-round p99 <span data-r="ROUND_P99_MS_FLASH" data-fmt="ms" data-dp="1"></span> against Torch-π0's <span data-r="ROUND_P99_MS_TORCH" data-fmt="ms" data-dp="1"></span> (FLASH+Triton-π0 <span data-r="ROUND_P99_MS_FLASH_TRITON" data-fmt="ms" data-dp="1"></span> against Triton-π0's <span data-r="ROUND_P99_MS_TRITON" data-fmt="ms" data-dp="1"></span>). The median round is a cheap draft: <span data-r="ROUND_P50_MS_FLASH" data-fmt="ms" data-dp="1"></span> for FLASH-π0, <span data-r="ROUND_P50_MS_FLASH_TRITON" data-fmt="ms" data-dp="1"></span> for FLASH+Triton-π0.</p>
+      <p class="note"><span class="badge model">ILLUSTRATIVE</span> The strip is a fixed made-up sequence of draft outcomes, replayed under each suite's refresh setting. Gripper rules are not simulated. Settings from <a href="https://github.com/dexmal/realtime-vla-flash/blob/da6ceccad603695a8a3d6fa14dd410c3aadb536f/scripts/spec/exp/config/main_exp.json">main_exp.json</a>; routing in <a href="https://github.com/dexmal/realtime-vla-flash/blob/da6ceccad603695a8a3d6fa14dd410c3aadb536f/src/openpi/models_pytorch/spec_pi0_pytorch.py#L181-L208">the server</a> and <a href="https://github.com/dexmal/realtime-vla-flash/blob/da6ceccad603695a8a3d6fa14dd410c3aadb536f/scripts/spec/spec_client_libero.py#L207-L249">the client</a>.</p>
     </div>
 
     <!-- 5: the bill -->
@@ -413,56 +423,76 @@ L = min(L_t)</pre>
 <section class="more" id="more">
   <h2>Where 3.04× comes from</h2>
   <p>Table 1 of the paper (p. 8, RTX 4090D) stacks two speedups. Torch-π0 at 58.0 ms → Triton-π0 at 39.7 ms is <b>1.46×</b> from hand-written kernels alone. Triton-π0 at 39.7 ms → FLASH+Triton-π0 at 19.1 ms is <b>2.08×</b> from speculation on the <i>same</i> backend. 1.46 × 2.08 ≈ <b>3.04×</b>. Only the second factor is FLASH. That's why our primary check compares FLASH+Triton with Triton (the only difference is speculation), and treats the 3.04× against Torch as secondary: the paper doesn't say how its Torch baseline was configured. The paper's “Lat.” is “average task-level latency”; it doesn't say whether that is per request or per round.</p>
+  <p><b>On our L40S</b>, under upstream's own analyzer: Triton kernels give <span data-r="SPEEDUP_TRITON" data-fmt="x"></span> over our Torch-π0, speculation on Triton gives <span data-r="PAIR_A_UPSTREAM" data-fmt="x"></span>, and together FLASH+Triton is <span data-r="SPEEDUP_FLASH_TRITON" data-fmt="x"></span> over Torch. The speculation factor matches the paper. The kernel factor is smaller, which may be the hardware or a stronger Torch baseline (ours is torch.compile max-autotune).</p>
 
   <h2>Measuring it honestly</h2>
-  <p class="ctx" style="margin-top:0">How our analysis handles the traps, as specified in VERDICT_CRITERIA.md.</p>
+  <p class="ctx" style="margin-top:0">How our analysis handles the traps (VERDICT_CRITERIA.md), and what the full run found.</p>
   <div class="cols">
-    <div class="card"><h3>Per request, per round, per action</h3><p>A rejected draft plus its fallback is two requests in one round. Our verdict uses <b>per round</b>; we also report per request (what upstream's <code>infer_latency_mean_ms</code> averages) and upstream's own <code>effective_infer_latency_mean_ms</code>.</p></div>
-    <div class="card"><h3>Warmup, per server process</h3><p>The first requests in each server include compilation and autotuning. Each method starts a fresh server, so warmup is cut per process: a request is slow if it takes over 2× its route's minimum, and warmup ends where the next 10 requests are all not slow. Startup cost is reported separately.</p></div>
+    <div class="card"><h3>Per request, per round, per action</h3><p>A rejected draft plus its fallback is two requests in one round. Our verdict uses <b>per round</b>; we also report per request and upstream's own <code>effective_infer_latency_mean_ms</code>. Per round also shows the tail: FLASH-π0's p99 is <span data-r="ROUND_P99_MS_FLASH" data-fmt="ms"></span> against Torch-π0's <span data-r="ROUND_P99_MS_TORCH" data-fmt="ms"></span>.</p></div>
+    <div class="card"><h3>Warmup, per server process</h3><p>The first requests in each server include compilation and autotuning. Each method starts a fresh server, so the frozen rule cuts warmup once per process: a request is slow if it takes over 2× its route's minimum, and warmup ends where the next 10 requests are all not slow.</p></div>
+    <div class="card"><h3>Found: a second warmup, per task</h3><p>On the Triton backend the first request of each new LIBERO task takes seconds: p50 <span data-r="SETUP_P50_S_TRITON" data-fmt="s"></span>, p99 <span data-r="SETUP_P99_S_TRITON" data-fmt="s"></span>, max <span data-r="SETUP_MAX_S_TRITON" data-fmt="s"></span> for Triton-π0, p50 <span data-r="SETUP_P50_S_FLASH_TRITON" data-fmt="s"></span> for FLASH+Triton-π0 (<span data-r="SETUP_N" data-fmt="int"></span> new tasks per method). The compiled backend's stays at <span data-r="SETUP_P50_MS_TORCH" data-fmt="ms" data-dp="1"></span>. Upstream's staged timers read <span data-r="SETUP_STAGED_P50_MS_TRITON" data-fmt="ms" data-dp="1"></span> for those requests, so the cost sits outside them. Its weight depends on trials per task, which is why pair A has three values below.</p></div>
     <div class="card"><h3>Which episodes count</h3><p>Upstream's latency averages use successful episodes only. A failed episode can have a different mix of full and flash rounds, so we report both: successful only, and all episodes.</p></div>
-    <div class="card"><h3>Which draft runs</h3><p>On our runs the compiled path drafts in fp32 and the Triton path in bf16. Precision can change acceptance, so acceptance is reported per backend, and the FLASH-π0 row keeps upstream's fp32 draft.</p></div>
-    <div class="card"><h3>Ratios, not milliseconds</h3><p>We run on an NVIDIA L40S, not the paper's RTX 4090D, so absolute ms are not comparable. Ratios come from paired runs: all four methods, one after another, on the same GPU, same tasks, seeds and initial states.</p></div>
+    <div class="card"><h3>Which draft runs</h3><p>The compiled path drafts in fp32 and the Triton path in bf16. Precision can change acceptance, so acceptance is reported per backend, and the FLASH-π0 row keeps upstream's fp32 draft.</p></div>
+    <div class="card"><h3>Ratios, not milliseconds</h3><p>We run on an NVIDIA L40S, not the paper's RTX 4090D, so absolute ms are not comparable. Latency ratios come from same-GPU shards: all four methods, one after another, on one GPU, same tasks, seeds and initial states.</p></div>
   </div>
 
   <h2 id="results">Our results</h2>
+  <p class="ctx" style="margin-top:0">Run <span data-r="RUN_ID"></span> (<span data-r="RUN_MODE"></span>) · <span data-r="HARDWARE"></span> · suites <span data-r="SUITES_RUN"></span> · <span data-r="SOFTWARE"></span>.</p>
   <div class="tablewrap">
   <table>
     <thead><tr>
       <th>Method</th>
       <th>Success % paper</th><th>Success % ours [95% CI]</th>
-      <th>Lat. ms paper (4090D)</th><th>Per request ms ours</th><th>Per round ms ours</th>
-      <th>Speedup paper</th><th>Speedup ours, per round [95% CI]</th>
+      <th>Lat. ms paper (RTX 4090D)</th><th>Lat. ms ours (L40S) ¹</th>
+      <th>Speedup paper</th><th>Speedup ours ¹</th>
+      <th>Per round ms ours, mean · p99 ²</th>
     </tr></thead>
     <tbody>
-      <tr><td>Torch-π0</td><td class="paper">94.1</td><td><span data-r="SR_TORCH" data-fmt="pct"></span> <span data-r="SR_TORCH_CI" data-fmt="ci1"></span></td>
-        <td class="paper">58.0</td><td><span data-r="REQ_MS_TORCH" data-fmt="ms"></span></td><td><span data-r="ROUND_MS_TORCH" data-fmt="ms"></span></td>
-        <td class="paper">1.00×</td><td>1.00× (baseline)</td></tr>
-      <tr><td>Triton-π0</td><td class="paper">94.2</td><td><span data-r="SR_TRITON" data-fmt="pct"></span> <span data-r="SR_TRITON_CI" data-fmt="ci1"></span></td>
-        <td class="paper">39.7</td><td><span data-r="REQ_MS_TRITON" data-fmt="ms"></span></td><td><span data-r="ROUND_MS_TRITON" data-fmt="ms"></span></td>
-        <td class="paper">1.46×</td><td><span data-r="SPEEDUP_TRITON" data-fmt="x"></span> <span data-r="SPEEDUP_TRITON_CI" data-fmt="cix"></span></td></tr>
-      <tr><td>FLASH-π0</td><td class="paper">93.4</td><td><span data-r="SR_FLASH" data-fmt="pct"></span> <span data-r="SR_FLASH_CI" data-fmt="ci1"></span></td>
-        <td class="paper">34.9</td><td><span data-r="REQ_MS_FLASH" data-fmt="ms"></span></td><td><span data-r="ROUND_MS_FLASH" data-fmt="ms"></span></td>
-        <td class="paper">1.66×</td><td><span data-r="SPEEDUP_FLASH" data-fmt="x"></span> <span data-r="SPEEDUP_FLASH_CI" data-fmt="cix"></span></td></tr>
-      <tr><td>FLASH+Triton-π0</td><td class="paper">93.8</td><td><span data-r="SR_FLASH_TRITON" data-fmt="pct"></span> <span data-r="SR_FLASH_TRITON_CI" data-fmt="ci1"></span></td>
-        <td class="paper">19.1</td><td><span data-r="REQ_MS_FLASH_TRITON" data-fmt="ms"></span></td><td><span data-r="ROUND_MS_FLASH_TRITON" data-fmt="ms"></span></td>
-        <td class="paper">3.04×</td><td><span data-r="SPEEDUP_FLASH_TRITON" data-fmt="x"></span> <span data-r="SPEEDUP_FLASH_TRITON_CI" data-fmt="cix"></span></td></tr>
+      <tr><td>Torch-π0</td><td class="paper">94.1</td><td><span data-r="SR_TORCH" data-fmt="pct"></span> <span data-r="SR_TORCH_CI" data-fmt="ci"></span></td>
+        <td class="paper">58.0</td><td><span data-r="LAT_MS_TORCH" data-fmt="ms"></span></td>
+        <td class="paper">1.00×</td><td>1.00×</td>
+        <td><span data-r="ROUND_MS_TORCH" data-fmt="ms"></span> · <span data-r="ROUND_P99_MS_TORCH" data-fmt="ms"></span></td></tr>
+      <tr><td>Triton-π0</td><td class="paper">94.2</td><td><span data-r="SR_TRITON" data-fmt="pct"></span> <span data-r="SR_TRITON_CI" data-fmt="ci"></span></td>
+        <td class="paper">39.7</td><td><span data-r="LAT_MS_TRITON" data-fmt="ms"></span></td>
+        <td class="paper">1.46×</td><td><span data-r="SPEEDUP_TRITON" data-fmt="x"></span></td>
+        <td><span data-r="ROUND_MS_TRITON" data-fmt="ms"></span> · <span data-r="ROUND_P99_MS_TRITON" data-fmt="ms"></span></td></tr>
+      <tr><td>FLASH-π0</td><td class="paper">93.4</td><td><span data-r="SR_FLASH" data-fmt="pct"></span> <span data-r="SR_FLASH_CI" data-fmt="ci"></span></td>
+        <td class="paper">34.9</td><td><span data-r="LAT_MS_FLASH" data-fmt="ms"></span></td>
+        <td class="paper">1.66×</td><td><span data-r="SPEEDUP_FLASH" data-fmt="x"></span></td>
+        <td><span data-r="ROUND_MS_FLASH" data-fmt="ms"></span> · <span data-r="ROUND_P99_MS_FLASH" data-fmt="ms"></span></td></tr>
+      <tr><td>FLASH+Triton-π0</td><td class="paper">93.8</td><td><span data-r="SR_FLASH_TRITON" data-fmt="pct"></span> <span data-r="SR_FLASH_TRITON_CI" data-fmt="ci"></span></td>
+        <td class="paper">19.1</td><td><span data-r="LAT_MS_FLASH_TRITON" data-fmt="ms"></span></td>
+        <td class="paper">3.04×</td><td><span data-r="SPEEDUP_FLASH_TRITON" data-fmt="x"></span></td>
+        <td><span data-r="ROUND_MS_FLASH_TRITON" data-fmt="ms"></span> · <span data-r="ROUND_P99_MS_FLASH_TRITON" data-fmt="ms"></span></td></tr>
     </tbody>
   </table>
   </div>
-  <p class="ctx">Paper: Table 1, p. 8, RTX 4090D; success averaged over four LIBERO suites. Ours: run <span data-r="RUN_ID"></span> (<span data-r="RUN_MODE"></span>) · <span data-r="HARDWARE"></span> · <span data-r="SOFTWARE"></span> · suites <span data-r="SUITES_RUN"></span> · <span data-r="N_EPISODES_PER_METHOD"></span> episodes per method · latency over warm requests in successful episodes.</p>
+  <p class="ctx">Paper: Table 1, p. 8, RTX 4090D, averaged over four LIBERO suites. Success, ours: per-method containers, <span data-r="N_EPISODES_SR" data-fmt="int"></span> episodes per method, Wilson 95% CI. ¹ Upstream's analyzer (<code>effective_infer_latency_mean_ms</code>, 3 warmup episodes per task, successful episodes) on same-GPU shards, <span data-r="N_EPISODES_LATENCY" data-fmt="int"></span> episodes per method; speedups against our Torch-π0. ² Our frozen rule: warm requests, warmup cut once per server process, same-GPU shards. Milliseconds differ by GPU and are not compared; ratios are.</p>
 
-  <div class="cols" style="margin-top:14px">
-    <div class="card"><h3>FLASH+Triton vs Triton (speculation only)</h3><p>Paper 2.08× · ours <span data-r="RATIO_FLASH_TRITON" data-fmt="x"></span> <span data-r="RATIO_FLASH_TRITON_CI" data-fmt="cix"></span> per round, <span data-r="RATIO_FLASH_TRITON_REQ" data-fmt="x"></span> per request</p></div>
-    <div class="card"><h3>FLASH+Triton vs Torch</h3><p>Paper 3.04× · ours <span data-r="RATIO_FLASH_TRITON_VS_TORCH" data-fmt="x"></span> <span data-r="RATIO_FLASH_TRITON_VS_TORCH_CI" data-fmt="cix"></span> per round, against our Torch-π0 baseline (which may differ from the paper's)</p></div>
-    <div class="card"><h3>Success, FLASH+Triton minus Triton</h3><p>Ours <span data-r="SR_DELTA_PP" data-fmt="pp"></span> <span data-r="SR_DELTA_PP_CI" data-fmt="cipp"></span>. The paper's gaps are under one point; telling those apart needs thousands of episodes per method. The power of our trial count is stated in VERDICT.md.</p></div>
+  <h3 style="margin:20px 0 6px">The ratios the verdict uses</h3>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Baseline ÷ FLASH, per round</th><th>Frozen rule [95% CI]</th><th>Per-task view [95% CI]</th><th>Upstream analyzer</th><th>Paper</th></tr></thead>
+    <tbody>
+      <tr><td>Pair A: Triton-π0 / FLASH+Triton-π0</td><td><span data-r="PAIR_A_FROZEN" data-fmt="x" data-dp="3"></span> <span data-r="PAIR_A_FROZEN_CI" data-fmt="ci" data-dp="3"></span></td><td><span data-r="PAIR_A_PERTASK" data-fmt="x" data-dp="3"></span> <span data-r="PAIR_A_PERTASK_CI" data-fmt="ci" data-dp="3"></span></td><td><span data-r="PAIR_A_UPSTREAM" data-fmt="x"></span></td><td class="paper">2.08×</td></tr>
+      <tr><td>Pair B: Torch-π0 / FLASH-π0</td><td><span data-r="PAIR_B_FROZEN" data-fmt="x" data-dp="3"></span> <span data-r="PAIR_B_FROZEN_CI" data-fmt="ci" data-dp="3"></span></td><td><span data-r="PAIR_B_PERTASK" data-fmt="x" data-dp="3"></span> <span data-r="PAIR_B_PERTASK_CI" data-fmt="ci" data-dp="3"></span></td><td><span data-r="PAIR_B_UPSTREAM" data-fmt="x"></span></td><td class="paper">1.66×</td></tr>
+      <tr><td>Ratio 2 (secondary): Torch-π0 / FLASH+Triton-π0</td><td><span data-r="RATIO2_FROZEN" data-fmt="x" data-dp="3"></span> <span data-r="RATIO2_FROZEN_CI" data-fmt="ci" data-dp="3"></span></td><td><span data-r="RATIO2_PERTASK" data-fmt="x" data-dp="3"></span> <span data-r="RATIO2_PERTASK_CI" data-fmt="ci" data-dp="3"></span></td><td><span data-r="RATIO2_UPSTREAM" data-fmt="x"></span></td><td class="paper">3.04×</td></tr>
+    </tbody>
+  </table>
   </div>
+  <p class="ctx">Same-GPU shards; 95% CI from resampling episodes within each suite. The frozen rule cuts warmup once per server process, so it keeps the Triton per-task spikes; the per-task view cuts warmup per task; upstream's analyzer skips the first 3 episodes of each task. Success-rate drop (baseline − FLASH, per-method containers): pair A <span data-r="SR_DROP_A_PP" data-fmt="pp"></span> <span data-r="SR_DROP_A_PP_CI" data-fmt="ci"></span>, pair B <span data-r="SR_DROP_B_PP" data-fmt="pp"></span> <span data-r="SR_DROP_B_PP_CI" data-fmt="ci"></span>. The smallest drop detectable with 80% power at this n is about <span data-r="SR_MDE80_PP" data-fmt="pp"></span>.</p>
 
   <h2>Verdict</h2>
   <div class="cols">
-    <div class="card"><h3>Overall: <span data-r="VERDICT_OVERALL" data-fmt="text"></span></h3><p><span data-r="VERDICT_REASON" data-fmt="text"></span></p></div>
-    <div class="card"><h3>Components</h3><p>Speedup vs Triton: <span data-r="VERDICT_RATIO1" data-fmt="text"></span><br>Speedup vs Torch: <span data-r="VERDICT_RATIO2" data-fmt="text"></span><br>Success rate: <span data-r="VERDICT_SR" data-fmt="text"></span></p></div>
+    <div class="card"><h3>Overall: <span data-r="VERDICT_OVERALL" data-fmt="text"></span>. <span data-r="VERDICT_SUB" data-fmt="text"></span></h3><p><span data-r="VERDICT_REASON" data-fmt="text"></span></p></div>
+    <div class="card"><h3>Per pair (hackathon criterion)</h3><p><b>Pair A</b>, FLASH+Triton-π0 vs Triton-π0: <span data-r="VERDICT_PAIR_A" data-fmt="text"></span>.<br><b>Pair B</b>, FLASH-π0 vs Torch-π0: <span data-r="VERDICT_PAIR_B" data-fmt="text"></span>.<br><b>Ratio 2</b>, vs Torch: <span data-r="VERDICT_RATIO2" data-fmt="text"></span>.</p></div>
+    <div class="card"><h3>Pair B depends on how the server starts</h3><p>With upstream's documented launch (<code>python scripts/spec/spec_serve_policy.py</code>), the reduced run measured pair B at <span data-r="PAIR_B_DOC_LAUNCH" data-fmt="x"></span> <span data-r="PAIR_B_DOC_LAUNCH_CI" data-fmt="ci"></span>: no speedup. The FLASH-π0 speedup appears only under the launcher all methods now share (D-013). The mechanism is not identified.</p></div>
   </div>
-  <p class="ctx">The verdict criteria (VERDICT_CRITERIA.md) are frozen before the first real run; any later change is dated and reported. Full reasoning in VERDICT.md in the <span data-r="REPRO_SPACE_URL" data-fmt="link" data-label="reproduction Space"></span>.</p>
+  <p class="ctx">Criteria in VERDICT_CRITERIA.md, frozen before any non-smoke run (D-012), with one dated change after the freeze (D-014). Full reasoning in VERDICT.md in the <span data-r="REPRO_SPACE_URL" data-fmt="link" data-label="reproduction Space"></span>.</p>
+
+  <h2>Sample episodes</h2>
+  <p class="ctx" style="margin-top:0">FLASH+Triton-π0, one successful episode per suite, from pilot run <span data-r="SAMPLES_RUN_ID"></span>. Illustrations, not a representative sample. <span data-r="SAMPLES_FOLDER_URL" data-fmt="link" data-label="All files on the Hub"></span>.</p>
+  <div class="vids" id="vids"></div>
 
   <h2>Reproduce it</h2>
   <pre class="cmd">uv run run.py --mode pilot     # smallest paired run, all four methods per suite
@@ -501,16 +531,17 @@ uv run run.py --analyze-only logs/&lt;run&gt;       # re-run the analysis on pul
   function has(k) { return R[k] !== null && R[k] !== undefined; }
 
   /* ---------- placeholders: every data-r span renders a value or a visible TBD ---------- */
-  function fmt(v, f) {
-    var n = function (x, d) { return Number(x).toFixed(d); };
+  function num(x, d) { var t = Number(x).toFixed(d); return t.charAt(0) === "-" ? "−" + t.slice(1) : t; }
+  function fmt(v, f, dp) {
+    var d = function (def) { return dp == null || dp === "" ? def : +dp; };
     switch (f) {
-      case "ms": return n(v, 1) + " ms";
-      case "pct": return n(v, 1);
-      case "x": return n(v, 2) + "×";
-      case "pp": return (v > 0 ? "+" : "") + n(v, 1) + " pp";
-      case "ci1": return "[" + n(v[0], 1) + ", " + n(v[1], 1) + "]";
-      case "cix": return "[" + n(v[0], 2) + "×, " + n(v[1], 2) + "×]";
-      case "cipp": return "[" + n(v[0], 1) + ", " + n(v[1], 1) + "] pp";
+      case "ms": return num(v, d(2)) + " ms";
+      case "s": return num(v, d(2)) + " s";
+      case "pct": return num(v, d(1));
+      case "x": return num(v, d(2)) + "×";
+      case "pp": return num(v, d(1)) + " pp";
+      case "ci": return "[" + num(v[0], d(2)) + ", " + num(v[1], d(2)) + "]";
+      case "int": return Number(v).toLocaleString("en-US");
       default: return String(v);
     }
   }
@@ -522,8 +553,22 @@ uv run run.py --analyze-only logs/&lt;run&gt;       # re-run the analysis on pul
     }
     if (f === "flag") { el.textContent = ""; return; }
     if (f === "link") { var a = document.createElement("a"); a.href = R[k]; a.textContent = el.getAttribute("data-label") || R[k]; el.replaceWith(a); return; }
-    el.textContent = fmt(R[k], f);
+    el.textContent = fmt(R[k], f, el.getAttribute("data-dp"));
+    el.title = "{{" + k + "}}";
   });
+
+  /* ---------- sample videos ---------- */
+  (function () {
+    var box = $("#vids");
+    if (!has("SAMPLES_FILES") || !has("SAMPLES_BASE_URL")) { box.innerHTML = '<span class="tbd" title="{{SAMPLES_FILES}}">TBD</span>'; return; }
+    R.SAMPLES_FILES.forEach(function (sf) {
+      var url = R.SAMPLES_BASE_URL + sf[1];
+      var fig = document.createElement("figure");
+      fig.innerHTML = '<video controls muted loop playsinline preload="metadata" src="' + url + '#t=0.1"></video>' +
+        '<figcaption><a href="' + url + '">' + sf[0] + "</a> · success</figcaption>";
+      box.appendChild(fig);
+    });
+  })();
 
   /* ---------- main diagram ---------- */
   var ticks = $("#ticks");
@@ -691,33 +736,47 @@ uv run run.py --analyze-only logs/&lt;run&gt;       # re-run the analysis on pul
   function drawModel() {
     var p = +$("#p").value, Lb = +$("#lbar").value, CF = +$("#cf").value, CD = +$("#cd").value;
     var u = unit === "ms" ? " ms" : "";
-    $("#p-out").textContent = Math.round(p * 100) + "%";
-    $("#lbar-out").textContent = Lb.toFixed(1);
-    $("#cf-out").textContent = CF + u + (u ? "" : " units");
-    $("#cd-out").textContent = CD + u + (u ? "" : " units");
+    $("#p-out").textContent = (p * 100).toFixed(u ? 1 : 0) + "%";
+    $("#lbar-out").textContent = Lb.toFixed(u ? 2 : 1);
+    $("#cf-out").textContent = (u ? CF.toFixed(1) : CF) + (u || " units");
+    $("#cd-out").textContent = (u ? CD.toFixed(1) : CD) + (u || " units");
     var m = model(p, Lb, CF, CD, N);
+    // Measured values from the same run, shown as tick marks: FLASH row and its same-backend baseline.
+    var M = src === "TRITON" ? "FLASH_TRITON" : src === "COMPILED" ? "FLASH" : null;
+    var B = src === "TRITON" ? "TRITON" : src === "COMPILED" ? "TORCH" : null;
+    var ok = M && ["REQ_MS_" + M, "ROUND_MS_" + M, "ACT_MS_" + M, "ROUND_MS_" + B, "ACT_MS_" + B].every(has);
+    var mf = ok ? [R["REQ_MS_" + M], R["ROUND_MS_" + M], 12 * R["ACT_MS_" + M]] : [null, null, null];
+    // Torch-pi0 and Triton-pi0 never draft: per request = per round.
+    var mb = ok ? [R["ROUND_MS_" + B], R["ROUND_MS_" + B], 12 * R["ACT_MS_" + B]] : [null, null, null];
     var rows = [
       ["Per request", m.req, "what averaging over requests gives"],
       ["Per replanning round", m.round, "a rejected draft and its fallback summed; our verdict metric"],
       ["Per 12 actions run", m.act, "charges short prefixes for the extra rounds"]
     ];
-    var max = Math.max(CF, m.req, m.round, m.act) * 1.18;
+    var max = Math.max(CF, m.req, m.round, m.act, Math.max.apply(null, mf.concat(mb).map(function (x) { return x || 0; }))) * (ok ? 1.45 : 1.18);
     var html = "";
-    rows.forEach(function (r) {
+    rows.forEach(function (r, i) {
       var sp = CF / r[1], same = Math.abs(sp - 1) < 0.005;
       var word = same ? "1.00× (same)" : sp.toFixed(2) + "× " + (sp > 1 ? "faster" : "slower");
-      html += '<div class="g"><span title="' + r[2] + '">' + r[0] + '</span><span class="sp" style="color:' + (same ? "#9c9c9c" : sp > 1 ? "#53c556" : "#eb6263") + '">' + word + "</span></div>";
-      html += bar("always full", CF, "full", max, u) + bar("FLASH", r[1], "flash", max, u);
+      var col = same ? "#9c9c9c" : sp > 1 ? "#53c556" : "#eb6263";
+      var head = ok ? '<span class="sp"><span style="color:' + col + '">model ' + sp.toFixed(2) + '×</span> <span style="color:#c8c8c8" title="' + mb[i].toFixed(2) + " / " + mf[i].toFixed(2) + ' ms, same run">· measured ' + (mb[i] / mf[i]).toFixed(2) + "×</span></span>"
+                    : '<span class="sp" style="color:' + col + '">' + word + "</span>";
+      html += '<div class="g"><span title="' + r[2] + '">' + r[0] + "</span>" + head + "</div>";
+      html += bar(ok ? (B === "TRITON" ? "Triton-π0" : "Torch-π0") : "always full", CF, "full", max, u, mb[i]);
+      html += bar(ok ? (M === "FLASH_TRITON" ? "FLASH+Triton" : "FLASH-π0") : "FLASH", r[1], "flash", max, u, mf[i]);
     });
     $("#bars").innerHTML = html;
     $("#model-src").innerHTML = (src === "illus"
       ? '<span class="badge model">MODEL · ILLUSTRATIVE INPUTS</span> Slider positions are arbitrary, not measured. Costs are in relative units. '
-      : '<span class="badge model">MODEL · MEASURED INPUTS</span> Inputs from our ' + (src === "TRITON" ? "Triton" : "compiled") + " backend run (" + R.RUN_ID + ", " + R.HARDWARE + ", " + R["N_REQ_" + src] + " requests); outputs are still the model's. ") +
-      "On average: " + m.rpr.toFixed(2) + " requests and " + m.apr.toFixed(1) + " actions per round.";
+      : '<span class="badge model">MODEL · MEASURED INPUTS</span> Bars: the model fed with ' + (src === "TRITON" ? "FLASH+Triton-π0's (bf16 draft)" : "FLASH-π0's (fp32 draft)") + " route costs and acceptance (run " + R.RUN_ID + ", " + fmt(R["N_REQ_" + src], "int") + ' warm requests). <span class="tick-key"></span> and second number: measured, same run. The model skips gripper-triggered full rounds, so expect a gap. ') +
+      "Model average: " + m.rpr.toFixed(2) + " requests and " + m.apr.toFixed(1) + " actions per round.";
   }
-  function bar(who, v, cls, max, u) {
-    var w = Math.max(0.5, v / max * 100);
-    return '<span class="who">' + who + '</span><div class="track" title="' + who + ": " + v.toFixed(1) + (u || " units") + '"><div class="fill ' + cls + '" style="width:' + w + '%"></div><span class="val" style="left:' + w + '%">' + v.toFixed(1) + u + "</span></div>";
+  function bar(who, v, cls, max, u, meas) {
+    var w = Math.max(0.5, v / max * 100), mw = meas != null ? meas / max * 100 : null;
+    var lab = v.toFixed(1) + (meas != null ? ' <span class="mv">· ' + meas.toFixed(1) + "</span>" : "") + u;
+    return '<span class="who">' + who + '</span><div class="track" title="' + who + ", model: " + v.toFixed(1) + (u || " units") + (meas != null ? "; measured: " + meas.toFixed(2) + u : "") + '"><div class="fill ' + cls + '" style="width:' + w + '%"></div>' +
+      (mw != null ? '<div class="tick" style="left:' + mw + '%"></div>' : "") +
+      '<span class="val" style="left:' + Math.max(w, mw || 0) + '%">' + lab + "</span></div>";
   }
   ["#p", "#lbar", "#cf", "#cd"].forEach(function (s) { $(s).addEventListener("input", drawModel); });
   $$("#load-chips button").forEach(function (b) {
@@ -727,19 +786,21 @@ uv run run.py --analyze-only logs/&lt;run&gt;       # re-run the analysis on pul
       src = k;
       $$("#load-chips button").forEach(function (o) { o.setAttribute("aria-pressed", o === b); });
       if (k === "illus") {
-        unit = "units"; setRange("#cf", 20, 200, 100); setRange("#cd", 5, 200, 50); $("#p").value = 0.5; $("#lbar").value = 6;
+        unit = "units"; setRange("#cf", 20, 200, 100, 1); setRange("#cd", 5, 200, 50, 1); setRange("#p", 0, 1, 0.5, 0.01); setRange("#lbar", 1, 12, 6, 0.1);
       } else {
         unit = "ms";
         var cf = R["COST_FULL_MS_" + k], cd = R["COST_FLASH_MS_" + k], hi = Math.ceil(Math.max(cf, cd) * 2);
-        setRange("#cf", 1, hi, Math.round(cf)); setRange("#cd", 1, hi, Math.round(cd));
-        $("#p").value = R["ACCEPT_RATE_" + k]; $("#lbar").value = R["MEAN_L_" + k];
+        setRange("#cf", 1, hi, cf, "any"); setRange("#cd", 1, hi, cd, "any");
+        setRange("#p", 0, 1, R["ACCEPT_RATE_" + k], "any"); setRange("#lbar", 1, 12, R["MEAN_L_" + k], "any");
       }
       drawModel();
     });
   });
-  function setRange(s, lo, hi, v) { var e = $(s); e.min = lo; e.max = hi; e.value = v; }
+  function setRange(s, lo, hi, v, step) { var e = $(s); e.step = step; e.min = lo; e.max = hi; e.value = v; }
 
   renderChips(); drawStrip(); drawModel();
+  var auto = $('#load-chips button[data-load="TRITON"]');
+  if (auto && !auto.disabled) auto.click();
   var h = parseInt((location.hash || "").slice(1), 10);
   setStep(h >= 1 && h <= 5 ? h : 1);
   drawToy();

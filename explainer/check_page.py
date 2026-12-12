@@ -7,6 +7,8 @@
    counts, section/arXiv references. Measured results may only come from results.js at runtime.
 3. No absolute or home-relative paths and no token-like strings in any explainer file.
    Personal identifiers and folder layout are checked by tools/hygiene_scan.py (pre-commit hook).
+
+results.js is filled (2026-12-10), so run it as `python3 -I explainer/check_page.py --allow-filled`.
 """
 
 from __future__ import annotations
@@ -31,10 +33,13 @@ ALLOWED = {
     "110",
     # warmup rule (D-010) uses 2x and 10, already listed; hackathon year; step numbers 3 and 5
     "2026", "3", "5",
+    # success-rate power statement ("80% power")
+    "80",
     # "L = 0" (rejected draft)
     "0",
 }
-ALLOWED_TOKENS = {"da6cecc", "π0", "x̂₀", "L40S", "fp32", "bf16", "95%", "0.30", "1–12"}
+ALLOWED_TOKENS = {"da6cecc", "π0", "x̂₀", "L40S", "fp32", "bf16", "95%", "0.30", "1–12",
+                  "D-012", "D-013", "D-014", "libero_10", "p50", "p99"}
 
 # Built at runtime so this file holds no literal path.
 _ABS = "|".join(re.escape("/" + d + "/") for d in ("Users", "home", "private" + "/tmp"))
@@ -62,7 +67,7 @@ def main() -> int:
     used = set(re.findall(r'data-r="([A-Z0-9_]+)"', html))
     # keys read from script: by name (RUN_ID, HARDWARE) or by prefix + backend (model inputs)
     script_used = {k for k in defined if re.search(r"\b" + k + r"\b", html)}
-    dyn = {k for k in defined if re.match(r"(COST_FULL_MS|COST_FLASH_MS|ACCEPT_RATE|MEAN_L|N_REQ)_", k)}
+    dyn = {k for k in defined if re.match(r"(COST_FULL_MS|COST_FLASH_MS|ACCEPT_RATE|MEAN_L|N_REQ|REQ_MS|ACT_MS)_", k)}
     for k in sorted(used - defined):
         errors.append(f"data-r key not in results.js: {k}")
     for k in sorted(defined - used - script_used - dyn):
