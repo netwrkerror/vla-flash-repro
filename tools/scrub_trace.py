@@ -10,6 +10,8 @@ Replaces, in this order:
                   that follow a "token" or "key" field/flag name  ->  <redacted:NAME>
   email           any email address except GitHub noreply, noreply@ and anthropic.com
                   addresses  ->  <redacted:email>
+  paths           the repo's parent folder (any form, see tools/pathnorm.py)  ->  <workspace>;
+                  agent temp folders (/tmp/claude-N/...)          ->  <scratch>
   home path       $HOME (and its JSON-escaped form)              ->  ~
   extra           each comma-separated value of $SCRUB_EXTRA, case-insensitive  ->  <redacted:extra>
   username        $USER as a whole word                           ->  <user>
@@ -44,15 +46,19 @@ from pathlib import Path
 import re
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pathnorm  # noqa: E402
+
 TOKEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("hf", re.compile(r"\bhf_[A-Za-z0-9]{20,}\b")),
     ("github", re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}\b")),
     ("modal_ak", re.compile(r"\bak-[A-Za-z0-9]{16,}\b")),
     ("modal_as", re.compile(r"\bas-[A-Za-z0-9]{16,}\b")),
     # Field or flag name containing token/key, optional quote/colon/equals/space, then a
-    # 32+ char secret. "/" and "." are excluded so paths and file names are not masked.
+    # 32+ char secret. "/" and "." are excluded so paths and file names are not masked;
+    # "tokenizer..." fields (e.g. a public tokenizer hash) are not token fields.
     ("generic_secret", re.compile(
-        r"(?i)((?:token|key)[A-Za-z0-9_\-]*[\"']?\s*[:=]?\s*[\"']?)([A-Za-z0-9][A-Za-z0-9_\-+=]{31,})"
+        r"(?i)((?:token(?!izer)|key)[A-Za-z0-9_\-]*[\"']?\s*[:=]?\s*[\"']?)([A-Za-z0-9][A-Za-z0-9_\-+=]{31,})"
     )),
 ]
 # Starts after a non-address character or a \\n/\\r/\\t escape, never inside an escape (so
@@ -224,13 +230,17 @@ def load_regex_file(path: Path) -> list[re.Pattern[str]]:
 CONTEXT = 30
 
 
-def _build_patterns(home: str | None, user: str | None, extra: list[str] | None = None) -> list[tuple]:
-    """(name, regex, replacement). Replacement is a template (may use \\1) or a callable."""
+def _build_patterns(home: str | None, user: str | None, extra: list[str] | None = None,
+                    root: str | Path | None = None) -> list[tuple]:
+    """(name, regex, replacement). Replacement is a template (may use \\1) or a callable.
+    `root` is the repository whose parent folder becomes <workspace> (default: this repo)."""
     pats: list[tuple] = []
     for name, rx in TOKEN_PATTERNS:
         repl = r"\1<redacted:generic_secret>" if name == "generic_secret" else f"<redacted:{name}>"
         pats.append((name, rx, repl))
     pats.append(("email", EMAIL_RX, _email_repl))
+    for name, rx, repl in pathnorm.build(root or os.environ.get("SCRUB_REPO_ROOT") or None, home, user, mode="trace"):
+        pats.append((f"path_{name}", rx, repl))
     home = (home or "").rstrip("/")
     if home and home != "/":
         variants = sorted({home, home.replace("/", "\\/")}, key=len, reverse=True)
@@ -243,10 +253,10 @@ def _build_patterns(home: str | None, user: str | None, extra: list[str] | None 
 
 
 def scrub_text(text: str, home: str | None, user: str | None,
-               extra: list[str] | None = None) -> tuple[str, dict[str, int], list[str]]:
+               extra: list[str] | None = None, root: str | Path | None = None) -> tuple[str, dict[str, int], list[str]]:
     counts: dict[str, int] = {}
     examples: list[str] = []
-    for name, rx, repl in _build_patterns(home, user, extra):
+    for name, rx, repl in _build_patterns(home, user, extra, root):
         n = 0
 
         def _sub(m: re.Match[str], rx=rx, repl=repl) -> str:
@@ -263,7 +273,9 @@ def scrub_text(text: str, home: str | None, user: str | None,
         if not n or len(examples) >= N_EXAMPLES:
             continue
         marker = "~" if name == "home_path" else ("<user>" if name == "username" else (
-            "<redacted:extra>" if name.startswith("extra_") else f"<redacted:{name}>"))
+            "<redacted:extra>" if name.startswith("extra_") else (
+                "<scratch>" if name == "path_scratch" else (
+                    "<workspace>" if name.startswith("path_") else f"<redacted:{name}>"))))
         i = text.find(marker)
         if i >= 0:
             lo, hi = max(0, i - CONTEXT), min(len(text), i + len(marker) + CONTEXT)
