@@ -15,10 +15,21 @@ Replaces, in this order:
   username        $USER as a whole word                           ->  <user>
 Home path, username and extras come from the environment at runtime; nothing is hardcoded.
 
+Optional record-level redactions (JSONL only), applied before the patterns above:
+  --max-records N         keep only the first N records
+  --redact-output N,...   replace the tool output carried by record N (1-based line
+                          number in IN), and every copy of that tool result elsewhere in
+                          the file, with a placeholder; the tool call itself is kept
+  --redact-regex FILE     one Python regex per line (# comments); every match in any
+                          decoded string  ->  <redacted:author>
+  --mask-claude-ids       Claude account/organization UUIDs, request ids  ->  <redacted:claude_id>
+  --mask-connectors       claude.ai connector names (Gmail, Google Calendar, Google Drive)
+                          ->  <redacted:connector>
+
 Prints a count per pattern and up to 3 example redactions. Examples show the scrubbed
 context only, never the original value.
 
-Usage: tools/scrub_trace.py IN [-o OUT] [--strip-images]
+Usage: tools/scrub_trace.py IN [-o OUT] [--strip-images] [record-level options]
        (default OUT: IN with ".scrubbed" before the suffix)
 Exit codes: 0 ok, 2 bad arguments (e.g. OUT would overwrite IN), 3 output no longer parses.
 """
@@ -100,6 +111,115 @@ def strip_images(text: str) -> tuple[str, int]:
         except json.JSONDecodeError:
             out.append(line)
     return "\n".join(out), n[0]
+
+
+OUTPUT_PLACEHOLDER = "[tool output redacted at the author's request]"
+CLAUDE_ID = "<redacted:claude_id>"
+ID_KEYS = ("accountUuid", "organizationUuid", "requestId", "request_id")
+REQ_ID_RX = re.compile(r"\breq_[A-Za-z0-9]{10,}\b")
+CONNECTOR_RX = re.compile(
+    r"claude\.ai (?:Gmail|Google Calendar|Google Drive)\b|mcp__claude_ai_(?:Gmail|Google_Calendar|Google_Drive)\w*")
+
+
+def _tool_result_ids(rec) -> set[str]:
+    msg = rec.get("message") if isinstance(rec, dict) else None
+    content = msg.get("content") if isinstance(msg, dict) else None
+    return {b["tool_use_id"] for b in content or [] if isinstance(content, list) and isinstance(b, dict)
+            and b.get("type") == "tool_result" and isinstance(b.get("tool_use_id"), str)}
+
+
+def _collect_ids(obj, out: set[str]):
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k in ID_KEYS and isinstance(v, str) and len(v) >= 8:
+                out.add(v)
+            else:
+                _collect_ids(v, out)
+    elif isinstance(obj, list):
+        for v in obj:
+            _collect_ids(v, out)
+
+
+def redact_records(text: str, max_records: int | None = None, output_recs: set[int] | None = None,
+                   regexes: list[re.Pattern[str]] | None = None, mask_ids: bool = False,
+                   mask_connectors: bool = False) -> tuple[str, dict[str, int]]:
+    """Record-level redactions on JSONL text. Record numbers are 1-based line numbers."""
+    lines = [l for l in text.split("\n") if l.strip()]
+    recs = [json.loads(l) for l in lines]
+    counts = {"records_dropped": 0, "tool_outputs_redacted": 0, "author_regex": 0,
+              "claude_id": 0, "connector": 0}
+    if max_records is not None:
+        counts["records_dropped"] = max(0, len(recs) - max_records)
+        recs = recs[:max_records]
+    output_recs = output_recs or set()
+    missing = [n for n in sorted(output_recs) if not 1 <= n <= len(recs)]
+    if missing:
+        raise ValueError(f"--redact-output records out of range: {missing}")
+    ids: set[str] = set()
+    for n in output_recs:
+        found = _tool_result_ids(recs[n - 1])
+        if not found:
+            raise ValueError(f"--redact-output record {n} carries no tool result")
+        ids |= found
+    id_values: set[str] = set()
+    if mask_ids:
+        for r in recs:
+            _collect_ids(r, id_values)
+            if r.get("type") == "api-request" and isinstance(r.get("id"), str):
+                id_values.add(r["id"])
+    id_rx = re.compile("|".join(re.escape(v) for v in sorted(id_values, key=len, reverse=True))) if id_values else None
+
+    def fix_str(s: str) -> str:
+        for rx in regexes or []:
+            s, k = rx.subn("<redacted:author>", s)
+            counts["author_regex"] += k
+        if mask_connectors:
+            s, k = CONNECTOR_RX.subn("<redacted:connector>", s)
+            counts["connector"] += k
+        if mask_ids:
+            s, k = REQ_ID_RX.subn(CLAUDE_ID, s)
+            counts["claude_id"] += k
+            if id_rx:
+                s, k = id_rx.subn(CLAUDE_ID, s)
+                counts["claude_id"] += k
+        return s
+
+    def walk(obj):
+        if isinstance(obj, dict):
+            if obj.get("type") == "tool_result" and obj.get("tool_use_id") in ids:
+                counts["tool_outputs_redacted"] += 1
+                return {**obj, "content": OUTPUT_PLACEHOLDER}
+            out = {}
+            for k, v in obj.items():
+                if k == "toolUseResult" and _tool_result_ids(obj) & ids:
+                    out[k] = OUTPUT_PLACEHOLDER  # structured copy of the same output
+                elif mask_ids and k in ID_KEYS and isinstance(v, str) and v in id_values:
+                    counts["claude_id"] += 1
+                    out[k] = CLAUDE_ID
+                else:
+                    out[k] = walk(v)
+            return out
+        if isinstance(obj, list):
+            return [walk(v) for v in obj]
+        if isinstance(obj, str):
+            return fix_str(obj)
+        return obj
+
+    out = []
+    for r in recs:
+        r2 = walk(r)
+        if mask_ids and r2.get("type") == "api-request" and r2.get("id") in id_values:
+            r2["id"] = CLAUDE_ID
+            counts["claude_id"] += 1
+        out.append(json.dumps(r2, ensure_ascii=False))
+    return "\n".join(out) + "\n", counts
+
+
+def load_regex_file(path: Path) -> list[re.Pattern[str]]:
+    lines = path.read_text(encoding="utf-8").splitlines()
+    return [re.compile(l) for l in lines if l.strip() and not l.lstrip().startswith("#")]
+
+
 CONTEXT = 30
 
 
@@ -174,6 +294,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("input", type=Path)
     ap.add_argument("-o", "--output", type=Path, default=None)
     ap.add_argument("--strip-images", action="store_true", help="replace embedded base64 images/documents")
+    ap.add_argument("--max-records", type=int, default=None)
+    ap.add_argument("--redact-output", default="", help="comma-separated 1-based record numbers")
+    ap.add_argument("--redact-regex", type=Path, default=None)
+    ap.add_argument("--mask-claude-ids", action="store_true")
+    ap.add_argument("--mask-connectors", action="store_true")
     args = ap.parse_args(argv)
 
     src = args.input
@@ -192,6 +317,17 @@ def main(argv: list[str] | None = None) -> int:
     if user and len(user) < 3:
         print(f"warning: username is {len(user)} chars; whole-word replacement may over-match", file=sys.stderr)
 
+    record_counts: dict[str, int] = {}
+    output_recs = {int(x) for x in args.redact_output.split(",") if x.strip()}
+    if args.max_records is not None or output_recs or args.redact_regex or args.mask_claude_ids or args.mask_connectors:
+        try:
+            text, record_counts = redact_records(
+                text, args.max_records, output_recs,
+                load_regex_file(args.redact_regex) if args.redact_regex else None,
+                args.mask_claude_ids, args.mask_connectors)
+        except (json.JSONDecodeError, ValueError) as e:
+            print(f"error: record-level redaction needs JSONL input: {e}", file=sys.stderr)
+            return 2
     n_images = 0
     if args.strip_images:
         text, n_images = strip_images(text)
@@ -199,6 +335,7 @@ def main(argv: list[str] | None = None) -> int:
     scrubbed, counts, examples = scrub_text(text, home, user, extra)
     if args.strip_images:
         counts = {"images_stripped": n_images, **counts}
+    counts = {**record_counts, **counts}
     if was_json and not _parses(scrubbed):
         print("error: scrubbed output no longer parses as JSON/JSONL; not written", file=sys.stderr)
         return 3

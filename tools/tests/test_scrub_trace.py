@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -127,6 +128,86 @@ class TestCli(unittest.TestCase):
             p = self._run(str(src), "-o", str(src))
             self.assertEqual(p.returncode, 2)
             self.assertEqual(src.read_text(), json.dumps({"cwd": HOME}) + "\n")
+
+    def test_record_options_via_cli(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            src, rx = Path(d) / "trace.jsonl", Path(d) / "rx.txt"
+            src.write_text(session_jsonl())
+            rx.write_text("# comment\n(?s)## Private\\n.*?(?=\\n## |\\Z)\n")
+            p = self._run(str(src), "-o", str(Path(d) / "out.jsonl"), "--max-records", "5", "--redact-output", "3",
+                          "--redact-regex", str(rx), "--mask-claude-ids", "--mask-connectors")
+            self.assertEqual(p.returncode, 0, p.stderr)
+            out = (Path(d) / "out.jsonl").read_text()
+            for leak in (SECRET_OUTPUT, ACCOUNT, "req_" + "A1" * 8, "Gmail", "private line"):
+                self.assertNotIn(leak, out)
+            self.assertIn("records_dropped", p.stdout)
+
+    def test_redact_output_must_point_at_a_tool_result(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            src = Path(d) / "trace.jsonl"
+            src.write_text(session_jsonl())
+            p = self._run(str(src), "--redact-output", "1")
+            self.assertEqual(p.returncode, 2)
+
+
+# Synthetic Claude Code-style session: owner record, a tool call, its result (+ a request
+# copy of it), an attachment listing connectors, an API request, and one later record.
+ACCOUNT = "0000aaaa-1111-2222-3333-444455556666"
+SECRET_OUTPUT = "sibling-project-a\nsibling-project-b"
+REQ = "req_" + "A1" * 8
+
+
+def session_records() -> list[dict]:
+    result = {"type": "tool_result", "tool_use_id": "toolu_1", "content": SECRET_OUTPUT}
+    return [
+        {"type": "session-owner", "accountUuid": ACCOUNT, "organizationUuid": ACCOUNT[::-1]},
+        {"type": "assistant", "requestId": REQ, "message": {"role": "assistant", "content": [
+            {"type": "tool_use", "id": "toolu_1", "name": "Bash", "input": {"command": "ls .."}}]}},
+        {"type": "user", "message": {"role": "user", "content": [result]},
+         "toolUseResult": {"stdout": SECRET_OUTPUT}},
+        {"type": "api-request-blob", "message": {"role": "user", "content": [dict(result)]}},
+        {"type": "attachment", "attachment": {"text": "need sign-in: claude.ai Gmail\nclaude.ai Google Drive",
+                                              "notes": "# Notes\n## Private\nprivate line\n## Public\nkept"}},
+        {"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "later"}]}},
+    ]
+
+
+def session_jsonl() -> str:
+    return "\n".join(json.dumps(r) for r in session_records()) + "\n"
+
+
+class TestRecordRedactions(unittest.TestCase):
+    def setUp(self) -> None:
+        rx = [re.compile(r"(?s)## Private\n.*?(?=\n## |\Z)")]
+        self.out, self.counts = scrub_trace.redact_records(
+            session_jsonl(), max_records=5, output_recs={3}, regexes=rx, mask_ids=True, mask_connectors=True)
+        self.recs = [json.loads(l) for l in self.out.splitlines()]
+
+    def test_truncation(self) -> None:
+        self.assertEqual(len(self.recs), 5)
+        self.assertEqual(self.counts["records_dropped"], 1)
+
+    def test_output_and_its_copies_redacted_call_kept(self) -> None:
+        self.assertNotIn("sibling-project", self.out)
+        self.assertEqual(self.recs[2]["message"]["content"][0]["content"], scrub_trace.OUTPUT_PLACEHOLDER)
+        self.assertEqual(self.recs[2]["toolUseResult"], scrub_trace.OUTPUT_PLACEHOLDER)
+        self.assertEqual(self.recs[3]["message"]["content"][0]["content"], scrub_trace.OUTPUT_PLACEHOLDER)
+        self.assertEqual(self.recs[1]["message"]["content"][0]["input"]["command"], "ls ..")
+        self.assertEqual(self.counts["tool_outputs_redacted"], 2)
+
+    def test_ids_connectors_and_regex(self) -> None:
+        for leak in (ACCOUNT, ACCOUNT[::-1], REQ, "Gmail", "Google Drive", "private line"):
+            self.assertNotIn(leak, self.out)
+        self.assertEqual(self.recs[0]["accountUuid"], scrub_trace.CLAUDE_ID)
+        self.assertIn("## Public\nkept", self.recs[4]["attachment"]["notes"])
+        self.assertEqual(self.counts["connector"], 2)
+        self.assertEqual(self.counts["author_regex"], 1)
+
+    def test_bad_record_numbers_rejected(self) -> None:
+        with self.assertRaises(ValueError):
+            scrub_trace.redact_records(session_jsonl(), output_recs={99})
+        with self.assertRaises(ValueError):
+            scrub_trace.redact_records(session_jsonl(), output_recs={1})  # no tool result there
 
 
 if __name__ == "__main__":
