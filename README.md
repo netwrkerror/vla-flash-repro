@@ -100,7 +100,7 @@ Rules: [VERDICT_CRITERIA.md](VERDICT_CRITERIA.md), frozen before any non-smoke r
 
 ## Takeaway
 
-> **[STUB: written by Aakash]**
+> **[STUB: written by the author]**
 
 ## Results (full run)
 

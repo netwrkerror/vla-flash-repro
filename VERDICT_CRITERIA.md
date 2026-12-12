@@ -166,14 +166,14 @@ fetched 2026-12-09 from the datasets-server filter endpoint; raw JSON in
 
 > Refuted if either holds, using the same pi0 checkpoint and GPU class: (1) adding FLASH cuts average replanning latency by clearly less than ~1.5x relative to the same backend without FLASH, e.g. FLASH-pi0 not clearly below ~40 ms when Torch-pi0 takes ~58 ms; or (2) reaching that latency costs more than ~2 points of average LIBERO success rate relative to the baseline.
 
-### Precedence (accepted by Aakash, 2026-12-09)
+### Precedence (accepted by the author, 2026-12-09)
 
 The hackathon criterion decides the verified / falsified / inconclusive label in
 `VERDICT.md`. Our criteria above are reported alongside it.
 
 ### How we apply it
 
-- **Per pair, reported separately before any overall label** (Aakash, 2026-12-09):
+- **Per pair, reported separately before any overall label** (the author, 2026-12-09):
   - **Pair A:** FLASH+Triton-π0 vs Triton-π0 (same backend: triton).
   - **Pair B:** FLASH-π0 vs Torch-π0 (same backend: compiled).
 - **Latency** is the per-replanning-round metric (rule 4); the hackathon's `metric` field
@@ -210,7 +210,7 @@ with the original and the changed text.
 
 ### 2026-12-10 · D-014 · Pair A label when the frozen and per-task views disagree
 
-Decided by Aakash after the reduced run (so this change is post hoc, and is reported as such).
+Decided by the author after the reduced run (so this change is post hoc, and is reported as such).
 Reason: on the Triton backend the first request of each new task costs seconds (README
 "Triton per-task setup cost"). Rule 5 keeps those requests in; how much they weigh depends on
 trials per task.

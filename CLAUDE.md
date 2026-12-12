@@ -46,6 +46,8 @@ Paper's numbers (Table 1, p. 8, RTX 4090D):
    Check logs and traces for tokens and home-directory paths before publishing.
    Never type the macOS username or absolute home paths in commands or files. Use $HOME, ~,
    or relative paths; build any search pattern from $USER at runtime.
+   Never read, list, or search outside this repo, ../vla-flash-repro-docs, and your scratch
+   folder without asking me first, even when looking for a file I mentioned.
 7. **Stuck > 45 min:** stop, write down what was tried, ask.
 8. **NOTES.md and DECISIONS.md are gitignored on purpose.** Update both every session;
    name the NOTES entry and any D-NNN in the session's final commit body. Remind the author to
