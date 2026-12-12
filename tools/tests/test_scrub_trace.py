@@ -46,7 +46,7 @@ def synthetic_jsonl() -> str:
 
 def synthetic_records() -> list[dict]:
     return [
-        {"tool": "Bash", "command": f"cd {HOME}/workspace/repo && ls", "cwd": f"{HOME}/workspace/repo"},
+        {"tool": "Bash", "command": f"cd {HOME}/code/demo && ls", "cwd": f"{HOME}/code/demo"},
         {"tool": "Read", "file_path": f"{TMP}/-home-{USER}-projects-demo-repo/{SESSION}/scratchpad/x.py"},
         {"env": {"HF_TOKEN": HF, "GITHUB_TOKEN": GH}, "modal": {"token_id": AK, "token_secret": AS}},
         {"config": {"api_key": GENERIC}, "cli": f"tool --token {GENERIC} --verbose"},
@@ -80,7 +80,7 @@ class TestScrubText(unittest.TestCase):
 
     def test_output_is_valid_jsonl_with_expected_values(self) -> None:
         recs = [json.loads(line) for line in self.out.splitlines() if line.strip()]
-        self.assertEqual(recs[0]["cwd"], "~/workspace/repo")
+        self.assertEqual(recs[0]["cwd"], "~/code/demo")
         self.assertEqual(recs[1]["file_path"], "<scratch>/x.py")
         self.assertEqual(recs[2]["env"]["HF_TOKEN"], "<redacted:hf>")
         self.assertEqual(recs[3]["config"]["api_key"], "<redacted:generic_secret>")
@@ -126,7 +126,7 @@ class TestCli(unittest.TestCase):
             p = self._run(str(src), "-o", str(Path(d) / "out.json"))
             self.assertEqual(p.returncode, 0, p.stderr)
             data = json.loads((Path(d) / "out.json").read_text())
-            self.assertEqual(data["records"][0]["cwd"], "~/workspace/repo")
+            self.assertEqual(data["records"][0]["cwd"], "~/code/demo")
 
     def test_refuses_to_overwrite_input(self) -> None:
         with tempfile.TemporaryDirectory() as d:
