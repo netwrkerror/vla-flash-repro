@@ -20,8 +20,9 @@ Optional record-level redactions (JSONL only), applied before the patterns above
   --redact-output N,...   replace the tool output carried by record N (1-based line
                           number in IN), and every copy of that tool result elsewhere in
                           the file, with a placeholder; the tool call itself is kept
-  --redact-regex FILE     one Python regex per line (# comments); every match in any
-                          decoded string  ->  <redacted:author>
+  --redact-regex FILE     one Python regex per line; every match in any decoded
+                          string  ->  <redacted:author>. Lines starting with # are
+                          comments, so write a regex that starts with # as [#]
   --mask-claude-ids       Claude account/organization UUIDs, request ids  ->  <redacted:claude_id>
   --mask-connectors       claude.ai connector names (Gmail, Google Calendar, Google Drive)
                           ->  <redacted:connector>
