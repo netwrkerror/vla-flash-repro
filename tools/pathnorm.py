@@ -41,7 +41,7 @@ def _lit(s: str) -> str:
 
 
 def _home_forms(home: str, user: str | None) -> list[str]:
-    forms = {home, "$HOME", "${HOME}"}
+    forms = {home, "$HOME", "${HOME}", "<HOME>", "<home>"}
     if user and user in home:
         forms |= {home.replace(user, v) for v in ("$USER", "${USER}", "<user>")}
     return sorted(forms, key=len, reverse=True)
@@ -57,6 +57,14 @@ def _path_forms(path: str, home: str | None, user: str | None, tilde: bool = Tru
             forms.add("~" + rest)
     forms |= {f.replace("/", "\\/") for f in list(forms)}
     return sorted(forms, key=len, reverse=True)
+
+
+def _prefix_rx(s: str, min_len: int) -> str:
+    """Regex for any prefix of `s` at least `min_len` long (e.g. a path cut off by "...")."""
+    tail = ""
+    for c in reversed(s[min_len:]):
+        tail = f"(?:{re.escape(c)}{tail})?"
+    return re.escape(s[:min_len]) + tail
 
 
 def _slug_forms(path: str, user: str | None) -> list[str]:
@@ -80,6 +88,13 @@ def build(root: str | Path | None = None, home: str | None = None, user: str | N
     if work not in ("/", home):
         pats.append(("workspace", re.compile("|".join(_lit(f) + _END for f in _path_forms(work, home, user))), "<workspace>"))
         pats.append(("workspace_slug", re.compile("|".join(_lit(f) for f in _slug_forms(work, user))), "<workspace>"))
+        if home and work.startswith(home + "/"):
+            # Truncated forms ("~/<first folder>/<rest cut off>..."), at least one folder deep.
+            rel = work[len(home) + 1:]
+            starts = "|".join(re.escape(h) for h in ["~", *_home_forms(home, user)])
+            pats.append(("workspace_prefix", re.compile(
+                f"(?:{starts})/" + _prefix_rx(rel, rel.find("/") + 2 if "/" in rel else len(rel)) + r"(?![A-Za-z0-9_/-])"),
+                "<workspace>"))
     if mode == "log" and home and home != "/":
         pats.append(("home", re.compile("|".join(_lit(f) + _END for f in _path_forms(home, home, user, tilde=False))), "<workspace>"))
         pats.append(("home_tilde", re.compile(r"(?<![\w.~/$-])~(?=/)"), "<workspace>"))

@@ -40,6 +40,11 @@ class TestPathnormLogMode(unittest.TestCase):
         self.assertEqual(self.norm(f"{TMP}/-home-{USER}-projects-demo-repo/{SESSION}/scratchpad/f/m.py"), "<scratch>/f/m.py")
         self.assertEqual(self.norm(f"{TMP}/-home-{USER}-projects-demo-repo/{SESSION}/tasks/b.output"), "<scratch>/tasks/b.output")
 
+    def test_placeholder_home_and_truncated_paths(self) -> None:
+        self.assertEqual(self.norm("<HOME>/projects/demo/other/x"), "<workspace>/other/x")
+        self.assertEqual(self.norm('"cwd": "~/projects/dem..."'), '"cwd": "<workspace>..."')
+        self.assertEqual(self.norm("~/projects/elsewhere/x"), "<workspace>/projects/elsewhere/x")  # home rule only
+
     def test_console_wrapped_path(self) -> None:
         s = f"{TMP}/-home-{USER}-projects-demo-repo/{SESSION}/scratchpad/fresh/m.py"
         wrapped = f"│   {s[:30]}\n│   {s[30:61]}\n│   {s[61:]}"
