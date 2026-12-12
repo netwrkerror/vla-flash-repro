@@ -34,6 +34,9 @@ The Hugging Face Space [causalerror/vla-flash-repro](https://huggingface.co/spac
 - Hugging Face login (`hf auth login`) only if you want the official-tokenizer check (accept the
   license of `google/paligemma-3b-pt-224` first) or to download our per-episode traces. All
   checkpoints are public.
+- Contributors: enable the repo's git hooks once per clone with
+  `git config core.hooksPath tools/hooks` (`tools/hygiene_scan.py` checks staged changes and
+  commit messages).
 
 **Commands** (from the repo root; costs and times are what our recorded runs took, at Modal's
 Dec 2026 prices, L40S $1.99/h). Steps 0–2 were re-run from a fresh clone of `main` on 2026-12-11

@@ -86,13 +86,24 @@ MODES = {
 }
 
 
+_PATH_NORM = None
+
+
 def redact(text: str) -> str:
-    """Rule 6: the repo root (wherever it is cloned) becomes '.', the home directory '~'."""
-    return text.replace(str(ROOT), ".").replace(str(Path.home()), "~")
+    """Repo-relative paths in logs: repo root -> '.', anything outside it -> '<workspace>',
+    agent temp folders -> '<scratch>' (tools/pathnorm.py)."""
+    global _PATH_NORM
+    if _PATH_NORM is None:
+        sys.path.insert(0, str(ROOT / "tools"))
+        import pathnorm
+        _PATH_NORM = pathnorm.build(ROOT)
+    for _, rx, repl in _PATH_NORM:
+        text = rx.sub(repl, text)
+    return text
 
 
 class Tee:
-    """Console + log file. The log copy is redacted (repo root -> '.', home -> '~')."""
+    """Console + log file. The log copy has repo-relative paths (see redact)."""
 
     def __init__(self, console, logfile):
         self.console, self.logfile = console, logfile
@@ -323,7 +334,7 @@ def main() -> int:
               "git_dirty": bool(_sh(["git", "status", "--porcelain", "--untracked-files=no"]).strip()),
               "shards": shards}
     (logdir / "config.json").write_text(json.dumps(config, indent=2))
-    (logdir / "env.json").write_text(_sh([sys.executable, "-m", "harness.env_info"]))
+    (logdir / "env.json").write_text(_sh([sys.executable, "-m", "harness.env_info", "--no-redact"]))
     worst = len(shards) * cfg["container_timeout_s"] / 3600 * usd_per_h(cfg.get("memory_mb", 32768))
     print(f"[run.py] {run_id}: {len(shards)} shards; timeout-bound worst case ${worst:.2f}; budget ${args.budget_usd:.2f}")
     if config["git_dirty"]:

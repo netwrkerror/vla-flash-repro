@@ -1,6 +1,7 @@
 """Tests for tools/scrub_trace.py on a synthetic trace (no real paths, users, or tokens).
 
-Fake tokens are assembled at runtime so no token-shaped literal sits in the repo.
+Fixtures use a synthetic home (/home/alice). Fake tokens and temp paths are assembled at runtime
+so no token- or temp-path literal sits in the repo (the pre-commit hygiene scan would flag it).
 Run: python -m unittest discover -s tools/tests -t .
 """
 
@@ -20,8 +21,12 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import scrub_trace  # noqa: E402
 
-USER = "synthuser"
-HOME = f"/Users/{USER}"
+USER = "alice"
+HOME = f"/home/{USER}"
+TMP = "/".join(["", "private", "tmp", "claude-" + "502"])
+SESSION = "0123abcd-0000-4000-8000-00000000beef"
+SYN_ROOT = f"{HOME}/projects/demo/repo"  # synthetic repo; its parent is the <workspace>
+HEX64 = "ab12" * 16
 HF = "hf" + "_" + "A1b2C3d4" * 5          # 40 chars after the prefix
 GH = "gh" + "p_" + "Z9y8X7w6" * 5
 AK = "ak" + "-" + "Q1w2E3r4T5y6U7i8"
@@ -41,25 +46,26 @@ def synthetic_jsonl() -> str:
 
 def synthetic_records() -> list[dict]:
     return [
-        {"tool": "Bash", "command": f"cd {HOME}/workspace/repo && ls", "cwd": f"{HOME}/workspace/repo"},
-        {"tool": "Read", "file_path": f"/private/tmp/claude-502/-Users-{USER}-workspace-repo/scratch/x.py"},
+        {"tool": "Bash", "command": f"cd {HOME}/code/demo && ls", "cwd": f"{HOME}/code/demo"},
+        {"tool": "Read", "file_path": f"{TMP}/-home-{USER}-projects-demo-repo/{SESSION}/scratchpad/x.py"},
         {"env": {"HF_TOKEN": HF, "GITHUB_TOKEN": GH}, "modal": {"token_id": AK, "token_secret": AS}},
         {"config": {"api_key": GENERIC}, "cli": f"tool --token {GENERIC} --verbose"},
         # Benign strings that must survive unchanged.
         {"text": "use the defaults as-is", "cache_key": "data/triton/pi0_libero_spatial_cache/draft_triton.pkl",
-         "key": "short", "sha": "da6ceccad603695a8a3d6fa14dd410c3", "word": f"{USER}name stays", "fn": "hf_hub_download"},
+         "key": "short", "sha": "da6ceccad603695a8a3d6fa14dd410c3", "word": f"{USER}name stays", "fn": "hf_hub_download",
+         "tokenizer_model": HEX64},
     ]
 
 
 class TestScrubText(unittest.TestCase):
     def setUp(self) -> None:
         self.raw = synthetic_jsonl()
-        self.out, self.counts, self.examples = scrub_trace.scrub_text(self.raw, HOME, USER)
+        self.out, self.counts, self.examples = scrub_trace.scrub_text(self.raw, HOME, USER, root=SYN_ROOT)
 
     def test_secrets_and_identity_removed(self) -> None:
         for secret in (HF, GH, AK, AS, GENERIC, HOME):
             self.assertNotIn(secret, self.out)
-        self.assertNotIn(f"-Users-{USER}-", self.out)
+        self.assertNotIn(f"-home-{USER}-", self.out)
         self.assertNotIn(HOME.replace("/", "\\/"), self.out)
 
     def test_counts(self) -> None:
@@ -69,12 +75,13 @@ class TestScrubText(unittest.TestCase):
         self.assertEqual(self.counts["modal_as"], 1)
         self.assertEqual(self.counts["generic_secret"], 2)
         self.assertEqual(self.counts["home_path"], 3)  # two plain + one escaped
-        self.assertEqual(self.counts["username"], 1)   # the -Users-<user>- path segment
+        self.assertEqual(self.counts["path_scratch"], 1)
+        self.assertEqual(self.counts["username"], 0)   # the -home-<user>- segment went with <scratch>
 
     def test_output_is_valid_jsonl_with_expected_values(self) -> None:
         recs = [json.loads(line) for line in self.out.splitlines() if line.strip()]
-        self.assertEqual(recs[0]["cwd"], "~/workspace/repo")
-        self.assertIn("-Users-<user>-", recs[1]["file_path"])
+        self.assertEqual(recs[0]["cwd"], "~/code/demo")
+        self.assertEqual(recs[1]["file_path"], "<scratch>/x.py")
         self.assertEqual(recs[2]["env"]["HF_TOKEN"], "<redacted:hf>")
         self.assertEqual(recs[3]["config"]["api_key"], "<redacted:generic_secret>")
         self.assertEqual(recs[3]["cli"], "tool --token <redacted:generic_secret> --verbose")
@@ -119,7 +126,7 @@ class TestCli(unittest.TestCase):
             p = self._run(str(src), "-o", str(Path(d) / "out.json"))
             self.assertEqual(p.returncode, 0, p.stderr)
             data = json.loads((Path(d) / "out.json").read_text())
-            self.assertEqual(data["records"][0]["cwd"], "~/workspace/repo")
+            self.assertEqual(data["records"][0]["cwd"], "~/code/demo")
 
     def test_refuses_to_overwrite_input(self) -> None:
         with tempfile.TemporaryDirectory() as d:
@@ -208,6 +215,24 @@ class TestRecordRedactions(unittest.TestCase):
             scrub_trace.redact_records(session_jsonl(), output_recs={99})
         with self.assertRaises(ValueError):
             scrub_trace.redact_records(session_jsonl(), output_recs={1})  # no tool result there
+
+
+class TestWorkspacePaths(unittest.TestCase):
+    def test_parent_folder_and_scratch_become_tokens(self) -> None:
+        rec = {"a": f"{SYN_ROOT}/run.py", "b": f"cd {HOME}/projects/demo && ls", "c": f"~/projects/demo/other/x",
+               "d": f"$HOME/projects/demo/repo-docs", "e": f"-home-{USER}-projects-demo-repo", "f": f"{TMP}/landing.html",
+               "g": f"{TMP}/s/123456/scratchpad/shots/a.png", "h": f"{HOME}/.cache/uv"}
+        out, counts, _ = scrub_trace.scrub_text(json.dumps(rec), HOME, USER, root=SYN_ROOT)
+        got = json.loads(out)
+        self.assertEqual(got["a"], "<workspace>/repo/run.py")
+        self.assertEqual(got["b"], "cd <workspace> && ls")
+        self.assertEqual(got["c"], "<workspace>/other/x")
+        self.assertEqual(got["d"], "<workspace>/repo-docs")
+        self.assertEqual(got["e"], "<workspace>-repo")
+        self.assertEqual(got["f"], "<scratch>/landing.html")
+        self.assertEqual(got["g"], "<scratch>/shots/a.png")
+        self.assertEqual(got["h"], "~/.cache/uv")  # outside the workspace: home rule applies
+        self.assertNotIn("projects/demo", out)
 
 
 if __name__ == "__main__":
