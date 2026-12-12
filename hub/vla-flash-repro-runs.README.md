@@ -17,7 +17,8 @@ served four ways (Torch-π0, Triton-π0, FLASH-π0, FLASH+Triton-π0) on Modal N
 
 Code, configs, verdict and analysis live in the project Space: **[Space link: added on publish]**.
 Every number we report is computed from these files by the Space's `analysis/` code and written to
-its `results/` folder. This dataset holds the bulky files that the Space's git history leaves out.
+its `results/` folder. This dataset holds the bulky files that the Space and the GitHub repository
+(github.com/netwrkerror/vla-flash-repro) leave out.
 
 ## Contents
 
@@ -28,6 +29,14 @@ One folder per run, `runs/<run_id>/`:
 | `20261210-1809-full` | Full run: all four methods through the same launcher (decision D-013); same-GPU shards (tasks 0 and 5 × 50 trials per suite) and per-method containers (10 tasks × 50 trials per suite). | **Final**; source of the verdict |
 | `20261210-1318-reduced-2` | Reduced run (10 trials per task per-method; 3 per task same-GPU), servers started with upstream's documented launch. | Kept. **Compiled rows (Torch-π0, FLASH-π0) superseded** by the full run (see the Space's `logs/20261210-1318-reduced-2/SUPERSEDED.md`); Triton rows still valid. |
 | `20261210-1648-full` | First attempt at the full run, stopped early when the local client disconnected and Modal stopped the app. | **Failed attempt, partial**; kept as a record, not used for any result (see the Space's `logs/20261210-1648-full/FAILED.md`). |
+| `20261211-0446-pilot` | Pilot re-run from a fresh clone of `main` (README "Re-run it", step 2): same-GPU shards, task 0 × 3 trials per suite, all methods through the D-013 launcher. | Verification run; source of the README's "Expected pilot output". |
+| `20261211-0057-smoke` | Smoke test from the same fresh clone (step 1, detached): one libero_spatial episode per backend (triton, compiled). | Verification run. |
+| `20261211-0031-smoke` | The same smoke test run attached, as first written; stopped when the local client disconnected. | **Failed attempt, partial** (see the Space's `logs/20261211-0031-fresh-clone-test/NOTE.md`). |
+| `20261210-1623-diag3c` | Diagnostic 3c: FLASH-π0 and FLASH+Triton-π0 started through different launch paths, libero_spatial tasks 0–3 × 1 trial. | Diagnostic (latency only); never a Table 1 row. |
+| `20261210-1513-diag3b-2` | Diagnostic 3, second container: launch path × compile cache for FLASH-π0 and Torch-π0. | Diagnostic (latency only). |
+| `20261210-1442-diag3` | Diagnostic 3, first container; stopped early when the local client disconnected. | Diagnostic, **partial**. |
+| `20261209-1449-pilot` | Original pilot: same-GPU shards, task 0 × 3 trials per suite, upstream's documented launch. | Pilot. Compiled rows measured under the documented launch. |
+| `20261209-0114-smoke-gpu` | First GPU smoke test: one libero_spatial episode per backend, upstream's documented launch. | Smoke test. |
 
 Each run folder has three files:
 - `episode_traces.tar.gz`: every per-episode `infer.jsonl` and `trace.jsonl` the LIBERO client
@@ -38,7 +47,10 @@ Each run folder has three files:
 Archive paths follow
 `remote/<run_id>/shards/<shard>/attempt-<n>/<method>/client/<method>/episodes/task<TT>_ep<EEE>_<task description>_<success|failure>/{infer,trace}.jsonl`,
 where `<shard>` is `paired__<suite>` (same-GPU) or `main__<method>__<suite>`, and `<method>` is
-`torch`, `triton`, `flash` or `flash_triton`. Episode-level records (success, steps, timing per
+`torch`, `triton`, `flash` or `flash_triton`. Diagnostic runs use the same layout with method folders
+named `<method>__<condition>`. Smoke runs use
+`remote/<run_id>/smoke/attempt-<n>/<backend>/client/<backend>/episodes/...`, with `<backend>` `triton`
+or `compiled`. Episode-level records (success, steps, timing per
 episode) are in each process's `episode_log.json`, which lives in the Space's `logs/` (small enough
 for git).
 
