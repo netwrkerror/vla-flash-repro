@@ -23,6 +23,8 @@ tags:
 
 # Reproducing Realtime-VLA FLASH (arXiv 2605.13778), Table 1
 
+The Hugging Face Space [causalerror/vla-flash-repro](https://huggingface.co/spaces/causalerror/vla-flash-repro) holds the files of `main`; the full git history is on GitHub: [netwrkerror/vla-flash-repro](https://github.com/netwrkerror/vla-flash-repro).
+
 ## Re-run it
 
 **Prerequisites**
