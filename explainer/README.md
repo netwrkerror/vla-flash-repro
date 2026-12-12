@@ -29,13 +29,20 @@ and the per-task warmup accounting for pair A.
 
 ## Why I chose this concept
 
-<!-- AUTHOR: write this section yourself (the hackathon asks for it in your own words).
-     The org card's three prompts: why you chose the concept, what confused you, and how the Space
-     explains it. Delete this comment when done. -->
+<!-- AUTHOR: write this section in your own words (required by the hackathon). Delete this comment. -->
 
-**[TODO(author): why I chose this concept · what confused me · how the page explains it]**
+**[TODO(author): why I chose this concept]**
+
+## What confused me
+
+<!-- AUTHOR: write this section in your own words (required by the hackathon). Delete this comment. -->
+
+**[TODO(author): what confused me]**
 
 ## How the page explains it
+
+<!-- AUTHOR: drafted from the page; the hackathon asks for this section in the author's words too.
+     Review or rewrite before the Space goes public, then delete this comment. -->
 
 The page is one scene: a diagram of a single replanning round (camera frame → vision encoder →
 full route or flash route → action chunk → robot), with a pill of five steps. Each step lights up
@@ -143,10 +150,14 @@ released `draft_libero_spatial.pt` on CPU.
 
 ## Files
 
+This Space holds only the page:
+
 - `index.html`: the page. Inline CSS, JS and SVG, system fonts. Its only external requests are
-  the sample videos from the Hub.
-- `results.js`: the only place our measured numbers enter, filled from the full run (`null` = TBD).
-  See `PLACEHOLDERS.md` for each key's source.
-- `check_page.py`: checks that every results key is defined and used, that the visible text has
-  no numbers beyond paper and config constants, and that no absolute paths or tokens appear.
-- `forced_share.py`: counts forced-full rounds from a run's same-GPU client logs (read-only).
+  the sample videos, streamed from the runs dataset on the Hub.
+- `results.js`: the only place our measured numbers enter, filled from the full run.
+
+In the [repository](https://github.com/netwrkerror/vla-flash-repro), the `explainer/` folder also
+has `PLACEHOLDERS.md`, which gives the source of every key in `results.js`. It has two scripts too:
+`check_page.py` checks every key is defined and used, that the visible text has no numbers beyond
+paper and config constants, and that no paths or tokens appear. `forced_share.py` counts
+forced-full rounds from a run's client logs.
