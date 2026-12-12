@@ -5,7 +5,7 @@ attempt per shard is analyzed; earlier attempts are listed, never dropped from d
 Blocks: "paired" (same-GPU shards; verdict ratios, D-006) and "main" (one method per
 container; success rates, secondary ratios). Diagnostics are summarized separately and
 never enter a method row (VERDICT_CRITERIA rule 7).
-Wording until the full run + diagnosis are done (Aakash, 2026-12-10): a pair whose
+Wording until the full run + diagnosis are done (the author, 2026-12-10): a pair whose
 criterion (1) is not met is "not reproduced on the released code (L40S)", never "falsified".
 """
 
