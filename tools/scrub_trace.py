@@ -120,7 +120,7 @@ def strip_images(text: str) -> tuple[str, int]:
     return "\n".join(out), n[0]
 
 
-OUTPUT_PLACEHOLDER = "[tool output redacted at the author's request]"
+OUTPUT_PLACEHOLDER = "[tool output omitted]"
 CLAUDE_ID = "<redacted:claude_id>"
 ID_KEYS = ("accountUuid", "organizationUuid", "requestId", "request_id")
 REQ_ID_RX = re.compile(r"\breq_[A-Za-z0-9]{10,}\b")
