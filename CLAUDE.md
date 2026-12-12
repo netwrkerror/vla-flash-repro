@@ -77,6 +77,7 @@ Paper's numbers (Table 1, p. 8, RTX 4090D):
   it (`--no-verify`).
 - **Before every push or upload:** show the author the list of commits
   or files, plus the scan result, and wait for OK.
+- Exception: logs recorded before Dec 11 are kept as recorded; new logs follow this rule.
 
 ## Measurement plan
 
