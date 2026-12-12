@@ -42,58 +42,9 @@ and the per-task warmup accounting for pair A.
 
 ## How the page explains it
 
-<!-- AUTHOR: drafted from the page; the hackathon asks for this section in the author's words too.
-     Review or rewrite before the Space goes public, then delete this comment. -->
+<!-- AUTHOR: write this section in your own words (required by the hackathon). Delete this comment. -->
 
-The page is one scene: a diagram of a single replanning round (camera frame → vision encoder →
-full route or flash route → action chunk → robot), with a pill of five steps. Each step lights up
-part of the diagram and swaps the panel under it.
-
-1. **The wait.** π0 plans 50 actions, the robot runs 12, then replans. A full round is a vision
-   encoder, a VLM prefill and 10 flow-matching steps, and the robot waits for it. LLM speculative
-   decoding checks drafted tokens against the big model's probabilities. A flow-matching policy
-   outputs continuous actions from an ODE and has no such probabilities, so that check doesn't carry
-   over (paper §1).
-2. **Draft.** A small draft head (one transformer block) reads the current frame's encoder output,
-   the instruction, the robot state and the last executed actions, and writes the whole chunk in
-   one pass. It skips the VLM prefill and the 10 steps.
-3. **Verify.** This step answers "how do you accept a guess without likelihoods?" One noise sample
-   is blended with the draft at two nearly clean times (t = 0.1 and 0.05). The full model takes one
-   batched denoising step from each blend, reusing the VLM KV cache from the last full round, and
-   reconstructs the clean chunk. Where that reconstruction lands back on the draft (distance ≤ δ =
-   0.15 on position and rotation), the action is a match. The accepted prefix **L** is the shortest
-   leading run of matches across both times. The panel has a toy with random distances: you move δ,
-   draw a new toy draft, and watch both prefixes and L change.
-4. **Fallback.** If L = 0, nothing runs: the client asks again on the same frame and gets a full
-   round, which is two requests for one replan. Full rounds are also forced every N flash rounds to
-   refresh the KV cache (N per suite from upstream's `main_exp.json`). The panel replays a fixed,
-   made-up sequence of draft outcomes under each suite's N. A measured callout gives the
-   tail-latency finding from our run: 18.7% of FLASH-π0's drafts were rejected, and its per-round
-   p99 is 56.3 ms against Torch-π0's 42.0 ms, while the median round is a 15.4 ms draft.
-5. **The bill.** The client only runs `min(L, 12)` actions after a flash round, so a fast round that
-   accepts few actions brings the next replan sooner. Sliders feed a small model that shows the
-   FLASH speedup three ways: per request, per replanning round (our verdict metric), and per 12
-   executed actions. The sliders are acceptance rate, mean accepted length, the share of rounds
-   forced onto the full route, the two route costs, and the baseline's round cost. By default they
-   hold the measured inputs of our FLASH+Triton-π0 row, and 18.7% of its rounds were forced full
-   (400 episode starts, 925 refreshes and 1 other, of 7,077 rounds). Ticks show what the same run
-   measured. With these inputs the model reproduces the frozen-rule ratio (1.69× per round).
-   For pair A the per-round group shows both measured views: the frozen rule (1.69×), which keeps
-   the Triton per-task setup, and the per-task view (1.93×), which excludes it. The model is 13%
-   from the per-task view because its route costs are frozen-rule means, which include that setup,
-   and the page says so. "Illustrative" resets the sliders to arbitrary positions in relative units.
-
-Below the scene:
-- **Where 3.04× comes from.** The paper's 1.46× from Triton kernels × 2.08× from speculation on the
-  same backend. Ours under upstream's analyzer: 1.26× × 2.07× ≈ 2.61×.
-- **Measuring it honestly**, including the Triton per-task setup finding: the first request of each
-  new LIBERO task takes about 6.3 s (p50), outside upstream's staged timers. That is why pair A has
-  three values.
-- **Our results** next to the paper's for every Table 1 row, and the ratios the verdict uses.
-- **The verdict**, including that pair B's speedup depends on how the server is started.
-- **Sample episodes**: four short videos from a pilot run, one successful FLASH+Triton-π0 episode
-  per suite.
-- **The commands to reproduce.**
+**[TODO(author): how the page explains it]**
 
 ## The model in step 5
 
