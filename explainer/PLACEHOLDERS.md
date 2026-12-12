@@ -30,13 +30,16 @@ suite; 2,000 episodes per method).
 | `ACCEPT_RATE_<B>` | P(L > 0) over all draft requests | explainer.json `acceptance.P_L_gt_0` |
 | `MEAN_L_<B>` | mean of min(L, 12) over drafts with **L > 0** | computed from explainer.json `acceptance.L_hist` (not `mean_L`, which includes L = 0) |
 | `N_REQ_<B>` | warm requests behind the route costs (draft + full) | explainer.json `route_costs_ms.*.n` |
+| `ROUNDS_N_<B>`, `FORCED_K_<B>`, `FORCED_START_<B>`, `FORCED_PERIODIC_<B>`, `FORCED_OTHER_<B>` | rounds and rounds forced onto the full route (episode start, periodic refresh, other), same-GPU, all 400 episodes | `python3 -I explainer/forced_share.py <run>/remote/<run>/shards` |
+| `ROUND_PT_MS_<M>` | per-task view (warmup cut per process and task), per-round mean, same-GPU | README "Latency by method" |
 | `VERDICT_*` | labels and reason | VERDICT.md |
 | `SAMPLES_*` | sample videos: pilot run `20261211-0446-pilot`, FLASH+Triton-π0, one success per suite | dataset `causalerror/vla-flash-repro-runs@0309935` |
-| `REPRO_SPACE_URL`, `REPO_URL` | public links | **TBD**: not published yet |
+| `REPRO_SPACE_URL`, `REPO_URL` | public links (set 2026-12-11; not yet checked as live) | the reproduction Space and repository |
 
 `<M>` ∈ `TORCH`, `TRITON`, `FLASH`, `FLASH_TRITON`. `<B>` ∈ `TRITON` (FLASH+Triton-π0 row) and
 `COMPILED` (FLASH-π0 row).
 
-In step 5 the page shows two values derived by arithmetic from these keys, labelled "measured":
-12 × `ACT_MS_*` (ms per 12 executed actions), and baseline ÷ FLASH for each of the three
-metrics. The per-round one equals `PAIR_A_FROZEN` (35.79 / 21.21 = 1.687).
+In step 5 the page shows values derived by arithmetic from these keys, labelled "frozen" and
+"per-task": 12 × `ACT_MS_*` (ms per 12 executed actions), and baseline ÷ FLASH for each metric.
+The per-round ones equal the verdict's pair A: frozen 35.79 / 21.21 = 1.687, per-task
+31.86 / 16.47 = 1.934. The model's forced share is f = `FORCED_K_<B>` / `ROUNDS_N_<B>`.

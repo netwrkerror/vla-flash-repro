@@ -63,14 +63,17 @@ part of the diagram and swaps the panel under it.
    tail-latency finding from our run: 18.7% of FLASH-π0's drafts were rejected, and its per-round
    p99 is 56.3 ms against Torch-π0's 42.0 ms, while the median round is a 15.4 ms draft.
 5. **The bill.** The client only runs `min(L, 12)` actions after a flash round, so a fast round that
-   accepts few actions brings the next replan sooner. Sliders for acceptance rate, mean accepted
-   length and the two route costs feed a small model that shows the FLASH speedup three ways: per
-   request, per replanning round (our verdict metric), and per 12 executed actions. By default the
-   sliders hold the measured inputs of our FLASH+Triton-π0 row. Tick marks show what the same run
-   actually measured, so the model's gap is visible: it predicts 2.67× per round, the run measured
-   1.69×. The model leaves out gripper-triggered full rounds, and the run's full-route mean (43.1 ms)
-   includes the Triton per-task setup spikes. "Illustrative" resets the sliders to arbitrary
-   positions in relative units.
+   accepts few actions brings the next replan sooner. Sliders feed a small model that shows the
+   FLASH speedup three ways: per request, per replanning round (our verdict metric), and per 12
+   executed actions. The sliders are acceptance rate, mean accepted length, the share of rounds
+   forced onto the full route, the two route costs, and the baseline's round cost. By default they
+   hold the measured inputs of our FLASH+Triton-π0 row, and 18.7% of its rounds were forced full
+   (400 episode starts, 925 refreshes and 1 other, of 7,077 rounds). Ticks show what the same run
+   measured. With these inputs the model reproduces the frozen-rule ratio (1.69× per round).
+   For pair A the per-round group shows both measured views: the frozen rule (1.69×), which keeps
+   the Triton per-task setup, and the per-task view (1.93×), which excludes it. The model is 13%
+   from the per-task view because its route costs are frozen-rule means, which include that setup,
+   and the page says so. "Illustrative" resets the sliders to arbitrary positions in relative units.
 
 Below the scene:
 - **Where 3.04× comes from.** The paper's 1.46× from Triton kernels × 2.08× from speculation on the
@@ -86,36 +89,39 @@ Below the scene:
 
 ## The model in step 5
 
-A cycle starts right after a full round. Up to N flash rounds follow (N = 0: no limit). Each flash
-request is accepted with probability p and then runs L̄ actions (L̄ = mean of min(L, 12) when
-L > 0). Otherwise it is rejected: that round is a flash request plus a full request and runs 12
-actions. A cycle ends with a full round, either the fallback after a rejection or the forced refresh
-after N accepted flash rounds. With A = Σ_{j=1..N} p^j accepted flash rounds per cycle and
-q = p^N (q = 0 when N = 0):
+Each replanning round is forced onto the full route with probability f: an episode start, a
+periodic refresh, or a gripper/phase fallback. Otherwise it drafts. The draft is accepted with
+probability P and runs L̄ actions (L̄ = mean of min(L, 12) when L > 0), or it is rejected: a draft
+request plus a full request on the same frame, running 12 actions.
 
 ```
-rounds    R = A + 1
-requests  Q = A + 2(1 − q) + q
-time      T = A·C_flash + (1 − q)(C_flash + C_full) + q·C_full
-actions   X = A·L̄ + 12
+E[round]       = f·C_full + (1 − f)·[P·C_draft + (1 − P)·(C_draft + C_full)]
+requests/round = f + (1 − f)·(2 − P)
+actions/round  = 12·f + (1 − f)·[P·L̄ + 12·(1 − P)]
 
-per request = T/Q    per round = T/R    per 12 actions = 12·T/X
-always-full baseline = C_full for all three
+per round = E[round]   per request = E / requests   per 12 actions = 12·E / actions
+speedup   = C_baseline / (each of the three)
 ```
+
+C_full and C_draft are the FLASH server's warm request means per route. C_baseline is the
+same-backend baseline's frozen per-round mean (Triton-π0 for FLASH+Triton-π0, Torch-π0 for
+FLASH-π0). f comes from `forced_share.py` over the full run's same-GPU client logs:
+
+| | Rounds | Forced full (start / refresh / other) | f | P(L > 0) | Model E[round] | Measured per round |
+|---|---|---|---|---|---|---|
+| FLASH+Triton-π0 | 7,077 | 1,326 (400 / 925 / 1) | 18.74% | 0.832 | 21.22 ms | 21.21 ms |
+| FLASH-π0 | 6,868 | 1,256 (400 / 853 / 3) | 18.29% | 0.8134 | 25.70 ms | 25.70 ms |
 
 ## Simplifications
 
-- Rounds are independent: one acceptance probability and one mean accepted length, no correlation
-  between consecutive rounds.
-- Gripper rules (a predicted gripper switch cuts the prefix and schedules full rounds; on for all
-  suites except object) are described but not modelled or simulated.
-- The first round of an episode is full (no cache yet). The model ignores it, and the step-4 strip
-  shows it.
-- Route costs are per request and include the vision encoder. The model assumes the full route
-  costs the same in the FLASH server as in the always-full baseline (same backend).
+- Rounds are independent: one forced share, one acceptance probability and one mean accepted
+  length, pooled over the four suites, with no correlation between consecutive rounds.
+- Route costs are per request and include the vision encoder. They are frozen-rule means, so on
+  the Triton backend they include the per-task setup; that is why the model lands on the frozen
+  ratio rather than the per-task view.
+- The step-4 strip replays an illustrative sequence with each suite's refresh period; gripper
+  rules are not simulated there.
 - The verify toy uses random distances. They show the rule, not real model behaviour.
-- The measured inputs pool all four suites, while N (refresh period) is chosen per suite in the
-  model.
 
 ## Where each fact comes from
 
@@ -137,8 +143,10 @@ released `draft_libero_spatial.pt` on CPU.
 
 ## Files
 
-- `index.html`: the page. Inline CSS, JS and SVG, system fonts, no external requests.
+- `index.html`: the page. Inline CSS, JS and SVG, system fonts. Its only external requests are
+  the sample videos from the Hub.
 - `results.js`: the only place our measured numbers enter, filled from the full run (`null` = TBD).
   See `PLACEHOLDERS.md` for each key's source.
-- `check_page.py`: checks that every placeholder key is defined, that the visible text has no
-  numbers beyond paper and config constants, and that no local paths or tokens appear.
+- `check_page.py`: checks that every results key is defined and used, that the visible text has
+  no numbers beyond paper and config constants, and that no absolute paths or tokens appear.
+- `forced_share.py`: counts forced-full rounds from a run's same-GPU client logs (read-only).

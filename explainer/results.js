@@ -62,6 +62,13 @@ window.RESULTS = {
   // P(L > 0) over all draft requests, mean of min(L, 12) over drafts with L > 0 (from L_hist)
   COST_FULL_MS_TRITON: 43.126, COST_FLASH_MS_TRITON: 8.921, ACCEPT_RATE_TRITON: 0.832, MEAN_L_TRITON: 8.531, N_REQ_TRITON: 8035,
   COST_FULL_MS_COMPILED: 41.068, COST_FLASH_MS_COMPILED: 14.597, ACCEPT_RATE_COMPILED: 0.8134, MEAN_L_COMPILED: 8.699, N_REQ_COMPILED: 7897,
+  // Rounds forced onto the full route (episode start + periodic refresh + other), same-GPU shards,
+  // all 400 episodes: explainer/forced_share.py over logs/20261210-1809-full (read-only).
+  ROUNDS_N_TRITON: 7077, FORCED_K_TRITON: 1326, FORCED_START_TRITON: 400, FORCED_PERIODIC_TRITON: 925, FORCED_OTHER_TRITON: 1,
+  ROUNDS_N_COMPILED: 6868, FORCED_K_COMPILED: 1256, FORCED_START_COMPILED: 400, FORCED_PERIODIC_COMPILED: 853, FORCED_OTHER_COMPILED: 3,
+
+  // Per-task view (warmup cut per server process and task), same-GPU, per round mean (README "Latency by method")
+  ROUND_PT_MS_TORCH: 40.17, ROUND_PT_MS_TRITON: 31.86, ROUND_PT_MS_FLASH: 25.70, ROUND_PT_MS_FLASH_TRITON: 16.47,
 
   // Verdict (VERDICT.md)
   VERDICT_OVERALL: "Inconclusive",
@@ -82,7 +89,7 @@ window.RESULTS = {
   ],
   SAMPLES_FOLDER_URL: "https://huggingface.co/datasets/causalerror/vla-flash-repro-runs/tree/0309935aa12c3e3111c714bccfd0f56ece23f215/samples/20261211-0446-pilot",
 
-  // Links (not published yet)
-  REPRO_SPACE_URL: null,
-  REPO_URL: null,
+  // Links
+  REPRO_SPACE_URL: "https://huggingface.co/spaces/causalerror/vla-flash-repro",
+  REPO_URL: "https://github.com/netwrkerror/vla-flash-repro",
 };

@@ -76,6 +76,18 @@ h1 { font-size: clamp(24px, 2.9vw, 36px); line-height: 1.1; margin: 0 0 8px; let
 .tick { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; background: #efefef; border-radius: 2px; box-shadow: 0 0 0 2px var(--surface); }
 .tick-key { display: inline-block; width: 3px; height: 12px; background: #efefef; border-radius: 2px; vertical-align: -1px; margin-right: 2px; }
 .val .mv { color: #c8c8c8; font-weight: 500; }
+.tick.pt { background: none; border-left: 3px dotted #efefef; box-shadow: none; width: 0; margin-left: -1.5px; }
+.tick-key.pt { background: none; border-left: 3px dotted #efefef; width: 0; }
+.bars .why { grid-column: 1 / -1; font-size: 12px; line-height: 1.45; color: var(--muted); margin: 3px 0 0; }
+.bars .why b { color: #d4d4d4; font-weight: 600; }
+.bars .why.gap { color: #f2c48f; }
+.scene[data-step="5"] .diagram { max-height: 29vh; }
+.panel[data-panel="5"] .ctl { grid-template-columns: minmax(0, 1fr) 120px 84px; gap: 0 10px; margin: 0 0 7px; font-size: 13.5px; }
+.panel[data-panel="5"] .ctl input[type=range] { grid-column: auto; grid-row: 1; grid-column-start: 2; }
+.panel[data-panel="5"] .ctl output { grid-column-start: 3; grid-row: 1; }
+.panel[data-panel="5"] .ctl label { grid-row: 1; }
+details.formula { margin-top: 2px; }
+details.formula pre { margin: 4px 0 0; }
 .vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
 .vids figure { margin: 0; background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 8px; }
 .vids video { width: 100%; aspect-ratio: 1; display: block; border-radius: 6px; background: #000; }
@@ -405,15 +417,22 @@ L = min(L_t)</pre>
             <button type="button" data-load="TRITON">Triton run <span data-r="COST_FLASH_MS_TRITON" data-fmt="flag"></span></button>
             <button type="button" data-load="COMPILED">compiled run <span data-r="COST_FLASH_MS_COMPILED" data-fmt="flag"></span></button>
           </div>
-          <div class="ctl"><label for="p">Draft accepted (L &gt; 0)</label><output id="p-out" for="p"></output>
+          <div class="ctl"><label for="p">Drafts accepted, P(L &gt; 0)</label><output id="p-out" for="p"></output>
             <input id="p" type="range" min="0" max="1" step="0.01" value="0.5"></div>
-          <div class="ctl"><label for="lbar">Mean actions run when accepted, min(L, 12)</label><output id="lbar-out" for="lbar"></output>
+          <div class="ctl"><label for="lbar">Mean actions run when accepted</label><output id="lbar-out" for="lbar"></output>
             <input id="lbar" type="range" min="1" max="12" step="0.1" value="6"></div>
-          <div class="ctl"><label for="cf"><span class="k-full">Full</span> request cost</label><output id="cf-out" for="cf"></output>
+          <div class="ctl"><label for="ff">Rounds forced full, f</label><output id="ff-out" for="ff"></output>
+            <input id="ff" type="range" min="0" max="0.5" step="0.01" value="0.25"></div>
+          <div class="ctl"><label for="cf"><span class="k-full">Full</span> request, FLASH server</label><output id="cf-out" for="cf"></output>
             <input id="cf" type="range" min="20" max="200" step="1" value="100"></div>
-          <div class="ctl"><label for="cd"><span class="k-flash">Flash</span> request cost (draft + verify)</label><output id="cd-out" for="cd"></output>
+          <div class="ctl"><label for="cd"><span class="k-flash">Flash</span> request (draft + verify)</label><output id="cd-out" for="cd"></output>
             <input id="cd" type="range" min="5" max="200" step="1" value="50"></div>
-          <div class="chips" role="group" aria-label="Refresh period by suite" id="n-chips-5"></div>
+          <div class="ctl"><label for="cb">Baseline round, no FLASH</label><output id="cb-out" for="cb"></output>
+            <input id="cb" type="range" min="20" max="200" step="1" value="100"></div>
+          <details class="formula"><summary>The model</summary><pre>E[round] = f·C_full + (1−f)·[P·C_draft + (1−P)·(C_draft + C_full)]
+speedup  = C_baseline / E[round]
+per request = E / [f + (1−f)(2−P)]
+per 12 actions = 12·E / [12f + (1−f)(P·L̄ + 12(1−P))]</pre></details>
         </div>
       </div>
     </div>
@@ -680,7 +699,7 @@ uv run run.py --analyze-only logs/&lt;run&gt;       # re-run the analysis on pul
   var SUITE_N = [["spatial, object", 0], ["goal", 4], ["libero_10", 2]];
   var N = 0;
   function renderChips() {
-    ["#n-chips-4", "#n-chips-5"].forEach(function (id) {
+    ["#n-chips-4"].forEach(function (id) {
       var box = $(id); box.innerHTML = "";
       var lab = document.createElement("span"); lab.className = "note"; lab.style.margin = "0 4px 0 0"; lab.style.alignSelf = "center";
       lab.textContent = "Refresh every N flash rounds:"; box.appendChild(lab);
@@ -688,7 +707,7 @@ uv run run.py --analyze-only logs/&lt;run&gt;       # re-run the analysis on pul
         var b = document.createElement("button"); b.type = "button";
         b.textContent = s[0] + ": " + (s[1] ? s[1] : "off");
         b.setAttribute("aria-pressed", s[1] === N);
-        b.addEventListener("click", function () { N = s[1]; renderChips(); drawStrip(); drawModel(); });
+        b.addEventListener("click", function () { N = s[1]; renderChips(); drawStrip(); });
         box.appendChild(b);
       });
     });
@@ -718,80 +737,107 @@ uv run run.py --analyze-only logs/&lt;run&gt;       # re-run the analysis on pul
   }
 
   /* ---------- 5: the model ---------- */
-  // One "cycle" starts right after a full round. Up to N flash rounds follow (N = 0: no limit).
-  // Each flash request is accepted with probability p (runs Lbar actions) or rejected (L = 0):
-  // a rejected round is a flash request plus a full request on the same frame and runs 12.
-  // A cycle ends with a full round: fallback after a rejection, or the forced refresh after N accepted flash rounds.
-  function model(p, Lb, CF, CD, n) {
-    var A, pN;
-    if (n > 0) { pN = Math.pow(p, n); A = p >= 1 ? n : p * (1 - pN) / (1 - p); }
-    else {
-      if (p >= 1) return { req: CD, round: CD, act: CD * 12 / Lb, rpr: 1, apr: Lb };
-      pN = 0; A = p / (1 - p);
-    }
-    var R = A + 1, Q = A + 2 * (1 - pN) + pN, T = A * CD + (1 - pN) * (CD + CF) + pN * CF, X = A * Lb + 12;
-    return { req: T / Q, round: T / R, act: 12 * T / X, rpr: Q / R, apr: X / R };
+  // Per replanning round: with probability f the round is forced onto the full route (episode start,
+  // periodic refresh, gripper/phase fallback). Otherwise it drafts: accepted with probability p (one
+  // draft request, runs Lbar actions) or rejected (a draft plus a full request on the same frame, runs 12).
+  //   E[round] = f*C_full + (1-f)*[p*C_draft + (1-p)*(C_draft + C_full)];  speedup = C_baseline / E[...]
+  function model(p, Lb, f, CF, CD) {
+    var E = f * CF + (1 - f) * (p * CD + (1 - p) * (CD + CF));
+    var Q = f + (1 - f) * (p + 2 * (1 - p));          // requests per round
+    var X = 12 * f + (1 - f) * (p * Lb + (1 - p) * 12); // actions run per round
+    return { req: E / Q, round: E, act: 12 * E / X, rpr: Q, apr: X };
   }
   var unit = "units", src = "illus";
   function drawModel() {
-    var p = +$("#p").value, Lb = +$("#lbar").value, CF = +$("#cf").value, CD = +$("#cd").value;
+    var p = +$("#p").value, Lb = +$("#lbar").value, f = +$("#ff").value, CF = +$("#cf").value, CD = +$("#cd").value, CB = +$("#cb").value;
     var u = unit === "ms" ? " ms" : "";
+    var ms = function (x) { return (u ? x.toFixed(1) : x) + (u || " units"); };
     $("#p-out").textContent = (p * 100).toFixed(u ? 1 : 0) + "%";
     $("#lbar-out").textContent = Lb.toFixed(u ? 2 : 1);
-    $("#cf-out").textContent = (u ? CF.toFixed(1) : CF) + (u || " units");
-    $("#cd-out").textContent = (u ? CD.toFixed(1) : CD) + (u || " units");
-    var m = model(p, Lb, CF, CD, N);
-    // Measured values from the same run, shown as tick marks: FLASH row and its same-backend baseline.
+    $("#ff-out").textContent = (f * 100).toFixed(u ? 1 : 0) + "%";
+    $("#cf-out").textContent = ms(CF); $("#cd-out").textContent = ms(CD); $("#cb-out").textContent = ms(CB);
+    var m = model(p, Lb, f, CF, CD);
+    // Measured on the same run, drawn as ticks: frozen rule (solid) on every metric, per-task view
+    // (dotted) on the per-round metric. FLASH row and its same-backend baseline.
     var M = src === "TRITON" ? "FLASH_TRITON" : src === "COMPILED" ? "FLASH" : null;
     var B = src === "TRITON" ? "TRITON" : src === "COMPILED" ? "TORCH" : null;
     var ok = M && ["REQ_MS_" + M, "ROUND_MS_" + M, "ACT_MS_" + M, "ROUND_MS_" + B, "ACT_MS_" + B].every(has);
-    var mf = ok ? [R["REQ_MS_" + M], R["ROUND_MS_" + M], 12 * R["ACT_MS_" + M]] : [null, null, null];
+    var pt = ok && has("ROUND_PT_MS_" + M) && has("ROUND_PT_MS_" + B);
     // Torch-pi0 and Triton-pi0 never draft: per request = per round.
-    var mb = ok ? [R["ROUND_MS_" + B], R["ROUND_MS_" + B], 12 * R["ACT_MS_" + B]] : [null, null, null];
+    var mf = ok ? [[R["REQ_MS_" + M]], [R["ROUND_MS_" + M]], [12 * R["ACT_MS_" + M]]] : [[], [], []];
+    var mb = ok ? [[R["ROUND_MS_" + B]], [R["ROUND_MS_" + B]], [12 * R["ACT_MS_" + B]]] : [[], [], []];
+    if (pt) { mf[1].push(R["ROUND_PT_MS_" + M]); mb[1].push(R["ROUND_PT_MS_" + B]); }
     var rows = [
       ["Per request", m.req, "what averaging over requests gives"],
       ["Per replanning round", m.round, "a rejected draft and its fallback summed; our verdict metric"],
       ["Per 12 actions run", m.act, "charges short prefixes for the extra rounds"]
     ];
-    var max = Math.max(CF, m.req, m.round, m.act, Math.max.apply(null, mf.concat(mb).map(function (x) { return x || 0; }))) * (ok ? 1.45 : 1.18);
-    var html = "";
+    var all = [CB, m.req, m.round, m.act];
+    mf.concat(mb).forEach(function (a) { all = all.concat(a); });
+    var max = Math.max.apply(null, all) * (ok ? 1.5 : 1.18);
+    var html = "", gapLine = "";
     rows.forEach(function (r, i) {
-      var sp = CF / r[1], same = Math.abs(sp - 1) < 0.005;
-      var word = same ? "1.00× (same)" : sp.toFixed(2) + "× " + (sp > 1 ? "faster" : "slower");
+      var sp = CB / r[1], same = Math.abs(sp - 1) < 0.005;
       var col = same ? "#9c9c9c" : sp > 1 ? "#53c556" : "#eb6263";
-      var head = ok ? '<span class="sp"><span style="color:' + col + '">model ' + sp.toFixed(2) + '×</span> <span style="color:#c8c8c8" title="' + mb[i].toFixed(2) + " / " + mf[i].toFixed(2) + ' ms, same run">· measured ' + (mb[i] / mf[i]).toFixed(2) + "×</span></span>"
-                    : '<span class="sp" style="color:' + col + '">' + word + "</span>";
+      var head;
+      if (ok) {
+        head = '<span class="sp"><span style="color:' + col + '">model ' + sp.toFixed(2) + "×</span>" +
+          ' <span style="color:#c8c8c8" title="' + mb[i][0].toFixed(2) + " / " + mf[i][0].toFixed(2) + ' ms">· frozen ' + (mb[i][0] / mf[i][0]).toFixed(2) + "×</span>" +
+          (mf[i].length > 1 ? ' <span style="color:#c8c8c8" title="' + mb[i][1].toFixed(2) + " / " + mf[i][1].toFixed(2) + ' ms">· per-task ' + (mb[i][1] / mf[i][1]).toFixed(2) + "×</span>" : "") + "</span>";
+      } else {
+        head = '<span class="sp" style="color:' + col + '">' + (same ? "1.00× (same)" : sp.toFixed(2) + "× " + (sp > 1 ? "faster" : "slower")) + "</span>";
+      }
       html += '<div class="g"><span title="' + r[2] + '">' + r[0] + "</span>" + head + "</div>";
-      html += bar(ok ? (B === "TRITON" ? "Triton-π0" : "Torch-π0") : "always full", CF, "full", max, u, mb[i]);
+      html += bar(ok ? (B === "TRITON" ? "Triton-π0" : "Torch-π0") : "always full", CB, "full", max, u, mb[i]);
       html += bar(ok ? (M === "FLASH_TRITON" ? "FLASH+Triton" : "FLASH-π0") : "FLASH", r[1], "flash", max, u, mf[i]);
+      if (i === 1 && pt) {
+        var ptSp = mb[1][1] / mf[1][1], gap = Math.abs(sp - ptSp) / ptSp;
+        html += '<div class="why"><span class="tick-key"></span> <b>frozen</b> (verdict): warmup cut once per process' +
+          (B === "TRITON" ? ", so it keeps the Triton per-task setup (first request of each new task, p50 " + fmt(R.SETUP_P50_S_TRITON, "s") + ")" : "") +
+          ' · <span class="tick-key pt"></span> <b>per-task</b>: warmup cut per task' + (B === "TRITON" ? ", setup excluded." : "; no per-task setup on this backend, so both agree.") + "</div>";
+        if (gap > 0.10) gapLine = '<div class="why gap">Model vs per-task: ' + Math.round(gap * 100) +
+          "% apart, because the model's route costs are frozen-rule means, which include that setup.</div>";
+        html += gapLine;
+      }
     });
     $("#bars").innerHTML = html;
+    var fK = ok ? "FORCED_K_" + src : null;
     $("#model-src").innerHTML = (src === "illus"
       ? '<span class="badge model">MODEL · ILLUSTRATIVE INPUTS</span> Slider positions are arbitrary, not measured. Costs are in relative units. '
-      : '<span class="badge model">MODEL · MEASURED INPUTS</span> Bars: the model fed with ' + (src === "TRITON" ? "FLASH+Triton-π0's (bf16 draft)" : "FLASH-π0's (fp32 draft)") + " route costs and acceptance (run " + R.RUN_ID + ", " + fmt(R["N_REQ_" + src], "int") + ' warm requests). <span class="tick-key"></span> and second number: measured, same run. The model skips gripper-triggered full rounds, so expect a gap. ') +
-      "Model average: " + m.rpr.toFixed(2) + " requests and " + m.apr.toFixed(1) + " actions per round.";
+      : '<span class="badge model">MODEL · MEASURED INPUTS</span> ' + (src === "TRITON" ? "FLASH+Triton-π0 (bf16 draft)" : "FLASH-π0 (fp32 draft)") +
+        ", run " + R.RUN_ID + ", same-GPU. Forced full: " + fmt(R[fK], "int") + " of " + fmt(R["ROUNDS_N_" + src], "int") + " rounds (" +
+        fmt(R["FORCED_START_" + src], "int") + " starts, " + fmt(R["FORCED_PERIODIC_" + src], "int") + " refreshes, " + fmt(R["FORCED_OTHER_" + src], "int") + " other). Baseline: " +
+        (B === "TRITON" ? "Triton-π0" : "Torch-π0") + ", frozen. After each model value: measured. ") +
+      "Model: " + m.rpr.toFixed(2) + " requests, " + m.apr.toFixed(1) + " actions per round.";
   }
   function bar(who, v, cls, max, u, meas) {
-    var w = Math.max(0.5, v / max * 100), mw = meas != null ? meas / max * 100 : null;
-    var lab = v.toFixed(1) + (meas != null ? ' <span class="mv">· ' + meas.toFixed(1) + "</span>" : "") + u;
-    return '<span class="who">' + who + '</span><div class="track" title="' + who + ", model: " + v.toFixed(1) + (u || " units") + (meas != null ? "; measured: " + meas.toFixed(2) + u : "") + '"><div class="fill ' + cls + '" style="width:' + w + '%"></div>' +
-      (mw != null ? '<div class="tick" style="left:' + mw + '%"></div>' : "") +
-      '<span class="val" style="left:' + Math.max(w, mw || 0) + '%">' + lab + "</span></div>";
+    meas = meas || [];
+    var w = Math.max(0.5, v / max * 100);
+    var ticks = meas.map(function (x, j) { return '<div class="tick' + (j ? " pt" : "") + '" style="left:' + (x / max * 100) + '%"></div>'; }).join("");
+    var right = Math.max.apply(null, [w].concat(meas.map(function (x) { return x / max * 100; })));
+    var lab = v.toFixed(1) + (meas.length ? ' <span class="mv">· ' + meas.map(function (x) { return x.toFixed(1); }).join(" / ") + "</span>" : "") + u;
+    var tip = who + ", model: " + v.toFixed(1) + (u || " units") + (meas.length ? "; measured (frozen" + (meas.length > 1 ? " / per-task" : "") + "): " + meas.map(function (x) { return x.toFixed(2); }).join(" / ") + u : "");
+    return '<span class="who">' + who + '</span><div class="track" title="' + tip + '"><div class="fill ' + cls + '" style="width:' + w + '%"></div>' + ticks +
+      '<span class="val" style="left:' + right + '%">' + lab + "</span></div>";
   }
-  ["#p", "#lbar", "#cf", "#cd"].forEach(function (s) { $(s).addEventListener("input", drawModel); });
+  ["#p", "#lbar", "#ff", "#cf", "#cd", "#cb"].forEach(function (s) { $(s).addEventListener("input", drawModel); });
   $$("#load-chips button").forEach(function (b) {
-    var k = b.dataset.load;
-    if (k !== "illus" && !(has("COST_FULL_MS_" + k) && has("COST_FLASH_MS_" + k) && has("ACCEPT_RATE_" + k) && has("MEAN_L_" + k))) { b.disabled = true; b.title = "Not measured yet"; }
+    var k = b.dataset.load, base = k === "TRITON" ? "TRITON" : "TORCH";
+    var need = ["COST_FULL_MS_", "COST_FLASH_MS_", "ACCEPT_RATE_", "MEAN_L_", "FORCED_K_", "ROUNDS_N_"].map(function (x) { return x + k; }).concat(["ROUND_MS_" + base]);
+    if (k !== "illus" && !need.every(has)) { b.disabled = true; b.title = "Not measured yet"; }
     b.addEventListener("click", function () {
       src = k;
       $$("#load-chips button").forEach(function (o) { o.setAttribute("aria-pressed", o === b); });
       if (k === "illus") {
-        unit = "units"; setRange("#cf", 20, 200, 100, 1); setRange("#cd", 5, 200, 50, 1); setRange("#p", 0, 1, 0.5, 0.01); setRange("#lbar", 1, 12, 6, 0.1);
+        unit = "units";
+        setRange("#cf", 20, 200, 100, 1); setRange("#cd", 5, 200, 50, 1); setRange("#cb", 20, 200, 100, 1);
+        setRange("#p", 0, 1, 0.5, 0.01); setRange("#lbar", 1, 12, 6, 0.1); setRange("#ff", 0, 0.5, 0.25, 0.01);
       } else {
         unit = "ms";
-        var cf = R["COST_FULL_MS_" + k], cd = R["COST_FLASH_MS_" + k], hi = Math.ceil(Math.max(cf, cd) * 2);
-        setRange("#cf", 1, hi, cf, "any"); setRange("#cd", 1, hi, cd, "any");
+        var cf = R["COST_FULL_MS_" + k], cd = R["COST_FLASH_MS_" + k], cb = R["ROUND_MS_" + base], hi = Math.ceil(Math.max(cf, cd, cb) * 2);
+        setRange("#cf", 1, hi, cf, "any"); setRange("#cd", 1, hi, cd, "any"); setRange("#cb", 1, hi, cb, "any");
         setRange("#p", 0, 1, R["ACCEPT_RATE_" + k], "any"); setRange("#lbar", 1, 12, R["MEAN_L_" + k], "any");
+        setRange("#ff", 0, 0.5, R["FORCED_K_" + k] / R["ROUNDS_N_" + k], "any");
       }
       drawModel();
     });

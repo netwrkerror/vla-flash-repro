@@ -67,7 +67,7 @@ def main() -> int:
     used = set(re.findall(r'data-r="([A-Z0-9_]+)"', html))
     # keys read from script: by name (RUN_ID, HARDWARE) or by prefix + backend (model inputs)
     script_used = {k for k in defined if re.search(r"\b" + k + r"\b", html)}
-    dyn = {k for k in defined if re.match(r"(COST_FULL_MS|COST_FLASH_MS|ACCEPT_RATE|MEAN_L|N_REQ|REQ_MS|ACT_MS)_", k)}
+    dyn = {k for k in defined if re.match(r"(COST_FULL_MS|COST_FLASH_MS|ACCEPT_RATE|MEAN_L|N_REQ|REQ_MS|ACT_MS|FORCED_K|FORCED_START|FORCED_PERIODIC|FORCED_OTHER|ROUNDS_N|ROUND_PT_MS)_", k)}
     for k in sorted(used - defined):
         errors.append(f"data-r key not in results.js: {k}")
     for k in sorted(defined - used - script_used - dyn):
