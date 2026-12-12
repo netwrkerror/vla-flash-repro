@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Move a run's per-episode traces (client */episodes/*/*.jsonl) to a Hub dataset.
+"""Move a run's per-episode traces (client */episodes/*/*.jsonl under remote/) to a Hub dataset.
 
 Git keeps only the manifests; the files stay on local disk unchanged (never deleted).
 
@@ -25,7 +25,7 @@ import subprocess
 import tarfile
 
 DATASET = "causalerror/vla-flash-repro-runs"
-PATTERN = "remote/*/shards/*/attempt-*/*/client/*/episodes/*/*.jsonl"
+PATTERN = "remote/**/client/*/episodes/*/*.jsonl"  # shard runs and smoke runs alike
 
 
 def sha256(path: Path) -> str:
