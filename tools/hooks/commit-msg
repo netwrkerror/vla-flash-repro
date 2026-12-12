@@ -1,0 +1,3 @@
+#!/bin/sh
+# Publishing-hygiene scan of the commit message (CLAUDE.md, "Publishing hygiene").
+exec python3 "$(git rev-parse --show-toplevel)/tools/hygiene_scan.py" --message-file "$1"

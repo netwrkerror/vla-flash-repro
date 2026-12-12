@@ -56,6 +56,28 @@ Paper's numbers (Table 1, p. 8, RTX 4090D):
    `feat/analysis`, `feat/explainer`, `docs/space`). Conventional Commits. Claude Code may
    commit on branches; merging to `main` and pushing need the author's go-ahead. `--no-ff` merges.
 
+## Publishing hygiene (applies to every file, commit, log, and upload)
+
+- **Paths:** published files contain only repo-relative paths
+  (`harness/env_info.py`). Never absolute, `~`-prefixed, or parent-
+  folder paths. Logs record the working directory as `.`, scratch as
+  `<scratch>`, and anything outside the repo as `<workspace>`.
+- **No personal identifiers anywhere:** no names, usernames, emails,
+  account or org IDs, org memberships, folder layout, or other
+  projects' names. If a value is needed at runtime, read it from the
+  environment; never write it down.
+- **Commit messages describe the technical change only.** Never mention
+  privacy, redaction, names, the author, or why something personal was
+  removed. Example: "docs: normalize attribution wording", not
+  "refer to the author by role, not name". Same for PR text, card
+  text, and log notes.
+- **Public tone:** impersonal and technical. Refer to the person as
+  "the author" only where attribution is required (e.g. the takeaway).
+- **Before every commit:** the pre-commit hook must pass. Never bypass
+  it (`--no-verify`).
+- **Before every push or upload:** show the author the list of commits
+  or files, plus the scan result, and wait for OK.
+
 ## Measurement plan
 
 - **Latency:** report per request **and** per replanning round (sum of requests for the
