@@ -7,7 +7,7 @@ sdk: static
 app_file: index.html
 pinned: false
 license: apache-2.0
-short_description: Reproducing FLASH speculative inference for pi0 on LIBERO (L40S)
+short_description: Reproducing FLASH speculative VLA inference (pi0, LIBERO)
 datasets:
 - causalerror/vla-flash-repro-runs
 - causalerror/vla-flash-repro-traces
