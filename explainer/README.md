@@ -5,6 +5,7 @@ colorFrom: blue
 colorTo: red
 sdk: static
 pinned: false
+license: apache-2.0
 short_description: How FLASH speeds up π0 without token likelihoods
 tags:
   - explainer
