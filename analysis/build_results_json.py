@@ -29,6 +29,7 @@ PILOT_RUN = "20261211-0446-pilot"
 REDUCED_RUN = "20261210-1318-reduced-2"
 CLAIM_ROW = "logs/20261209-1445-claim-row/stdout.txt"
 HARDWARE = "1x NVIDIA L40S (Modal)"
+HEADLINE_CLAIM = "pair_A_latency_speedup"  # summarised in the flat top-level fields
 METHODS = ("torch", "triton", "flash", "flash_triton")
 PAIRS = {  # claim pair -> (report key, baseline method, FLASH method)
     "A": ("pair_A_triton_over_flash_triton", "triton", "flash_triton"),
@@ -238,18 +239,34 @@ def build() -> dict:
     ex = _load(f"results/full/{FULL_RUN}/explainer.json")
     pilot = _load(f"results/pilot/{PILOT_RUN}/report.json")
     paper = paper_values()
+    claim_list = claims(paper, rep, ex)
+    head = next(c for c in claim_list if c["claim_id"] == HEADLINE_CLAIM)
+    eps, runtimes, v = entrypoint(), {"pilot": runtime(PILOT_RUN), "reduced": runtime(REDUCED_RUN),
+                                      "full": runtime(FULL_RUN)}, verdict(rep)
     return {
+        # Flat summary of the headline claim (checker shape); details below.
+        "claim_id": "2605.13778/table-1",
+        "metric": "pair A latency speedup, FLASH+Triton vs Triton, upstream analyzer",
+        "reported": head["reported"]["value"],
+        "measured": round(head["measured"]["upstream_analyzer"]["value"], 2),
+        "measured_frozen_rule": round(head["measured"]["frozen_rule"]["value"], 3),
+        "verdict": v["label"],
+        "tolerance": head["tolerance"],
+        "entrypoint": eps["full"],
+        "entrypoint_pilot": eps["pilot"],
+        "hardware": HARDWARE,
+        "runtime_min": round(runtimes["full"]["wall_min"]),
+        "headline_claim": HEADLINE_CLAIM,
         "paper": {"title": "Realtime-VLA FLASH: Speculative Inference Framework for Diffusion-based VLAs",
                   "arxiv_id": "2605.13778", "claim_source": paper["source"], "hardware": "RTX 4090D"},
         "generated_by": "analysis/build_results_json.py",
         "sources": {"full": f"results/full/{FULL_RUN}/", "pilot": f"results/pilot/{PILOT_RUN}/", "claim_row": CLAIM_ROW},
-        "hardware": HARDWARE,
-        "entrypoint": entrypoint(),
-        "runtime_min": {"pilot": runtime(PILOT_RUN), "reduced": runtime(REDUCED_RUN), "full": runtime(FULL_RUN)},
-        "verdict": verdict(rep),
+        "entrypoints": eps,
+        "runtime_min_by_mode": runtimes,
+        "verdict_detail": v,
         "hackathon_criterion": {"metric": paper["metric"], "falsification_criterion": paper["falsification_criterion"],
                                 "tolerance": paper["tolerance"]},
-        "claims": claims(paper, rep, ex),
+        "claims": claim_list,
         "expected_pilot": pilot_ranges(pilot),
     }
 

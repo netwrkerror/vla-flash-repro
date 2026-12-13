@@ -32,16 +32,41 @@ class TestResultsJson(unittest.TestCase):
         self.assertEqual(self.text, b.render(b.build()), "results.json differs from the generator's output")
 
     def test_required_fields(self) -> None:
-        for k in ("entrypoint", "hardware", "runtime_min", "verdict", "claims", "expected_pilot"):
+        for k in ("entrypoints", "hardware", "runtime_min_by_mode", "verdict_detail", "claims", "expected_pilot"):
             self.assertIn(k, self.d)
         self.assertEqual(self.d["hardware"], "1x NVIDIA L40S (Modal)")
-        self.assertEqual(set(self.d["runtime_min"]), {"pilot", "reduced", "full"})
+        self.assertEqual(set(self.d["runtime_min_by_mode"]), {"pilot", "reduced", "full"})
         for c in self.d["claims"]:
             for k in ("claim_id", "metric", "reported", "measured", "tolerance"):
                 self.assertIn(k, c, c.get("claim_id"))
 
+    def test_flat_headline_fields(self) -> None:
+        d, head = self.d, self.claims[b.HEADLINE_CLAIM]
+        self.assertEqual(d["claim_id"], "2605.13778/table-1")
+        self.assertEqual(d["metric"], "pair A latency speedup, FLASH+Triton vs Triton, upstream analyzer")
+        self.assertEqual(d["reported"], 2.08)
+        self.assertEqual(d["reported"], head["reported"]["value"])
+        self.assertEqual(d["measured"], 2.07)
+        self.assertEqual(d["measured"], round(head["measured"]["upstream_analyzer"]["value"], 2))
+        self.assertEqual(d["measured_frozen_rule"], 1.687)
+        self.assertEqual(d["measured_frozen_rule"],
+                         round(self.rep["hackathon_per_pair"]["pair_A_triton_over_flash_triton"]["latency"]["ratio"], 3))
+        self.assertEqual(d["verdict"], "inconclusive")
+        self.assertEqual(d["tolerance"], head["tolerance"])
+        self.assertEqual(d["tolerance"]["min_ratio"], d["hackathon_criterion"]["tolerance"]["latency_ratio"])
+        self.assertEqual(d["entrypoint"], d["entrypoints"]["full"])
+        self.assertEqual(d["entrypoint_pilot"], d["entrypoints"]["pilot"])
+        self.assertTrue(d["entrypoint"].startswith("uv run run.py --mode full"))
+        self.assertTrue(d["entrypoint_pilot"].startswith("uv run run.py --mode pilot"))
+        self.assertEqual(d["runtime_min"], 102)
+        self.assertEqual(d["runtime_min"], round(d["runtime_min_by_mode"]["full"]["wall_min"]))
+
+    def test_claims_list_unchanged_by_flat_fields(self) -> None:
+        self.assertEqual([c["claim_id"] for c in self.d["claims"]][:2], ["pair_A_latency_speedup", "pair_A_success_drop"])
+        self.assertEqual(len(self.d["claims"]), 13)
+
     def test_verdict_matches_write_up(self) -> None:
-        self.assertEqual(self.d["verdict"]["label"], "inconclusive")
+        self.assertEqual(self.d["verdict_detail"]["label"], "inconclusive")
         first = (ROOT / "VERDICT.md").read_text(encoding="utf-8")
         self.assertRegex(first, r"Label \(hackathon criterion\): inconclusive")
 
