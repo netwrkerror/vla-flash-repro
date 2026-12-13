@@ -31,6 +31,7 @@ suite; 2,000 episodes per method).
 | `MEAN_L_<B>` | mean of min(L, 12) over drafts with **L > 0** | computed from explainer.json `acceptance.L_hist` (not `mean_L`, which includes L = 0) |
 | `N_REQ_<B>` | warm requests behind the route costs (draft + full) | explainer.json `route_costs_ms.*.n` |
 | `ROUNDS_N_<B>`, `FORCED_K_<B>`, `FORCED_START_<B>`, `FORCED_PERIODIC_<B>`, `FORCED_OTHER_<B>` | rounds and rounds forced onto the full route (episode start, periodic refresh, other), same-GPU, all 400 episodes | `python3 -I explainer/forced_share.py <run>/remote/<run>/shards` |
+| `FULL_N_<M>`, `FULL_SETUP_K`, `FULL_MS_NOSETUP_<M>` | warm full requests on the Triton-π0 / FLASH+Triton-π0 servers: count, per-task setup requests among them (per server), mean `sample_actions_ms` without those, same-GPU | `python3 -I explainer/full_cost_gap.py <run>/remote/<run>/shards` |
 | `ROUND_PT_MS_<M>` | per-task view (warmup cut per process and task), per-round mean, same-GPU | README "Latency by method" |
 | `VERDICT_*` | labels and reason | VERDICT.md |
 | `SAMPLES_*` | sample videos: pilot run `20261211-0446-pilot`, FLASH+Triton-π0, one success per suite | dataset `causalerror/vla-flash-repro-runs@0309935` |

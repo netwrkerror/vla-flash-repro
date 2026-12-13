@@ -219,7 +219,7 @@ pre.cmd { background: var(--surface); border: 1px solid var(--ring); border-radi
     </div>
     <div data-cap="2" hidden>
       <h1>Guess the whole chunk in one pass</h1>
-      <p class="text">On a <span class="k-flash">flash round</span>, a small draft head reads the current frame's encoder output, the instruction, the robot state and the last executed actions, and writes all 50 actions at once through 50 learned action queries. It skips the VLM prefill and the 10 denoising steps. The full model's KV cache from the most recent full round is kept, because the check in the next step needs it.</p>
+      <p class="text">On a <span class="k-flash">flash round</span>, a small draft head reads the current frame's encoder output, the instruction and the robot state, and writes all 50 actions at once through 50 learned action queries. The last executed actions are passed in too, but the released checkpoints don't use them (<a href="https://github.com/dexmal/realtime-vla-flash/blob/da6ceccad603695a8a3d6fa14dd410c3aadb536f/src/openpi/models_pytorch/draft.py#L104-L113">code</a>). It skips the VLM prefill and the 10 denoising steps. The full model's KV cache from the most recent full round is kept, because the check in the next step needs it.</p>
     </div>
     <div data-cap="3" hidden>
       <h1>No likelihoods, so push the guess back into noise</h1>
@@ -353,7 +353,8 @@ pre.cmd { background: var(--surface); border: 1px solid var(--ring); border-radi
         <div class="readout">
           <b style="font-family:var(--sans)">The draft head</b>
           <ul class="tight">
-            <li>Reads: current encoder output, instruction, robot state, last executed actions (<a href="https://github.com/dexmal/realtime-vla-flash/blob/da6ceccad603695a8a3d6fa14dd410c3aadb536f/src/openpi/models_pytorch/spec_pi0_pytorch.py#L571-L600">code</a>)</li>
+            <li>Reads: current encoder output, instruction, robot state (<a href="https://github.com/dexmal/realtime-vla-flash/blob/da6ceccad603695a8a3d6fa14dd410c3aadb536f/src/openpi/models_pytorch/spec_pi0_pytorch.py#L571-L600">code</a>)</li>
+            <li>Passed in, not used: the last executed actions. The head discards them, and all four released checkpoints set <code>use_last_actions = False</code> (<a href="https://github.com/dexmal/realtime-vla-flash/blob/da6ceccad603695a8a3d6fa14dd410c3aadb536f/src/openpi/models_pytorch/draft.py#L104-L113">code</a>)</li>
             <li>Writes: the whole 50-action chunk at once, via 50 learned action queries</li>
             <li>Size: one Gemma-2B-sized transformer block, about 110M parameters (released spatial checkpoint)</li>
           </ul>
@@ -429,6 +430,7 @@ L = min(L_t)</pre>
             <input id="cd" type="range" min="5" max="200" step="1" value="50"></div>
           <div class="ctl"><label for="cb">Baseline round, no FLASH</label><output id="cb-out" for="cb"></output>
             <input id="cb" type="range" min="20" max="200" step="1" value="100"></div>
+          <p class="note" id="cf-why" hidden></p>
           <details class="formula"><summary>The model</summary><pre>E[round] = f·C_full + (1−f)·[P·C_draft + (1−P)·(C_draft + C_full)]
 speedup  = C_baseline / E[round]
 per request = E / [f + (1−f)(2−P)]
@@ -809,6 +811,11 @@ uv run run.py --analyze-only logs/&lt;run&gt;       # re-run the analysis on pul
         fmt(R["FORCED_START_" + src], "int") + " starts, " + fmt(R["FORCED_PERIODIC_" + src], "int") + " refreshes, " + fmt(R["FORCED_OTHER_" + src], "int") + " other). Baseline: " +
         (B === "TRITON" ? "Triton-π0" : "Torch-π0") + ", frozen. After each model value: measured. ") +
       "Model: " + m.rpr.toFixed(2) + " requests, " + m.apr.toFixed(1) + " actions per round.";
+    var why = $("#cf-why");
+    why.hidden = src !== "TRITON";
+    if (src === "TRITON") why.innerHTML = "Why a full request costs more here: both servers pay the per-task setup on " + fmt(R.FULL_SETUP_K, "int") +
+      " full requests, spread over " + fmt(R.FULL_N_FLASH_TRITON, "int") + " on FLASH+Triton but " + fmt(R.FULL_N_TRITON, "int") +
+      " on Triton-π0. Without them, both cost the same: " + fmt(R.FULL_MS_NOSETUP_FLASH_TRITON, "ms") + " vs " + fmt(R.FULL_MS_NOSETUP_TRITON, "ms") + ".";
   }
   function bar(who, v, cls, max, u, meas) {
     meas = meas || [];

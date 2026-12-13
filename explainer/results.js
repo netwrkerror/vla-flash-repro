@@ -66,6 +66,11 @@ window.RESULTS = {
   // all 400 episodes: explainer/forced_share.py over logs/20261210-1809-full (read-only).
   ROUNDS_N_TRITON: 7077, FORCED_K_TRITON: 1326, FORCED_START_TRITON: 400, FORCED_PERIODIC_TRITON: 925, FORCED_OTHER_TRITON: 1,
   ROUNDS_N_COMPILED: 6868, FORCED_K_COMPILED: 1256, FORCED_START_COMPILED: 400, FORCED_PERIODIC_COMPILED: 853, FORCED_OTHER_COMPILED: 3,
+  // Warm full requests, Triton-pi0 vs FLASH+Triton-pi0 servers, same-GPU shards: count, and mean
+  // sample_actions_ms without the per-task setup requests that fall after the warmup cut-off
+  // (4 per server): explainer/full_cost_gap.py over logs/20261210-1809-full (read-only).
+  FULL_N_TRITON: 5493, FULL_N_FLASH_TRITON: 2288, FULL_SETUP_K: 4,
+  FULL_MS_NOSETUP_TRITON: 31.86, FULL_MS_NOSETUP_FLASH_TRITON: 31.75,
 
   // Per-task view (warmup cut per server process and task), same-GPU, per round mean (README "Latency by method")
   ROUND_PT_MS_TORCH: 40.17, ROUND_PT_MS_TRITON: 31.86, ROUND_PT_MS_FLASH: 25.70, ROUND_PT_MS_FLASH_TRITON: 16.47,

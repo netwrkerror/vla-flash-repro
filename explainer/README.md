@@ -109,7 +109,8 @@ This Space holds only the page:
 - `results.js`: the only place our measured numbers enter, filled from the full run.
 
 In the [repository](https://github.com/netwrkerror/vla-flash-repro), the `explainer/` folder also
-has `PLACEHOLDERS.md`, which gives the source of every key in `results.js`. It has two scripts too:
+has `PLACEHOLDERS.md`, which gives the source of every key in `results.js`. It has three scripts too:
 `check_page.py` checks every key is defined and used, that the visible text has no numbers beyond
 paper and config constants, and that no paths or tokens appear. `forced_share.py` counts
-forced-full rounds from a run's client logs.
+forced-full rounds from a run's client logs. `full_cost_gap.py` compares warm full-request costs on
+the Triton-π0 and FLASH+Triton-π0 servers, with and without the per-task setup.
