@@ -1,0 +1,520 @@
+{
+  "paper": {
+    "title": "Realtime-VLA FLASH: Speculative Inference Framework for Diffusion-based VLAs",
+    "arxiv_id": "2605.13778",
+    "claim_source": "logs/20261209-1445-claim-row/stdout.txt (claim_source: Table 1, page 8)",
+    "hardware": "RTX 4090D"
+  },
+  "generated_by": "analysis/build_results_json.py",
+  "sources": {
+    "full": "results/full/20261210-1809-full/",
+    "pilot": "results/pilot/20261211-0446-pilot/",
+    "claim_row": "logs/20261209-1445-claim-row/stdout.txt"
+  },
+  "hardware": "1x NVIDIA L40S (Modal)",
+  "entrypoint": {
+    "pilot": "uv run run.py --mode pilot --budget-usd 4",
+    "pilot_recorded_in": "logs/20261211-0446-pilot/command.txt",
+    "full": "uv run run.py --mode full --budget-usd 55",
+    "full_recorded_in": "logs/20261210-1809-full/command.txt"
+  },
+  "runtime_min": {
+    "pilot": {
+      "run_id": "20261211-0446-pilot",
+      "wall_min": 8.2,
+      "max_container_wall_min": 8.2,
+      "gpu_container_min": 28.6,
+      "n_containers": 4,
+      "est_usd": 1.162
+    },
+    "reduced": {
+      "run_id": "20261210-1318-reduced-2",
+      "wall_min": null,
+      "wall_min_note": "no calls.json recorded for this run",
+      "max_container_wall_min": 25.4,
+      "gpu_container_min": 254.5,
+      "n_containers": 20,
+      "est_usd": 10.33
+    },
+    "full": {
+      "run_id": "20261210-1809-full",
+      "wall_min": 102.0,
+      "max_container_wall_min": 68.6,
+      "gpu_container_min": 809.3,
+      "n_containers": 20,
+      "est_usd": 32.851
+    }
+  },
+  "verdict": {
+    "label": "inconclusive",
+    "per_pair": {
+      "pair_A": "inconclusive (D-014: frozen (1) inconclusive, per-task sensitivity (1) met)",
+      "pair_B": "consistent with the claim"
+    },
+    "rule": "VERDICT_CRITERIA.md (hackathon criterion, D-012, D-014)",
+    "write_up": "VERDICT.md"
+  },
+  "hackathon_criterion": {
+    "metric": "Two metrics: average task-level inference latency per replanning round in ms (lower is better), and average success rate over the four LIBERO suites in % (higher is better). Single run, 500 episodes per suite. No error bars or seeds reported.",
+    "falsification_criterion": "Refuted if either holds, using the same pi0 checkpoint and GPU class: (1) adding FLASH cuts average replanning latency by clearly less than ~1.5x relative to the same backend without FLASH, e.g. FLASH-pi0 not clearly below ~40 ms when Torch-pi0 takes ~58 ms; or (2) reaching that latency costs more than ~2 points of average LIBERO success rate relative to the baseline.",
+    "tolerance": {
+      "latency_ratio": 1.5,
+      "success_drop_pp": 2.0
+    }
+  },
+  "claims": [
+    {
+      "claim_id": "pair_A_latency_speedup",
+      "claim": "FLASH+Triton-pi0 vs Triton-pi0: replanning-latency speedup (Triton-pi0 / FLASH+Triton-pi0)",
+      "metric": "baseline / FLASH mean latency per replanning round (sum of requests for the same frame); same-GPU paired shards, 4 suites, tasks 0 and 5 x 50 trials",
+      "reported": {
+        "value": 2.08,
+        "how": "39.7 / 19.1 ms (claim row)"
+      },
+      "measured": {
+        "upstream_analyzer": {
+          "value": 2.0696,
+          "definition": "ratio of upstream analyze_sweep effective_infer_latency_mean_ms, 3 warmup episodes per task, successful episodes (paper-comparable view)"
+        },
+        "frozen_rule": {
+          "value": 1.6872,
+          "ci95": [
+            1.3056,
+            2.1767
+          ],
+          "definition": "per replanning round, warm requests, warmup cut once per server process (VERDICT_CRITERIA.md rule 5); 95% CI by episode bootstrap within suite",
+          "n_episodes": [
+            400,
+            400
+          ],
+          "n_rounds": [
+            5493,
+            7069
+          ]
+        },
+        "per_task_sensitivity": {
+          "value": 1.9341,
+          "ci95": [
+            1.8855,
+            1.9841
+          ],
+          "definition": "as frozen_rule, warmup cut per (server process, task) (D-014 sensitivity view)"
+        }
+      },
+      "tolerance": {
+        "criterion": "hackathon (1)",
+        "min_ratio": 1.5,
+        "rule": "refuted if 95% CI upper < min_ratio; met if 95% CI lower >= min_ratio; otherwise inconclusive (VERDICT_CRITERIA.md)"
+      },
+      "status": {
+        "frozen_rule": "inconclusive",
+        "per_task_sensitivity": "met"
+      }
+    },
+    {
+      "claim_id": "pair_A_success_drop",
+      "claim": "FLASH+Triton-pi0 vs Triton-pi0: success-rate cost of FLASH",
+      "metric": "baseline SR - FLASH SR, percentage points, pooled over 4 suites; per-method containers, 10 tasks x 50 trials per suite",
+      "reported": {
+        "value": 0.4,
+        "how": "94.2 - 93.8 % (claim row)"
+      },
+      "measured": {
+        "value": 0.5,
+        "ci95": [
+          -1.04,
+          2.04
+        ],
+        "n": [
+          2000,
+          2000
+        ],
+        "mde80_pp": 2.21
+      },
+      "tolerance": {
+        "criterion": "hackathon (2)",
+        "max_drop_pp": 2.0,
+        "rule": "refuted if drop > max and 95% CI excludes 0; met if 95% CI upper <= max; otherwise inconclusive (VERDICT_CRITERIA.md)"
+      },
+      "status": "inconclusive (underpowered)"
+    },
+    {
+      "claim_id": "pair_B_latency_speedup",
+      "claim": "FLASH-pi0 vs Torch-pi0: replanning-latency speedup (Torch-pi0 / FLASH-pi0)",
+      "metric": "baseline / FLASH mean latency per replanning round (sum of requests for the same frame); same-GPU paired shards, 4 suites, tasks 0 and 5 x 50 trials",
+      "reported": {
+        "value": 1.66,
+        "how": "stated in the claim"
+      },
+      "measured": {
+        "upstream_analyzer": {
+          "value": 1.6756,
+          "definition": "ratio of upstream analyze_sweep effective_infer_latency_mean_ms, 3 warmup episodes per task, successful episodes (paper-comparable view)"
+        },
+        "frozen_rule": {
+          "value": 1.5631,
+          "ci95": [
+            1.5056,
+            1.611
+          ],
+          "definition": "per replanning round, warm requests, warmup cut once per server process (VERDICT_CRITERIA.md rule 5); 95% CI by episode bootstrap within suite",
+          "n_episodes": [
+            400,
+            400
+          ],
+          "n_rounds": [
+            5547,
+            6851
+          ]
+        },
+        "per_task_sensitivity": {
+          "value": 1.5631,
+          "ci95": [
+            1.5056,
+            1.611
+          ],
+          "definition": "as frozen_rule, warmup cut per (server process, task) (D-014 sensitivity view)"
+        }
+      },
+      "tolerance": {
+        "criterion": "hackathon (1)",
+        "min_ratio": 1.5,
+        "rule": "refuted if 95% CI upper < min_ratio; met if 95% CI lower >= min_ratio; otherwise inconclusive (VERDICT_CRITERIA.md)"
+      },
+      "status": {
+        "frozen_rule": "met",
+        "per_task_sensitivity": "met"
+      }
+    },
+    {
+      "claim_id": "pair_B_success_drop",
+      "claim": "FLASH-pi0 vs Torch-pi0: success-rate cost of FLASH",
+      "metric": "baseline SR - FLASH SR, percentage points, pooled over 4 suites; per-method containers, 10 tasks x 50 trials per suite",
+      "reported": {
+        "value": 0.7,
+        "how": "94.1 - 93.4 % (claim row)"
+      },
+      "measured": {
+        "value": 0.4,
+        "ci95": [
+          -1.08,
+          1.88
+        ],
+        "n": [
+          2000,
+          2000
+        ],
+        "mde80_pp": 2.12
+      },
+      "tolerance": {
+        "criterion": "hackathon (2)",
+        "max_drop_pp": 2.0,
+        "rule": "refuted if drop > max and 95% CI excludes 0; met if 95% CI upper <= max; otherwise inconclusive (VERDICT_CRITERIA.md)"
+      },
+      "status": "met"
+    },
+    {
+      "claim_id": "latency_speedup_ratio2",
+      "claim": "FLASH+Triton-pi0 vs Torch-pi0: replanning-latency speedup (Torch-pi0 / FLASH+Triton-pi0)",
+      "metric": "baseline / FLASH mean latency per replanning round (sum of requests for the same frame); same-GPU paired shards, 4 suites, tasks 0 and 5 x 50 trials",
+      "reported": {
+        "value": 3.04,
+        "how": "stated in the claim"
+      },
+      "measured": {
+        "upstream_analyzer": {
+          "value": 2.6114,
+          "definition": "ratio of upstream analyze_sweep effective_infer_latency_mean_ms, 3 warmup episodes per task, successful episodes (paper-comparable view)"
+        },
+        "frozen_rule": {
+          "value": 1.8937,
+          "ci95": [
+            1.5032,
+            2.3696
+          ],
+          "definition": "per replanning round, warm requests, warmup cut once per server process (VERDICT_CRITERIA.md rule 5); 95% CI by episode bootstrap within suite",
+          "n_episodes": [
+            400,
+            400
+          ],
+          "n_rounds": [
+            5547,
+            7069
+          ]
+        },
+        "per_task_sensitivity": {
+          "value": 2.4381,
+          "ci95": [
+            2.3767,
+            2.501
+          ],
+          "definition": "as frozen_rule, warmup cut per (server process, task) (D-014 sensitivity view)"
+        }
+      },
+      "tolerance": {
+        "criterion": null,
+        "note": "secondary ratio; no hackathon tolerance"
+      },
+      "status": null
+    },
+    {
+      "claim_id": "success_rate_torch",
+      "claim": "Torch-pi0 average success rate over the four LIBERO suites",
+      "metric": "success %, pooled 4 suites; per-method containers, 10 tasks x 50 trials per suite",
+      "reported": {
+        "value": 94.1,
+        "how": "claim row"
+      },
+      "measured": {
+        "value": 94.1,
+        "ci95": [
+          92.98,
+          95.05
+        ],
+        "n": 2000,
+        "ci_method": "Wilson"
+      },
+      "tolerance": {
+        "criterion": null,
+        "note": "judged through the pair success-drop claims"
+      },
+      "status": null
+    },
+    {
+      "claim_id": "success_rate_triton",
+      "claim": "Triton-pi0 average success rate over the four LIBERO suites",
+      "metric": "success %, pooled 4 suites; per-method containers, 10 tasks x 50 trials per suite",
+      "reported": {
+        "value": 94.2,
+        "how": "claim row"
+      },
+      "measured": {
+        "value": 93.6,
+        "ci95": [
+          92.44,
+          94.59
+        ],
+        "n": 2000,
+        "ci_method": "Wilson"
+      },
+      "tolerance": {
+        "criterion": null,
+        "note": "judged through the pair success-drop claims"
+      },
+      "status": null
+    },
+    {
+      "claim_id": "success_rate_flash",
+      "claim": "FLASH-pi0 average success rate over the four LIBERO suites",
+      "metric": "success %, pooled 4 suites; per-method containers, 10 tasks x 50 trials per suite",
+      "reported": {
+        "value": 93.4,
+        "how": "claim row"
+      },
+      "measured": {
+        "value": 93.7,
+        "ci95": [
+          92.55,
+          94.68
+        ],
+        "n": 2000,
+        "ci_method": "Wilson"
+      },
+      "tolerance": {
+        "criterion": null,
+        "note": "judged through the pair success-drop claims"
+      },
+      "status": null
+    },
+    {
+      "claim_id": "success_rate_flash_triton",
+      "claim": "FLASH+Triton-pi0 average success rate over the four LIBERO suites",
+      "metric": "success %, pooled 4 suites; per-method containers, 10 tasks x 50 trials per suite",
+      "reported": {
+        "value": 93.8,
+        "how": "claim row"
+      },
+      "measured": {
+        "value": 93.1,
+        "ci95": [
+          91.9,
+          94.13
+        ],
+        "n": 2000,
+        "ci_method": "Wilson"
+      },
+      "tolerance": {
+        "criterion": null,
+        "note": "judged through the pair success-drop claims"
+      },
+      "status": null
+    },
+    {
+      "claim_id": "latency_ms_torch",
+      "claim": "Torch-pi0 average replanning latency (ms)",
+      "metric": "ms per replanning round; absolute ms are hardware-specific (RTX 4090D vs L40S)",
+      "reported": {
+        "value": 58.0,
+        "how": "claim row (RTX 4090D)"
+      },
+      "measured": {
+        "upstream_analyzer": {
+          "value": 40.37180090976821,
+          "definition": "effective_infer_latency_mean_ms, 3 warmup episodes per task, mean over suites, same-GPU shards"
+        },
+        "frozen_rule": {
+          "value": 40.167,
+          "definition": "mean per replanning round, warm requests, same-GPU shards"
+        }
+      },
+      "tolerance": {
+        "criterion": null,
+        "note": "not judged: different GPU; ratios are judged instead"
+      },
+      "status": null
+    },
+    {
+      "claim_id": "latency_ms_triton",
+      "claim": "Triton-pi0 average replanning latency (ms)",
+      "metric": "ms per replanning round; absolute ms are hardware-specific (RTX 4090D vs L40S)",
+      "reported": {
+        "value": 39.7,
+        "how": "claim row (RTX 4090D)"
+      },
+      "measured": {
+        "upstream_analyzer": {
+          "value": 31.995814768392847,
+          "definition": "effective_infer_latency_mean_ms, 3 warmup episodes per task, mean over suites, same-GPU shards"
+        },
+        "frozen_rule": {
+          "value": 35.786,
+          "definition": "mean per replanning round, warm requests, same-GPU shards"
+        }
+      },
+      "tolerance": {
+        "criterion": null,
+        "note": "not judged: different GPU; ratios are judged instead"
+      },
+      "status": null
+    },
+    {
+      "claim_id": "latency_ms_flash",
+      "claim": "FLASH-pi0 average replanning latency (ms)",
+      "metric": "ms per replanning round; absolute ms are hardware-specific (RTX 4090D vs L40S)",
+      "reported": {
+        "value": 34.9,
+        "how": "claim row (RTX 4090D)"
+      },
+      "measured": {
+        "upstream_analyzer": {
+          "value": 24.093348671408044,
+          "definition": "effective_infer_latency_mean_ms, 3 warmup episodes per task, mean over suites, same-GPU shards"
+        },
+        "frozen_rule": {
+          "value": 25.697,
+          "definition": "mean per replanning round, warm requests, same-GPU shards"
+        }
+      },
+      "tolerance": {
+        "criterion": null,
+        "note": "not judged: different GPU; ratios are judged instead"
+      },
+      "status": null
+    },
+    {
+      "claim_id": "latency_ms_flash_triton",
+      "claim": "FLASH+Triton-pi0 average replanning latency (ms)",
+      "metric": "ms per replanning round; absolute ms are hardware-specific (RTX 4090D vs L40S)",
+      "reported": {
+        "value": 19.1,
+        "how": "claim row (RTX 4090D)"
+      },
+      "measured": {
+        "upstream_analyzer": {
+          "value": 15.459700719568863,
+          "definition": "effective_infer_latency_mean_ms, 3 warmup episodes per task, mean over suites, same-GPU shards"
+        },
+        "frozen_rule": {
+          "value": 21.211,
+          "definition": "mean per replanning round, warm requests, same-GPU shards"
+        }
+      },
+      "tolerance": {
+        "criterion": null,
+        "note": "not judged: different GPU; ratios are judged instead"
+      },
+      "status": null
+    }
+  ],
+  "expected_pilot": {
+    "source": "results/pilot/20261211-0446-pilot/report.json (fresh-clone pilot)",
+    "definition": "95% CIs from the fresh-clone pilot, as a guide for a pilot re-run (a re-run's own estimate can fall outside them). Upstream-analyzer ratios are point values at warmup 0 (3 trials per task leave nothing after a 3-episode warmup), so compile and per-task setup dominate them.",
+    "n_episodes_per_method": 12,
+    "latency_ratio_frozen_rule": {
+      "pair_A": {
+        "value": 1.8695,
+        "ci95": [
+          1.7881,
+          1.9614
+        ]
+      },
+      "pair_B": {
+        "value": 1.5357,
+        "ci95": [
+          1.4595,
+          1.6149
+        ]
+      },
+      "ratio2": {
+        "value": 2.3789,
+        "ci95": [
+          2.2752,
+          2.4967
+        ]
+      }
+    },
+    "latency_ratio_upstream_analyzer_warmup0": {
+      "pair_A": 0.7181,
+      "pair_B": 0.7769,
+      "ratio2": 3.669
+    },
+    "success_rate_pct": {
+      "torch": {
+        "value": 100.0,
+        "ci95": [
+          75.75,
+          100.0
+        ]
+      },
+      "triton": {
+        "value": 91.67,
+        "ci95": [
+          64.61,
+          98.51
+        ]
+      },
+      "flash": {
+        "value": 100.0,
+        "ci95": [
+          75.75,
+          100.0
+        ]
+      },
+      "flash_triton": {
+        "value": 100.0,
+        "ci95": [
+          75.75,
+          100.0
+        ]
+      }
+    },
+    "runtime": {
+      "run_id": "20261211-0446-pilot",
+      "wall_min": 8.2,
+      "max_container_wall_min": 8.2,
+      "gpu_container_min": 28.6,
+      "n_containers": 4,
+      "est_usd": 1.162
+    }
+  }
+}
