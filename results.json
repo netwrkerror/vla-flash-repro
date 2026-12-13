@@ -1,4 +1,20 @@
 {
+  "claim_id": "2605.13778/table-1",
+  "metric": "pair A latency speedup, FLASH+Triton vs Triton, upstream analyzer",
+  "reported": 2.08,
+  "measured": 2.07,
+  "measured_frozen_rule": 1.687,
+  "verdict": "inconclusive",
+  "tolerance": {
+    "criterion": "hackathon (1)",
+    "min_ratio": 1.5,
+    "rule": "refuted if 95% CI upper < min_ratio; met if 95% CI lower >= min_ratio; otherwise inconclusive (VERDICT_CRITERIA.md)"
+  },
+  "entrypoint": "uv run run.py --mode full --budget-usd 55",
+  "entrypoint_pilot": "uv run run.py --mode pilot --budget-usd 4",
+  "hardware": "1x NVIDIA L40S (Modal)",
+  "runtime_min": 102,
+  "headline_claim": "pair_A_latency_speedup",
   "paper": {
     "title": "Realtime-VLA FLASH: Speculative Inference Framework for Diffusion-based VLAs",
     "arxiv_id": "2605.13778",
@@ -11,14 +27,13 @@
     "pilot": "results/pilot/20261211-0446-pilot/",
     "claim_row": "logs/20261209-1445-claim-row/stdout.txt"
   },
-  "hardware": "1x NVIDIA L40S (Modal)",
-  "entrypoint": {
+  "entrypoints": {
     "pilot": "uv run run.py --mode pilot --budget-usd 4",
     "pilot_recorded_in": "logs/20261211-0446-pilot/command.txt",
     "full": "uv run run.py --mode full --budget-usd 55",
     "full_recorded_in": "logs/20261210-1809-full/command.txt"
   },
-  "runtime_min": {
+  "runtime_min_by_mode": {
     "pilot": {
       "run_id": "20261211-0446-pilot",
       "wall_min": 8.2,
@@ -45,7 +60,7 @@
       "est_usd": 32.851
     }
   },
-  "verdict": {
+  "verdict_detail": {
     "label": "inconclusive",
     "per_pair": {
       "pair_A": "inconclusive (D-014: frozen (1) inconclusive, per-task sensitivity (1) met)",
