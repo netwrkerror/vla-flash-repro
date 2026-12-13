@@ -124,6 +124,58 @@ class TestHygieneGit(unittest.TestCase):
         hits = hygiene_scan.scan_diff(self.checks, ["HEAD~1..HEAD"], cwd=self.repo)
         self.assertEqual({(p, n) for p, n, _ in hits}, {("d.txt", 2)})
 
+    def _merge_setup(self) -> str:
+        """Branch `side` adds a flagged line; the default branch moves on cleanly. Returns the
+        default branch name. Commits here bypass hooks (core.hooksPath is /dev/null)."""
+        base = self.git("rev-parse", "--abbrev-ref", "HEAD").stdout.decode().strip()
+        self.git("switch", "-q", "-c", "side")
+        (self.repo / "s.txt").write_text(f"side\nold {HOME}/x\n")
+        self.git("add", "s.txt")
+        self.git("commit", "-q", "-m", "feat: add s")
+        self.git("switch", "-q", base)
+        (self.repo / "m.txt").write_text("main\n")
+        self.git("add", "m.txt")
+        self.git("commit", "-q", "-m", "feat: add m")
+        return base
+
+    def test_staged_during_merge_skips_merged_branch_content(self) -> None:
+        self._merge_setup()
+        self.git("merge", "-q", "--no-ff", "--no-commit", "side")
+        self.assertTrue(hygiene_scan.merge_in_progress(cwd=self.repo))
+        self.assertEqual(hygiene_scan.scan_staged(self.checks, cwd=self.repo), [])  # s.txt is on side
+        (self.repo / "m.txt").write_text(f"main\nnew {HOME}/y\n")
+        self.git("add", "m.txt")
+        hits = hygiene_scan.scan_staged(self.checks, cwd=self.repo)
+        self.assertEqual({(p, n) for p, n, _ in hits}, {("m.txt", 2)})
+
+    def test_pre_commit_hook_on_merge(self) -> None:
+        """End to end with the real pre-commit script (pointed at this repo's scanner, so checks
+        come from the current environment; the hit used is an email): committing a merge passes
+        when the only hit is already on the merged branch, and is blocked by a new hit."""
+        self._merge_setup()
+        email = "someone" + "@" + "example.org"
+        self.git("switch", "-q", "side")
+        (self.repo / "s2.txt").write_text(f"{email}\n")
+        self.git("add", "s2.txt")
+        self.git("commit", "-q", "-m", "feat: add s2")
+        self.git("switch", "-q", "-")
+        hooks = self.repo / ".hooks"
+        hooks.mkdir()
+        src = (ROOT / "tools" / "hooks" / "pre-commit").read_text()
+        (hooks / "pre-commit").write_text(src.replace('"$(git rev-parse --show-toplevel)/tools/hygiene_scan.py"',
+                                                      f'"{ROOT}/tools/hygiene_scan.py"'))
+        (hooks / "pre-commit").chmod(0o755)
+        self.git("config", "core.hooksPath", str(hooks))
+        self.git("merge", "-q", "--no-ff", "--no-commit", "side")
+        self.git("commit", "-q", "-m", "Merge branch 'side'")  # raises if the hook blocks
+        self.git("reset", "-q", "--hard", "HEAD~1")
+        self.git("merge", "-q", "--no-ff", "--no-commit", "side")
+        (self.repo / "m.txt").write_text(f"main\n{email}\n")
+        self.git("add", "m.txt")
+        with self.assertRaises(subprocess.CalledProcessError) as cm:
+            self.git("commit", "-q", "-m", "Merge branch 'side'")
+        self.assertIn(b"m.txt:2: email", cm.exception.stdout + cm.exception.stderr)
+
     def test_messages(self) -> None:
         (self.repo / "c.txt").write_text("c\n")
         self.git("add", "c.txt")

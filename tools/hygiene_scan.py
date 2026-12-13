@@ -9,7 +9,8 @@ built at runtime from the repo location, $HOME, $USER and $SCRUB_EXTRA.
 Prints file:line and the check name, never the matched value. Exit 1 on any hit.
 
 Usage:
-  tools/hygiene_scan.py --staged              staged diff, added lines (pre-commit hook)
+  tools/hygiene_scan.py --staged              staged diff, added lines (pre-commit hook;
+                                              while committing a merge, vs MERGE_HEAD)
   tools/hygiene_scan.py --diff A..B           added lines between two revisions
   tools/hygiene_scan.py --message-file FILE   a commit message (commit-msg hook)
   tools/hygiene_scan.py --tree                all tracked files in the working tree
@@ -81,8 +82,15 @@ def _git(*args: str, cwd: Path | None = None) -> str:
                           encoding="utf-8", errors="replace").stdout
 
 
+def merge_in_progress(cwd: Path | None = None) -> bool:
+    return subprocess.run(["git", "rev-parse", "-q", "--verify", "MERGE_HEAD"], cwd=cwd,
+                          capture_output=True).returncode == 0
+
+
 def scan_staged(checks: list[Check], cwd: Path | None = None) -> list[tuple[str, int, str]]:
-    return scan_diff(checks, ["--cached"], cwd)
+    """Staged added lines. During a merge, only what the merged branch does not already have
+    (`git diff --cached MERGE_HEAD`): that branch's content was scanned when it was committed."""
+    return scan_diff(checks, ["--cached", "MERGE_HEAD"] if merge_in_progress(cwd) else ["--cached"], cwd)
 
 
 def scan_diff(checks: list[Check], diff_args: list[str], cwd: Path | None = None) -> list[tuple[str, int, str]]:
@@ -161,7 +169,7 @@ def main(argv: list[str] | None = None) -> int:
         hits = scan_messages(args.messages, checks)
     for where, n, name in hits:
         print(f"{where}:{n}: {name}")
-    mode = "staged" if args.staged else "diff" if args.diff else "message" if args.message_file else "tree" if args.tree else "messages"
+    mode = ("staged (merge: vs MERGE_HEAD)" if merge_in_progress() else "staged") if args.staged else "diff" if args.diff else "message" if args.message_file else "tree" if args.tree else "messages"
     if hits:
         print(f"hygiene_scan: {mode}: {len(hits)} hit(s); fix them (do not bypass the hook)", file=sys.stderr)
         return 1
