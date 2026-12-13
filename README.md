@@ -250,6 +250,9 @@ its sides use the same compiled backend.
   libero_10 and higher on object. Not investigated further. Candidate factors we have not tested:
   the compiled path's fp32 draft vs the paper's setup, and whether the released drafts are the
   weights behind Table 1.
+- **Draft checkpoint provenance.** In `Dexmal/RealtimeVLA-Flash@77b9a6f`, the goal checkpoint's
+  internal archive name (`draft_v2_vlm1_4x4090_10`) matches libero_10's, but the files differ (LFS
+  sha256 `33724426…` vs `371d8097…`), and only spatial's meta has `draft_history_len = 6`.
 
 ## Scale and deviations
 
