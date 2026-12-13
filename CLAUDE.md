@@ -71,6 +71,7 @@ Paper's numbers (Table 1, p. 8, RTX 4090D):
   removed. Example: "docs: normalize attribution wording", not
   "refer to the author by role, not name". Same for PR text, card
   text, and log notes.
+- Commits that only add the author's own writing carry no Co-Authored-By trailer; commits with Claude-written content do.
 - **Public tone:** impersonal and technical. Refer to the person as
   "the author" only where attribution is required (e.g. the takeaway).
 - **Before every commit:** the pre-commit hook must pass. Never bypass
