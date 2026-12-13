@@ -30,21 +30,17 @@ and the per-task warmup accounting for pair A.
 
 ## Why I chose this concept
 
-<!-- AUTHOR: write this section in your own words (required by the hackathon). Delete this comment. -->
+I have been working on a series on building a robot learning stack on a low-cost arm (SO-101). In the latest part, I tested SmolVLA, the VLA that ships with LeRobot, against ACT ([Gurukul, part 4](https://github.com/netwrkerror/so101-gurukul/tree/main/projects/04-smolvla)). During that experiment I learnt that flow matching changes how you evaluate it. ACT computes its answer directly, so the same input always gives the same chunk. SmolVLA starts each chunk from random noise and refines it into actions.
 
-**[TODO(author): why I chose this concept]**
+So when I read FLASH, the obvious question was how you can check a guess from a model that gives you no probabilities, and that's the Verify step , which stood out to me in this paper. Speculative decoding for LLMs decides whether to accept a guess using token likelihoods, and a diffusion policy doesn't have any. FLASH accepts a guess with a geometric check instead. It adds the same noise to the draft at two timesteps, has the full model take one denoising step from each, and keeps the leading run of actions that land within δ. The speedup table can't show that mechanism, so I have built the page around it.
 
 ## What confused me
 
-<!-- AUTHOR: write this section in your own words (required by the hackathon). Delete this comment. -->
-
-**[TODO(author): what confused me]**
+At first I read the paper's latency column as time per request. But when the guess is rejected, the same frame gets a second, full request. That means time per request, per replanning round and per executed action each give a different speedup. Which episodes you count matters too. On the same logs, FLASH+Triton over Triton comes out at 1.69× under my pre-registered rule, which includes Triton's ~6 s setup at the start of each task. It's 1.93× if you measure each task after that setup, and 2.07× with the upstream analyzer.
 
 ## How the page explains it
 
-<!-- AUTHOR: write this section in your own words (required by the hackathon). Delete this comment. -->
-
-**[TODO(author): how the page explains it]**
+Click through the five steps in order; each fits on one screen. "The wait" shows where the time goes in one replanning round. "Draft" puts the cheap route next to the full one. "Verify" lets you drag δ and watch which prefix gets kept, and "Fallback" shows what a rejected guess or a forced refresh costs. "The bill" loads the measured inputs so you can see how acceptance rate and forced refreshes set the speedup. Then scroll down for the paper-vs-ours tables and the verdict.
 
 ## The model in step 5
 
