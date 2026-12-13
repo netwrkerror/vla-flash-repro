@@ -103,7 +103,11 @@ Rules: [VERDICT_CRITERIA.md](VERDICT_CRITERIA.md), frozen before any non-smoke r
 
 ## Takeaway
 
-> **[STUB: written by the author]**
+> The claim mostly holds if you measure the way the paper does: the main speedup comes out almost exactly as reported (2.07× vs 2.08×), and success rates match. Under the stricter rules I fixed before running, the verdict is inconclusive. Nothing was falsified, but the speedup is smaller and less certain. The full 3× gain over plain PyTorch also fell short (2.61×), mainly because the Triton kernels alone sped things up less for us than in the paper (1.26× vs 1.46×). I can't tell whether that's the different GPU or a stronger PyTorch baseline than the paper's. I ran the paper's full protocol, all four suites at 50 trials per task, but on an L40S instead of their RTX 4090D, so I compare speedup ratios, not milliseconds.
+
+> What surprised me: the same FLASH-π0 code was faster or slower than Torch-π0 depending on how the server was launched. With upstream's documented launch command it measured 0.94×, so no speedup. With the launcher all four methods now share, it measured 1.56×, and I haven't found out why.
+
+> Before trusting these numbers: the speedup depends on what you count. A rejected guess triggers a second request on the same frame, so time per request, per replanning round and per executed action each give a different ratio. Which episodes count changes it again: on the same logs, FLASH+Triton over Triton is 1.69×, 1.93× or 2.07×.
 
 ## Results (full run)
 
