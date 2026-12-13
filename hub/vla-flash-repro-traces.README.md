@@ -4,6 +4,7 @@ pretty_name: vla-flash-repro agent traces
 tags:
 - agent-traces
 - reproducibility
+- format:agent-traces
 ---
 
 # vla-flash-repro: agent traces
