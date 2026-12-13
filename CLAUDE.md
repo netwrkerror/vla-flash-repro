@@ -77,7 +77,11 @@ Paper's numbers (Table 1, p. 8, RTX 4090D):
   it (`--no-verify`).
 - **Before every push or upload:** show the author the list of commits
   or files, plus the scan result, and wait for OK.
-- Exception: logs recorded before Dec 11 are kept as recorded; new logs follow this rule.
+- **Publish and upload logs:** run every publish, push or upload command
+  (`hf upload`, `tools/publish_episodes.py --upload`, Hub API scripts,
+  `git push`) through `tools/logrun.sh publish-<slug> -- <command>`.
+  Never write a log by hand.
+- Exception: logs written before the repo-relative logger (commit ec43081) are kept as recorded; later logs follow this rule.
 
 ## Measurement plan
 
